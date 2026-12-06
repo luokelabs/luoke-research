@@ -76,5 +76,5 @@ datasets:
   luoke-bench:
     name: luoke-bench 日常任务验证集抽样（邮件、扫描、文件管理、会议、看图、看屏幕，seed 1203，约 1,130 条计分项）
     source: https://github.com/luokelabs/luoke-bench
-    licence: Apache-2.0（自建验证集，仅公开分数）
+    licence: Apache-2.0（题目公开在 luokelabs/luoke-bench；这次抽样里有 6 道网页问答取自 VisualWebBench，截图不能再分发，只在内部跑，所以整份抽样只公开分数）
     class: internal-eval-only
