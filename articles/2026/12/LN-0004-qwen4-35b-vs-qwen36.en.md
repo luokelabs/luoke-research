@@ -3,7 +3,7 @@ id: LN-0004
 title: "Qwen4-35B-A3B vs Qwen3.6-35B-A3B on luoke-bench"
 subtitle: "M3 Ultra 256 GB, thinking off: 71% vs 65% across six task categories, regressions on meetings and process scans, 3.6× faster 256K prefill"
 date: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-06
 type: 对比评测
 category: model-testing
 confidence: 初步
@@ -19,7 +19,7 @@ supersedes: []
 datasets: [luoke-bench]
 cover: ../../../assets/LN-0004/cover.svg
 lang: en
-summary: "We benchmarked the newly released Qwen4-35B-A3B against its predecessor Qwen3.6-35B-A3B on an Apple M3 Ultra 256 GB using the same quantization format (oQ4e-mtp) and runtime (oMLX 0.8.5). Across ~1,130 scored local-workflow items with thinking disabled and cold-prefill sweeps from 1K to 256K tokens, Qwen4 improves the six-category average by 6 points (71% vs 65%) and keeps input ingestion flat at ~2,000–2,260 tok/s up to 256K (3.6× faster TTFT than Qwen3.6), while regressing on process scanning and meeting tasks and using 12–15 GB more memory."
+summary: "We benchmarked the newly released Qwen4-35B-A3B against its predecessor Qwen3.6-35B-A3B on an Apple M3 Ultra 256 GB using the same quantization format (oQ4e-mtp) and runtime (oMLX 0.8.5). Across ~1,130 scored local-workflow items with thinking disabled and cold-prefill sweeps from 1K to 256K tokens, Qwen4 improves the six-category average by 6 points (71% vs 65%) and keeps input ingestion flat at ~2,000–2,260 tok/s up to 256K (3.6× faster TTFT than Qwen3.6), while regressing on process scanning and meeting tasks and using 10–15 GB more memory across input lengths."
 ---
 
 > A model evaluation note from Luoke Labs: we test open-weight models on Apple silicon Macs across everyday local tasks—mail triage, system scanning, file organization, meeting notes, vision, and screen understanding—alongside long-context speed and memory scaling.
@@ -28,7 +28,7 @@ summary: "We benchmarked the newly released Qwen4-35B-A3B against its predecesso
 
 - **6-point overall gain led by rule-following and screen understanding**: With thinking disabled (`enable_thinking=false`), Qwen4-35B-A3B averages **71%** across six task categories versus **65%** for Qwen3.6-35B-A3B. The biggest jumps appear in firewall and system-settings scanning (**62/80 vs 28/80** exact match), file renaming (**77/88 vs 68/88**, with **0 vs 6** hard errors), bill extraction (**13/16 vs 8/16**), newsletter curation and unsubscribe advice (**16/16 vs 13/16** on both), and screen tasks including digest (**88% vs 50%**), to-do extraction (**90% vs 55%**), and personal info (**75% vs 55%**).
 - **Clear regressions on process scanning and meeting workflows**: Qwen4 drops from **40/95 to 27/95** exact match on process scanning due to over-flagging benign processes. It also trails by 10 points in the meeting category (**55% vs 65%**), driven by lower summary format compliance (**25/84 vs 40/84**) and weaker post-meeting QA (**81% vs 92%**, concentrated in speaker-attribution "who said what" questions at **56% vs 89%**).
-- **Flat prefill throughput up to 256K, at the cost of slower short prompts and higher memory**: Qwen4 holds cold-prefill ingestion steady at **1,941–2,260 tok/s** all the way from 1K to 256K tokens. Qwen3.6 starts slowing down past 16K and drops to **559 tok/s** at 256K, leaving Qwen4 **3.6× faster** on 256K time-to-first-token (**127.38 s vs 456.09 s**). Below 16K, however, Qwen3.6 is 10–20% faster on both prefill and decode, and Qwen4 requires 12–15 GB more memory (**34 GB vs 22 GB** loaded; **52 GB vs 37 GB** peak at 256K).
+- **Flat prefill throughput up to 256K, at the cost of slower short prompts and higher memory**: Qwen4 holds cold-prefill ingestion steady at **1,941–2,260 tok/s** all the way from 1K to 256K tokens. Qwen3.6 starts slowing down past 16K and drops to **559 tok/s** at 256K, leaving Qwen4 **3.6× faster** on 256K time-to-first-token (**127.38 s vs 456.09 s**). Below 16K, however, Qwen3.6 is 10–20% faster on both prefill and decode, and Qwen4 requires 10–15 GB more memory at every input length (**34 GB vs 22 GB** loaded; **52 GB vs 37 GB** peak at 256K).
 
 ---
 
@@ -50,7 +50,7 @@ All tasks are drawn from the [luoke-bench](https://github.com/luokelabs/luoke-be
 | Screen | 180 | 143/180 · 79% | 119/180 · 66% | +13% |
 | **Six-category average** | — | **71%** | **65%** | **+6%** |
 
-- **Scoring conventions**: Mail counts correct items; System Scan counts full-item exact matches; File Management sums correct renames and full-item exact archive matches; Meetings sums format-valid summaries, post-meeting QA points, and spoken-transcript key-point matches; Vision and Screen sum per-item scores.
+- **Scoring conventions**: Mail counts correct items; System Scan counts full-item exact matches; File Management sums correct renames and full-item exact archive matches; Meetings sums format-valid summaries, post-meeting QA points, and spoken-transcript key-point matches; Vision and Screen sum per-item scores. Post-meeting QA is scored in fractions, so the Meetings numerators are shown rounded (117.3 for Qwen4, 139.9 for Qwen3.6) and the percentages are computed from the unrounded values.
 - Full-item exact matching on file archiving is strict (5/44 for Qwen4 vs 1/44 for Qwen3.6), so the File Management percentage is driven primarily by renaming; item-level F1 for archiving is reported below.
 
 ### Per-Task Breakdown (Thinking Off)
@@ -171,11 +171,12 @@ Two clear scaling patterns emerge:
 
 - **Thinking mode not evaluated**: Public leaderboard numbers for Qwen4 typically use high thinking budgets. Because our target use cases require low-latency local responses and structured automation, all tests here ran with thinking disabled and should not be compared directly against reasoning-enabled scores. (Note: when enabling thinking with JSON Schema constraints in oMLX, `reasoning_parser` must be set to `qwen` alongside a thinking token budget, or reasoning traces are discarded.)
 - **Small per-subtask sample sizes**: Individual Mail, Vision, and Screen subtasks contain 15–20 items each, where a 1–2 item swing falls within sampling noise. Category-level totals (132–267 items) and the larger scan and rename subtasks (80–95 items) provide firmer comparisons.
-- **MTP and SSD N-gram offload untested**: Although both checkpoints include MTP weights, MTP speculative decoding was turned off to isolate base model behavior, and Qwen4's SSD N-gram offload option was not benchmarked; enabling MTP will increase generation throughput.
+- **MTP and SSD N-gram offload untested**: Although both checkpoints include MTP weights, MTP speculative decoding was turned off to isolate base model behavior, and Qwen4's SSD N-gram offload option was not benchmarked; generation throughput with MTP enabled may be higher and remains to be measured.
 - **Format sensitivity in OCR grading**: Both models scored 73% on Vision OCR; several items scored 0 for both models, and on at least one of them the answers look correct, so the grader may be too strict about format. We have not verified this yet.
 
 ---
 
 ## Changelog
 
+- 2026-12-06: Corrections. The memory gap is now given as 10–15 GB across input lengths (was 12–15 GB); the scoring conventions note that the Meetings numerators are shown rounded; the MTP limitation no longer states an untested speed-up as fact. No number in the tables or figures changed.
 - 2026-12-04: Initial release comparing Qwen4-35B-A3B and Qwen3.6-35B-A3B (`oQ4e-mtp`) across six local-workflow categories and 1K–256K prefill/memory sweeps on M3 Ultra 256 GB.
