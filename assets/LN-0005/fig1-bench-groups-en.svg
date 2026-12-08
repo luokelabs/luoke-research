@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <rect width="1600" height="900" fill="#FDF4E4" />
+  <text x="80" y="96" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="38" font-weight="700" fill="#3A1F14">luoke-bench, four text categories: <tspan fill="#E8556B">46.5% vs 46.7%, same tier</tspan></text>
+  <text x="80" y="138" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="20" fill="#7A6356">M3 Ultra 256 GB · thinking off (enable_thinking=false) · 789 scored items · one run per model</text>
+  <rect x="80" y="164" width="20" height="20" rx="5" fill="#E8556B" />
+  <text x="110" y="180" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="18" font-weight="600" fill="#3A1F14">MiniCPM5-15B-A2.5B (MLX 4-bit · MLX-VLM 0.8.4)</text>
+  <rect x="640" y="164" width="20" height="20" rx="5" fill="#B8A696" />
+  <text x="670" y="180" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="18" font-weight="600" fill="#3A1F14">Qwen3.5-9B (4-bit · oMLX 0.8.5)</text>
+  <rect x="80" y="206" width="1440" height="580" rx="28" fill="#F5E9D6" />
+  <line x1="340" y1="246" x2="340" y2="730" stroke="#E7D7C2" stroke-width="2" />
+  <text x="340" y="758" text-anchor="middle" font-family="Figtree, sans-serif" font-size="16" fill="#7A6356">0%</text>
+  <line x1="600" y1="246" x2="600" y2="730" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="5,5" />
+  <text x="600" y="758" text-anchor="middle" font-family="Figtree, sans-serif" font-size="16" fill="#7A6356">25%</text>
+  <line x1="860" y1="246" x2="860" y2="730" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="5,5" />
+  <text x="860" y="758" text-anchor="middle" font-family="Figtree, sans-serif" font-size="16" fill="#7A6356">50%</text>
+  <line x1="1120" y1="246" x2="1120" y2="730" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="5,5" />
+  <text x="1120" y="758" text-anchor="middle" font-family="Figtree, sans-serif" font-size="16" fill="#7A6356">75%</text>
+  <line x1="1380" y1="246" x2="1380" y2="730" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="5,5" />
+  <text x="1380" y="758" text-anchor="middle" font-family="Figtree, sans-serif" font-size="16" fill="#7A6356">100%</text>
+  <text x="320" y="312" text-anchor="end" font-family="Figtree, &#39;PingFang SC&#39;, sans-serif" font-size="21" font-weight="700" fill="#3A1F14">Mail (267)</text>
+  <rect x="340" y="286" width="644.8" height="26" rx="13" fill="#E8556B" />
+  <text x="998.8000000000001" y="306" font-family="Figtree, sans-serif" font-size="20" font-weight="700" fill="#E8556B">62%</text>
+  <rect x="340" y="320" width="696.8" height="24" rx="12" fill="#B8A696" />
+  <text x="1050.8000000000002" y="339" font-family="Figtree, sans-serif" font-size="19" font-weight="600" fill="#3A1F14">67%</text>
+  <text x="320" y="428" text-anchor="end" font-family="Figtree, &#39;PingFang SC&#39;, sans-serif" font-size="21" font-weight="700" fill="#3A1F14">System Scan (175)</text>
+  <rect x="340" y="402" width="218.4" height="26" rx="13" fill="#E8556B" />
+  <text x="572.4" y="422" font-family="Figtree, sans-serif" font-size="20" font-weight="700" fill="#E8556B">21%</text>
+  <rect x="340" y="436" width="176.8" height="24" rx="12" fill="#B8A696" />
+  <text x="530.8" y="455" font-family="Figtree, sans-serif" font-size="19" font-weight="600" fill="#3A1F14">17%</text>
+  <text x="320" y="544" text-anchor="end" font-family="Figtree, &#39;PingFang SC&#39;, sans-serif" font-size="21" font-weight="700" fill="#3A1F14">File Management (132)</text>
+  <rect x="340" y="518" width="540.8" height="26" rx="13" fill="#E8556B" />
+  <text x="894.8000000000001" y="538" font-family="Figtree, sans-serif" font-size="20" font-weight="700" fill="#E8556B">52%</text>
+  <rect x="340" y="552" width="540.8" height="24" rx="12" fill="#B8A696" />
+  <text x="894.8000000000001" y="571" font-family="Figtree, sans-serif" font-size="19" font-weight="600" fill="#3A1F14">52%</text>
+  <text x="320" y="660" text-anchor="end" font-family="Figtree, &#39;PingFang SC&#39;, sans-serif" font-size="21" font-weight="700" fill="#3A1F14">Meetings (215)</text>
+  <rect x="340" y="634" width="540.8" height="26" rx="13" fill="#E8556B" />
+  <text x="894.8000000000001" y="654" font-family="Figtree, sans-serif" font-size="20" font-weight="700" fill="#E8556B">52%</text>
+  <rect x="340" y="668" width="530.4" height="24" rx="12" fill="#B8A696" />
+  <text x="884.4" y="687" font-family="Figtree, sans-serif" font-size="19" font-weight="600" fill="#3A1F14">51%</text>
+  <text x="80" y="829" font-family="Figtree, &#39;PingFang SC&#39;, sans-serif" font-size="16" fill="#7A6356">Vision and screen categories are not compared: MiniCPM5-15B-A2.5B is text-only.</text>
+</svg>
