@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <rect width="1600" height="900" fill="#FDF4E4" />
+  <text x="80" y="96" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="38" font-weight="700" fill="#3A1F14">1K–256K 长输入：<tspan fill="#E8556B">MiniCPM5 短输入快一倍，64K 起更慢</tspan></text>
+  <text x="80" y="138" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="20" fill="#7A6356">M3 Ultra 256 GB · 冷预填（前缀缓存命中 0）· 单并发固定输出 200 token</text>
+  <rect x="80" y="176" width="700" height="600" rx="28" fill="#F5E9D6" />
+  <text x="116" y="232" font-family="Figtree, &#39;PingFang SC&#39;, sans-serif" font-size="26" font-weight="700" fill="#3A1F14">冷预填读输入速度（tok/s）</text>
+  <text x="116" y="264" font-family="Figtree, &#39;PingFang SC&#39;, sans-serif" font-size="18" fill="#7A6356">越高越快 · MiniCPM5 的 256K 超时，没有点</text>
+  <line x1="170" y1="680" x2="730" y2="680" stroke="#E7D7C2" stroke-width="2" />
+  <text x="156" y="685" text-anchor="end" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">0</text>
+  <line x1="170" y1="560" x2="730" y2="560" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+  <text x="156" y="565" text-anchor="end" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">1000</text>
+  <line x1="170" y1="440" x2="730" y2="440" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+  <text x="156" y="445" text-anchor="end" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">2000</text>
+  <line x1="170" y1="320" x2="730" y2="320" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+  <text x="156" y="325" text-anchor="end" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">3000</text>
+  <text x="190" y="712" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">1k</text>
+  <text x="255" y="712" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">2k</text>
+  <text x="320" y="712" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">4k</text>
+  <text x="385" y="712" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">8k</text>
+  <text x="450" y="712" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">16k</text>
+  <text x="515" y="712" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">32k</text>
+  <text x="580" y="712" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">64k</text>
+  <text x="645" y="712" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">128k</text>
+  <text x="710" y="712" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">256k</text>
+  <polyline points="190,376.5 255,376.5 320,387.3 385,420.2 450,468.8 515,527.0 580,581.7 645,623.8" fill="none" stroke="#E8556B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <polyline points="190,543.4 255,537.6 320,536.1 385,538.8 450,543.8 515,553.5 580,570.3 645,594.0 710,620.1" fill="none" stroke="#B8A696" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="190" cy="376.5" r="7" fill="#E8556B" />
+  <text x="190" y="361" text-anchor="middle" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#E8556B">2529</text>
+  <circle cx="515" cy="527.0" r="7" fill="#E8556B" />
+  <text x="549" y="511" text-anchor="middle" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#E8556B">1275</text>
+  <circle cx="645" cy="623.8" r="7" fill="#E8556B" />
+  <text x="645" y="654" text-anchor="middle" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#E8556B">468</text>
+  <circle cx="190" cy="543.4" r="7" fill="#B8A696" />
+  <text x="190" y="573" text-anchor="middle" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#7A6356">1138</text>
+  <circle cx="515" cy="553.5" r="7" fill="#B8A696" />
+  <text x="515" y="584" text-anchor="middle" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#7A6356">1054</text>
+  <circle cx="710" cy="620.1" r="7" fill="#B8A696" />
+  <text x="710" y="604" text-anchor="middle" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#7A6356">499</text>
+  <rect x="820" y="176" width="700" height="600" rx="28" fill="#F5E9D6" />
+  <text x="856" y="232" font-family="Figtree, &#39;PingFang SC&#39;, sans-serif" font-size="26" font-weight="700" fill="#3A1F14">进程峰值内存占用（GB）</text>
+  <text x="856" y="264" font-family="Figtree, &#39;PingFang SC&#39;, sans-serif" font-size="18" fill="#7A6356">每 2 秒采样 · 加载后常驻 9.3 GB 对 6.9 GB</text>
+  <line x1="910" y1="680" x2="1470" y2="680" stroke="#E7D7C2" stroke-width="2" />
+  <text x="896" y="685" text-anchor="end" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">0</text>
+  <line x1="910" y1="560" x2="1470" y2="560" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+  <text x="896" y="565" text-anchor="end" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">10</text>
+  <line x1="910" y1="440" x2="1470" y2="440" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+  <text x="896" y="445" text-anchor="end" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">20</text>
+  <line x1="910" y1="320" x2="1470" y2="320" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+  <text x="896" y="325" text-anchor="end" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">30</text>
+  <text x="930" y="712" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">1k</text>
+  <text x="995" y="712" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">2k</text>
+  <text x="1060" y="712" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">4k</text>
+  <text x="1125" y="712" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">8k</text>
+  <text x="1190" y="712" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">16k</text>
+  <text x="1255" y="712" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">32k</text>
+  <text x="1320" y="712" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">64k</text>
+  <text x="1385" y="712" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">128k</text>
+  <text x="1450" y="712" text-anchor="middle" font-family="Figtree, sans-serif" font-size="15" fill="#7A6356">256k</text>
+  <polyline points="930,548.0 995,572.0 1060,524.0 1125,524.0 1190,512.0 1255,512.0 1320,500.0 1385,464.0" fill="none" stroke="#E8556B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <polyline points="930,596.0 995,572.0 1060,572.0 1125,572.0 1190,560.0 1255,548.0 1320,536.0 1385,476.0 1450,368.0" fill="none" stroke="#B8A696" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="930" cy="548.0" r="7" fill="#E8556B" />
+  <text x="930" y="532" text-anchor="middle" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#E8556B">11 GB</text>
+  <circle cx="1385" cy="464.0" r="7" fill="#E8556B" />
+  <text x="1385" y="448" text-anchor="middle" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#E8556B">18 GB</text>
+  <circle cx="930" cy="596.0" r="7" fill="#B8A696" />
+  <text x="930" y="626" text-anchor="middle" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#7A6356">7 GB</text>
+  <circle cx="1450" cy="368.0" r="7" fill="#B8A696" />
+  <text x="1450" y="352" text-anchor="middle" font-family="Figtree, sans-serif" font-size="16" font-weight="700" fill="#7A6356">26 GB</text>
+  <rect x="80" y="814" width="18" height="18" rx="5" fill="#E8556B" />
+  <text x="108" y="829" font-family="Figtree, &#39;PingFang SC&#39;, sans-serif" font-size="17" font-weight="600" fill="#3A1F14">MiniCPM5-15B-A2.5B</text>
+  <rect x="320" y="814" width="18" height="18" rx="5" fill="#B8A696" />
+  <text x="348" y="829" font-family="Figtree, &#39;PingFang SC&#39;, sans-serif" font-size="17" font-weight="600" fill="#3A1F14">Qwen3.5-9B</text>
+  <text x="500" y="829" font-family="Figtree, &#39;PingFang SC&#39;, sans-serif" font-size="16" fill="#7A6356">128K 首字时间：273.93 秒 对 177.80 秒；两个模型在不同的引擎上。</text>
+</svg>
