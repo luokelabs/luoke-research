@@ -1,7 +1,7 @@
 ---
 id: LN-0005
 title: "MiniCPM5-15B-A2.5B (MLX 4-bit) vs Qwen3.5-9B on Luoke Bench"
-subtitle: "M3 Ultra 256 GB, thinking off: 46.5% vs 46.7% across four text categories, 2× faster prefill below 8K, slower from 64K up"
+subtitle: "M3 Ultra 256 GB, thinking off: 46.5% vs 46.7% across four text categories, MiniCPM5 reads input 2× faster below 8K, Qwen3.5-9B is faster from 64K"
 date: 2026-12-08
 updated: 2026-12-08
 type: 对比评测
@@ -19,16 +19,16 @@ supersedes: []
 datasets: [luoke-bench]
 cover: ../../../assets/LN-0005/cover.svg
 lang: en
-summary: "After the MiniCPM5-15B-A2.5B weights were released, we ran the official MLX 4-bit build on an Apple M3 Ultra 256 GB through the four text categories of Luoke Bench (789 scored items, thinking disabled) and swept cold prefill from 1K to 256K tokens, with Qwen3.5-9B 4-bit as the comparison. The two land in the same tier (46.5% vs 46.7% four-category average). MiniCPM5 reads short inputs about twice as fast, but its speed falls quickly with length: from 64K up it is slower to first token than the 9B, and at 256K it times out under default engine settings."
+summary: "After the MiniCPM5-15B-A2.5B weights were released, we ran the official MLX 4-bit build on an Apple M3 Ultra 256 GB through the four text categories of Luoke Bench (789 scored items, thinking disabled) and measured prefill speed and peak memory from 1K to 256K input tokens, with Qwen3.5-9B 4-bit as the comparison. The four-category average is 46.5% for MiniCPM5 and 46.7% for Qwen3.5-9B. Below 8K MiniCPM5 reads input twice as fast; from 64K up Qwen3.5-9B reaches the first token sooner, and at 256K MiniCPM5 times out under default engine settings."
 ---
 
-> A model evaluation note from Luoke Labs: we test open-weight models on Apple silicon Macs across everyday local tasks—mail triage, system scanning, file organization, and meeting notes—alongside long-context speed and memory scaling.
+> A model evaluation note from Luoke Labs: we test open-weight models on Apple silicon Macs across everyday local tasks (mail triage, system scanning, file organization, and meeting notes), along with long-context speed and memory scaling.
 
 ## Conclusions
 
-- **Same tier as Qwen3.5-9B**: With thinking disabled (`enable_thinking=false`), MiniCPM5-15B-A2.5B (official MLX 4-bit) averages **46.5%** across four text categories versus **46.7%** for Qwen3.5-9B 4-bit; on the same items Qwen4-35B-A3B scores 64.1% and Qwen3.6-35B-A3B 59.3%. The largest gaps between the two small models are in mail content analysis and point in opposite directions: incoming mail **17/60 vs 41/60**, sent mail **48/64 vs 41/64**. Both are weak on system scans (exact match **23/80 and 13/95** vs **21/80 and 9/95**).
-- **Fast on short inputs, degrades quickly on long ones**: Below 8K tokens MiniCPM5 ingests at about **2,165–2,529 tok/s**, roughly twice the 9B (**1,138–1,199 tok/s**), with less than half the time to first token. Its prefill speed then falls with length, to **1,275 tok/s** at 32K and **468 tok/s** at 128K; from 64K up the 9B reaches the first token sooner (**273.93 s vs 177.80 s** at 128K). At 256K MiniCPM5 hits the engine's default 600-second wait limit, while the 9B takes **510.55 s**.
-- **3–4 GB more memory, text only**: After load MiniCPM5 holds **9.3 GB** against **6.9 GB** for the 9B; peak memory is 3–4 GB higher up to 32K (equal at 2K) and close at 128K (**18 GB vs 17 GB**). MiniCPM5-15B-A2.5B is a text-only model, so the vision and screen categories of the benchmark cannot be run.
+- **Scores: the two models are 0.2 points apart on the four-category average.** With thinking disabled (`enable_thinking=false`), MiniCPM5-15B-A2.5B (official MLX 4-bit) averages **46.5%** across four text categories and Qwen3.5-9B 4-bit averages **46.7%**; the gap is within single-run noise. On the same items Qwen4-35B-A3B scores 64.1% and Qwen3.6-35B-A3B 59.3%.
+- **Speed: MiniCPM5 reads input twice as fast below 8K, and Qwen3.5-9B reaches the first token sooner from 64K up.** Below 8K MiniCPM5 ingests at **2,165–2,529 tok/s** and Qwen3.5-9B at **1,138–1,199 tok/s**. MiniCPM5's prefill speed falls to **468 tok/s** at 128K, where time to first token is **273.93 s vs 177.80 s**. At 256K MiniCPM5 hits the engine's default 600-second wait limit; Qwen3.5-9B takes **510.55 s**.
+- **Memory: MiniCPM5 holds 9.3 GB after load, Qwen3.5-9B 6.9 GB.** Up to 32K MiniCPM5's peak memory is 3–4 GB higher (equal at 2K); at 128K it is **18 GB vs 17 GB**.
 
 ---
 
@@ -36,7 +36,7 @@ summary: "After the MiniCPM5-15B-A2.5B weights were released, we ran the officia
 
 ### Four Text Categories (Thinking Off)
 
-The evaluation uses the local everyday-task suite from [Luoke Bench](https://github.com/luokelabs/luoke-bench), with exactly the same sample as [the Qwen4 vs Qwen3.6 note](LN-0004-qwen4-35b-vs-qwen36.en.md), restricted to its four text categories (789 scored items). Each category percentage is the sum of subtask scores divided by the item count; the four-category average weights the four percentages equally. The Qwen4 and Qwen3.6 columns are taken from that note for reference.
+The evaluation uses the local everyday-task suite from [Luoke Bench](https://github.com/luokelabs/luoke-bench), with exactly the same sample as [the Qwen4 vs Qwen3.6 note](LN-0004-qwen4-35b-vs-qwen36.en.md), restricted to its four text categories (789 scored items). Each category percentage is the sum of subtask scores divided by the item count; the four-category average weights the four percentages equally. The Qwen4 and Qwen3.6 columns are taken from that note for reference. MiniCPM5-15B-A2.5B accepts text only, so the vision and screen categories were not run.
 
 ![MiniCPM5-15B-A2.5B vs Qwen3.5-9B scores across four text categories](../../../assets/LN-0005/fig1-bench-groups-en.svg)
 
@@ -71,6 +71,8 @@ Numbers in parentheses are **hard errors**. The denominator for content analysis
 | Mail text (exact match) | 10/16 | 10/16 · hallucinated numbers 1 |
 | Bills | 5/16 | 8/16 |
 
+- The largest gaps between the two models are in content analysis, and they point in opposite directions: on incoming mail MiniCPM5 gets 17/60 and Qwen3.5-9B 41/60; on sent mail MiniCPM5 gets 48/64 and Qwen3.5-9B 41/64.
+
 Where the 16 bills ended up (the cross-check compares each extraction against the bill text automatically; anything that fails it is not released):
 
 | Bill outcome | MiniCPM5-15B-A2.5B | Qwen3.5-9B |
@@ -81,7 +83,7 @@ Where the 16 bills ended up (the cross-check compares each extraction against th
 | Unusable reply | 1 | 0 |
 | Wrong and not caught | 0 | 0 |
 
-- MiniCPM5 extracted the most bills wrongly (10), but the cross-check rejected all of them, so no wrong amount got through; the 1 unusable reply ran into the output limit.
+- MiniCPM5 extracted 10 bills wrongly and Qwen3.5-9B 8; the cross-check rejected all of them, so no wrong amount got through. MiniCPM5's 1 unusable reply ran into the output limit.
 
 #### 2. System Scan and File Management (307 items)
 
@@ -95,7 +97,8 @@ Where the 16 bills ended up (the cross-check compares each extraction against th
 | Rename · Rules given: correct (hard errors) | 66/88 (3) | 68/88 (5) |
 | Archive · Rules given: exact match · F1 (hard errors) | 2/44 · 0.60 (30) | 0/44 · 0.67 (32) |
 
-- MiniCPM5 has low precision on both scans (0.29 and 0.19) and modest recall (0.61 and 0.57): it over-reports and still misses findings. Two process-scan replies ran into the output limit and could not be parsed (counted as unparsed).
+- MiniCPM5's precision on the two scans is 0.29 and 0.19 and its recall 0.61 and 0.57: it reports items it should not and misses items it should report.
+- Two of MiniCPM5's process-scan replies ran into the output limit and could not be parsed (counted as unparsed).
 - In renaming, MiniCPM5 left all 25 files that should stay untouched; of the 63 that needed a new name it got 41 right.
 
 #### 3. Meeting Workflows (215 scored items)
@@ -128,9 +131,10 @@ On the M3 Ultra 256 GB we measured cold prefill (no prefix-cache hits) at 9 inpu
 | 128k | 273.93 / 177.80 | 468 / 717 | 39 / 62 | 18 / 17 |
 | 256k | timed out / 510.55 | timed out / 499 | timed out / 37 | timed out / 26 |
 
-1. **The crossover sits between 32K and 64K**: at 32K the two are close on time to first token (25.14 s vs 30.23 s); from 64K the 9B is faster. MiniCPM5's decode speed also falls as the input grows (141 tok/s at 1K, 82 at 32K, 39 at 128K); the 9B stays flat to 32K (99 tok/s) and declines more slowly after that.
-2. **No 256K result for MiniCPM5**: both 256K requests were aborted when the wait for the first token passed 600 seconds (the MLX-VLM default, adjustable with the `MLX_VLM_TOKEN_QUEUE_TIMEOUT` environment variable). It was not an out-of-memory failure.
-3. **Memory**: MiniCPM5's 11 GB at 1K is higher than its 9 GB at 2K because the 1K run directly follows the warm-up request, before the engine released its buffers.
+1. **Time to first token crosses over between 32K and 64K**: at 32K MiniCPM5 takes 25.14 s and Qwen3.5-9B 30.23 s; at 64K MiniCPM5 takes 78.32 s and Qwen3.5-9B 69.66 s.
+2. **Decode speed**: MiniCPM5 falls from 141 tok/s at 1K to 82 at 32K and 39 at 128K; Qwen3.5-9B is at 99 tok/s at both 16K and 32K and at 62 at 128K.
+3. **No 256K result for MiniCPM5**: both 256K requests were aborted when the wait for the first token passed 600 seconds (the MLX-VLM default, adjustable with the `MLX_VLM_TOKEN_QUEUE_TIMEOUT` environment variable). It was not an out-of-memory failure.
+4. **Memory**: MiniCPM5's 11 GB at 1K is higher than its 9 GB at 2K because the 1K run directly follows the warm-up request, before the engine released its buffers.
 
 ---
 
@@ -157,7 +161,8 @@ On the M3 Ultra 256 GB we measured cold prefill (no prefix-cache hits) at 9 inpu
 
 - **The two models run on different engines**: MiniCPM5 on MLX-VLM, Qwen3.5-9B (and the Qwen4 and Qwen3.6 references) on oMLX, with different quantization schemes. Items and prompts are identical, but constrained JSON output and chat templating are each engine's own implementation; this note does not separate how much of the speed-versus-length difference comes from the model and how much from the engine.
 - **One run per model**: single mail subtasks have 15–16 items, so a gap of one or two items is not a finding; category totals (132–267 items) and the larger scan and rename subtasks (80–95 items) are more reliable.
-- **Thinking-off only**, and the vision and screen categories are not covered (MiniCPM5-15B-A2.5B does not accept images), so there is no six-category average.
+- **Thinking-off only.**
+- **No vision or screen categories**: MiniCPM5-15B-A2.5B does not accept images, so there is no six-category average.
 - **No MiniCPM5 data at 256K**: it timed out under the engine's default wait limit and was not re-measured with a higher limit.
 
 ---
