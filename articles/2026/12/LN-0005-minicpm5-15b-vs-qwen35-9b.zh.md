@@ -1,6 +1,6 @@
 ---
 id: LN-0005
-title: "luoke-bench：MiniCPM5-15B 对比 Qwen3.5-9B"
+title: "Luoke Bench：MiniCPM5-15B 对比 Qwen3.5-9B"
 subtitle: "M3 Ultra 256 GB 不思考实测：四个文本大类平均 46.5% 对 46.7%，8K 以下读输入快一倍，64K 起更慢"
 date: 2026-12-08
 updated: 2026-12-08
@@ -19,7 +19,7 @@ supersedes: []
 datasets: [luoke-bench]
 cover: ../../../assets/LN-0005/cover.svg
 lang: zh
-summary: "MiniCPM5-15B-A2.5B 开放权重后，我们在 M3 Ultra 256 GB 上用官方的 MLX 4-bit 版跑了 luoke-bench 的四个文本大类（789 条计分项，关思考），并测量了 1K 到 256K 输入的冷预填速度与峰值内存，和 Qwen3.5-9B 4-bit 对照。两者成绩在同一档（四类平均 46.5% 对 46.7%）；MiniCPM5 在 8K 以下读输入快一倍，但速度随输入变长下降得快，64K 起首字比 9B 慢，256K 在默认设置下超时。"
+summary: "MiniCPM5-15B-A2.5B 开放权重后，我们在 M3 Ultra 256 GB 上用官方的 MLX 4-bit 版跑了 Luoke Bench 的四个文本大类（789 条计分项，关思考），并测量了 1K 到 256K 输入的冷预填速度与峰值内存，和 Qwen3.5-9B 4-bit 对照。两者成绩在同一档（四类平均 46.5% 对 46.7%）；MiniCPM5 在 8K 以下读输入快一倍，但速度随输入变长下降得快，64K 起首字比 9B 慢，256K 在默认设置下超时。"
 ---
 
 > 这是螺壳实验室的模型实测记录：我们在苹果芯片 Mac 上评估本地模型在日常高频任务（邮件处理、系统扫描、文件整理、会议纪要）中的表现与长上下文开销，为本地端侧模型选型提供实测依据。
@@ -36,7 +36,7 @@ summary: "MiniCPM5-15B-A2.5B 开放权重后，我们在 M3 Ultra 256 GB 上用�
 
 ### 四个文本大类总览（关思考）
 
-评测基于 [luoke-bench](https://github.com/luokelabs/luoke-bench) 的本地日常任务题库，抽样与 [Qwen4 对比 Qwen3.6 那一篇](LN-0004-qwen4-35b-vs-qwen36.zh.md)完全相同，只取其中四个文本大类（789 条计分项）。每个大类按小类得分汇总除以总题数计算百分比，四类平均为四个大类百分比的等权平均。Qwen4、Qwen3.6 两列取自那一篇，作为参照。
+评测基于 [Luoke Bench](https://github.com/luokelabs/luoke-bench) 的本地日常任务题库，抽样与 [Qwen4 对比 Qwen3.6 那一篇](LN-0004-qwen4-35b-vs-qwen36.zh.md)完全相同，只取其中四个文本大类（789 条计分项）。每个大类按小类得分汇总除以总题数计算百分比，四类平均为四个大类百分比的等权平均。Qwen4、Qwen3.6 两列取自那一篇，作为参照。
 
 ![MiniCPM5-15B-A2.5B 与 Qwen3.5-9B 四个文本大类得分对比](../../../assets/LN-0005/fig1-bench-groups.svg)
 
@@ -139,7 +139,7 @@ summary: "MiniCPM5-15B-A2.5B 开放权重后，我们在 M3 Ultra 256 GB 上用�
 - **硬件与推理引擎**：M3 Ultra 256 GB，macOS 26.4.1。MiniCPM5 用模型卡指定的 **MLX-VLM 0.8.4**（mlx 0.32.5）；Qwen3.5-9B 用 **oMLX 0.8.5**。两个引擎都只监听本地回环地址；测速时一次只加载一个模型。
 - **模型权重**：`openbmb/MiniCPM5-15B-A2.5B-MLX`（官方 MLX 版，4-bit、group size 128，权重文件 9.22 GB），带仓库里的 `chat_template.jinja`；Qwen3.5-9B 为 4-bit 的 MLX 权重。
 - **关思考验证**：每条请求都带 `enable_thinking=false`，并在评测客户端与引擎之间挂载本地回环统计代理。MiniCPM5 的 676 条任务请求全部正常返回，思考内容全部为空；写满输出上限的 3 条（进程扫描 2、账单 1）。
-- **基准题库与抽样**：[luoke-bench](https://github.com/luokelabs/luoke-bench) 题库，固定随机种子 1203，与 Qwen4 对比 Qwen3.6 那一篇是同一份抽题计划，所以四个模型面对完全相同的题目。原来带 JSON Schema 的请求照旧带，`temperature = 0`，每个模型跑一遍。
+- **基准题库与抽样**：[Luoke Bench](https://github.com/luokelabs/luoke-bench) 题库，固定随机种子 1203，与 Qwen4 对比 Qwen3.6 那一篇是同一份抽题计划，所以四个模型面对完全相同的题目。原来带 JSON Schema 的请求照旧带，`temperature = 0`，每个模型跑一遍。
 - **长上下文测速口径**：单并发请求，`temperature = 0`，关闭思考，固定输出 200 token。输入使用中文会议记录文本按各自分词器拼接至目标长度，每条请求开头注入不同的随机编号以保证前缀缓存命中为 0。1K–32K 每档运行 3 次取中位数，64K 及以上每档运行 2 次；峰值内存通过每 2 秒轮询一次引擎进程实际占用取最大值（精度约 1 GB）。Qwen3.5-9B 的 1K–32K 是 12 月 5 日量的，64K 及以上是 12 月 8 日用同一个脚本补量的。
 
 ---
@@ -148,7 +148,7 @@ summary: "MiniCPM5-15B-A2.5B 开放权重后，我们在 M3 Ultra 256 GB 上用�
 
 1. **准备环境与权重**：在 Apple 芯片 Mac 上安装 MLX-VLM 0.8.4，从 Hugging Face 拉取 `openbmb/MiniCPM5-15B-A2.5B-MLX` 的**整个仓库**（不要只挑 `*.safetensors` 和 `*.json`：对话模板是单独的 `chat_template.jinja`，漏了它引擎不报错，但成绩全不对）。
 2. **启动引擎**：`python -m mlx_vlm.server --host 127.0.0.1 --port 8095 --model <权重目录>`。
-3. **运行能力评测**：拉取 [luoke-bench](https://github.com/luokelabs/luoke-bench)，使用固定种子对四个文本大类采样，指向本地 OpenAI 兼容端点；每条请求带 `chat_template_kwargs: {"enable_thinking": false}`。
+3. **运行能力评测**：拉取 [Luoke Bench](https://github.com/luokelabs/luoke-bench)，使用固定种子对四个文本大类采样，指向本地 OpenAI 兼容端点；每条请求带 `chat_template_kwargs: {"enable_thinking": false}`。
 4. **运行长上下文测速**：使用中文长文本按目标 token 数构造 prompt，前置随机编号绕过前缀缓存，设置 `max_tokens=200`、`temperature=0` 发送单并发请求，记录首字时间、读输入和出字速度，以及引擎进程的内存峰值。量 128K 以上时调大 `MLX_VLM_TOKEN_QUEUE_TIMEOUT`。
 
 ---

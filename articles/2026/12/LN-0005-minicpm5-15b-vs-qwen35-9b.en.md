@@ -1,6 +1,6 @@
 ---
 id: LN-0005
-title: "MiniCPM5-15B-A2.5B (MLX 4-bit) vs Qwen3.5-9B on luoke-bench"
+title: "MiniCPM5-15B-A2.5B (MLX 4-bit) vs Qwen3.5-9B on Luoke Bench"
 subtitle: "M3 Ultra 256 GB, thinking off: 46.5% vs 46.7% across four text categories, 2× faster prefill below 8K, slower from 64K up"
 date: 2026-12-08
 updated: 2026-12-08
@@ -19,7 +19,7 @@ supersedes: []
 datasets: [luoke-bench]
 cover: ../../../assets/LN-0005/cover.svg
 lang: en
-summary: "After the MiniCPM5-15B-A2.5B weights were released, we ran the official MLX 4-bit build on an Apple M3 Ultra 256 GB through the four text categories of luoke-bench (789 scored items, thinking disabled) and swept cold prefill from 1K to 256K tokens, with Qwen3.5-9B 4-bit as the comparison. The two land in the same tier (46.5% vs 46.7% four-category average). MiniCPM5 reads short inputs about twice as fast, but its speed falls quickly with length: from 64K up it is slower to first token than the 9B, and at 256K it times out under default engine settings."
+summary: "After the MiniCPM5-15B-A2.5B weights were released, we ran the official MLX 4-bit build on an Apple M3 Ultra 256 GB through the four text categories of Luoke Bench (789 scored items, thinking disabled) and swept cold prefill from 1K to 256K tokens, with Qwen3.5-9B 4-bit as the comparison. The two land in the same tier (46.5% vs 46.7% four-category average). MiniCPM5 reads short inputs about twice as fast, but its speed falls quickly with length: from 64K up it is slower to first token than the 9B, and at 256K it times out under default engine settings."
 ---
 
 > A model evaluation note from Luoke Labs: we test open-weight models on Apple silicon Macs across everyday local tasks—mail triage, system scanning, file organization, and meeting notes—alongside long-context speed and memory scaling.
@@ -36,7 +36,7 @@ summary: "After the MiniCPM5-15B-A2.5B weights were released, we ran the officia
 
 ### Four Text Categories (Thinking Off)
 
-The evaluation uses the local everyday-task suite from [luoke-bench](https://github.com/luokelabs/luoke-bench), with exactly the same sample as [the Qwen4 vs Qwen3.6 note](LN-0004-qwen4-35b-vs-qwen36.en.md), restricted to its four text categories (789 scored items). Each category percentage is the sum of subtask scores divided by the item count; the four-category average weights the four percentages equally. The Qwen4 and Qwen3.6 columns are taken from that note for reference.
+The evaluation uses the local everyday-task suite from [Luoke Bench](https://github.com/luokelabs/luoke-bench), with exactly the same sample as [the Qwen4 vs Qwen3.6 note](LN-0004-qwen4-35b-vs-qwen36.en.md), restricted to its four text categories (789 scored items). Each category percentage is the sum of subtask scores divided by the item count; the four-category average weights the four percentages equally. The Qwen4 and Qwen3.6 columns are taken from that note for reference.
 
 ![MiniCPM5-15B-A2.5B vs Qwen3.5-9B scores across four text categories](../../../assets/LN-0005/fig1-bench-groups-en.svg)
 
@@ -139,7 +139,7 @@ On the M3 Ultra 256 GB we measured cold prefill (no prefix-cache hits) at 9 inpu
 - **Hardware and engines**: M3 Ultra 256 GB, macOS 26.4.1. MiniCPM5 runs on **MLX-VLM 0.8.4** (mlx 0.32.5), the runtime named on its model card; Qwen3.5-9B runs on **oMLX 0.8.5**. Both engines listen on loopback only; for the speed sweep only one model is loaded at a time.
 - **Weights**: `openbmb/MiniCPM5-15B-A2.5B-MLX` (the official MLX build, 4-bit, group size 128, 9.22 GB weight file) with the repository's `chat_template.jinja`; Qwen3.5-9B uses 4-bit MLX weights.
 - **Thinking-off verification**: every request carries `enable_thinking=false`, and a loopback statistics proxy sits between the evaluation client and the engine. All 676 MiniCPM5 task requests returned normally with empty thinking content; 3 ran into the output limit (2 process scans, 1 bill).
-- **Benchmark and sampling**: the [luoke-bench](https://github.com/luokelabs/luoke-bench) suite with fixed seed 1203, the same sampling plan as the Qwen4 vs Qwen3.6 note, so all four models see identical items. Requests that carry a JSON Schema keep it; `temperature = 0`; one run per model.
+- **Benchmark and sampling**: the [Luoke Bench](https://github.com/luokelabs/luoke-bench) suite with fixed seed 1203, the same sampling plan as the Qwen4 vs Qwen3.6 note, so all four models see identical items. Requests that carry a JSON Schema keep it; `temperature = 0`; one run per model.
 - **Long-context timing**: single concurrent request, `temperature = 0`, thinking off, 200 output tokens. Inputs are Chinese meeting transcripts concatenated to the target length with each model's tokenizer, and each request starts with a different random nonce so prefix-cache hits are 0. 1K–32K take the median of 3 runs, 64K and above use 2 runs; peak memory is the maximum of the engine process footprint polled every 2 seconds (about 1 GB resolution). The Qwen3.5-9B rows for 1K–32K were measured on December 5; 64K and above were added on December 8 with the same script.
 
 ---
@@ -148,7 +148,7 @@ On the M3 Ultra 256 GB we measured cold prefill (no prefix-cache hits) at 9 inpu
 
 1. **Environment and weights**: on an Apple silicon Mac install MLX-VLM 0.8.4 and download the **whole** `openbmb/MiniCPM5-15B-A2.5B-MLX` repository from Hugging Face (do not filter to `*.safetensors` and `*.json`: the chat template is a separate `chat_template.jinja`, and without it the engine raises no error but the scores are meaningless).
 2. **Start the engine**: `python -m mlx_vlm.server --host 127.0.0.1 --port 8095 --model <weights dir>`.
-3. **Run the benchmark**: clone [luoke-bench](https://github.com/luokelabs/luoke-bench), sample the four text categories with the fixed seed, and point it at the local OpenAI-compatible endpoint; send `chat_template_kwargs: {"enable_thinking": false}` with every request.
+3. **Run the benchmark**: clone [Luoke Bench](https://github.com/luokelabs/luoke-bench), sample the four text categories with the fixed seed, and point it at the local OpenAI-compatible endpoint; send `chat_template_kwargs: {"enable_thinking": false}` with every request.
 4. **Run the long-context sweep**: build prompts from long Chinese text at each target token count, prepend a random nonce to bypass the prefix cache, send single requests with `max_tokens=200` and `temperature=0`, and record time to first token, prefill and decode speed, and the engine's peak memory. Raise `MLX_VLM_TOKEN_QUEUE_TIMEOUT` for inputs beyond 128K.
 
 ---

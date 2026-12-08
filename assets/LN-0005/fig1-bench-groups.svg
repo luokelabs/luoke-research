@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
   <rect width="1600" height="900" fill="#FDF4E4" />
-  <text x="80" y="96" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="38" font-weight="700" fill="#3A1F14">luoke-bench 四个文本大类：<tspan fill="#E8556B">均分 46.5% 对 46.7%，同一档</tspan></text>
+  <text x="80" y="96" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="38" font-weight="700" fill="#3A1F14">Luoke Bench 四个文本大类：<tspan fill="#E8556B">均分 46.5% 对 46.7%，同一档</tspan></text>
   <text x="80" y="138" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="20" fill="#7A6356">M3 Ultra 256 GB · 关思考（enable_thinking=false）· 789 条计分项 · 每个模型一遍</text>
   <rect x="80" y="164" width="20" height="20" rx="5" fill="#E8556B" />
   <text x="110" y="180" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="18" font-weight="600" fill="#3A1F14">MiniCPM5-15B-A2.5B（MLX 4-bit · MLX-VLM 0.8.4）</text>
