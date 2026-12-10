@@ -3,7 +3,7 @@ id: LN-0002
 title: "Running Gemma 4 31B Entirely on the Apple Neural Engine"
 subtitle: "On a 32 GB M6 Mac mini: 31% faster decode than MLX at less than half the energy per token; GPU-level prefill, quality slightly below 4.5-bit MLX"
 date: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-10
 type: 对比评测
 category: model-engineering
 confidence: 初步
@@ -116,7 +116,7 @@ Initially, ANE wired memory looked invariant to bit width: packing the same 6-la
 | Full model 4K + v32 · per-tensor LUT (before) | 17.0 | 23.8 | 25.4 |
 | Full model 4K + v32 · first 36 layers repeated per 128 channels (after) | 17.0 | 19.0 | 20.8 |
 
-Keeping every weight value in layers 0–35 **bit-identical** and simply repeating the same 16-entry LUT every 128 output channels (`LUT_GROUP=128`) makes the ANE pack weights at true 4-bit: quality is unchanged (KL 0.2196, 59/64 top-1), while running wired memory drops by **4.6 GB**. That headroom is what allowed 16K context and large-block prefill to fit inside 32 GB (the released `m3k-16k` wires ~19.8 GB after load, leaving 3.8–4.8 GB free while running with MTP).
+Keeping every weight value in layers 0–35 **bit-identical** and simply repeating the same 16-entry LUT every 128 output channels (`LUT_GROUP=128`) makes the ANE pack weights at true 4-bit: quality is unchanged (KL 0.2196, 59/64 top-1), while running wired memory drops by **4.6 GB**. That headroom is what allowed 16K context and large-block prefill to fit inside 32 GB (the released `m3k-16k` wires ~20.5 GB after load, leaving 3.8–4.8 GB free while running with MTP).
 
 ### Running alongside a saturated GPU job
 
@@ -181,3 +181,4 @@ The full quantization and distillation chain (GPTQ → layer-wise distillation �
 ## Changelog
 
 - 2026-11-27: First version, combining quantization, speculative decoding, large-block prefill, and prefill power measurements alongside the open-source code and 16K model release.
+- 2026-12-10: Correction. The released `m3k-16k` wires ~20.5 GB after load (was given as ~19.8 GB, a figure from a run that had not loaded completely). Free memory while running and the other conclusions are unchanged.
