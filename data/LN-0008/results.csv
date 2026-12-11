@@ -1,5 +1,5 @@
 table,row,condition,metric,before,after,unit
-final,mail-12 warm,48 slots/layer; embedding on disk; prompts layer by layer (windows of 2048; mixer pieces of 128); MLX cache limit 256 MB; staggered,decode,,28.9,tok/s
+final,mail-12 warm,48 slots/layer; embedding on disk; prompts by layer (window 2048, pieces of 128); MLX cache limit 256 MB; staggered,decode,,28.9,tok/s
 final,mail-12 warm,same,decode step mean,,34.5,ms
 final,mail-12 warm,same,prompt reading,,330,tok/s
 final,mail-12 warm,same,lifetime peak footprint,,5.47,GB
