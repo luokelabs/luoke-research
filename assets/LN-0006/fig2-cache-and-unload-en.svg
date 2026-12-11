@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <rect width="1600" height="900" fill="#FDF4E4" />
+  <text x="80" y="96" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="34" font-weight="700" fill="#3A1F14">Freed buffers stay in MLX's cache: <tspan fill="#E8556B">up to +16.5 GB, and 4.85 GB after unload</tspan></text>
+  <text x="80" y="138" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="19" fill="#7A6356">Qwen3.5-9B-4bit · left: M6 32 GB, 16,211 tokens · right: M3 Ultra 256 GB, load, answer one request, unload, three times</text>
+  <rect x="80" y="176" width="700" height="640" rx="28" fill="#F5E9D6" />
+  <text x="116" y="232" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="26" font-weight="700" fill="#3A1F14">Process peak (GB)</text>
+  <text x="116" y="264" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="17" fill="#7A6356">Clearing MLX's cache after each piece or not</text>
+  <text x="116" y="330" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="20" fill="#3A1F14">2,048-token pieces</text>
+  <rect x="116" y="346" width="181" height="48" rx="10" fill="#E8556B" />
+  <text x="285" y="379" text-anchor="end" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">8.41</text>
+  <rect x="116" y="404" width="227" height="48" rx="10" fill="#B8A696" />
+  <text x="331" y="437" text-anchor="end" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">10.53</text>
+  <text x="116" y="520" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="20" fill="#3A1F14">512-token pieces</text>
+  <rect x="116" y="536" width="158" height="48" rx="10" fill="#E8556B" />
+  <text x="262" y="569" text-anchor="end" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">7.34</text>
+  <rect x="116" y="594" width="514" height="48" rx="10" fill="#B8A696" />
+  <text x="618" y="627" text-anchor="end" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">23.88</text>
+  <rect x="116" y="736" width="22" height="22" rx="5" fill="#E8556B" />
+  <text x="148" y="754" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="16" fill="#7A6356">Cleared after each piece</text>
+  <rect x="116" y="770" width="22" height="22" rx="5" fill="#B8A696" />
+  <text x="148" y="788" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="16" fill="#7A6356">Not cleared</text>
+  <rect x="820" y="176" width="700" height="640" rx="28" fill="#F5E9D6" />
+  <text x="856" y="232" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="26" font-weight="700" fill="#3A1F14">Process after an unload (GB)</text>
+  <text x="856" y="264" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="17" fill="#7A6356">2 s and 30 s later · two unload orders</text>
+  <text x="856" y="350" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="20" fill="#3A1F14">Clear the cache, then drop the last reference</text>
+  <rect x="856" y="368" width="453" height="60" rx="10" fill="#B8A696" />
+  <text x="1295" y="408" text-anchor="end" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">4.85</text>
+  <text x="856" y="540" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="20" fill="#3A1F14">Drop the last reference, then clear the cache</text>
+  <rect x="856" y="558" width="7" height="60" rx="10" fill="#E8556B" />
+  <text x="877" y="598" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="22" font-weight="700" fill="#E8556B">0.05–0.07</text>
+</svg>

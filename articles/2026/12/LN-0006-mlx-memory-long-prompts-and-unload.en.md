@@ -16,6 +16,7 @@ sources:
   - https://huggingface.co/mlx-community/Qwen3.5-9B-4bit
 supersedes: []
 datasets: []
+cover: ../../../assets/LN-0006/cover.svg
 lang: en
 summary: "Our local inference engine is built on MLX. Three places its memory went: reading a 135K-token prompt, the attention score matrix took about 8.9 GB (with the fused kernel for all attention the peak falls from 24.4 to 15.6 GB in the same time); MLX keeps freed buffers in its own cache, and reading a prompt piece by piece without clearing it costs 2.1–16.5 GB more; and unloading a model by clearing the cache before dropping the last reference leaves 4.8 GB of weights in that cache."
 ---
@@ -33,6 +34,8 @@ summary: "Our local inference engine is built on MLX. Three places its memory we
 ## Data
 
 Every number in the tables is in [data/LN-0006/memory.csv](../../../data/LN-0006/memory.csv).
+
+![State of one sequence against context for Qwen3.5-0.8B, Qwen3.5-9B and gemma-4-26B, and memory for the two attention paths when reading 135,671 tokens](../../../assets/LN-0006/fig1-state-and-scores-en.svg)
 
 ### How large one token's state is
 
@@ -64,6 +67,8 @@ M3 Ultra 256 GB (no NAX), Qwen3.5-9B-4bit, 2048-token pieces, one run each:
 - On chips with NAX (M5 on), 2048-token pieces already go to the fused kernel, and this cost does not appear.
 
 ### Reading a prompt piece by piece: clearing the cache after each piece or not
+
+![Process peak when reading a prompt piece by piece with and without clearing the cache, and process footprint after the two unload orders](../../../assets/LN-0006/fig2-cache-and-unload-en.svg)
 
 M6 32 GB, Qwen3.5-9B-4bit, 16,211 tokens in and 64 out, temperature 0, one process and one run per setting:
 
@@ -227,3 +232,4 @@ unload (drop, then clear): in use 0.00 GB, cache 0.00 GB
 ## Changelog
 
 - 2026-12-11: First published.
+- 2026-12-11: Added a cover and two figures.

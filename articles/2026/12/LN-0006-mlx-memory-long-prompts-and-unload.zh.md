@@ -16,6 +16,7 @@ sources:
   - https://huggingface.co/mlx-community/Qwen3.5-9B-4bit
 supersedes: []
 datasets: []
+cover: ../../../assets/LN-0006/cover.svg
 lang: zh
 summary: "我们的本地推理引擎基于 MLX。这篇整理三处内存开销：读 13.5 万 token 时注意力的分数矩阵多占约 8.9 GB（一律走融合核后峰值 24.4 → 15.6 GB，用时不变）；MLX 释放的缓冲留在自己的缓冲池里，一段一段读提示词时不清会多占 2.1–16.5 GB；卸载模型时先清缓冲池、后放掉最后一个引用，4.8 GB 的权重会留在池里不还。"
 ---
@@ -33,6 +34,8 @@ summary: "我们的本地推理引擎基于 MLX。这篇整理三处内存开销
 ## 数据
 
 表里的数都在 [data/LN-0006/memory.csv](../../../data/LN-0006/memory.csv)。
+
+![Qwen3.5-0.8B、Qwen3.5-9B 和 gemma-4-26B 一条序列的状态随前文的增长，和读 135,671 个 token 时两种注意力写法的内存](../../../assets/LN-0006/fig1-state-and-scores.svg)
 
 ### 每个 token 的状态有多大
 
@@ -64,6 +67,8 @@ M3 Ultra 256 GB（没有 NAX），Qwen3.5-9B-4bit，每段 2048 个 token，各�
 - 有 NAX 的芯片（M5 起）上，每段 2048 个 token 本来就走融合核，没有这一项。
 
 ### 一段一段读提示词：每段之后清不清缓冲池
+
+![一段一段读提示词时每段之后清不清缓冲池的进程峰值，和两种卸载顺序之后的进程实占](../../../assets/LN-0006/fig2-cache-and-unload.svg)
 
 M6 32 GB，Qwen3.5-9B-4bit，读 16,211 个 token、出 64 个，温度 0，每种设置一个进程、一遍：
 
@@ -227,3 +232,4 @@ unload (drop, then clear): in use 0.00 GB, cache 0.00 GB
 ## 变更记录
 
 - 2026-12-11：首发。
+- 2026-12-11：加了封面和两张图。
