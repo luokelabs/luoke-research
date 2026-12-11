@@ -1,0 +1,42 @@
+section,hardware,model,setting,metric,value,unit
+state_per_context,M3 Ultra 256 GB,Qwen3.5-0.8B-Base-4bit,context 1024,state,35,MB
+state_per_context,M3 Ultra 256 GB,Qwen3.5-0.8B-Base-4bit,context 8192,state,123,MB
+state_per_context,M3 Ultra 256 GB,Qwen3.5-0.8B-Base-4bit,context 32768,state,425,MB
+state_per_context,M3 Ultra 256 GB,Qwen3.5-0.8B-Base-4bit,context 65536,state,828,MB
+state_per_context,M3 Ultra 256 GB,Qwen3.5-0.8B-Base-4bit,per extra token,state,12.3,KB
+state_per_context,M3 Ultra 256 GB,Qwen3.5-9B-4bit,context 1024,state,94,MB
+state_per_context,M3 Ultra 256 GB,Qwen3.5-9B-4bit,context 8192,state,328,MB
+state_per_context,M3 Ultra 256 GB,Qwen3.5-9B-4bit,context 32768,state,1134,MB
+state_per_context,M3 Ultra 256 GB,Qwen3.5-9B-4bit,context 65536,state,2207,MB
+state_per_context,M3 Ultra 256 GB,Qwen3.5-9B-4bit,per extra token,state,32.8,KB
+state_per_context,M3 Ultra 256 GB,gemma-4-26b-a4b-it-8bit,context 1024,state,236,MB
+state_per_context,M3 Ultra 256 GB,gemma-4-26b-a4b-it-8bit,context 8192,state,383,MB
+state_per_context,M3 Ultra 256 GB,gemma-4-26b-a4b-it-8bit,context 32768,state,886,MB
+state_per_context,M3 Ultra 256 GB,gemma-4-26b-a4b-it-8bit,context 65536,state,1557,MB
+state_per_context,M3 Ultra 256 GB,gemma-4-26b-a4b-it-8bit,per extra token,state,20.5,KB
+prefill_135671,M3 Ultra 256 GB,Qwen3.5-9B-4bit,MLX's own choice,time,209.73,s
+prefill_135671,M3 Ultra 256 GB,Qwen3.5-9B-4bit,MLX's own choice,mlx_peak,19.85,GB
+prefill_135671,M3 Ultra 256 GB,Qwen3.5-9B-4bit,MLX's own choice,in_use_plus_cache_max,23.97,GB
+prefill_135671,M3 Ultra 256 GB,Qwen3.5-9B-4bit,MLX's own choice,process_peak,24.44,GB
+prefill_135671,M3 Ultra 256 GB,Qwen3.5-9B-4bit,fused kernel for all,time,208.50,s
+prefill_135671,M3 Ultra 256 GB,Qwen3.5-9B-4bit,fused kernel for all,mlx_peak,10.97,GB
+prefill_135671,M3 Ultra 256 GB,Qwen3.5-9B-4bit,fused kernel for all,in_use_plus_cache_max,15.09,GB
+prefill_135671,M3 Ultra 256 GB,Qwen3.5-9B-4bit,fused kernel for all,process_peak,15.58,GB
+cache_clearing_16211,M6 32 GB,Qwen3.5-9B-4bit,2048-token pieces cleared,process_peak,8.41,GB
+cache_clearing_16211,M6 32 GB,Qwen3.5-9B-4bit,2048-token pieces not cleared,process_peak,10.53,GB
+cache_clearing_16211,M6 32 GB,Qwen3.5-9B-4bit,512-token pieces cleared,process_peak,7.34,GB
+cache_clearing_16211,M6 32 GB,Qwen3.5-9B-4bit,512-token pieces not cleared,process_peak,23.88,GB
+cache_limit_32318,M3 Ultra 256 GB,Qwen3.5-9B-4bit,no limit,prompt_tokens_per_s,1079,tokens/s
+cache_limit_32318,M3 Ultra 256 GB,Qwen3.5-9B-4bit,no limit,process_peak,11.55,GB
+cache_limit_32318,M3 Ultra 256 GB,Qwen3.5-9B-4bit,256 MB,prompt_tokens_per_s,1081,tokens/s
+cache_limit_32318,M3 Ultra 256 GB,Qwen3.5-9B-4bit,256 MB,process_peak,10.54,GB
+cache_limit_32318,M3 Ultra 256 GB,Qwen3.5-9B-4bit,1024 MB,prompt_tokens_per_s,1081,tokens/s
+cache_limit_32318,M3 Ultra 256 GB,Qwen3.5-9B-4bit,1024 MB,process_peak,10.61,GB
+cache_limit_32318,M3 Ultra 256 GB,Qwen3.5-9B-4bit,4096 MB,prompt_tokens_per_s,1077,tokens/s
+cache_limit_32318,M3 Ultra 256 GB,Qwen3.5-9B-4bit,4096 MB,process_peak,11.55,GB
+unload,M3 Ultra 256 GB,Qwen3.5-9B-4bit,clear then drop,in_use_at_reply,0,GB
+unload,M3 Ultra 256 GB,Qwen3.5-9B-4bit,clear then drop,cache_at_reply,4.80,GB
+unload,M3 Ultra 256 GB,Qwen3.5-9B-4bit,clear then drop,process_2s_and_30s_after,4.85,GB
+unload,M3 Ultra 256 GB,Qwen3.5-9B-4bit,drop then clear,in_use_at_reply,0,GB
+unload,M3 Ultra 256 GB,Qwen3.5-9B-4bit,drop then clear,cache_at_reply,0,GB
+unload,M3 Ultra 256 GB,Qwen3.5-9B-4bit,drop then clear,process_2s_and_30s_after,0.05-0.07,GB
