@@ -30,7 +30,7 @@ summary: "We ran all of Gemma 4 31B on the Apple Neural Engine (ANE) of a 32 GB 
 ## Conclusions
 
 - **Faster decode, cooler, and under half the energy**: On a 32 GB Mac mini (M6), running the 31B target on the ANE with Google's lightweight QAT MTP drafter on the GPU decodes 16 short prompts at **26.1 tok/s** — more than **31% faster** than MLX (19.9 tok/s) and llama.cpp (19.7 tok/s) on the same machine. Over 25 minutes nonstop (1024-token answers), the ANE setup holds **24.4 tok/s** vs **17.6 tok/s** on MLX (**39% faster**), drawing **21.8 W vs 39.2 W**, **0.92 J vs 2.24 J/token (59% less energy)**, and peaking at **70.3 °C vs 81.5 °C** with no throttling on either side.
-- **Large-block prefill flips end-to-end latency in ANE's favor**: Adding 32/64-token prefill entries, 4K/8K/16K context tiers, 2048-key blocked global attention, and 128-channel grouped LUT repacking (cutting wired memory by **4.6 GB** with zero quality loss) lifts prefill from 54–66 tok/s to a median of about **248 tok/s (4K) / 222 tok/s (16K)**. End-to-end turnaround on 500–1000 token prompts drops to **15.7 s (4K) / 16.5 s (16K)** vs **20.5 s** on MLX (**20–24% faster**), while 1K–15K prefill matches the GPU (±5%) at **~35% less energy** per prompt token (108–125 mJ vs 155–194 mJ).
+- **Large-block prefill flips end-to-end latency in ANE's favor**: Adding 32/64-token prefill entries, 4K/8K/16K context tiers, 2048-key blocked global attention, and 128-channel grouped LUT repacking (cutting wired memory by **4.6 GB** with zero quality loss) lifts prefill from 54–66 tok/s to a median of about **249 tok/s (4K) / 233 tok/s (16K)**. End-to-end turnaround on 500–1000 token prompts drops to **15.7 s (4K) / 16.5 s (16K)** vs **20.5 s** on MLX (**20–24% faster**), while 1K–15K prefill matches the GPU (±5%) at **~35% less energy** per prompt token (108–125 mJ vs 155–194 mJ).
 - **Close to the 4.5-bit GPU build in quality, with clear practical limits**: On a 160-item pilot, the ANE build (~3.8 bits/weight) gets 4 fewer items right than the same-checkpoint 4.5-bit MLX GPU build (IFEval 82.8% vs 85.9%, HumanEval+ 90.6% vs 93.8%, CMMLU 67.2% vs 68.8%), and is on par with the community ANE benchmark Qwen3.8-27B. Heavy GPU compute running alongside cuts ANE speed roughly in half (shared memory bandwidth), and wired memory estimates rule out 24 GB Macs.
 
 ## Data
@@ -83,7 +83,7 @@ Adding 32/64-token prefill entries, 4K/8K/16K context tiers, and 2048-key blocke
 | 4K | 16.8 | 17.1 | 17.4 | 114 | 179 | 21.4 / 14.3 |
 | 8K | 34.2 | 38.1 | 35.5 | 121 | 190 | 20.5 / 13.8 |
 | 15K | 69.6 | 75.1 | 71.4 | 125 | 194 | 20.1 / 11.2 |
-| 6 prompts of 500–1000 tokens total | — | 19.2 | 19.5 | 98 | 151 | 20.5 / 19.9 |
+| 6 prompts of 500–1000 tokens total | — | 19.2 | 19.5 | 98 | 151 | 20.5 / 15.8 |
 
 Long-prompt prefill speed is on par with the GPU (±5%: slightly faster from an idle machine, slightly slower back-to-back), while using roughly **35% less energy** per prompt token (**38% less** minus the 2.27 W idle baseline) — about 1/8 the energy per token of decode. Needle-in-a-haystack passcodes from 1K to 15K were recalled 100% on both sides.
 
@@ -182,4 +182,4 @@ The full quantization and distillation chain (GPTQ → layer-wise distillation �
 
 - 2026-11-27: First version, combining quantization, speculative decoding, large-block prefill, and prefill power measurements alongside the open-source code and 16K model release.
 - 2026-12-10: Correction. The released `m3k-16k` wires ~20.5 GB after load (was given as ~19.8 GB, a figure from a run that had not loaded completely). Free memory while running and the other conclusions are unchanged.
-- 2026-12-11: Correction. Prefill speed now covers every run: median about 248 tok/s on the 4K build and 222 tok/s on the released build, single runs 189–254 (was given as 220–254, which left out a few slower runs). On short prompts the released build prefills about 7% slower than the GPU; end-to-end times and the other conclusions are unchanged.
+- 2026-12-11: Correction. Prefill speed now covers every run: median about 249 tok/s on the 4K build and 233 tok/s on the released build, single runs 182–255 (was given as 220–254, which left out a few slower runs). On short prompts the released build prefills close to the GPU (median about 239 tok/s), about 2% slower. GPU decode speed on the six 500–1000 token prompts is 15.8 tok/s (was given as 19.9, which is the figure for the 16 short prompts). End-to-end times and the other conclusions are unchanged.
