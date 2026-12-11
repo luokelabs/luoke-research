@@ -1,5 +1,5 @@
 ---
-id: LN-0008
+id: LN-0007
 title: "Qwen4-35B-A3B 进程峰值不到 6 GB：专家留在 SSD 上"
 subtitle: "M6 32 GB：进程峰值 5.5–5.9 GB，出字 27.5–28.9 token/秒，读提示词 330；文件缓存被挤掉时出字 18.7"
 date: 2026-12-11
@@ -19,7 +19,7 @@ sources:
   - https://github.com/ggml-org/llama.cpp/discussions/23324
 supersedes: []
 datasets: [luoke-bench-mail-12]
-cover: ../../../assets/LN-0008/cover.svg
+cover: ../../../assets/LN-0007/cover.svg
 lang: zh
 summary: "Qwen4-35B-A3B 的 3 位量化版权重约 31 GB，其中专家 14.55 GB。我们在自己的 MLX 推理引擎里把专家留在 SSD 上、每层 256 个专家只在内存里留 48 个，挑中了不在的再从权重文件读进来；嵌入表、n-gram 表也按行从硬盘读；读提示词时按层走完整条，每个专家每层只读一次。在 M6 32 GB 上，进程一生的最高实占 5.47 GB（约 5100 token 的长提示词 5.88 GB），出字 28.9 token/秒，读提示词 330 token/秒，生成的 token 和专家全在内存里时逐个相同。出字靠系统的文件缓存：文件缓存被挤掉、每次都真读 SSD 时出字降到 18.7 token/秒，读提示词 204 token/秒。"
 ---
@@ -41,7 +41,7 @@ summary: "Qwen4-35B-A3B 的 3 位量化版权重约 31 GB，其中专家 14.55 G
 
 每层 48 个专家槽位，嵌入表和 n-gram 表留在硬盘上，读提示词按层走完整条（一窗最多 2048 个位置，混合层一段 128 个位置），MLX 缓冲上限 256 MB，生成时错开一层。「冷读」是另一个进程占住 20 GB 内存、读专家不经过文件缓存（见「怎么测的」）。
 
-![M6 32 GB 上 Qwen4-35B-A3B 专家留在 SSD 时的生成速度和进程峰值内存](../../../assets/LN-0008/fig1-speed-memory.svg)
+![M6 32 GB 上 Qwen4-35B-A3B 专家留在 SSD 时的生成速度和进程峰值内存](../../../assets/LN-0007/fig1-speed-memory.svg)
 
 | 情况 | 生成（token/秒） | 一步平均（毫秒） | 读提示词（token/秒） | 进程一生的最高实占（GB） |
 |---|---:|---:|---:|---:|
@@ -127,7 +127,7 @@ summary: "Qwen4-35B-A3B 的 3 位量化版权重约 31 GB，其中专家 14.55 G
 
 一个专家 1344 KB。
 
-![生成一步里读专家的时间，和 12 条请求读提示词、生成各读了多少](../../../assets/LN-0008/fig2-step-and-reads.svg)
+![生成一步里读专家的时间，和 12 条请求读提示词、生成各读了多少](../../../assets/LN-0007/fig2-step-and-reads.svg)
 
 | 情况 | 每个 token 读的专家 | 每个 token 读的量（MB） | 每秒（GB） | 一步里读的时间（毫秒） |
 |---|---:|---:|---:|---:|
@@ -147,7 +147,7 @@ M6 的内置 SSD，单独量的：随机偏移，每个专家读三块（gate、
 | 8 或 16 个线程 | 0.20 | 7.0 |
 | 已经在文件缓存里 | 0.03 | — |
 
-全部数字在 [`data/LN-0008/results.csv`](../../../data/LN-0008/results.csv)。
+全部数字在 [`data/LN-0007/results.csv`](../../../data/LN-0007/results.csv)。
 
 ## 怎么测的
 
