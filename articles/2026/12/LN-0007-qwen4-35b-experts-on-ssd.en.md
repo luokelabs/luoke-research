@@ -18,6 +18,7 @@ sources:
   - https://github.com/ggml-org/llama.cpp/discussions/23324
 supersedes: []
 datasets: [luoke-bench-mail-12]
+cover: ../../../assets/LN-0007/cover.svg
 lang: en
 summary: "The 3-bit build of Qwen4-35B-A3B is about 31 GB of weights, 14.55 GB of them experts. In our own MLX inference engine we left the experts on the SSD and kept only 48 of each layer's 256 experts in memory, reading a chosen expert from the weight file when it is not there; the embedding table and the n-gram table are also read row by row from disk. On an M6 32 GB the process's lifetime peak footprint is 5.53 GB (5.69 GB with ~5,100-token prompts) and decoding runs at 28.9 tokens/s, with output identical token for token to keeping every expert in memory. That speed relies on the system file cache holding the experts: when it is squeezed out and every miss is a real SSD read, decoding drops to 18.5 tokens/s and prompts are read at only 72 tokens/s."
 ---
@@ -37,6 +38,8 @@ summary: "The 3-bit build of Qwen4-35B-A3B is about 31 GB of weights, 14.55 GB o
 ### Final setup
 
 48 expert slots per layer, embedding table and n-gram table on disk, prompts read in pieces of 128 positions, MLX buffer cache capped at 256 MB, expert-id wait staggered by one layer. "Cold" means another process holds 20 GB of memory and expert reads bypass the file cache (see Method).
+
+![Decoding speed and process peak memory of Qwen4-35B-A3B with experts on the SSD, M6 32 GB](../../../assets/LN-0007/fig1-speed-memory-en.svg)
 
 | Case | Decoding (tokens/s) | Mean step (ms) | Prompt reading (tokens/s) | Process lifetime peak footprint (GB) |
 |---|---:|---:|---:|---:|
@@ -97,6 +100,8 @@ Each wait costs about 0.12 ms, about 4.8 ms over 40 layers. Staggering by one la
 ### Disk reads
 
 One expert is 1344 KB.
+
+![Time spent reading experts in a decoding step, and how much prompt reading and decoding read over 12 requests](../../../assets/LN-0007/fig2-step-and-reads-en.svg)
 
 | Case | Experts read per token | MB read per token | Per second (GB) | Read time per step (ms) |
 |---|---:|---:|---:|---:|
