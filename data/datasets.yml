@@ -78,3 +78,8 @@ datasets:
     source: https://github.com/luokelabs/luoke-bench
     licence: Apache-2.0（题目公开在 luokelabs/luoke-bench；这次抽样里有 6 道网页问答取自 VisualWebBench，截图不能再分发，只在内部跑，所以整份抽样只公开分数）
     class: internal-eval-only
+  luoke-bench-mail-12:
+    name: luoke-bench 邮件分拣的 12 条请求（虚构的邮件，测引擎速度用；提示词共 12,458 个 token）
+    source: https://github.com/luokelabs/luoke-bench
+    licence: Apache-2.0（这份请求文件不在公开仓库里，只公开速度和内存）
+    class: internal-eval-only
