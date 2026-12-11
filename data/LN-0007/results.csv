@@ -1,16 +1,16 @@
 table,row,condition,metric,before,after,unit
-final,mail-12 warm,48 slots/layer; embedding on disk; prompt pieces of 128; MLX cache limit 256 MB; staggered,decode,,28.9,tok/s
-final,mail-12 warm,same,decode step mean,,34.6,ms
-final,mail-12 warm,same,prompt reading,,207,tok/s
-final,mail-12 warm,same,lifetime peak footprint,,5.53,GB
-final,long-3 warm,same,decode,,26.8,tok/s
-final,long-3 warm,same,decode step mean,,37.3,ms
-final,long-3 warm,same,prompt reading,,186,tok/s
-final,long-3 warm,same,lifetime peak footprint,,5.69,GB
-final,mail-12 cold,same; 20 GB held by another process; F_NOCACHE,decode,,18.5,tok/s
-final,mail-12 cold,same,decode step mean,,54.2,ms
-final,mail-12 cold,same,prompt reading,,72,tok/s
-final,mail-12 cold,same,lifetime peak footprint,,5.51,GB
+final,mail-12 warm,48 slots/layer; embedding on disk; prompts layer by layer (windows of 2048; mixer pieces of 128); MLX cache limit 256 MB; staggered,decode,,28.9,tok/s
+final,mail-12 warm,same,decode step mean,,34.5,ms
+final,mail-12 warm,same,prompt reading,,330,tok/s
+final,mail-12 warm,same,lifetime peak footprint,,5.47,GB
+final,long-3 warm,same,decode,,27.5,tok/s
+final,long-3 warm,same,decode step mean,,36.3,ms
+final,long-3 warm,same,prompt reading,,338,tok/s
+final,long-3 warm,same,lifetime peak footprint,,5.88,GB
+final,mail-12 cold,same; 20 GB held by another process; F_NOCACHE,decode,,18.7,tok/s
+final,mail-12 cold,same,decode step mean,,53.3,ms
+final,mail-12 cold,same,prompt reading,,204,tok/s
+final,mail-12 cold,same,lifetime peak footprint,,5.47,GB
 final,mail-12 all experts in memory,prompt pieces of 128,decode,,38.4,tok/s
 final,mail-12 all experts in memory,same,decode step mean,,26.1,ms
 final,mail-12 all experts in memory,same,prompt reading,,441,tok/s
@@ -23,8 +23,8 @@ memory,hyper-connections,weights,size,,0.26,GB
 memory,shared experts,weights,size,,0.13,GB
 memory,routers,weights,size,,0.04,GB
 memory,MLX active,resident,size,,4.69,GB
-memory,MLX active peak,mail-12 / long-3,size,,5.04 / 5.25,GB
-memory,process lifetime peak,mail-12 / long-3,size,,5.53 / 5.69,GB
+memory,MLX active peak,mail-12 / long-3,size,,5.08 / 5.47,GB
+memory,process lifetime peak,mail-12 / long-3,size,,5.47 / 5.88,GB
 steps,write a missed expert into its slot,MLX indexed update vs pread into the slot buffer; debug build,slot write per token,34.34,0,ms
 steps,MLX buffer cache limit 256 MB,long-3; 40 slots; pieces of 512,footprint while reading prompts (sampled per piece),11.64,6.07,GB
 steps,group prompt positions by expert,mail-12; 40 slots; pieces of 128,prompt reading,143,194,tok/s
@@ -33,21 +33,21 @@ steps,stagger the expert-id wait by one layer,mail-12; 48 slots; warm,decode ste
 steps,stagger the expert-id wait by one layer,mail-12; 48 slots; cold,decode step mean,57.3,54.2,ms
 steps,prefetch 8 guessed experts of the next layer (dropped),mail-12; 40 slots; pieces of 512; warm,decode step mean,37.3,38.4,ms
 steps,prefetch 8 guessed experts of the next layer (dropped),mail-12; 40 slots; pieces of 512; cold,decode step mean,60.1,58.6,ms
+steps,read prompts layer by layer (windows of 2048),mail-12; 48 slots; warm,prompt reading,191,330,tok/s
+steps,read prompts layer by layer (windows of 2048),mail-12; 48 slots; cold,prompt reading,59,204,tok/s
 sync,all experts in memory,mail-12; pieces of 128,decode step mean,,26.1,ms
 sync,all experts in memory + expert ids read back each layer,same,decode step mean,,30.9,ms
 sync,256 slots per layer (everything fits),same,decode step mean,,31.4,ms
-reads,decode warm,mail-12; 48 slots,experts read per token,,78.2,
-reads,decode warm,same,MB read per token,,108,MB
-reads,decode warm,same,read rate,,3.1,GB/s
-reads,decode warm,same,read time per step,,3.47,ms
-reads,decode cold,same,experts read per token,,78.2,
-reads,decode cold,same,MB read per token,,108,MB
-reads,decode cold,same,read rate,,2.0,GB/s
-reads,decode cold,same,read time per step,,19.92,ms
-reads,prompt reading warm (estimate),replay of recorded expert picks,MB read per prompt token,,59,MB
-reads,prompt reading warm (estimate),same,read rate,,12,GB/s
-reads,prompt reading cold (estimate),same,MB read per prompt token,,59,MB
-reads,prompt reading cold (estimate),same,read rate,,4.2,GB/s
+reads,decode warm,mail-12; 48 slots,experts read per token,,80.2,
+reads,decode warm,same,MB read per token,,110,MB
+reads,decode warm,same,read rate,,3.2,GB/s
+reads,decode warm,same,read time per step,,3.44,ms
+reads,decode cold,same,experts read per token,,80.2,
+reads,decode cold,same,MB read per token,,110,MB
+reads,decode cold,same,read rate,,2.1,GB/s
+reads,decode cold,same,read time per step,,18.69,ms
+reads,prompt reading total,mail-12; pieces of 128 vs layer by layer (windows of 2048),disk reads,726,133,GB
+reads,decoding total,mail-12,disk reads,,256,GB
 ssd,one thread,random 1.38 MB expert reads with F_NOCACHE,time per expert,,0.49,ms
 ssd,one thread,same,throughput,,2.8,GB/s
 ssd,3 threads,same,time per expert,,0.21,ms
@@ -55,3 +55,19 @@ ssd,3 threads,same,throughput,,6.7,GB/s
 ssd,8 or 16 threads,same,time per expert,,0.20,ms
 ssd,8 or 16 threads,same,throughput,,7.0,GB/s
 ssd,already in the file cache,same,time per expert,,0.03,ms
+layer-major,mail-12 warm,pieces of 128 vs layer by layer; windows of 2048; 48 slots,prompt reading,191,330,tok/s
+layer-major,mail-12 warm,pieces of 128 vs layer by layer; windows of 2048; 48 slots,disk reads while reading prompts,726,133,GB
+layer-major,mail-12 warm,pieces of 128 vs layer by layer; windows of 2048; 48 slots,time reading files,19.2,3.3,s
+layer-major,mail-12 warm,pieces of 128 vs layer by layer; windows of 2048; 48 slots,lifetime peak footprint,5.50,5.47,GB
+layer-major,mail-12 cold,pieces of 128 vs layer by layer; windows of 2048; 48 slots,prompt reading,59,204,tok/s
+layer-major,mail-12 cold,pieces of 128 vs layer by layer; windows of 2048; 48 slots,disk reads while reading prompts,726,133,GB
+layer-major,mail-12 cold,pieces of 128 vs layer by layer; windows of 2048; 48 slots,time reading files,142.0,19.7,s
+layer-major,mail-12 cold,pieces of 128 vs layer by layer; windows of 2048; 48 slots,lifetime peak footprint,5.50,5.47,GB
+layer-major,long-3 warm,pieces of 128 vs layer by layer; windows of 2048; 48 slots,prompt reading,184,338,tok/s
+layer-major,long-3 warm,pieces of 128 vs layer by layer; windows of 2048; 48 slots,disk reads while reading prompts,916,112,GB
+layer-major,long-3 warm,pieces of 128 vs layer by layer; windows of 2048; 48 slots,time reading files,23.1,2.8,s
+layer-major,long-3 warm,pieces of 128 vs layer by layer; windows of 2048; 48 slots,lifetime peak footprint,5.67,5.88,GB
+layer-major,long-3 warm,pieces of 128 vs layer by layer; windows of 4096; 48 slots,prompt reading,184,350,tok/s
+layer-major,long-3 warm,pieces of 128 vs layer by layer; windows of 4096; 48 slots,disk reads while reading prompts,916,68,GB
+layer-major,long-3 warm,pieces of 128 vs layer by layer; windows of 4096; 48 slots,time reading files,23.1,1.7,s
+layer-major,long-3 warm,pieces of 128 vs layer by layer; windows of 4096; 48 slots,lifetime peak footprint,5.67,6.02,GB
