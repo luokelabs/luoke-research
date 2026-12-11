@@ -22,7 +22,7 @@ pre-commit run --all-files  # 想先整体查一遍时
 
 - 中文版 `articles/YYYY/MM/LN-NNNN-slug.zh.md`、英文版 `articles/YYYY/MM/LN-NNNN-slug.en.md`，同一个编号、同一个短名，一起提交。从 `templates/` 复制。
 - `YYYY/MM` 是发布日期 `date` 的年月。编号不重复，删掉的也不再用。
-- 两版的 front matter 除 `lang`、`title`、`subtitle`、`summary` 以外完全一样（类型、可信度这些取值用中文写，含义见 README.en.md；主题 `topics` 用英文，例如 `ANE`、`Quantization`）。
+- 两版的 front matter 除 `lang`、`title`、`subtitle`、`summary`、`ogDescription` 以外完全一样（类型、可信度这些取值用中文写，含义见 README.en.md；主题 `topics` 用英文，例如 `ANE`、`Quantization`）。
 - 标题要短：中文版 40 字以内，英文版 70 个字符以内。`subtitle` 可选，是标题下面那行更长的说明（硬件、和谁比、关键的数）：中文版 70 字以内，英文版 160 个字符以内。超了 check 报错。
 - `category` 必填，只能是 `model-engineering`（模型改造：把模型改到新的硬件或引擎上跑）或 `model-testing`（模型实测：拿现成的模型和引擎测速度、质量、耗电）。这个字段填英文 id，因为官网网址里直接用它。
 - 正文六段，二级标题就这六个、顺序不变：
@@ -34,8 +34,10 @@ pre-commit run --all-files  # 想先整体查一遍时
 - 图片字段（都可选，写相对文章的路径，文件要在这篇的 `assets/LN-NNNN/` 里）：
   - `cover`：列表卡片的封面，16:9，图上不带标题字；
   - `hero`：文章页最上面的头图，可以带标题；不填时网站用 `cover`；
-  - `og`：分享卡片，1200×630；不填时网站用 `cover`。
-  - 两版要么都写、要么都不写；英文版的值和中文版一样，或者是它的 `-en` 版本。
+  - `og`：自己提供的分享图，1200×630；不填时，官网会用标题、`ogLine` 和封面自动生成一张 1200×630 的 PNG（中英页共用）。
+  - `ogLine`：可选，分享图上标题下面那一行关键数字，用英文写，两版必须相同。100 个字符以内。
+  - `ogDescription`：可选，给 X / 搜索用的短描述，只出现在页面的 meta 里，不改正文。两版可以不同。中文 120 字以内，英文 220 个字符以内。
+  - 图片字段两版要么都写、要么都不写；英文版的值和中文版一样，或者是它的 `-en` 版本。
   - PNG、JPEG、WebP 的尺寸会读出来：`cover` 不是约 16:9、`og` 不是 1200×630 时只提醒，不拦。
 - 用到的题集写进 `datasets:`，并在 `data/datasets.yml` 登记来源、许可和类别。
 - 结论被推翻时不删旧文章：新写一篇，`supersedes` 指回旧的。小的更正改原文，在「变更记录」里写一行，并改 `updated`。
@@ -55,4 +57,4 @@ pre-commit run --all-files  # 想先整体查一遍时
 
 Articles here are written and reviewed by luokelabs; outside contributions are not accepted for now. Please open an issue for mistakes or questions.
 
-Format: every article has `articles/YYYY/MM/LN-NNNN-slug.zh.md` and `.en.md`, committed together, with identical front matter except `lang`, `title`, `subtitle` and `summary` (`category` is required: `model-engineering` or `model-testing`; `topics` are English, e.g. `ANE`; titles are at most 40 characters in Chinese and 70 in English; the optional `subtitle` carries the details, at most 70 and 160), and six sections (Conclusions, Data, Method, Reproduce, Limitations, Changelog). Tables must contain the same numbers in both versions. Data and charts live in `data/LN-NNNN/`; images live in `assets/LN-NNNN/` (WebP, JPEG, PNG, SVG, 2 MB each), referenced by relative path, with optional `cover` (16:9), `hero` and `og` (1200x630) front-matter fields; an English-only image gets an `-en` suffix. Run `pip install pre-commit && pre-commit install` once; every commit then runs `python tools/check.py --public`, and CI runs it again.
+Format: every article has `articles/YYYY/MM/LN-NNNN-slug.zh.md` and `.en.md`, committed together, with identical front matter except `lang`, `title`, `subtitle`, `summary` and `ogDescription` (`category` is required: `model-engineering` or `model-testing`; `topics` are English, e.g. `ANE`; titles are at most 40 characters in Chinese and 70 in English; the optional `subtitle` carries the details, at most 70 and 160), and six sections (Conclusions, Data, Method, Reproduce, Limitations, Changelog). Tables must contain the same numbers in both versions. Data and charts live in `data/LN-NNNN/`; images live in `assets/LN-NNNN/` (WebP, JPEG, PNG, SVG, 2 MB each), referenced by relative path, with optional `cover` (16:9), `hero` and `og` (1200x630) front-matter fields; if `og` is omitted the website generates a 1200×630 PNG from the title, `ogLine` and cover; optional `ogLine` (English, same in both versions, at most 100 characters) is the key-figures line on that card; optional `ogDescription` (at most 120 characters in Chinese, 220 in English) is a short social/SEO description and may differ by language; an English-only image gets an `-en` suffix. Run `pip install pre-commit && pre-commit install` once; every commit then runs `python tools/check.py --public`, and CI runs it again.

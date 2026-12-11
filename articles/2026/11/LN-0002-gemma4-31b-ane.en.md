@@ -21,6 +21,8 @@ sources:
 supersedes: []
 datasets: [ifeval-64, humaneval-plus-32, cmmlu-64, wikitext-2]
 cover: ../../../assets/LN-0002/cover.svg
+ogLine: "31–39% faster decode than MLX  ·  about 40% of the energy"
+ogDescription: "Gemma 4 31B runs entirely on the ANE of a 32 GB M6 Mac mini: 31–39% faster decode than MLX and llama.cpp, at about 40% of the energy."
 lang: en
 summary: "We ran all of Gemma 4 31B on the Apple Neural Engine (ANE) of a 32 GB Mac mini (M6) via Core AI with a QAT MTP drafter on the GPU: 31–39% faster decode than MLX and llama.cpp, GPU-parity prefill at 35% lower energy, and roughly 40% of the energy per generated token."
 ---

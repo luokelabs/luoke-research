@@ -19,6 +19,8 @@ sources:
 supersedes: []
 datasets: [miracl-zh, t2-zh, miracl-en, xm3600-zh, mvision-zh, vidore-en]
 cover: ../../../assets/LN-0003/cover.svg
+ogLine: Six retrieval benchmarks on an M2 16 GB Mac mini
+ogDescription: "We compared Mistral Multimodal Embed 1B and EmbeddingGemma 2 on six Chinese and English text, photo, screenshot and PDF retrieval sets on an M2 16 GB Mac mini. On scanned Chinese PDF pages: 0.771 vs 0.317 nDCG@10."
 lang: en
 summary: "We benchmarked Mistral Multimodal Embed 1B against EmbeddingGemma 2 across six Chinese and English text, photo, screenshot, and PDF retrieval datasets on an Apple M2 16 GB Mac mini. Mistral trails sharply on text retrieval (~3× slower, ~2 GB heavier) and splits visual tasks—winning only on scanned Chinese PDF pages (0.771 vs 0.317 nDCG@10)—making it unsuitable as either a drop-in replacement or an image-only add-on."
 ---

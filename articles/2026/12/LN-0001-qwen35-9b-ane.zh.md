@@ -19,6 +19,8 @@ sources:
 supersedes: []
 datasets: [cmmlu-335, mmlu-285, ifeval-64, humaneval-plus-32, zh-holdout-40, zh-writing-30]
 cover: ../../../assets/LN-0001/cover.svg
+ogLine: "2.2× the GPU on long context  ·  72–80% less energy"
+ogDescription: "我们把 Qwen3.5 9B 跑在了 Mac 的 ANE 上。长文解码约为 GPU 的 2.2 倍，省电 72%–80%，质量和 GPU 持平。代码和权重已开源。"
 lang: zh
 summary: 我们在 M6 与 M4 Mac mini 的 Apple 神经引擎上完整跑通了原版 Qwen3.5-9B（含推测解码、前缀缓存与流水线预填）：质量与 BF16 和 GPU 4-bit 持平的前提下，M6 长上下文解码约为 GPU + DFlash 的 2.2 倍、省电 72%–80%，M4 上长上下文和冷预填同样反超 GPU 且仅耗约五分之一电量。代码与预构建权重已全部开源。
 ---

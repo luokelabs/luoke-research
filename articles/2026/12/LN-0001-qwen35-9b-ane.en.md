@@ -19,6 +19,8 @@ sources:
 supersedes: []
 datasets: [cmmlu-335, mmlu-285, ifeval-64, humaneval-plus-32, zh-holdout-40, zh-writing-30]
 cover: ../../../assets/LN-0001/cover.svg
+ogLine: "2.2× the GPU on long context  ·  72–80% less energy"
+ogDescription: "Qwen3.5 9B on the Mac’s Neural Engine: 2.2× the GPU on long prompts, 72–80% less energy, quality on par. Open code and weights."
 lang: en
 summary: We run the original Qwen3.5-9B on the Apple Neural Engine of M6 and M4 Mac minis with speculative decoding, prefix caching, and pipelined prefill. At matched quality against bf16 and GPU 4-bit, M6 long-context decode reaches ~2.2× GPU + DFlash at 72%–80% less energy per token; on M4, ANE wins on both long-context decode and cold prefill at roughly a fifth of the net energy. Code and prebuilt weights are open-sourced.
 ---
