@@ -259,6 +259,6 @@
   <rect x="698" y="720" width="30" height="30" rx="7" fill="#E7D7C2" />
   <rect x="812" y="108" width="700" height="684" rx="32" fill="#F5E9D6" />
   <rect x="936" y="152" width="180" height="560" rx="22" fill="#B8A696" />
-  <rect x="1196" y="536" width="180" height="176" rx="22" fill="#E8556B" />
+  <rect x="1196" y="538" width="180" height="174" rx="22" fill="#E8556B" />
   <line x1="880" y1="521" x2="1440" y2="521" stroke="#3A1F14" stroke-width="3" stroke-dasharray="10,10" opacity="0.35" />
 </svg>

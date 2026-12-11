@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <rect width="1600" height="900" fill="#FDF4E4" />
+  <text x="80" y="96" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="36" font-weight="700" fill="#3A1F14">Cold: ~19 ms of each step waits on disk; <tspan fill="#E8556B">layer by layer, prompts read 5.5× less</tspan></text>
+  <text x="80" y="138" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="19" fill="#7A6356">M6 32 GB · mail triage, 12 requests · 48 experts per layer · cold = 20 GB held by another process, expert reads bypass the file cache</text>
+  <rect x="80" y="176" width="820" height="640" rx="28" fill="#F5E9D6" />
+  <text x="116" y="232" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="26" font-weight="700" fill="#3A1F14">Decoding step (ms)</text>
+  <text x="116" y="264" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="17" fill="#7A6356">Red: time spent reading experts · dashed line 50 ms = 20 tokens/s</text>
+  <line x1="649" y1="306" x2="649" y2="730" stroke="#3A1F14" stroke-width="2" stroke-dasharray="8,8" opacity="0.4" />
+  <text x="649" y="300" text-anchor="middle" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="16" font-weight="700" fill="#3A1F14">50</text>
+  <text x="116" y="330" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="20" fill="#3A1F14">All experts in memory</text>
+  <rect x="116" y="346" width="278" height="48" rx="12" fill="#B8A696" />
+  <text x="406" y="378" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="22" font-weight="700" fill="#3A1F14">26.1</text>
+  <text x="116" y="470" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="20" fill="#3A1F14">Idle machine</text>
+  <rect x="116" y="486" width="331" height="48" rx="12" fill="#B8A696" />
+  <rect x="447" y="486" width="37" height="48" rx="12" fill="#E8556B" />
+  <text x="465.5" y="476" text-anchor="middle" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="17" font-weight="700" fill="#E8556B">3.44</text>
+  <text x="496" y="518" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="22" font-weight="700" fill="#3A1F14">34.5</text>
+  <text x="116" y="610" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="20" fill="#3A1F14">Cold</text>
+  <rect x="116" y="626" width="369" height="48" rx="12" fill="#B8A696" />
+  <rect x="485" y="626" width="199" height="48" rx="12" fill="#E8556B" />
+  <text x="584.5" y="658" text-anchor="middle" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">18.69</text>
+  <text x="696" y="658" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="22" font-weight="700" fill="#3A1F14">53.3</text>
+  <rect x="116" y="752" width="22" height="22" rx="5" fill="#B8A696" />
+  <text x="148" y="770" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="17" fill="#7A6356">everything else</text>
+  <rect x="336" y="752" width="22" height="22" rx="5" fill="#E8556B" />
+  <text x="368" y="770" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="17" fill="#7A6356">reading experts</text>
+  <rect x="940" y="176" width="580" height="640" rx="28" fill="#F5E9D6" />
+  <text x="976" y="232" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="26" font-weight="700" fill="#3A1F14">Total read over the 12 requests (GB)</text>
+  <text x="976" y="264" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="17" fill="#7A6356">Prompts in pieces of 128 vs by layer (windows of 2048); decoding</text>
+  <rect x="986" y="367" width="128" height="363" rx="16" fill="#B8A696" />
+  <text x="1050" y="351" text-anchor="middle" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="26" font-weight="700" fill="#7A6356">726</text>
+  <text x="1050" y="766" text-anchor="middle" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="17" fill="#3A1F14">Prompts, pieces</text>
+  <rect x="1166" y="664" width="128" height="66" rx="16" fill="#E8556B" />
+  <text x="1230" y="648" text-anchor="middle" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="26" font-weight="700" fill="#E8556B">133</text>
+  <text x="1230" y="766" text-anchor="middle" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="17" fill="#3A1F14">Prompts, by layer</text>
+  <rect x="1346" y="602" width="128" height="128" rx="16" fill="#E7D7C2" />
+  <text x="1410" y="586" text-anchor="middle" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="26" font-weight="700" fill="#7A6356">256</text>
+  <text x="1410" y="766" text-anchor="middle" font-family="Figtree, &#39;PingFang SC&#39;, &#39;Noto Sans SC&#39;, sans-serif" font-size="17" fill="#3A1F14">Decoding</text>
+</svg>
