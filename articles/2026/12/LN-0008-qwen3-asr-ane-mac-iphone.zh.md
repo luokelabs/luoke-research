@@ -11,6 +11,7 @@ topics: [ANE, Speech, Quantization, Decoding, Memory and caching]
 models: [Qwen3-ASR-1.7B, Qwen3-ASR-1.7B-8bit]
 hardware: M6 32 GB
 sources:
+  - https://github.com/luokelabs/roundtable-demo
   - https://github.com/luokelabs/luoke-bench
   - https://huggingface.co/Qwen/Qwen3-ASR-1.7B
   - https://huggingface.co/mlx-community/Qwen3-ASR-1.7B-8bit
@@ -24,7 +25,7 @@ lang: zh
 summary: "我们在 Mac（M6 32 GB）与 iPhone 17 Pro Max（A19 Pro 12 GB）上将 Qwen3-ASR-1.7B 全链路迁至 Apple 神经引擎（ANE）：采用 Core ML 音频编码器配 Core AI 主机 KV 解码器、4 位混合精度量化与跨草稿复用后，Mac 端真人语音流式终稿快约 1.8 倍且单次听写省电 56%–63%，内存压至约 2.1 GB 且准确率与 GPU 持平；iPhone 真机上首字 75 ms、单条省电约四成，并且是唯一能在锁屏和后台持续转写的推理后端。"
 ---
 
-> 这是螺壳实验室的研究性发布：系统评估将端侧语音识别模型 Qwen3-ASR-1.7B 全链路放到 Mac 与 iPhone Apple 神经引擎（ANE）上的速度、功耗、内存与系统边界，当前原型尚未正式合入公开发布版螺壳引擎。
+> 这是螺壳实验室的研究性发布：系统评估将端侧语音识别模型 Qwen3-ASR-1.7B 全链路放到 Mac 与 iPhone Apple 神经引擎（ANE）上的速度、功耗、内存与系统边界，当前原型尚未正式合入公开发布版螺壳引擎。Mac 与 iPhone 共用的 Swift Core AI + Core ML 实时推理实现见 [luokelabs/roundtable-demo](https://github.com/luokelabs/roundtable-demo)。
 
 ## 结论
 
@@ -155,9 +156,10 @@ Qwen3-ASR-1.7B 由 24 层 8 秒窗双向音频编码器（d=1024，每秒输出 
 
 ## 怎么复现
 
-目前本次 Qwen3-ASR-1.7B Core AI 转换脚本与 iOS 探针工程处于内部研究整理阶段，尚未像 `qwen3.5-9b-ane` 那样打包发布独立公开仓库和预转换权重；但所依赖的原始模型、评测集与底层转换框架全部公开，可按以下配方复现完整流程：
+目前本次 Qwen3-ASR-1.7B 的 **Swift 运行时实现**（Mac 与 iPhone 共用，包含 Core ML 编码器、Core AI 主机 KV 解码器与草稿验证逻辑）已整理在 [luokelabs/roundtable-demo](https://github.com/luokelabs/roundtable-demo)；Python 端 GPTQ 转换脚本与预转换权重暂未独立打包发布，但所依赖的原始模型、评测集与底层转换框架全部公开，可按以下配方复现完整流程：
 
-1. **模型与评测基准**：
+1. **参考实现、模型与评测基准**：
+   - Mac / iPhone Swift ANE 实时推理参考实现：[luokelabs/roundtable-demo](https://github.com/luokelabs/roundtable-demo)（含 `CoreAIRun.swift`、`QwenASR.swift` 与草稿验证驱动，README 附模型准备说明）
    - 原始与 MLX 8-bit 模型：[Qwen/Qwen3-ASR-1.7B](https://huggingface.co/Qwen/Qwen3-ASR-1.7B)、[mlx-community/Qwen3-ASR-1.7B-8bit](https://huggingface.co/mlx-community/Qwen3-ASR-1.7B-8bit)
    - 真人语音评测脚本与清单：[luokelabs/luoke-bench](https://github.com/luokelabs/luoke-bench)
    - Core AI 构建与 Swift 桥接参考：[Anemll/anemll-forge](https://github.com/Anemll/anemll-forge)（`703131e`）
