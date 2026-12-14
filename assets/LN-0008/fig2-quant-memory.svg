@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 540" width="1120" height="540" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
+  <rect width="1120" height="540" rx="20" fill="#FDF4E4"/>
+  <text x="40" y="44" font-size="22" font-weight="700" fill="#3A1F14">内存压榨路径与 4-bit 混合精度权衡（M6，300 条真人语音）</text>
+  <text x="40" y="68" font-size="13" fill="#7A5E52">词嵌入 mmap + 解码器单 p64 入口 + 4 位 / down_proj INT8 混合精度：内存直降 45%（3.8 → 2.1 GB），准确率仅差 0.11 个点</text>
+  <rect x="36" y="96" width="530" height="396" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="56" y="128" font-size="15" font-weight="700" fill="#3A1F14">总常驻内存占用（GB）— 越低越好</text>
+  <line x1="228.0" y1="146" x2="228.0" y2="452" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="228.0" y="472" text-anchor="middle" font-size="11.5" fill="#7A5E52">0 GB</text>
+  <line x1="280.4" y1="146" x2="280.4" y2="452" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="280.4" y="472" text-anchor="middle" font-size="11.5" fill="#7A5E52">1 GB</text>
+  <line x1="332.8" y1="146" x2="332.8" y2="452" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="332.8" y="472" text-anchor="middle" font-size="11.5" fill="#7A5E52">2 GB</text>
+  <line x1="385.1" y1="146" x2="385.1" y2="452" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="385.1" y="472" text-anchor="middle" font-size="11.5" fill="#7A5E52">3 GB</text>
+  <line x1="437.5" y1="146" x2="437.5" y2="452" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="437.5" y="472" text-anchor="middle" font-size="11.5" fill="#7A5E52">4 GB</text>
+  <text x="216" y="184" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">GPU MLX（8-bit 基线）</text>
+  <rect x="228" y="166" width="170.2" height="26" rx="6" fill="#627DDD"/>
+  <text x="406.2" y="184" font-size="12" font-weight="400" fill="#7A5E52">3.0–3.5 GB</text>
+  <text x="216" y="242" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">ANE 初始（INT8 三入口）</text>
+  <rect x="228" y="224" width="199.0" height="26" rx="6" fill="#F09C54"/>
+  <text x="435.0" y="242" font-size="12" font-weight="400" fill="#7A5E52">约 3.8 GB</text>
+  <text x="216" y="300" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">ANE 单入口 + 嵌入 mmap</text>
+  <rect x="228" y="282" width="141.4" height="26" rx="6" fill="#279FFC"/>
+  <text x="377.4" y="300" font-size="12" font-weight="400" fill="#7A5E52">约 2.7 GB（−1.1 GB）</text>
+  <text x="216" y="358" text-anchor="end" font-size="12.5" font-weight="700" fill="#E8556B">ANE 4 位 + down_proj INT8</text>
+  <rect x="228" y="340" width="110.0" height="26" rx="6" fill="#E8556B"/>
+  <text x="346.0" y="358" font-size="12" font-weight="700" fill="#E8556B">约 2.1 GB（推荐）</text>
+  <text x="216" y="416" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">ANE 全 4 位（g8 GPTQ）</text>
+  <rect x="228" y="398" width="99.5" height="26" rx="6" fill="#AE85F0"/>
+  <text x="335.5" y="416" font-size="12" font-weight="400" fill="#7A5E52">约 1.9 GB</text>
+  <rect x="586" y="96" width="498" height="396" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="606" y="128" font-size="15" font-weight="700" fill="#3A1F14">解码器量化方案：300 条总准确率、中英混说与终稿 p90</text>
+  <text x="612" y="160" font-size="12" font-weight="700" fill="#7A5E52">解码器方案</text>
+  <text x="824" y="160" text-anchor="end" font-size="12" font-weight="700" fill="#7A5E52">300 条合计</text>
+  <text x="928" y="160" text-anchor="end" font-size="12" font-weight="700" fill="#7A5E52">中英混说</text>
+  <text x="1062" y="160" text-anchor="end" font-size="12" font-weight="700" fill="#7A5E52">终稿 p90</text>
+  <line x1="606" y1="168" x2="1066" y2="168" stroke="#E9DCCB" stroke-width="1.2"/>
+  <rect x="606" y="182" width="460" height="62" rx="10" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
+  <rect x="616" y="198" width="5" height="30" rx="2.5" fill="#279FFC"/>
+  <text x="630" y="210" font-size="13" font-weight="700" fill="#3A1F14">INT8 基准（约 2.7 GB）</text>
+  <rect x="630" y="220" width="145" height="8" rx="4" fill="#E9DCCB"/>
+  <rect x="630" y="220" width="127.3" height="8" rx="4" fill="#279FFC"/>
+  <text x="824" y="219" text-anchor="end" font-size="14" font-weight="700" fill="#3A1F14">95.46%</text>
+  <text x="928" y="219" text-anchor="end" font-size="13.5" font-weight="600" fill="#7A5E52">92.20%</text>
+  <text x="1060" y="219" text-anchor="end" font-size="13.5" font-weight="700" fill="#3A1F14">144 ms</text>
+  <rect x="606" y="256" width="460" height="62" rx="10" fill="#FDECEF" stroke="#E8556B" stroke-width="1.8"/>
+  <rect x="616" y="272" width="5" height="30" rx="2.5" fill="#E8556B"/>
+  <text x="630" y="284" font-size="13" font-weight="700" fill="#3A1F14">4 位 + down_proj INT8 ★</text>
+  <rect x="630" y="294" width="145" height="8" rx="4" fill="#E9DCCB"/>
+  <rect x="630" y="294" width="125.4" height="8" rx="4" fill="#E8556B"/>
+  <text x="824" y="293" text-anchor="end" font-size="14" font-weight="700" fill="#E8556B">95.35%</text>
+  <text x="928" y="293" text-anchor="end" font-size="13.5" font-weight="600" fill="#7A5E52">91.56%</text>
+  <text x="1060" y="293" text-anchor="end" font-size="13.5" font-weight="700" fill="#4DA86A">131 ms</text>
+  <rect x="606" y="330" width="460" height="62" rx="10" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
+  <rect x="616" y="346" width="5" height="30" rx="2.5" fill="#F09C54"/>
+  <text x="630" y="358" font-size="13" font-weight="700" fill="#3A1F14">全 4 位（中文校准）</text>
+  <rect x="630" y="368" width="145" height="8" rx="4" fill="#E9DCCB"/>
+  <rect x="630" y="368" width="111.2" height="8" rx="4" fill="#F09C54"/>
+  <text x="824" y="367" text-anchor="end" font-size="14" font-weight="700" fill="#3A1F14">94.52%</text>
+  <text x="928" y="367" text-anchor="end" font-size="13.5" font-weight="600" fill="#F09C54">89.39%</text>
+  <text x="1060" y="367" text-anchor="end" font-size="13.5" font-weight="700" fill="#F09C54">239 ms</text>
+  <rect x="606" y="404" width="460" height="62" rx="10" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
+  <rect x="616" y="420" width="5" height="30" rx="2.5" fill="#AE85F0"/>
+  <text x="630" y="432" font-size="13" font-weight="700" fill="#3A1F14">4 位 + dn8（混合校准）</text>
+  <rect x="630" y="442" width="145" height="8" rx="4" fill="#E9DCCB"/>
+  <rect x="630" y="442" width="120.6" height="8" rx="4" fill="#AE85F0"/>
+  <text x="824" y="441" text-anchor="end" font-size="14" font-weight="700" fill="#3A1F14">95.07%</text>
+  <text x="928" y="441" text-anchor="end" font-size="13.5" font-weight="600" fill="#7A5E52">91.94%</text>
+  <text x="1060" y="441" text-anchor="end" font-size="13.5" font-weight="700" fill="#3A1F14">120 ms</text>
+  <text x="40" y="518" font-size="12" fill="#7A5E52">注：不校准 4-bit 查表输出直接乱码（首选一致率 0.2%）；经每 8 行 GPTQ 校准并将承接超大激活值的 down_proj 留 INT8 后，精度追平且 p90 保持 131 ms。</text>
+</svg>

@@ -20,3 +20,4 @@ gemma4-31b-ane
 qwen3.5-9b-ane
 Qwen3.5-9B-CoreAI-ANE
 gemma-4-31B-it-CoreAI-ANE
+roundtable-demo

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 610" width="1120" height="610" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
+  <rect width="1120" height="610" rx="20" fill="#FDF4E4"/>
+  <text x="40" y="44" font-size="22" font-weight="700" fill="#3A1F14">iPhone 17 Pro Max (A19 Pro 12 GB): ANE vs MLX GPU vs Core AI GPU</text>
+  <text x="40" y="68" font-size="13" fill="#7A5E52">Matched bit-widths (4-bit linear + 8-bit down_proj) · 21 real-speech clips, no draft · Battery power via on-device Power Profiler</text>
+  <rect x="40" y="84" width="13" height="13" rx="3" fill="#E8556B"/>
+  <text x="59" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">ANE (Core AI)</text>
+  <rect x="215" y="84" width="13" height="13" rx="3" fill="#627DDD"/>
+  <text x="234" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">GPU (MLX Swift)</text>
+  <rect x="405" y="84" width="13" height="13" rx="3" fill="#F09C54"/>
+  <text x="424" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">GPU (Core AI / MPSGraph)</text>
+  <rect x="36" y="112" width="545" height="278" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="56" y="140" font-size="14.5" font-weight="700" fill="#3A1F14">Latency Breakdown (p50, ms) — lower is better</text>
+  <line x1="192.0" y1="154" x2="192.0" y2="354" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="192.0" y="372" text-anchor="middle" font-size="11" fill="#7A5E52">0</text>
+  <line x1="264.5" y1="154" x2="264.5" y2="354" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="264.5" y="372" text-anchor="middle" font-size="11" fill="#7A5E52">150</text>
+  <line x1="337.0" y1="154" x2="337.0" y2="354" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="337.0" y="372" text-anchor="middle" font-size="11" fill="#7A5E52">300</text>
+  <line x1="409.5" y1="154" x2="409.5" y2="354" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="409.5" y="372" text-anchor="middle" font-size="11" fill="#7A5E52">450</text>
+  <line x1="482.0" y1="154" x2="482.0" y2="354" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="482.0" y="372" text-anchor="middle" font-size="11" fill="#7A5E52">600</text>
+  <text x="182" y="184" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">Encoder (8 s win)</text>
+  <rect x="192" y="162" width="9.7" height="10.5" rx="3" fill="#E8556B"/>
+  <text x="207.7" y="171" font-size="10.5" font-weight="700" fill="#E8556B">20 ms</text>
+  <rect x="192" y="175" width="14.5" height="10.5" rx="3" fill="#627DDD"/>
+  <text x="212.5" y="184" font-size="10.5" font-weight="400" fill="#7A5E52">30 ms</text>
+  <rect x="192" y="188" width="27.6" height="10.5" rx="3" fill="#F09C54"/>
+  <text x="225.6" y="197" font-size="10.5" font-weight="400" fill="#7A5E52">57 ms</text>
+  <text x="182" y="232" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">Prefill</text>
+  <rect x="192" y="210" width="26.1" height="10.5" rx="3" fill="#E8556B"/>
+  <text x="224.1" y="219" font-size="10.5" font-weight="700" fill="#E8556B">54 ms</text>
+  <rect x="192" y="223" width="64.8" height="10.5" rx="3" fill="#627DDD"/>
+  <text x="262.8" y="232" font-size="10.5" font-weight="400" fill="#7A5E52">134 ms</text>
+  <rect x="192" y="236" width="210.2" height="10.5" rx="3" fill="#F09C54"/>
+  <text x="408.2" y="245" font-size="10.5" font-weight="400" fill="#7A5E52">435 ms</text>
+  <text x="182" y="280" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">First Token (TTFT)</text>
+  <rect x="192" y="258" width="36.2" height="10.5" rx="3" fill="#E8556B"/>
+  <text x="234.2" y="267" font-size="10.5" font-weight="700" fill="#E8556B">75 ms</text>
+  <rect x="192" y="271" width="79.8" height="10.5" rx="3" fill="#627DDD"/>
+  <text x="277.8" y="280" font-size="10.5" font-weight="400" fill="#7A5E52">≈165 ms</text>
+  <rect x="192" y="284" width="236.8" height="10.5" rx="3" fill="#F09C54"/>
+  <text x="434.8" y="293" font-size="10.5" font-weight="400" fill="#7A5E52">490 ms</text>
+  <text x="182" y="328" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">Total / Recording</text>
+  <rect x="192" y="306" width="182.7" height="10.5" rx="3" fill="#E8556B"/>
+  <text x="380.7" y="315" font-size="10.5" font-weight="700" fill="#E8556B">378 ms</text>
+  <rect x="192" y="319" width="256.2" height="10.5" rx="3" fill="#627DDD"/>
+  <text x="454.2" y="328" font-size="10.5" font-weight="400" fill="#7A5E52">≈530 ms</text>
+  <rect x="192" y="332" width="290.0" height="10.5" rx="3" fill="#F09C54"/>
+  <text x="488.0" y="341" font-size="10.5" font-weight="700" fill="#F09C54">3.2 s →</text>
+  <rect x="601" y="112" width="483" height="278" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="621" y="140" font-size="14.5" font-weight="700" fill="#3A1F14">Net Energy per Recording (J) &amp; CPU</text>
+  <text x="626" y="168" font-size="13" font-weight="700" fill="#E8556B">ANE (Core AI)</text>
+  <text x="1046" y="168" text-anchor="end" font-size="12" font-weight="700" fill="#E8556B">≈3.0 J · 6.7 W · 0.05 CPU cores</text>
+  <rect x="626" y="176" width="420" height="20" rx="6" fill="#FDF4E4"/>
+  <rect x="626" y="176" width="45.0" height="20" rx="6" fill="#E8556B"/>
+  <text x="626" y="238" font-size="13" font-weight="700" fill="#3A1F14">GPU (MLX Swift)</text>
+  <text x="1046" y="238" text-anchor="end" font-size="12" font-weight="400" fill="#7A5E52">≈5.1 J · 9.0 W · 0.40 CPU cores</text>
+  <rect x="626" y="246" width="420" height="20" rx="6" fill="#FDF4E4"/>
+  <rect x="626" y="246" width="76.5" height="20" rx="6" fill="#627DDD"/>
+  <text x="626" y="308" font-size="13" font-weight="700" fill="#3A1F14">GPU (Core AI)</text>
+  <text x="1046" y="308" text-anchor="end" font-size="12" font-weight="400" fill="#7A5E52">≈26 J · 5.8 W · 0.45 CPU cores</text>
+  <rect x="626" y="316" width="420" height="20" rx="6" fill="#FDF4E4"/>
+  <rect x="626" y="316" width="390.0" height="20" rx="6" fill="#F09C54"/>
+  <rect x="36" y="406" width="1048" height="162" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="56" y="434" font-size="14.5" font-weight="700" fill="#3A1F14">Thermal Stability &amp; Screen-Locked Background Test</text>
+  <rect x="56" y="448" width="326" height="104" rx="11" fill="#FDECEF" stroke="#E8556B" stroke-width="1.5"/>
+  <text x="70" y="472" font-size="13.5" font-weight="700" fill="#E8556B">ANE (Core AI)</text>
+  <rect x="316" y="456" width="52" height="21" rx="10.5" fill="#4DA86A"/>
+  <text x="342" y="470.5" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF8EE">PASS</text>
+  <text x="70" y="498" font-size="11.5" fill="#3A1F14">3-min sustained: 33 → 36 ms (+9–10%, thermal normal)</text>
+  <text x="70" y="524" font-size="11.5" font-weight="700" fill="#4DA86A">Screen locked (1.5 min): KEEPS RUNNING (21/21 exact)</text>
+  <rect x="397" y="448" width="326" height="104" rx="11" fill="#EEF1FC" stroke="#627DDD" stroke-width="1.5"/>
+  <text x="411" y="472" font-size="13.5" font-weight="700" fill="#627DDD">GPU (MLX Swift)</text>
+  <rect x="657" y="456" width="52" height="21" rx="10.5" fill="#C43E4E"/>
+  <text x="683" y="470.5" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF8EE">KILLED</text>
+  <text x="411" y="498" font-size="11.5" fill="#3A1F14">1.5-min sustained: 27 → 35 ms (+28% throttle; ties ANE)</text>
+  <text x="411" y="524" font-size="11.5" font-weight="700" fill="#B53847">Screen locked: TERMINATED by iOS (~15 s, background GPU ban)</text>
+  <rect x="738" y="448" width="326" height="104" rx="11" fill="#FDF3E7" stroke="#F09C54" stroke-width="1.5"/>
+  <text x="752" y="472" font-size="13.5" font-weight="700" fill="#F09C54">GPU (Core AI)</text>
+  <rect x="998" y="456" width="52" height="21" rx="10.5" fill="#C43E4E"/>
+  <text x="1024" y="470.5" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF8EE">KILLED</text>
+  <text x="752" y="498" font-size="11.5" fill="#3A1F14">Decode 3.7 tok/s (10× slower); serious thermal in 1.5 m</text>
+  <text x="752" y="524" font-size="11.5" font-weight="700" fill="#B53847">Screen locked: TERMINATED (background GPU ban)</text>
+  <text x="40" y="592" font-size="11.8" fill="#7A5E52">Note: Core AI GPU total (3.2 s) is capped on the 600 ms bar scale for readability; watts converted at ~19 Wh (reliable relative comparison).</text>
+</svg>
