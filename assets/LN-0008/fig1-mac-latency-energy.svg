@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
+  <rect width="1120" height="560" rx="20" fill="#FDF4E4"/>
+  <text x="40" y="44" font-size="22" font-weight="700" fill="#3A1F14">Mac（M6 32 GB）：Qwen3-ASR-1.7B 真人语音流式延迟与单次听写耗电</text>
+  <text x="40" y="68" font-size="13" fill="#7A5E52">机器安静时实测（空闲 2.0 W）· 两边均开启上一版草稿验证，ANE 另加跨草稿复用 · SMC 整机功率采样</text>
+  <rect x="40" y="84" width="13" height="13" rx="3" fill="#E8556B"/>
+  <text x="59" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">ANE（Core AI + 草稿 + 复用）</text>
+  <rect x="315" y="84" width="13" height="13" rx="3" fill="#627DDD"/>
+  <text x="334" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">GPU（MLX + 草稿）</text>
+  <rect x="515" y="84" width="13" height="13" rx="3" fill="#F09C54"/>
+  <text x="534" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">GPU 现做法（MLX 无草稿，5 段合成对照）</text>
+  <rect x="36" y="114" width="540" height="390" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="56" y="145" font-size="15" font-weight="700" fill="#3A1F14">终稿延迟 p50（ms）— 越低越好</text>
+  <line x1="205.0" y1="164" x2="205.0" y2="462" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="205.0" y="482" text-anchor="middle" font-size="11.5" fill="#7A5E52">0</text>
+  <line x1="258.6" y1="164" x2="258.6" y2="462" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="258.6" y="482" text-anchor="middle" font-size="11.5" fill="#7A5E52">100</text>
+  <line x1="312.3" y1="164" x2="312.3" y2="462" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="312.3" y="482" text-anchor="middle" font-size="11.5" fill="#7A5E52">200</text>
+  <line x1="365.9" y1="164" x2="365.9" y2="462" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="365.9" y="482" text-anchor="middle" font-size="11.5" fill="#7A5E52">300</text>
+  <line x1="419.5" y1="164" x2="419.5" y2="462" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="419.5" y="482" text-anchor="middle" font-size="11.5" fill="#7A5E52">400</text>
+  <line x1="473.2" y1="164" x2="473.2" y2="462" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="473.2" y="482" text-anchor="middle" font-size="11.5" fill="#7A5E52">500</text>
+  <text x="193" y="210" text-anchor="end" font-size="13" font-weight="600" fill="#3A1F14">AISHELL 150 条 (5.1 s)</text>
+  <rect x="205" y="188" width="42.4" height="15" rx="4" fill="#E8556B"/>
+  <text x="254.4" y="199.5" font-size="11.5" font-weight="700" fill="#E8556B">79 ms  (快 1.85×)</text>
+  <rect x="205" y="208" width="78.3" height="15" rx="4" fill="#627DDD"/>
+  <text x="290.3" y="219.5" font-size="11.5" font-weight="400" fill="#7A5E52">146 ms</text>
+  <text x="193" y="306" text-anchor="end" font-size="13" font-weight="600" fill="#3A1F14">长句 20 条 (23.7 s)</text>
+  <rect x="205" y="284" width="92.8" height="15" rx="4" fill="#E8556B"/>
+  <text x="304.8" y="295.5" font-size="11.5" font-weight="700" fill="#E8556B">173 ms  (快 1.71×)</text>
+  <rect x="205" y="304" width="158.2" height="15" rx="4" fill="#627DDD"/>
+  <text x="370.2" y="315.5" font-size="11.5" font-weight="400" fill="#7A5E52">295 ms</text>
+  <text x="193" y="402" text-anchor="end" font-size="13" font-weight="600" fill="#3A1F14">合成音频 5 段对照</text>
+  <rect x="205" y="380" width="90.1" height="15" rx="4" fill="#E8556B"/>
+  <text x="302.1" y="391.5" font-size="11.5" font-weight="700" fill="#E8556B">168 ms  (较现做法快 2.93×)</text>
+  <rect x="205" y="400" width="116.9" height="15" rx="4" fill="#627DDD"/>
+  <text x="328.9" y="411.5" font-size="11.5" font-weight="400" fill="#7A5E52">218 ms</text>
+  <rect x="205" y="420" width="263.9" height="15" rx="4" fill="#F09C54"/>
+  <text x="475.9" y="431.5" font-size="11.5" font-weight="400" fill="#7A5E52">492 ms</text>
+  <rect x="596" y="114" width="488" height="390" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="616" y="145" font-size="15" font-weight="700" fill="#3A1F14">每次听写整机耗电（J，含每秒草稿）— 越低越好</text>
+  <rect x="614" y="172" width="452" height="138" rx="12" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="632" y="198" font-size="13.5" font-weight="700" fill="#3A1F14">短句 AISHELL (5.1 s)</text>
+  <rect x="944" y="182" width="106" height="24" rx="12" fill="#7AD293" opacity="0.32"/>
+  <text x="997" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#4DA86A">省电 63%</text>
+  <line x1="758.0" y1="214" x2="758.0" y2="280" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="758.0" y="296" text-anchor="middle" font-size="11" fill="#7A5E52">0 J</text>
+  <line x1="825.1" y1="214" x2="825.1" y2="280" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="825.1" y="296" text-anchor="middle" font-size="11" fill="#7A5E52">10 J</text>
+  <line x1="892.3" y1="214" x2="892.3" y2="280" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="892.3" y="296" text-anchor="middle" font-size="11" fill="#7A5E52">20 J</text>
+  <line x1="959.4" y1="214" x2="959.4" y2="280" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="959.4" y="296" text-anchor="middle" font-size="11" fill="#7A5E52">30 J</text>
+  <text x="748" y="234" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">ANE</text>
+  <rect x="758" y="220" width="72.5" height="19" rx="5" fill="#E8556B"/>
+  <text x="837.5" y="234" font-size="12" font-weight="700" fill="#E8556B">10.8 J</text>
+  <text x="748" y="264" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">GPU MLX</text>
+  <rect x="758" y="250" width="196.1" height="19" rx="5" fill="#627DDD"/>
+  <text x="961.1" y="264" font-size="12" font-weight="400" fill="#7A5E52">29.2 J</text>
+  <rect x="614" y="330" width="452" height="138" rx="12" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="632" y="356" font-size="13.5" font-weight="700" fill="#3A1F14">长句 20 条 (23.7 s)</text>
+  <rect x="944" y="340" width="106" height="24" rx="12" fill="#7AD293" opacity="0.32"/>
+  <text x="997" y="356" text-anchor="middle" font-size="12" font-weight="700" fill="#4DA86A">省电 56%</text>
+  <line x1="758.0" y1="372" x2="758.0" y2="438" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="758.0" y="454" text-anchor="middle" font-size="11" fill="#7A5E52">0 J</text>
+  <line x1="833.2" y1="372" x2="833.2" y2="438" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="833.2" y="454" text-anchor="middle" font-size="11" fill="#7A5E52">80 J</text>
+  <line x1="908.4" y1="372" x2="908.4" y2="438" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="908.4" y="454" text-anchor="middle" font-size="11" fill="#7A5E52">160 J</text>
+  <line x1="983.6" y1="372" x2="983.6" y2="438" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="983.6" y="454" text-anchor="middle" font-size="11" fill="#7A5E52">240 J</text>
+  <text x="748" y="392" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">ANE</text>
+  <rect x="758" y="378" width="87.4" height="19" rx="5" fill="#E8556B"/>
+  <text x="852.4" y="392" font-size="12" font-weight="700" fill="#E8556B">93 J</text>
+  <text x="748" y="422" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">GPU MLX</text>
+  <rect x="758" y="408" width="197.4" height="19" rx="5" fill="#627DDD"/>
+  <text x="962.4" y="422" font-size="12" font-weight="400" fill="#7A5E52">210 J</text>
+  <text x="40" y="534" font-size="12" fill="#7A5E52">300 条真人语音字准确率：ANE 95.46% vs GPU 95.57%（279/300 逐字一致）。整机功率：ANE 20.6 W（GPU 轨 0.2 W）vs GPU 32.0 W。</text>
+</svg>

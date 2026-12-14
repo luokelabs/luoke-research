@@ -83,3 +83,18 @@ datasets:
     source: https://github.com/luokelabs/luoke-bench
     licence: Apache-2.0（这份请求文件不在公开仓库里，只公开速度和内存）
     class: internal-eval-only
+  luoke-bench-voice-300:
+    name: luoke-bench 语音输入真人评测集 300 条（AISHELL 150 + Common Voice 100 + ASCEND 中英混说 50，平均 5.3 秒）
+    source: https://github.com/luokelabs/luoke-bench
+    licence: Apache-2.0 脚本 + 上游语音语料许可（AISHELL-1 / Common Voice CC0 / ASCEND CC-BY-SA-4.0，仅公开分数）
+    class: internal-eval-only
+  luoke-bench-voice-features-40:
+    name: luoke-bench 语音功能集 40 题（热词、上下文、短词、静音，共 64 次请求）
+    source: https://github.com/luokelabs/luoke-bench
+    licence: Apache-2.0（仅公开分数）
+    class: internal-eval-only
+  luoke-bench-voice-21:
+    name: luoke-bench 语音集 21 条真机均衡子集（AISHELL / Common Voice / ASCEND 各 7 条，共 365 字）
+    source: https://github.com/luokelabs/luoke-bench
+    licence: Apache-2.0 脚本 + 上游语音语料许可（仅公开分数）
+    class: internal-eval-only

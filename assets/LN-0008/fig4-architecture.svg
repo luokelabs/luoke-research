@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 480" width="1120" height="480" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
+  <rect width="1120" height="480" rx="20" fill="#FDF4E4"/>
+  <text x="40" y="44" font-size="22" font-weight="700" fill="#3A1F14">Qwen3-ASR-1.7B 端到端全 ANE 推理架构（Mac 与 iPhone 通用）</text>
+  <text x="40" y="68" font-size="13" fill="#7A5E52">Core ML FP16 8 秒窗编码器 + Core AI 4×7 层主机 KV 解码器（4 位 + down_proj INT8）+ 跨草稿前缀与推测验证</text>
+  <rect x="36" y="114" width="194" height="176" rx="14" fill="#F4E7D1" stroke="#3A1F14" stroke-width="2"/>
+  <text x="50" y="144" font-size="13.5" font-weight="700" fill="#7A5E52">1. 音频前端（CPU）</text>
+  <line x1="50" y1="155" x2="216" y2="155" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="50" y="182" font-size="12" fill="#3A1F14">16 kHz PCM → 128 维梅尔谱</text>
+  <text x="50" y="210" font-size="12" fill="#3A1F14">8 秒窗口（104 token）</text>
+  <rect x="48" y="236" width="170" height="36" rx="8" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="133.0" y="258" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7A5E52">满 8 秒窗直接复用</text>
+  <line x1="233" y1="202" x2="247" y2="202" stroke="#3A1F14" stroke-width="2.5"/>
+  <polygon points="252,202 245,196 245,208" fill="#3A1F14"/>
+  <rect x="250" y="114" width="194" height="176" rx="14" fill="#FDECEF" stroke="#E8556B" stroke-width="2"/>
+  <text x="264" y="144" font-size="13.5" font-weight="700" fill="#E8556B">2. 音频编码器（Core ML）</text>
+  <line x1="264" y1="155" x2="430" y2="155" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="264" y="182" font-size="12" fill="#3A1F14">24 层 Transformer（FP16）</text>
+  <text x="264" y="210" font-size="12" fill="#3A1F14">GELU 改写为 sigmoid 近似</text>
+  <rect x="262" y="236" width="170" height="36" rx="8" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="347.0" y="258" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E8556B">M6 9.4 ms / iPhone 20 ms</text>
+  <line x1="447" y1="202" x2="461" y2="202" stroke="#3A1F14" stroke-width="2.5"/>
+  <polygon points="466,202 459,196 459,208" fill="#3A1F14"/>
+  <rect x="464" y="114" width="194" height="176" rx="14" fill="#FFF8EE" stroke="#627DDD" stroke-width="2"/>
+  <text x="478" y="144" font-size="13.5" font-weight="700" fill="#627DDD">3. 提示拼接与嵌入表</text>
+  <line x1="478" y1="155" x2="644" y2="155" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="478" y="182" font-size="12" fill="#3A1F14">系统提示 + 上下文 + 音频</text>
+  <text x="478" y="210" font-size="12" fill="#3A1F14">fp16 嵌入表 mmap（≈0 GB）</text>
+  <rect x="476" y="236" width="170" height="36" rx="8" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="561.0" y="258" text-anchor="middle" font-size="11.5" font-weight="700" fill="#627DDD">跳过未变前缀行</text>
+  <line x1="661" y1="202" x2="675" y2="202" stroke="#3A1F14" stroke-width="2.5"/>
+  <polygon points="680,202 673,196 673,208" fill="#3A1F14"/>
+  <rect x="678" y="114" width="194" height="176" rx="14" fill="#FDECEF" stroke="#E8556B" stroke-width="2"/>
+  <text x="692" y="144" font-size="13.5" font-weight="700" fill="#E8556B">4. Core AI 解码器（4×7 层）</text>
+  <line x1="692" y1="155" x2="858" y2="155" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="692" y="182" font-size="12" fill="#3A1F14">单 p64 入口 · 4 位 + dn8</text>
+  <text x="692" y="210" font-size="12" fill="#3A1F14">down_proj 输入 /128 乘回</text>
+  <rect x="690" y="236" width="170" height="36" rx="8" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="775.0" y="258" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E8556B">主机持有 KV（容量 512）</text>
+  <line x1="875" y1="202" x2="889" y2="202" stroke="#3A1F14" stroke-width="2.5"/>
+  <polygon points="894,202 887,196 887,208" fill="#3A1F14"/>
+  <rect x="892" y="114" width="194" height="176" rx="14" fill="#EAF7EE" stroke="#4DA86A" stroke-width="2"/>
+  <text x="906" y="144" font-size="13.5" font-weight="700" fill="#4DA86A">5. 输出头与草稿校验</text>
+  <line x1="906" y1="155" x2="1072" y2="155" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="906" y="182" font-size="12" fill="#3A1F14">151,936 词表分 4 段输出</text>
+  <text x="906" y="210" font-size="12" fill="#3A1F14">单次最多校验 63 个草稿词</text>
+  <rect x="904" y="236" width="170" height="36" rx="8" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="989.0" y="258" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4DA86A">M6 验 8 词仅 14.3 ms</text>
+  <rect x="464" y="330" width="620" height="96" rx="14" fill="#FFF8EE" stroke="#627DDD" stroke-width="2"/>
+  <text x="486" y="362" font-size="14" font-weight="700" fill="#627DDD">主机零拷贝缓冲（IOSurface）：KV 历史 [8, 512, 128] + 上一版草稿文本</text>
+  <text x="486" y="390" font-size="12.5" fill="#3A1F14">ANE 只读 KV 历史、仅输出新行并由主机原位写回（KV 2048：63 → 16.4 ms）</text>
+  <line x1="752" y1="292" x2="752" y2="328" stroke="#627DDD" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <polygon points="752,290 746,299 758,299" fill="#627DDD"/>
+  <polygon points="752,330 746,321 758,321" fill="#627DDD"/>
+  <line x1="985" y1="292" x2="985" y2="328" stroke="#4DA86A" stroke-width="2.5"/>
+  <polygon points="985,330 979,321 991,321" fill="#4DA86A"/>
+  <rect x="36" y="330" width="408" height="96" rx="14" fill="#FFF8EE" stroke="#4DA86A" stroke-width="2"/>
+  <text x="58" y="362" font-size="14" font-weight="700" fill="#4DA86A">8 秒满窗编码缓存（梅尔谱逐位复用）</text>
+  <text x="58" y="390" font-size="12.5" fill="#3A1F14">24 秒长句：编码耗时 41 → 19 ms</text>
+  <line x1="347" y1="292" x2="347" y2="328" stroke="#4DA86A" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <text x="40" y="456" font-size="12" fill="#7A5E52">实测 iPhone 17 Pro Max 上编码器 762 个算子 100% 落于 ANE；Core AI 解码器全量跑在 ANE，锁屏后仍可照常持续转写。</text>
+</svg>

@@ -1,0 +1,57 @@
+section,device,backend,config,dataset,metric,value,unit,note
+mac_synth,M6 32 GB,GPU MLX,baseline_no_draft,synth_5,transcribe_latency,492,ms,whole-machine 22.6 W
+mac_synth,M6 32 GB,GPU MLX,baseline_no_draft,synth_5,energy_per_call,11.1,J,10.4 J net
+mac_synth,M6 32 GB,GPU MLX,draft_verify_8,synth_5,transcribe_latency,218,ms,whole-machine 30.4 W
+mac_synth,M6 32 GB,GPU MLX,draft_verify_8,synth_5,energy_per_call,6.6,J,6.3 J net
+mac_synth,M6 32 GB,ANE Core ML,lut8_no_draft,synth_5,transcribe_latency,706,ms,whole-machine 15.0 W
+mac_synth,M6 32 GB,ANE Core ML,lut8_draft_verify_8,synth_5,transcribe_latency,405,ms,whole-machine 14.8 W
+mac_synth,M6 32 GB,ANE Core ML,lut8_draft_verify_8,synth_5,energy_per_call,6.0,J,5.4 J net
+mac_synth,M6 32 GB,ANE Core AI,int8_no_draft,synth_5,transcribe_latency,445,ms,whole-machine 18.0 W
+mac_synth,M6 32 GB,ANE Core AI,int8_draft_verify_8,synth_5,transcribe_latency,168,ms,whole-machine 18.4 W
+mac_synth,M6 32 GB,ANE Core AI,int8_draft_verify_8,synth_5,energy_per_call,3.1,J,2.9 J net
+mac_decode,M6 32 GB,ANE Core ML,kv512_lut8,synth_5,decode_per_token,21.5,ms,KV 2048 rises to 63 ms
+mac_decode,M6 32 GB,ANE Core AI,kv512_int8,synth_5,decode_per_token,13.5,ms,KV 2048 is 16.4 ms
+mac_decode,M6 32 GB,ANE Core AI,verify_8,synth_5,verify_8_tokens,14.3,ms,host-owned KV
+mac_decode,M6 32 GB,GPU MLX,8bit,synth_5,decode_per_token,13.3,ms,verify 8 tokens 16.9 ms
+mac_quiet_real,M6 32 GB,GPU MLX,draft_verify,aishell_150,final_p50,146,ms,p90 193 ms
+mac_quiet_real,M6 32 GB,GPU MLX,draft_verify,aishell_150,draft_p50,162,ms,p90 220 ms
+mac_quiet_real,M6 32 GB,GPU MLX,draft_verify,aishell_150,whole_power,32.0,W,GPU rail 6.3 W
+mac_quiet_real,M6 32 GB,GPU MLX,draft_verify,aishell_150,energy_per_dictation,29.2,J,27.4 J net (5.1 s avg)
+mac_quiet_real,M6 32 GB,GPU MLX,draft_verify,long_20,final_p50,295,ms,p90 479 ms
+mac_quiet_real,M6 32 GB,GPU MLX,draft_verify,long_20,energy_per_dictation,210,J,198 J net (23.7 s avg)
+mac_quiet_real,M6 32 GB,ANE Core AI,int8_draft_reuse,aishell_150,final_p50,79,ms,p90 107 ms
+mac_quiet_real,M6 32 GB,ANE Core AI,int8_draft_reuse,aishell_150,draft_p50,90,ms,p90 133 ms
+mac_quiet_real,M6 32 GB,ANE Core AI,int8_draft_reuse,aishell_150,whole_power,20.6,W,GPU rail 0.2 W; CPU 5.8 W
+mac_quiet_real,M6 32 GB,ANE Core AI,int8_draft_reuse,aishell_150,energy_per_dictation,10.8,J,9.7 J net (5.1 s avg)
+mac_quiet_real,M6 32 GB,ANE Core AI,int8_draft_reuse,long_20,final_p50,173,ms,p90 484 ms
+mac_quiet_real,M6 32 GB,ANE Core AI,int8_draft_reuse,long_20,energy_per_dictation,93,J,85 J net (23.7 s avg)
+mac_quant_mem,M6 32 GB,GPU MLX,8bit,voice_300,char_accuracy,95.57,pct,3.0-3.5 GB memory
+mac_quant_mem,M6 32 GB,ANE Core AI,int8_3entries,voice_300,char_accuracy,95.46,pct,3.8 GB memory
+mac_quant_mem,M6 32 GB,ANE Core AI,int8_p64_mmap,voice_300,total_memory,2.7,GB,68/144 ms p50/p90
+mac_quant_mem,M6 32 GB,ANE Core AI,lut4_g8_gptq,voice_300,char_accuracy,94.52,pct,1.9 GB; ASCEND 89.39 pct
+mac_quant_mem,M6 32 GB,ANE Core AI,lut4_dn8_gptq,voice_300,char_accuracy,95.35,pct,2.1 GB; 70/131 ms p50/p90
+mac_quant_mem,M6 32 GB,ANE Core AI,lut4_dn8_mixcal,voice_300,char_accuracy,95.07,pct,2.1 GB; 62/120 ms p50/p90
+iphone_3way,A19 Pro 12 GB,ANE Core AI,lut4_dn8,voice_21,encoder_8s,20,ms,Core ML on ANE
+iphone_3way,A19 Pro 12 GB,ANE Core AI,lut4_dn8,voice_21,prefill_p50,54,ms,single p64 entry
+iphone_3way,A19 Pro 12 GB,ANE Core AI,lut4_dn8,voice_21,ttft_p50,75,ms,p90 120 ms
+iphone_3way,A19 Pro 12 GB,ANE Core AI,lut4_dn8,voice_21,decode_tps,32,tok/s,33->36 ms over 3 min
+iphone_3way,A19 Pro 12 GB,ANE Core AI,lut4_dn8,voice_21,item_total_p50,378,ms,no draft reuse
+iphone_3way,A19 Pro 12 GB,ANE Core AI,lut4_dn8,voice_21,app_memory,1.8,GB,0.05 CPU cores
+iphone_3way,A19 Pro 12 GB,ANE Core AI,lut4_dn8,voice_21,whole_power,6.7,W,idle 0.8 W; 3.0 J net/item
+iphone_3way,A19 Pro 12 GB,ANE Core AI,lut4_dn8,voice_21,warm_load_decoder,0.36,s,first compile 26 s
+iphone_3way,A19 Pro 12 GB,GPU MLX,q4_dn8_g64,voice_21,encoder_8s,30,ms,Core ML on GPU
+iphone_3way,A19 Pro 12 GB,GPU MLX,q4_dn8_g64,voice_21,prefill_p50,134,ms,MLX Swift
+iphone_3way,A19 Pro 12 GB,GPU MLX,q4_dn8_g64,voice_21,ttft_p50,165,ms,approx median
+iphone_3way,A19 Pro 12 GB,GPU MLX,q4_dn8_g64,voice_21,decode_tps,36,tok/s,27->35 ms over 1.5 min
+iphone_3way,A19 Pro 12 GB,GPU MLX,q4_dn8_g64,voice_21,item_total_p50,530,ms,no draft reuse
+iphone_3way,A19 Pro 12 GB,GPU MLX,q4_dn8_g64,voice_21,app_memory,1.6,GB,0.4 CPU cores
+iphone_3way,A19 Pro 12 GB,GPU MLX,q4_dn8_g64,voice_21,whole_power,9.0,W,idle 0.5 W; 5.1 J net/item
+iphone_3way,A19 Pro 12 GB,GPU MLX,q4_dn8_g64,voice_21,warm_load_decoder,0.96,s,killed on lock screen
+iphone_3way,A19 Pro 12 GB,GPU Core AI,lut4_dn8,voice_21,encoder_8s,57,ms,Core ML on GPU
+iphone_3way,A19 Pro 12 GB,GPU Core AI,lut4_dn8,voice_21,prefill_p50,435,ms,MPSGraph
+iphone_3way,A19 Pro 12 GB,GPU Core AI,lut4_dn8,voice_21,ttft_p50,490,ms,p50
+iphone_3way,A19 Pro 12 GB,GPU Core AI,lut4_dn8,voice_21,decode_tps,3.7,tok/s,328->359 ms/step
+iphone_3way,A19 Pro 12 GB,GPU Core AI,lut4_dn8,voice_21,item_total_p50,3200,ms,3.2 s median
+iphone_3way,A19 Pro 12 GB,GPU Core AI,lut4_dn8,voice_21,app_memory,2.8,GB,0.45 CPU cores
+iphone_3way,A19 Pro 12 GB,GPU Core AI,lut4_dn8,voice_21,whole_power,5.8,W,idle 0.6 W; 26 J net/item
+iphone_3way,A19 Pro 12 GB,GPU Core AI,lut4_dn8,voice_21,warm_load_decoder,15,s,serious thermal state
