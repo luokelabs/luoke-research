@@ -12,6 +12,7 @@ models: [Qwen3-ASR-1.7B, Qwen3-ASR-1.7B-8bit]
 hardware: M6 32 GB
 sources:
   - https://github.com/luokelabs/roundtable-demo
+  - https://huggingface.co/luokelabs/Qwen3-ASR-1.7B-CoreAI-ANE
   - https://github.com/luokelabs/luoke-bench
   - https://huggingface.co/Qwen/Qwen3-ASR-1.7B
   - https://huggingface.co/mlx-community/Qwen3-ASR-1.7B-8bit
@@ -25,7 +26,7 @@ lang: en
 summary: "We moved Qwen3-ASR-1.7B end-to-end onto the Apple Neural Engine (ANE) across Mac (M6 32 GB) and iPhone 17 Pro Max (A19 Pro 12 GB). Pairing a Core ML audio encoder with a host-owned-KV Core AI decoder, 4-bit mixed-precision quantization, and cross-draft reuse makes streaming dictation on Mac ~1.8x faster with 56%–63% lower energy and ~2.1 GB memory at matched accuracy; on iPhone, ANE delivers 75 ms time-to-first-token, ~41% lower energy than MLX GPU, and is the only backend that keeps transcribing when the screen locks."
 ---
 
-> This is a research release from Luoke Labs evaluating end-to-end execution of Qwen3-ASR-1.7B on the Apple Neural Engine (ANE) across Mac and iPhone. The prototype reported here is an experimental measurement and has not yet been integrated into our shipping on-device inference engine. The shared macOS and iOS Swift Core AI + Core ML inference implementation is available at [luokelabs/roundtable-demo](https://github.com/luokelabs/roundtable-demo).
+> This is a research release from Luoke Labs evaluating end-to-end execution of Qwen3-ASR-1.7B on the Apple Neural Engine (ANE) across Mac and iPhone. The prototype reported here is an experimental measurement and has not yet been integrated into our shipping on-device inference engine. The shared macOS and iOS Swift Core AI + Core ML inference implementation is available at [luokelabs/roundtable-demo](https://github.com/luokelabs/roundtable-demo), and pre-converted ANE weights are on [Hugging Face](https://huggingface.co/luokelabs/Qwen3-ASR-1.7B-CoreAI-ANE).
 
 ## Conclusions
 
@@ -156,11 +157,16 @@ Qwen3-ASR-1.7B pairs a 24-layer 8 s-window bidirectional audio encoder (d=1024, 
 
 ## Reproduce
 
-The shared macOS and iOS **Swift runtime implementation** (Core ML encoder, Core AI host-owned-KV decoder, and draft-verification loop) is available in [luokelabs/roundtable-demo](https://github.com/luokelabs/roundtable-demo). While the Python GPTQ conversion scripts and pre-converted weights are not yet published as a standalone package, all upstream models, benchmarks, and conversion tooling are public and follow this recipe:
+Both the shared macOS and iOS **Swift runtime implementation** (Core ML encoder, Core AI host-owned-KV decoder, and draft-verification loop) and the **pre-converted ANE weights** (`e17m.mlmodelc` + `cai_q4m` + `embed.f16`, ~2.1 GB) are published and ready to download without re-running GPTQ from scratch:
 
-1. **Reference implementation, upstream models & tools**:
+1. **Download pre-converted weights & reference implementation**:
+   - Pre-converted ANE weights: [luokelabs/Qwen3-ASR-1.7B-CoreAI-ANE](https://huggingface.co/luokelabs/Qwen3-ASR-1.7B-CoreAI-ANE) (Apache 2.0)
    - Mac & iPhone Swift ANE runtime reference: [luokelabs/roundtable-demo](https://github.com/luokelabs/roundtable-demo) (`CoreAIRun.swift`, `QwenASR.swift`, and streaming draft-verification pipeline)
-   - Models: [Qwen/Qwen3-ASR-1.7B](https://huggingface.co/Qwen/Qwen3-ASR-1.7B), [mlx-community/Qwen3-ASR-1.7B-8bit](https://huggingface.co/mlx-community/Qwen3-ASR-1.7B-8bit)
+   - Upstream models: [Qwen/Qwen3-ASR-1.7B](https://huggingface.co/Qwen/Qwen3-ASR-1.7B), [mlx-community/Qwen3-ASR-1.7B-8bit](https://huggingface.co/mlx-community/Qwen3-ASR-1.7B-8bit)
+
+```bash
+hf download luokelabs/Qwen3-ASR-1.7B-CoreAI-ANE --local-dir Models/asr
+```
    - Voice benchmark & scorer: [luokelabs/luoke-bench](https://github.com/luokelabs/luoke-bench)
    - Core AI conversion & Swift bridge reference: [Anemll/anemll-forge](https://github.com/Anemll/anemll-forge) (`703131e`)
 2. **Core ML audio encoder**: Export the 24-layer encoder as a fixed 8 s window (`mel [1, 128, 800]` + valid-frame mask `km [1, 1, 1, 104]` → `emb [1, 104, 2048]`) in FP16 `.mlpackage`, replacing GELU with `x * sigmoid(1.5957691 * (x + 0.044715 * x^3))`.
