@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <pattern id="cells" x="128" y="148" width="44" height="44" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="34" height="34" rx="7" fill="#E7D7C2" />
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#FDF4E4" />
+  <rect x="88" y="108" width="620" height="684" rx="32" fill="#F5E9D6" />
+  <rect x="128" y="148" width="528" height="616" fill="url(#cells)" />
+  <rect x="216" y="192" width="34" height="34" rx="7" fill="#E8556B" />
+  <rect x="436" y="280" width="34" height="34" rx="7" fill="#E8556B" />
+  <rect x="304" y="412" width="34" height="34" rx="7" fill="#E8556B" />
+  <rect x="524" y="500" width="34" height="34" rx="7" fill="#E8556B" />
+  <rect x="172" y="632" width="34" height="34" rx="7" fill="#E8556B" />
+  <rect x="392" y="676" width="34" height="34" rx="7" fill="#E8556B" />
+
+  <rect x="892" y="108" width="620" height="684" rx="32" fill="#F5E9D6" />
+  <rect x="1022" y="258" width="360" height="384" rx="16" fill="#E8556B" />
+  <g stroke="#FDF4E4" stroke-width="3">
+    <line x1="1022" y1="322" x2="1382" y2="322" />
+    <line x1="1022" y1="386" x2="1382" y2="386" />
+    <line x1="1022" y1="450" x2="1382" y2="450" />
+    <line x1="1022" y1="514" x2="1382" y2="514" />
+    <line x1="1022" y1="578" x2="1382" y2="578" />
+  </g>
+  <rect x="1024" y="658" width="356" height="52" rx="14" fill="none" stroke="#B8A696" stroke-width="3" stroke-dasharray="9,8" />
+  <rect x="1024" y="722" width="356" height="52" rx="14" fill="none" stroke="#B8A696" stroke-width="3" stroke-dasharray="9,8" />
+
+  <g fill="none" stroke="#3A1F14" stroke-width="2.5" opacity="0.55">
+    <path d="M250,209 C640,209 760,290 1016,290" />
+    <path d="M470,297 C700,297 800,354 1016,354" />
+    <path d="M338,429 C660,429 780,418 1016,418" />
+    <path d="M558,517 C740,517 820,482 1016,482" />
+    <path d="M206,649 C620,649 760,546 1016,546" />
+    <path d="M426,693 C680,693 800,610 1016,610" />
+  </g>
+</svg>

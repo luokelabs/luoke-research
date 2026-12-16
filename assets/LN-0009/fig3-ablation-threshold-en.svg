@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <rect width="1600" height="900" fill="#FDF4E4" />
+  <g font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" fill="#3A1F14">
+    <text x="80" y="96" font-size="38" font-weight="700">Zero copy is required; <tspan fill="#E8556B">slots pay from chunks of about 32 tokens</tspan></text>
+    <text x="80" y="138" font-size="20" fill="#7A6356">Qwen4-35B-A3B (oQ3e) · M6 32 GB · prompt-reading throughput (tokens/s), higher is faster · two runs each, ranges shown</text>
+
+    <rect x="80" y="176" width="700" height="640" rx="28" fill="#F5E9D6" />
+    <text x="116" y="232" font-size="26" font-weight="700">Ablation: file pages or copies in the slots</text>
+    <text x="116" y="264" font-size="17" fill="#7A6356">a 1,024-token prompt read in one pass · 3.4 GB expert memory limit</text>
+
+    <text x="116" y="318" font-size="19">Mapped in place (the file's pages themselves)</text>
+    <rect x="116" y="332" width="420" height="40" rx="12" fill="#E8556B" />
+    <text x="548" y="361" font-size="22" font-weight="700">1,269–1,272</text>
+    <text x="116" y="436" font-size="19">One at a time (control)</text>
+    <rect x="116" y="450" width="316" height="40" rx="12" fill="#7A6356" />
+    <text x="444" y="479" font-size="22" font-weight="700">957</text>
+    <text x="116" y="554" font-size="19">Copied slots (copies read into process memory)</text>
+    <rect x="116" y="568" width="95" height="40" rx="12" fill="#B8A696" />
+    <text x="223" y="597" font-size="22" font-weight="700">276–299</text>
+
+    <text x="116" y="690" font-size="17">Copied slots reach 22–24% of in-place mapping, below one at a time</text>
+    <text x="116" y="738" font-size="16" fill="#7A6356">Peak process footprint: 7.94 GB copied, 4.13–4.15 GB mapped in place</text>
+    <text x="116" y="764" font-size="16" fill="#7A6356">Copied experts count towards the footprint; mapped ones are wired by the system</text>
+
+    <rect x="820" y="176" width="700" height="640" rx="28" fill="#F5E9D6" />
+    <text x="856" y="232" font-size="26" font-weight="700">Where the two paths cross</text>
+    <text x="856" y="264" font-size="17" fill="#7A6356">a 512-token prompt read in chunks · 4 GB expert memory limit</text>
+
+    <line x1="1090" y1="290" x2="1130" y2="290" stroke="#E8556B" stroke-width="3" />
+    <circle cx="1110" cy="290" r="6" fill="#E8556B" />
+    <text x="1140" y="296" font-size="17">Slots every pass</text>
+    <line x1="1310" y1="290" x2="1350" y2="290" stroke="#7A6356" stroke-width="3" />
+    <circle cx="1330" cy="290" r="6" fill="#7A6356" />
+    <text x="1360" y="296" font-size="17">One at a time</text>
+
+    <g stroke="#3A1F14" stroke-width="1" opacity="0.18">
+      <line x1="910" y1="740" x2="1415" y2="740" />
+      <line x1="910" y1="635" x2="1415" y2="635" />
+      <line x1="910" y1="530" x2="1415" y2="530" />
+      <line x1="910" y1="425" x2="1415" y2="425" />
+      <line x1="910" y1="320" x2="1415" y2="320" />
+    </g>
+    <g font-size="15" fill="#7A6356" text-anchor="end">
+      <text x="900" y="745">0</text>
+      <text x="900" y="640">60</text>
+      <text x="900" y="535">120</text>
+      <text x="900" y="430">180</text>
+      <text x="900" y="325">240</text>
+    </g>
+    <g font-size="16" fill="#7A6356" text-anchor="middle">
+      <text x="920" y="768">4</text>
+      <text x="1040" y="768">8</text>
+      <text x="1160" y="768">16</text>
+      <text x="1280" y="768">32</text>
+      <text x="1400" y="768">64</text>
+      <text x="1160" y="798">tokens per chunk</text>
+    </g>
+
+    <line x1="1280" y1="336" x2="1280" y2="740" stroke="#3A1F14" stroke-width="2" stroke-dasharray="8,8" opacity="0.4" />
+    <text x="1280" y="330" font-size="16" font-weight="700" text-anchor="middle">threshold 32</text>
+
+    <polyline points="920,611.4 1040,556.3 1160,487.1 1280,491.5 1400,404.9" fill="none" stroke="#7A6356" stroke-width="3" />
+    <polyline points="920,635 1040,586.9 1160,523 1280,447.8 1400,354.1" fill="none" stroke="#E8556B" stroke-width="3" />
+    <g fill="#7A6356" stroke="#F5E9D6" stroke-width="2">
+      <circle cx="920" cy="611.4" r="7" /><circle cx="1040" cy="556.3" r="7" /><circle cx="1160" cy="487.1" r="7" /><circle cx="1280" cy="491.5" r="7" /><circle cx="1400" cy="404.9" r="7" />
+    </g>
+    <g fill="#E8556B" stroke="#F5E9D6" stroke-width="2">
+      <circle cx="920" cy="635" r="7" /><circle cx="1040" cy="586.9" r="7" /><circle cx="1160" cy="523" r="7" /><circle cx="1280" cy="447.8" r="7" /><circle cx="1400" cy="354.1" r="7" />
+    </g>
+    <text x="1414" y="360" font-size="17" font-weight="700">220–221</text>
+    <text x="1414" y="411" font-size="17" font-weight="700">191–192</text>
+    <text x="1160" y="468" font-size="16" font-weight="700" text-anchor="middle">143–146</text>
+    <text x="1160" y="552" font-size="16" font-weight="700" text-anchor="middle">124</text>
+    <text x="1268" y="436" font-size="16" font-weight="700" text-anchor="end">167</text>
+    <text x="1292" y="516" font-size="16" font-weight="700">141–143</text>
+  </g>
+</svg>
