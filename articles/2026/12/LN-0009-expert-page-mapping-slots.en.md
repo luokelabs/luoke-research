@@ -3,7 +3,7 @@ id: LN-0009
 title: "Experts on SSD: mapping file pages in place into a stacked tensor"
 subtitle: "M6 32 GB, Qwen4-35B-A3B, expert limit 1.35–6.75 GB: prompts read 24–54% faster than one expert at a time, decode step latency unchanged"
 date: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-17
 type: 方法
 category: model-engineering
 confidence: 初步
@@ -16,6 +16,7 @@ sources:
   - https://github.com/ml-explore/mlx
   - https://github.com/Keith-CY/mlx-rt
   - https://github.com/Keith-CY/mlx-rt/pull/102
+  - https://github.com/Keith-CY/mlx-rt/pull/106
   - https://developer.apple.com/documentation/metal/mtldevice/makebuffer(bytesnocopy:length:options:deallocator:)
   - https://github.com/Anemll/flash-moe
   - https://github.com/Anemll/anemll-flash-llama.cpp
@@ -23,7 +24,7 @@ supersedes: []
 datasets: []
 cover: ../../../assets/LN-0009/cover.svg
 lang: en
-summary: "When the expert weights of a mixture-of-experts model stay on the SSD, one forward pass over a piece of a prompt uses a hundred or more distinct experts per layer, and computing them one at a time costs accordingly. We reserve a fixed range of virtual addresses per layer as slots and map the file pages of the selected experts into it in place with mmap(MAP_FIXED), so that a layer's experts form one stacked tensor without a copy and the batched algorithm used when all experts are resident applies. On an M6 32 GB, with Qwen4-35B-A3B and an expert memory limit of 1.35–6.75 GB, prompt-reading throughput is 24–54% above the one-expert-at-a-time path (more for smaller chunks); decode steps keep that path and their latency is unchanged; when every pass over the prompt uses the slots, the logits after the prompt are bit-identical to those with all experts resident. An ablation that copies experts into the slots reaches only 22–24% of the in-place throughput. Started with the expert files evicted from the page cache (a cold start), prompts read in chunks remain 27–37% faster than one expert at a time."
+summary: "When the expert weights of a mixture-of-experts model stay on the SSD, one forward pass over a piece of a prompt uses a hundred or more distinct experts per layer, and computing them one at a time costs accordingly. We reserve a fixed range of virtual addresses per layer as slots and map the file pages of the selected experts into it in place with mmap(MAP_FIXED), so that a layer's experts form one stacked tensor without a copy and the batched algorithm used when all experts are resident applies. On an M6 32 GB, with Qwen4-35B-A3B and an expert memory limit of 1.35–6.75 GB, prompt-reading throughput is 24–54% above the one-expert-at-a-time path (more for smaller chunks); decode steps keep that path and their latency is unchanged; when every pass over the prompt uses the slots, the logits after the prompt are bit-identical to those with all experts resident. An ablation that copies experts into the slots reaches only 22–24% of the in-place throughput. Started with the expert files evicted from the page cache (a cold start) and the first two chunks of the prompt read before the clock starts, prompts read in chunks remain 27–37% faster than one expert at a time; timed from the first pass of the process, both paths are bound by page-fault reads and the gain is only 0–22%. With the pages of the selected experts looked up in the page cache before a pass computes, and the missing ones read ahead in merged requests (now the default), both paths read prompts 1.4–3.3 times as fast on a cold start, mapped slots are 8–35% faster than one expert at a time, and with a warm page cache the change is between −2.3% and +0.3%."
 ---
 
 > A model engineering note from Luoke Labs. The problem: with expert weights on the SSD and only part of them resident under a memory limit, prompt-reading throughput is more than 30% below that with all experts resident. This note gives a method that removes most of that gap using virtual-memory page mapping, with its controls, an ablation and its limitations.
@@ -34,7 +35,8 @@ summary: "When the expert weights of a mixture-of-experts model stay on the SSD,
 - **Prompt-reading throughput is 24–54% above the one-expert-at-a-time path; decode step latency is unchanged.** With a 4 GB expert memory limit and a 1,024-token prompt read in one pass, it rises from 958–959 to 1,243–1,244 tokens/s (1,562 with all experts resident); reading 4,096 tokens in chunks of 128, from 267–269 to 412–413. Decode steps keep the one-at-a-time path: 33.1–33.4 ms/token for both.
 - **Zero copy is a necessary condition.** In the ablation that copies experts into the slots, prompt reading reaches 276–299 tokens/s, 22–24% of in-place mapping (1,269–1,272) and below the one-at-a-time path (957).
 - **It applies to prompt reading only.** With slots on every pass, decode step latency is 1.4–2.0 times that of the one-at-a-time path (4 GB limit: 66.2 against 33.1–33.4 ms/token). The path is therefore chosen by the number of tokens in a pass; the two paths cross between 16 and 32 tokens, and the threshold is set to 32.
-- **The gain persists on a cold start, and narrows.** Started with the expert files evicted from the page cache, with a 4 GB expert memory limit and 4,096 tokens read in chunks of 512, mapped slots reach 811–815 tokens/s against 641–642 one at a time (27% higher); in chunks of 128, 349–350 against 254–259 (36% higher). With a warm page cache in the same session the gains are 30% and 45%. A cold start lowers mapped slots by 7–12% and one at a time by 4–8%.
+- **The gain persists on a cold start; its size depends on where the clock starts.** Started with the expert files evicted from the page cache and the first two chunks of the prompt read before the clock starts, with a 4 GB expert memory limit and 4,096 tokens read in chunks of 512, mapped slots reach 811–815 tokens/s against 641–642 one at a time (27% higher); in chunks of 128, 349–350 against 254–259 (36% higher). With a warm page cache in the same session the gains are 30% and 45%. Timed from the first pass of the process (another session), both paths are bound by page-fault reads: 1,024 tokens in one pass run at 123–125 tokens/s on either, chunks of 512 at 325–326 against 302–303 (8% higher), chunks of 128 at 224–225 against 183–186 (22% higher).
+- **Cold reads are slow because pages arrive one fault at a time; reading ahead before computing removes most of that.** Before a pass computes, the pages of the selected experts are looked up in the page cache, and those missing are read in requests merged by position in the file (`fcntl(F_RDADVISE)`). This is now the default for experts left in files, and the results are bit-identical to those without it. With a 4 GB expert memory limit on a cold start, 1,024 tokens in one pass go from 123–125 to 374–379 tokens/s one at a time and from 123 to 409–410 with mapped slots; 4,096 tokens in chunks of 512 go from 302–303 to 534–536 and from 325–326 to 655–657. With a warm page cache the change is between −2.3% and +0.3% across configurations, and the median decode step is unchanged. The conclusion holds with 10 GB of memory held by another process (one pass: 121–123 → 365–371 and 120 → 390–395). Three further measures were not made defaults: reading the next layer's predicted experts ahead helps only the first prompt of a cold start and more than halves prompts read in chunks when memory is tight; choosing the path by the share in the page cache, and reads that bypass the page cache, are slower.
 - **Bit-identity with resident experts is conditional.** The logits after the prompt are bit-identical to resident experts only when every pass over the prompt uses the slots. Under a limit, chunks shorter than 32 tokens take the one-at-a-time path, whose results differ numerically from resident experts; the difference is rounding caused by a different order of operations, and the two paths are equally far from a float32 reference.
 
 ---
@@ -160,7 +162,90 @@ The 256 decode steps after a 1,024-token prompt (4 GB expert memory limit, ms/to
 - The cost of a cold start is concentrated at the beginning: in chunks of 128 with a 4 GB expert memory limit, the first timed chunk to meet uncached experts takes 0.75 s with mapped slots (0.32 s warm) and 0.84 s one at a time (0.46 s warm), and the chunks after it fall back (0.56, 0.49 and 0.39 s for the next three with mapped slots).
 - The median decode step is 0.6–1.1 ms/token higher by midpoints, and the slowest step rises from 43–50 ms to 52–58 ms.
 - In this session the warm gain in chunks of 128 is 43–45%, below the 53–54% of the first two sessions; sessions differ by more than the two runs within a session do, so comparisons are made within a session only.
-- The timing example computes the first two chunks of the prompt once before the clock starts, so the cold-start throughput of "1,024 tokens in one pass" was not captured; the whole process takes 7–8 s longer on a cold start (18.5–18.6 s against 10.7–11.1 s for mapped slots), most of it outside the timed region.
+- In this session the timing example computes the first two chunks of the prompt once before the clock starts, and the experts those two chunks use are back in the page cache when timing begins; the table above therefore measures a cold start with the beginning already read, and "1,024 tokens in one pass" was not captured in this session. The whole process takes 7–8 s longer on a cold start (18.5–18.6 s against 10.7–11.1 s for mapped slots), most of it outside the timed region. A cold start timed from the first pass of the process is in the next section.
+
+### Reading ahead on cold reads
+
+The cold start of the previous section reads nothing ahead: an expert's pages are read by page faults, one page at a time, as the computation reaches them. A benchmark that only reads files (the expert files of 8 layers, 2,688 MiB, none of it in the page cache, mean of two runs) gives the rate of each way of reading:
+
+| Way of reading | Threads | Rate (MiB/s) |
+|---|---:|---:|
+| Page faults (one thread touching every page of the mapping) | 1 | 1,411 |
+| `pread` into a scratch buffer, one request per expert | 1 | 6,235 |
+| `pread`, neighbouring experts merged into one request | 1 / 4 / 8 / 16 | 6,245 / 6,250 / 6,207 / 6,153 |
+| `fcntl(F_RDADVISE)`, merged | 1 / 4 | 6,715 / 6,493 |
+| `madvise(MADV_WILLNEED)`, merged | 1 / 4 | 3,486 / 6,159 |
+
+Page faults bring pages in at 21–23% of the rate of explicit reads (single-threaded `MADV_WILLNEED` aside). A step was therefore added before the computation: the pages of the selected experts are looked up in the page cache, and those missing are sorted by position in the file, neighbours merged into one request, and read with `fcntl(F_RDADVISE)` (see "Method"). Below, this step off against on by default; sixth measurement session, threshold 32, timed from the first pass of the process (the first chunks are not computed beforehand). "Cold start" is as in the previous section; "warm" is the page cache as the previous run of the same load left it. Prompt reading, tokens/s:
+
+| Expert memory limit | Configuration | Page cache | 1,024 tokens in one pass | 4,096 tokens, chunks of 128 | 4,096 tokens, chunks of 512 |
+|---|---|---|---:|---:|---:|
+| 4 GB | One at a time | Cold start | 123–125 → 374–379 | 183–186 → 261–262 | 302–303 → 534–536 |
+| 4 GB | Mapped slots | Cold start | 123 → 409–410 | 224–225 → 352–355 | 325–326 → 655–657 |
+| 4 GB | One at a time | Warm | 964–965 → 950–956 | 284–295 → 284–287 | 679 → 676–686 |
+| 4 GB | Mapped slots | Warm | 1,192–1,193 → 1,164–1,166 | 418–419 → 412–414 | 900–908 → 893 |
+| 1.35 GB | One at a time | Cold start | 124–125 → 378–379 | 192 → 267 | 302–303 → 535–536 |
+| 1.35 GB | Mapped slots | Cold start | 123 → 410 | 225 → 357 | 326–327 → 657–658 |
+| 1.35 GB | One at a time | Warm | 939–951 → 932–933 | 298–305 → 295 | 686–694 → 679–681 |
+| 1.35 GB | Mapped slots | Warm | 1,194–1,199 → 1,176–1,179 | 421–422 → 415 | 908–911 → 895–898 |
+
+Each cell is "no read-ahead → default read-ahead", the range of two runs each.
+
+- **Cold start**: read-ahead makes prompt reading 1.4–3.3 times as fast (by midpoints: 3.0–3.3 times in one pass, 1.8–2.0 times in chunks of 512, 1.4–1.6 times in chunks of 128).
+- **Warm**: the change is between −2.3% and +0.3%, the cost of the lookup in the page cache.
+- **Mapped slots over one at a time**: on a cold start without read-ahead the two are equal in one pass (−1%), mapped slots are 8% higher in chunks of 512 and 17–22% higher in chunks of 128; with the default read-ahead they are 8–9%, 23% and 34–35% higher. Warm in this session they are 22–45% higher (default read-ahead) and 24–45% higher (none); the 22–24% in one pass at a 4 GB expert memory limit is below the 30% of the first session for the same configuration. Here the clock includes the cost of the first pass of the process (timed the same way, resident reaches only 732 tokens/s, against 1,562 in the first session), which is the same absolute amount on both paths.
+- **Read on a cold start**: none of the 8,207 experts taken into use by 1,024 tokens in one pass is in the page cache, and mapped slots read 10.5 GiB in 3,381 merged requests; of the experts taken into use by the 256 decode steps that follow, 94% are already in the page cache.
+
+The 256 decode steps after a 1,024-token prompt (4 GB expert memory limit, cold start, ms/token):
+
+| Configuration | Read-ahead | Median | Of 20 steps, 19 within | Slowest step |
+|---|---|---:|---:|---:|
+| One at a time | Off | 34.3–34.7 | 39.9–40.0 | 57.2–97.1 |
+| One at a time | Default | 33.8–33.9 | 37.1–37.4 | 56.3–60.3 |
+| Mapped slots | Off | 35.2–35.3 | 46.6–47.0 | 58.6–59.2 |
+| Mapped slots | Default | 33.9–34.0 | 38.5–38.6 | 56.2–56.9 |
+
+Warm, the median is 33.3–33.6 ms/token with either setting.
+
+**With memory tight.** Another process wires 10 GB with `mlock`, so that the page cache cannot hold all of the expert files (13.1 GiB); a run that would be warm then reads 6.5–9.2 GiB again, and is listed as "partly cached". 4 GB expert memory limit, three runs per cell, tokens/s, "no read-ahead → default read-ahead":
+
+| Configuration | Page cache | 1,024 tokens in one pass | 4,096 tokens, chunks of 512 |
+|---|---|---:|---:|
+| One at a time | Cold start | 121–123 → 365–371 | 290–296 → 509–515 |
+| Mapped slots | Cold start | 120 → 390–395 | 311–317 → 618–621 |
+| One at a time | Partly cached | 248–255 → 485–535 | 362–389 → 546–553 |
+| Mapped slots | Partly cached | 241–254 → 539–563 | 498–513 → 618–636 |
+
+- The condition is repeatable: each of the four cold-start configurations with the default read-ahead was measured in three batches (three runs each), and the batches differ by at most 4% (mapped slots in one pass: 385–387, 384–389, 390–395); no run of the configurations in the table swapped out. "Partly cached" depends on what the previous run left, and spreads by about 10% in one pass.
+- The median decode step after a prompt read in one pass is unaffected (33.7–35.2 ms/token); the slowest step is higher than with memory to spare (74–154 ms, with read-ahead on or off).
+
+**Measures tried and not made defaults** (4 GB expert memory limit; the first five were measured in the fifth session, "overlap" and "share" against a baseline of `pread` read-ahead on 4 threads; the last in the sixth session, against the default read-ahead):
+
+| Measure | Result (tokens/s, cold start unless stated) | Outcome |
+|---|---|---|
+| Looking up every page of an expert in the page cache | Warm, one pass: one at a time 968–977 → 839–844, mapped slots 1,175–1,196 → 1,010–1,012 | Changed to the first and last page only, and no second lookup of an expert within 1 s |
+| Number of reading threads | `pread` on 4 threads equals 8 (mapped slots, one pass: 392–393 against 391–392); `F_RDADVISE` on 1 thread equals 4 (412 against 408) | The default reads on the thread that starts the computation |
+| Reads overlapped with computation (one at a time only) | One pass 362–364 → 363–364; chunks of 128, 250–251 → 258–259; chunks of 512, 513–515 → 528–530 | An option, off by default |
+| One at a time when under half of the experts are in the page cache | Mapped slots, one pass 392–393 → 344–346; chunks of 512, 623–624 → 590–594 | An option, not used by default |
+| Reads that bypass the page cache (copied slots, `F_NOCACHE`) | One pass 183 → 124; chunks of 512, 303 → 68–69; warm, one pass 719–723 → 362–363 | Not included |
+| Reading the next layer's predicted experts ahead | See below | An option, off by default |
+
+Reading the next layer's predicted experts ahead (on top of the default read-ahead, confidence threshold 0.9):
+
+| Condition | Load | One at a time | Mapped slots | Read by prediction (GiB) | Of it later used (GiB) |
+|---|---|---:|---:|---:|---:|
+| Cold start | 1,024 tokens in one pass | 381–382 → 453–455 | 410 → 469–471 | 3.6–4.1 | 2.8–2.9 |
+| Cold start | 4,096 tokens, chunks of 128 | 260–262 → 258–260 | 357 → 360–361 | 4.7–4.9 | 3.3–3.5 |
+| Cold start | 4,096 tokens, chunks of 512 | 534–535 → 544–550 | 659 → 678–679 | 4.6–5.0 | 3.1–3.6 |
+| Warm | 1,024 tokens in one pass | 955–963 → 903–916 | 1,177–1,178 → 1,165–1,171 | 0.9–1.4 | 0 |
+| Memory tight, cold start | 1,024 tokens in one pass | 358–360 → 427–437 | 384–389 → 435–443 | 3.6–4.1 | 2.7–2.9 |
+| Memory tight, cold start | 4,096 tokens, chunks of 512 | 523–527 → 225–267 | 614–624 → 205–226 | 20.0–23.7 | 9.5–12.7 |
+| Memory tight, partly cached | 4,096 tokens, chunks of 512 | 547–567 → 178–222 | 626–658 → 189–207 | 23.3–26.8 | 10.6–14.1 |
+
+- The gain is confined to the first prompt of a cold start read in one pass: 15–19% (23–31% with 4 reading threads as well, 501–503 tokens/s). In chunks it is within 3%.
+- Warm, it reads 0.9–1.4 GiB of which nothing is used: what it does is bring into the page cache the part of the expert files this load does not touch.
+- With memory tight, prompts read in chunks fall to under half of what they are without prediction, the system pages in 38–54 GiB during a run in place of 13.8 GiB, and the slowest of the decode steps that follow rises from 48–59 ms to 110–154 ms (cold start). The three runs of these configurations spread widely (225–267, for one) and show a direction only.
+- At a confidence threshold of 0.9 the decode steps ask for nothing ahead (a decode step's prediction rests on the share of experts a layer selects again on the next step, measured at 0.37). At a threshold of 0.3, with a 32-token prompt and 256 steps: on a cold start 1.2–1.3 GiB is read and 0.35–0.58 GiB of it used; warm, 0.9 GiB is read and none of it used, and the short prompt falls from 153–155 to 124–126 tokens/s (one at a time). The median decode step is unchanged in every condition.
 
 ### Choosing the threshold
 
@@ -290,6 +375,15 @@ The stacked tensor is rebuilt whenever the slots change, a fixed cost per pass. 
 
 Under a limit, the whole limit belongs to the one-at-a-time path; the slots keep nothing between passes, and while a prompt is read they hold at most one layer's selected experts on top, released when the next layer's are placed or the first decode step begins. With no limit every expert has a slot of its own and every pass uses the slots.
 
+### Cold reads: look up, then read ahead in merged requests
+
+In-place mapping reads nothing from the file: when an expert's pages are not in the page cache they are read by page faults, one page at a time, at the moment the computation reaches them, at about a fifth of the rate of explicit reads (see the benchmark in "Reading ahead on cold reads"). Two steps were therefore added between taking a layer's experts into use and computing, the same on the one-at-a-time path and the mapped slots:
+
+1. **Lookup.** For each expert taken into use, `mincore` reports whether its pages in the file are in the page cache. Only the first and the last page are looked up, and an expert is not looked up again within 1 s. Looking up every page makes prompt reading 13–15% slower with a warm page cache.
+2. **Read-ahead.** The experts not in the page cache are sorted by position in the file, neighbours are merged into one request, and the requests are read into the page cache with `fcntl(F_RDADVISE)` on the thread that starts the computation; when the call returns the pages are in the page cache. Mapping and computation then proceed as before.
+
+Read-ahead changes only how and when pages enter the page cache; mapping and computation are unchanged, and the results are bit-identical to those without it. It is now the default for experts left in files and can be turned off. Reading the next layer's predicted experts ahead is an option on top of it: while a layer computes, the experts the next layer is predicted to select are handed to background threads to read, and a request no thread has reached within a deadline (50 ms) is dropped, to be read when the expert is selected. The prediction is simple: a pass of many tokens selects most of a layer's experts, so the probability of each expert being selected is estimated as under even selection, and above the confidence threshold the whole layer is read ahead (from 73 tokens at a threshold of 0.9); a pass of few tokens takes the experts the layer selected last time, which are selected again about 0.37 of the time as measured.
+
 ### Conditions
 
 - **Machines**: timings on an M6 32 GB (internal SSD) with no other load. The agreement checks and the test suite on an M3 Ultra 256 GB.
@@ -301,8 +395,10 @@ Under a limit, the whole limit belongs to the one-at-a-time path; the slots keep
   - 512 tokens in chunks of 4–64, to choose the threshold.
   - "Read a prompt, then decode" alternated four times, to test the cost of switching paths.
 - **Expert memory limit**: 6.75, 4, 3.4 and 1.35 GB, and none.
-- **Page cache**: except in "Cold start", all timings were taken with a warm page cache (the expert files had been read before; the machine was idle). For a cold start, before every run each of the 40 expert files is mapped shared and read-only and `msync(MS_INVALIDATE)` is called on the mapping, which removes its pages from the page cache; the difference of the pageins count of `vm_stat` before and after the run confirms that the run read from the SSD.
-- **Runs**: two per configuration. The numbers come from four measurement sessions: threshold 16 (the main tables), the remeasurement at threshold 32, the remaining limits and loads at threshold 32, and the cold start; the last three ran the merged commit `45fb7ad`. Sessions are not compared with each other.
+- **Page cache**: except in "Cold start" and "Reading ahead on cold reads", all timings were taken with a warm page cache (the expert files had been read before; the machine was idle). For a cold start, before every run each of the 40 expert files is mapped shared and read-only and `msync(MS_INVALIDATE)` is called on the mapping, which removes its pages from the page cache; the difference of the pageins count of `vm_stat` before and after the run confirms that the run read from the SSD.
+- **Reading ahead on cold reads**: implemented in [this pull request](https://github.com/Keith-CY/mlx-rt/pull/106) (merge commit `3464648`). The fifth session compares the candidate measures on commits of that branch before the merge (`496239a` and earlier); the sixth compares no read-ahead with the default read-ahead and measures reading ahead by prediction, with the executable of commit `474fac8` (the last commit before the merge changes tests only). Both sessions time from the first pass of the process (`--no-warm`), unlike the first four.
+- **The tight-memory condition**: another process allocates 10 GB and wires it with `mlock`; timing starts once the system's free pages and swap use have stopped changing; the swapouts count of `vm_stat` before and after a run confirms that nothing was swapped out.
+- **Runs**: two per configuration (three in the tight-memory condition). The numbers come from six measurement sessions: threshold 16 (the main tables), the remeasurement at threshold 32, the remaining limits and loads at threshold 32, the cold start, the comparison of cold-read measures, and the default read-ahead; the second to the fourth ran the merged commit `45fb7ad`. Sessions are not compared with each other.
 - **Memory**: the peak process footprint is the "peak memory footprint" of `/usr/bin/time -l`; wired memory is the system-wide count of `vm_stat`, less its value at idle; MLX's active memory is its own count.
 - **Fallback count**: every run prints how many times MLX fell back to copying external memory.
 
@@ -310,6 +406,7 @@ Under a limit, the whole limit belongs to the one-at-a-time path; the slots keep
 
 - Unit tests on a small model: the slot configurations (fewer slots than a pass selects, as many as one token selects, no limit, copies, the path chosen by token count) against resident experts bit for bit, through prompts read in chunks, decode steps with proposed tokens, and concurrent requests through the batcher. The whole suite: 734 passed, 0 failed, 23 ignored.
 - Released weights: see "Agreement with resident experts".
+- Reading ahead on cold reads: unit tests on a small model check that the default reads ahead, that results are bit-identical with read-ahead on and off, and that reading ahead by prediction and overlapped reads change no result; the full suite has 748 passed, 0 failed, 24 ignored. With the released weights, 5 prompts and expert memory limits of 1.35 and 4 GB: the default read-ahead is bit-identical to none (both paths), and slots every pass remain bit-identical to resident.
 - The check on released weights found and fixed one error: with few experts stacked, MLX chooses a different gather algorithm and logits differed by up to 5.8; the sorted flag is now passed only where MLX would choose that algorithm with all experts stacked as well.
 
 ## Reproduce
@@ -363,11 +460,22 @@ $Q $RUN $E --experts-slots-copied
       libc.munmap(p, n); os.close(fd)
   ```
 
+- Reading ahead on cold reads (the tables of "Reading ahead on cold reads"): check out the commit that contains it and build again:
+
+  ```bash
+  git checkout 346464864dd91406b2cdcc2ed4a072c81fddb417
+  git submodule update --init --recursive
+  cargo build --release -p qwen4
+  ```
+
+  From this commit on, read-ahead is on by default. `--no-warm` starts the clock at the first pass of the process; `--experts-read-none` turns read-ahead off (the "no read-ahead" side of the tables); `--experts-count` prints the counts of lookups in the page cache and of reads; `--experts-ahead 0.9` turns on reading ahead by prediction, and `--experts-read-threads 4` reads on 4 threads. To reproduce the tables of the earlier sections with this commit, add `--experts-read-none` and leave out `--no-warm`. The tight-memory condition: start another process that allocates 10 GB and calls `mlock` on it, and keep it until the run ends.
 - Each run prints the prompt's tokens/s, the median decode step, a line `experts in files` (whose `copied` is the number of fallbacks to a copy) and MLX's active memory. Take the process footprint with `/usr/bin/time -l` and wired memory with `vm_stat` during the run.
 
 ## Limitations
 
-- **Cold starts were measured for prompts read in chunks only.** With in-place mapping, a page not yet cached is read on the fault at its first access. Prompts read in chunks and the decode steps after them were measured on a cold start (see "Cold start"); the cold-start throughput of a prompt read in one pass was not captured, because the timing example computes the first chunks once before the clock starts. A further condition is memory pressure, where the page cache cannot hold the expert files: it was tried once, the two runs of one configuration differed several-fold, and no reportable numbers were obtained.
+- **Cold reads were measured in one way only.** A cold start is obtained by evicting the pages of the expert files with `msync(MS_INVALIDATE)`; the machine was not restarted and no other SSD was measured; "warm" and "partly cached" are the state the previous run left. The cold-start numbers with the default read-ahead come from one session, with the executable of the last commit but one before the merge (the one after it changes tests only). Tight memory was measured in one condition (10 GB wired, a 4 GB expert memory limit, one pass and chunks of 512); a 1.35 GB expert memory limit and chunks of 128 were not measured in it.
+- **Reading ahead by prediction is not a default, and as implemented it is harmful when memory is tight.** With a page cache already warm it still reads about 1 GiB of experts that are not used, and with memory tight it more than halves prompts read in chunks; the runs of those configurations spread widely and show a direction only. To be usable it would at least have to stop once the files are in the page cache and not read whole layers ahead when memory is tight; neither was done.
+- **The gain of read-ahead depends on the read rate of the SSD.** Explicit reads at about 6,200–6,700 MiB/s are this machine's internal SSD; with the default read-ahead, 1,024 tokens in one pass on a cold start still reach only 35–40% of the warm throughput, and prompts read in chunks 73–92% (4 GB expert memory limit).
 - **One machine, two runs per configuration.** No confidence intervals; other chips, SSDs and system versions were not measured.
 - **Wired memory is a system-wide rise**, not a per-process quantity, and includes whatever else changed in the system at the time.
 - **Every weight tensor must fill whole pages exactly.** The expert files of this model do; a model or quantization format that does not degrades to copied slots, with the throughput of the ablation table.
@@ -382,3 +490,4 @@ $Q $RUN $E --experts-slots-copied
 
 - 2026-12-16: first published.
 - 2026-12-16: added the cold-start measurements; added the remeasurement of the remaining limits, chunk sizes and alternating rounds at threshold 32; added where the difference between one at a time and resident comes from; stated the condition for bit-identity after the prompt (every pass uses the slots); in the limitations, "cold reads were not measured" became what was and was not measured.
+- 2026-12-17: added "Reading ahead on cold reads": a lookup in the page cache and merged read-ahead before computing ([mlx-rt#106](https://github.com/Keith-CY/mlx-rt/pull/106), the default from merge commit `3464648`), off against on, the tight-memory condition, and the measures tried and not made defaults; added the cold start timed from the first pass of the process (including 1,024 tokens in one pass). Correction: the earlier "prompts read in chunks remain 27–37% faster on a cold start" holds with the first two chunks of the prompt read before the clock starts; timed from the first pass without read-ahead the gain is 0–22%, and with the default read-ahead 8–35%. In the limitations, "no reportable numbers under memory pressure" was replaced by the results in a repeatable condition. Reproducing the earlier tables with `3464648` or later requires `--experts-read-none`.
