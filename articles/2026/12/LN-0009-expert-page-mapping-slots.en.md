@@ -222,7 +222,7 @@ Under a limit, the whole limit belongs to the one-at-a-time path; the slots keep
 
 - **Machines**: timings on an M6 32 GB (internal SSD) with no other load. The agreement checks and the test suite on an M3 Ultra 256 GB.
 - **Model**: [`mlx-community/Qwen4-35B-A3B-oQ3e-mtp`](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ3e-mtp), commit `ef6dc3d`, text only. 40 layers, 8 of 256 experts per layer.
-- **Engine**: [mlx-rt](https://github.com/Keith-CY/mlx-rt), a Rust runtime on [MLX](https://github.com/ml-explore/mlx). The control is its main branch (commit `6691078`); the method is implemented in [this pull request](https://github.com/Keith-CY/mlx-rt/pull/102) (commit `c4aa736`). Release build. What ran is the repository's timing example: one sequence, no HTTP server, no concurrency.
+- **Engine**: [mlx-rt](https://github.com/Keith-CY/mlx-rt), a Rust runtime on [MLX](https://github.com/ml-explore/mlx). The control is its main branch (commit `6691078`); the method is implemented in [this pull request](https://github.com/Keith-CY/mlx-rt/pull/102) (measured at commit `c4aa736`, since merged into main as `45fb7ad`). Release build. What ran is the repository's timing example: one sequence, no HTTP server, no concurrency.
 - **Loads**: the prompt is the tokens of a fixed text; decoding is greedy.
   - 1,024 tokens in one pass, then 256 decode steps; with the multi-token prediction head off and on.
   - 4,096 tokens in chunks of 128, 512 and 1,024.
@@ -248,8 +248,7 @@ hf download mlx-community/Qwen4-35B-A3B-oQ3e-mtp --revision ef6dc3d4873ef511aa63
 
 git clone --recursive https://github.com/Keith-CY/mlx-rt
 cd mlx-rt
-git fetch origin pull/102/head
-git checkout c4aa7360816331d96b1074e473d2fa45934ed904
+git checkout 45fb7ad08b22b089a72b46eb82a77223523c7b93
 git submodule update --init --recursive
 cargo build --release -p qwen4
 ```

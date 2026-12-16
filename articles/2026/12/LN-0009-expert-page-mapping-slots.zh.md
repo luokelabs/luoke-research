@@ -222,7 +222,7 @@ MLX 自身统计的在用内存峰值（专家内存上限 4 GB）：映射槽�
 
 - **机器**：计时在 M6 32 GB（内置 SSD）上，测的时候机器上没有别的负载。与全驻留的一致性核对、整套测试在 M3 Ultra 256 GB 上。
 - **模型**：[`mlx-community/Qwen4-35B-A3B-oQ3e-mtp`](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ3e-mtp)，提交 `ef6dc3d`，只跑文字。40 层，每层 256 个专家选 8 个。
-- **引擎**：[mlx-rt](https://github.com/Keith-CY/mlx-rt)，基于 [MLX](https://github.com/ml-explore/mlx) 的 Rust 运行时。对照是它的主分支（提交 `6691078`）；方法的实现见[这个合并请求](https://github.com/Keith-CY/mlx-rt/pull/102)（提交 `c4aa736`）。release 编译。跑的是仓库里的计时例子，单个序列，不经过 HTTP 服务，没有并发。
+- **引擎**：[mlx-rt](https://github.com/Keith-CY/mlx-rt)，基于 [MLX](https://github.com/ml-explore/mlx) 的 Rust 运行时。对照是它的主分支（提交 `6691078`）；方法的实现见[这个合并请求](https://github.com/Keith-CY/mlx-rt/pull/102)（测量用的提交 `c4aa736`，已合入主分支，合并提交 `45fb7ad`）。release 编译。跑的是仓库里的计时例子，单个序列，不经过 HTTP 服务，没有并发。
 - **负载**：提示词是一段固定文本的 token，贪心解码。
   - 1,024 token 一次读完，随后解码 256 步；多 token 预测头关、开各测。
   - 4,096 token，按 128、512、1,024 token 一块读入。
@@ -248,8 +248,7 @@ hf download mlx-community/Qwen4-35B-A3B-oQ3e-mtp --revision ef6dc3d4873ef511aa63
 
 git clone --recursive https://github.com/Keith-CY/mlx-rt
 cd mlx-rt
-git fetch origin pull/102/head
-git checkout c4aa7360816331d96b1074e473d2fa45934ed904
+git checkout 45fb7ad08b22b089a72b46eb82a77223523c7b93
 git submodule update --init --recursive
 cargo build --release -p qwen4
 ```
