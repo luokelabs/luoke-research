@@ -100,3 +100,62 @@ agreement,mapped slots,limits 1.35 and 4 GB; 5 prompts; released weights,greedy 
 agreement,mapped slots,limits 1.35 and 4 GB; 5 prompts; released weights,largest difference in decode step logits,5.9,5.9,logit
 agreement,one at a time,limits 1.35 and 4 GB; 5 prompts; released weights,greedy tokens equal to resident of 25,22,24,tokens
 agreement,one at a time,limits 1.35 and 4 GB; 5 prompts; released weights,largest difference in decode step logits,12.8,12.8,logit
+threshold-32-other,resident,third session; no limit; 1024 tokens in one pass; head off,prompt reading,1556,1562,tok/s
+threshold-32-other,resident,third session; no limit; 256 steps; head off,decode step,24.0,24.3,ms/token
+threshold-32-other,one at a time,third session; limit 6.75 GB; 1024 tokens in one pass,prompt reading,995,999,tok/s
+threshold-32-other,mapped slots,third session; limit 6.75 GB; 1024 tokens in one pass; threshold 32,prompt reading,1249,1250,tok/s
+threshold-32-other,one at a time,third session; limit 6.75 GB; 256 steps; head off,decode step,33.1,33.4,ms/token
+threshold-32-other,mapped slots,third session; limit 6.75 GB; 256 steps; head off; threshold 32,decode step,33.8,33.9,ms/token
+threshold-32-other,one at a time,third session; limit 1.35 GB; 1024 tokens in one pass,prompt reading,944,949,tok/s
+threshold-32-other,mapped slots,third session; limit 1.35 GB; 1024 tokens in one pass; threshold 32,prompt reading,1241,1245,tok/s
+threshold-32-other,one at a time,third session; limit 1.35 GB; 256 steps; head off,decode step,37.5,38.1,ms/token
+threshold-32-other,mapped slots,third session; limit 1.35 GB; 256 steps; head off; threshold 32,decode step,36.9,37.2,ms/token
+threshold-32-other,resident,third session; no limit; 1024 tokens in one pass; head on,prompt reading,1554,1561,tok/s
+threshold-32-other,one at a time,third session; limit 1.35 GB; 1024 tokens in one pass; head on,prompt reading,923,928,tok/s
+threshold-32-other,mapped slots,third session; limit 1.35 GB; 1024 tokens in one pass; head on; threshold 32,prompt reading,1244,1249,tok/s
+threshold-32-other,resident,third session; no limit; 2-token steps,decode step,30.8,31.1,ms/step
+threshold-32-other,one at a time,third session; limit 1.35 GB; 2-token steps,decode step,52.3,52.6,ms/step
+threshold-32-other,mapped slots,third session; limit 1.35 GB; 2-token steps; threshold 32,decode step,51.2,51.4,ms/step
+threshold-32-other,resident,third session; no limit; 4096 tokens; chunks of 1024,prompt reading,1358,1461,tok/s
+threshold-32-other,one at a time,third session; limit 4 GB; 4096 tokens; chunks of 1024,prompt reading,925,932,tok/s
+threshold-32-other,mapped slots,third session; limit 4 GB; 4096 tokens; chunks of 1024; threshold 32,prompt reading,1190,1202,tok/s
+threshold-32-alternating,one at a time,third session; limit 4 GB; four rounds; chunks of 512,prompt reading,601,698,tok/s
+threshold-32-alternating,one at a time,third session; limit 4 GB; four rounds; chunks of 512,median decode step,35.5,37.2,ms/token
+threshold-32-alternating,one at a time,third session; limit 4 GB; four rounds; chunks of 512,first step after the prompt,42,46,ms
+threshold-32-alternating,mapped slots,third session; limit 4 GB; four rounds; chunks of 512; threshold 32,prompt reading,867,930,tok/s
+threshold-32-alternating,mapped slots,third session; limit 4 GB; four rounds; chunks of 512; threshold 32,median decode step,33.9,35.7,ms/token
+threshold-32-alternating,mapped slots,third session; limit 4 GB; four rounds; chunks of 512; threshold 32,first step after the prompt,43,48,ms
+threshold-32-memory,resident,third session; decoding,peak wired memory over idle (system-wide),15.7,16.6,GiB
+threshold-32-memory,one at a time,third session; limit 4 GB; decoding,peak wired memory over idle (system-wide),7.7,7.7,GiB
+threshold-32-memory,mapped slots,third session; limit 4 GB; decoding; threshold 32,peak wired memory over idle (system-wide),6.6,6.6,GiB
+threshold-32-memory,resident,third session; reading an 8192-token prompt,peak wired memory over idle (system-wide),16.3,16.3,GiB
+threshold-32-memory,one at a time,third session; limit 4 GB; reading an 8192-token prompt,peak wired memory over idle (system-wide),7.0,7.1,GiB
+threshold-32-memory,mapped slots,third session; limit 4 GB; reading an 8192-token prompt; threshold 32,peak wired memory over idle (system-wide),3.1,3.3,GiB
+cold-start,one at a time,fourth session; limit 4 GB; 4096 tokens; chunks of 512; warm page cache,prompt reading,671,671,tok/s
+cold-start,mapped slots,fourth session; limit 4 GB; 4096 tokens; chunks of 512; warm page cache; threshold 32,prompt reading,875,876,tok/s
+cold-start,one at a time,fourth session; limit 4 GB; 4096 tokens; chunks of 512; cold start,prompt reading,641,642,tok/s
+cold-start,mapped slots,fourth session; limit 4 GB; 4096 tokens; chunks of 512; cold start; threshold 32,prompt reading,811,815,tok/s
+cold-start,one at a time,fourth session; limit 4 GB; 4096 tokens; chunks of 128; warm page cache,prompt reading,270,276,tok/s
+cold-start,mapped slots,fourth session; limit 4 GB; 4096 tokens; chunks of 128; warm page cache; threshold 32,prompt reading,396,396,tok/s
+cold-start,one at a time,fourth session; limit 4 GB; 4096 tokens; chunks of 128; cold start,prompt reading,254,259,tok/s
+cold-start,mapped slots,fourth session; limit 4 GB; 4096 tokens; chunks of 128; cold start; threshold 32,prompt reading,349,350,tok/s
+cold-start,one at a time,fourth session; limit 1.35 GB; 4096 tokens; chunks of 512; warm page cache,prompt reading,678,678,tok/s
+cold-start,mapped slots,fourth session; limit 1.35 GB; 4096 tokens; chunks of 512; warm page cache; threshold 32,prompt reading,886,888,tok/s
+cold-start,one at a time,fourth session; limit 1.35 GB; 4096 tokens; chunks of 512; cold start,prompt reading,641,646,tok/s
+cold-start,mapped slots,fourth session; limit 1.35 GB; 4096 tokens; chunks of 512; cold start; threshold 32,prompt reading,821,825,tok/s
+cold-start,one at a time,fourth session; limit 1.35 GB; 4096 tokens; chunks of 128; warm page cache,prompt reading,282,283,tok/s
+cold-start,mapped slots,fourth session; limit 1.35 GB; 4096 tokens; chunks of 128; warm page cache; threshold 32,prompt reading,404,404,tok/s
+cold-start,one at a time,fourth session; limit 1.35 GB; 4096 tokens; chunks of 128; cold start,prompt reading,256,263,tok/s
+cold-start,mapped slots,fourth session; limit 1.35 GB; 4096 tokens; chunks of 128; cold start; threshold 32,prompt reading,354,356,tok/s
+cold-start,one at a time,fourth session; limit 4 GB; 256 steps after 1024 tokens; warm page cache,median decode step,33.7,33.7,ms/token
+cold-start,one at a time,fourth session; limit 4 GB; 256 steps after 1024 tokens; warm page cache,slowest decode step,43.6,45.5,ms
+cold-start,mapped slots,fourth session; limit 4 GB; 256 steps after 1024 tokens; warm page cache; threshold 32,median decode step,33.6,34.5,ms/token
+cold-start,mapped slots,fourth session; limit 4 GB; 256 steps after 1024 tokens; warm page cache; threshold 32,slowest decode step,43.1,50.3,ms
+cold-start,one at a time,fourth session; limit 4 GB; 256 steps after 1024 tokens; cold start,median decode step,34.3,34.3,ms/token
+cold-start,one at a time,fourth session; limit 4 GB; 256 steps after 1024 tokens; cold start,slowest decode step,52.4,57.6,ms
+cold-start,mapped slots,fourth session; limit 4 GB; 256 steps after 1024 tokens; cold start; threshold 32,median decode step,35.0,35.3,ms/token
+cold-start,mapped slots,fourth session; limit 4 GB; 256 steps after 1024 tokens; cold start; threshold 32,slowest decode step,56.9,57.3,ms
+rounding,one at a time,4 prompts; 100 decode steps given the same preceding tokens; released weights,steps selecting the token of the float32 reference,92,92,steps
+rounding,resident,4 prompts; 100 decode steps given the same preceding tokens; released weights,steps selecting the token of the float32 reference,92,92,steps
+rounding,one at a time,4 prompts; against resident,largest difference in decode step logits,12.78,12.78,logit
+rounding,float32 reference,4 prompts; against resident; same step,largest difference in decode step logits,12.62,12.62,logit

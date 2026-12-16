@@ -23,7 +23,7 @@ supersedes: []
 datasets: []
 cover: ../../../assets/LN-0009/cover.svg
 lang: en
-summary: "When the expert weights of a mixture-of-experts model stay on the SSD, one forward pass over a piece of a prompt uses a hundred or more distinct experts per layer, and computing them one at a time costs accordingly. We reserve a fixed range of virtual addresses per layer as slots and map the file pages of the selected experts into it in place with mmap(MAP_FIXED), so that a layer's experts form one stacked tensor without a copy and the batched algorithm used when all experts are resident applies. On an M6 32 GB, with Qwen4-35B-A3B and an expert memory limit of 1.35–6.75 GB, prompt-reading throughput is 24–54% above the one-expert-at-a-time path (more for smaller chunks); decode steps keep that path and their latency is unchanged; the logits after the prompt are bit-identical to those with all experts resident. An ablation that copies experts into the slots reaches only 22–24% of the in-place throughput. All timings were taken with a warm page cache; cold reads were not measured."
+summary: "When the expert weights of a mixture-of-experts model stay on the SSD, one forward pass over a piece of a prompt uses a hundred or more distinct experts per layer, and computing them one at a time costs accordingly. We reserve a fixed range of virtual addresses per layer as slots and map the file pages of the selected experts into it in place with mmap(MAP_FIXED), so that a layer's experts form one stacked tensor without a copy and the batched algorithm used when all experts are resident applies. On an M6 32 GB, with Qwen4-35B-A3B and an expert memory limit of 1.35–6.75 GB, prompt-reading throughput is 24–54% above the one-expert-at-a-time path (more for smaller chunks); decode steps keep that path and their latency is unchanged; when every pass over the prompt uses the slots, the logits after the prompt are bit-identical to those with all experts resident. An ablation that copies experts into the slots reaches only 22–24% of the in-place throughput. Started with the expert files evicted from the page cache (a cold start), prompts read in chunks remain 27–37% faster than one expert at a time."
 ---
 
 > A model engineering note from Luoke Labs. The problem: with expert weights on the SSD and only part of them resident under a memory limit, prompt-reading throughput is more than 30% below that with all experts resident. This note gives a method that removes most of that gap using virtual-memory page mapping, with its controls, an ablation and its limitations.
@@ -34,6 +34,8 @@ summary: "When the expert weights of a mixture-of-experts model stay on the SSD,
 - **Prompt-reading throughput is 24–54% above the one-expert-at-a-time path; decode step latency is unchanged.** With a 4 GB expert memory limit and a 1,024-token prompt read in one pass, it rises from 958–959 to 1,243–1,244 tokens/s (1,562 with all experts resident); reading 4,096 tokens in chunks of 128, from 267–269 to 412–413. Decode steps keep the one-at-a-time path: 33.1–33.4 ms/token for both.
 - **Zero copy is a necessary condition.** In the ablation that copies experts into the slots, prompt reading reaches 276–299 tokens/s, 22–24% of in-place mapping (1,269–1,272) and below the one-at-a-time path (957).
 - **It applies to prompt reading only.** With slots on every pass, decode step latency is 1.4–2.0 times that of the one-at-a-time path (4 GB limit: 66.2 against 33.1–33.4 ms/token). The path is therefore chosen by the number of tokens in a pass; the two paths cross between 16 and 32 tokens, and the threshold is set to 32.
+- **The gain persists on a cold start, and narrows.** Started with the expert files evicted from the page cache, with a 4 GB expert memory limit and 4,096 tokens read in chunks of 512, mapped slots reach 811–815 tokens/s against 641–642 one at a time (27% higher); in chunks of 128, 349–350 against 254–259 (36% higher). With a warm page cache in the same session the gains are 30% and 45%. A cold start lowers mapped slots by 7–12% and one at a time by 4–8%.
+- **Bit-identity with resident experts is conditional.** The logits after the prompt are bit-identical to resident experts only when every pass over the prompt uses the slots. Under a limit, chunks shorter than 32 tokens take the one-at-a-time path, whose results differ numerically from resident experts; the difference is rounding caused by a different order of operations, and the two paths are equally far from a float32 reference.
 
 ---
 
@@ -108,6 +110,57 @@ The threshold was finally set to 32. The table below is a remeasurement with thr
 | 4,096 tokens, chunks of 512 | Prompt reading (tokens/s) | | 617–641 | 823–826 |
 
 The relative gains agree with those at threshold 16: 31% in one pass, 53% in chunks of 128, 31% in chunks of 512.
+
+The remaining limits and loads were remeasured with threshold 32 in a third measurement session (resident experts have no limit and are listed on the rows of the same load):
+
+| Expert memory limit | Load | Measured | Resident | One at a time | Mapped slots |
+|---|---|---|---:|---:|---:|
+| 6.75 GB | 1,024 tokens in one pass | Prompt reading (tokens/s) | 1,556–1,562 | 995–999 | 1,249–1,250 |
+| 6.75 GB | then 256 steps, head off | Decode step (ms/token) | 24.0–24.3 | 33.1–33.4 | 33.8–33.9 |
+| 1.35 GB | 1,024 tokens in one pass | Prompt reading (tokens/s) | 1,556–1,562 | 944–949 | 1,241–1,245 |
+| 1.35 GB | then 256 steps, head off | Decode step (ms/token) | 24.0–24.3 | 37.5–38.1 | 36.9–37.2 |
+| 1.35 GB | 1,024 tokens in one pass, head on | Prompt reading (tokens/s) | 1,554–1,561 | 923–928 | 1,244–1,249 |
+| 1.35 GB | then 256 steps, head on | Decode step (ms/step) | 30.8–31.1 | 52.3–52.6 | 51.2–51.4 |
+| 4 GB | 4,096 tokens, chunks of 1,024 | Prompt reading (tokens/s) | 1,358–1,461 | 925–932 | 1,190–1,202 |
+
+"Read a prompt, then decode" alternated four times (1,024 tokens, chunks of 512, 4 GB expert memory limit, threshold 32):
+
+| Configuration | Prompt reading (tokens/s) | Median decode step (ms/token) | First step after the prompt (ms) |
+|---|---:|---:|---:|
+| One at a time | 601–698 | 35.5–37.2 | 42–46 |
+| Mapped slots | 867–930 | 33.9–35.7 | 43–48 |
+
+- Gain in prompt reading: 25% at 6.75 GB, 31% at 1.35 GB (35% with the head on), 29% in chunks of 1,024, all within the 24–54% found at threshold 16; the gain is present in every one of the alternating rounds.
+- The midpoints of decode step latency differ from one at a time by −1.1 to +0.6 ms, in no consistent direction.
+- Peak rise of wired memory in the same session (system-wide, 4 GB expert memory limit): while decoding, 7.7 GiB one at a time, 6.6 GiB for mapped slots, 15.7–16.6 GiB for resident experts; while reading an 8,192-token prompt, 7.0–7.1 GiB one at a time, 3.1–3.3 GiB for mapped slots, 16.3 GiB for resident experts.
+
+### Cold start
+
+A cold start means that before every run the pages of the 40 expert files are evicted from the page cache (13,440 MiB in all); in the run that follows, each expert is read from the SSD the first time it is used and is found in the page cache thereafter. During a run after eviction the system paged in 10.4–11.5 GiB, against 0.0–0.3 GiB in the warm control. This is a fourth measurement session, threshold 32, with warm and cold runs taken in the same session. A 4,096-token prompt read in chunks (tokens/s); the gain is computed from the midpoints of the two runs.
+
+| Expert memory limit | Chunk (tokens) | Page cache | One at a time | Mapped slots | Gain of mapped slots over one at a time |
+|---|---:|---|---:|---:|---:|
+| 4 GB | 512 | warm | 671 | 875–876 | 30% |
+| 4 GB | 512 | cold start | 641–642 | 811–815 | 27% |
+| 4 GB | 128 | warm | 270–276 | 396 | 45% |
+| 4 GB | 128 | cold start | 254–259 | 349–350 | 36% |
+| 1.35 GB | 512 | warm | 678 | 886–888 | 31% |
+| 1.35 GB | 512 | cold start | 641–646 | 821–825 | 28% |
+| 1.35 GB | 128 | warm | 282–283 | 404 | 43% |
+| 1.35 GB | 128 | cold start | 256–263 | 354–356 | 37% |
+
+The 256 decode steps after a 1,024-token prompt (4 GB expert memory limit, ms/token):
+
+| Page cache | One at a time, median | One at a time, slowest step | Mapped slots, median | Mapped slots, slowest step |
+|---|---:|---:|---:|---:|
+| warm | 33.7 | 43.6–45.5 | 33.6–34.5 | 43.1–50.3 |
+| cold start | 34.3 | 52.4–57.6 | 35.0–35.3 | 56.9–57.3 |
+
+- On a cold start, mapped slots read prompts 7–12% slower than warm and one at a time 4–8% slower; the gain of mapped slots over one at a time falls from 30–45% to 27–37%.
+- The cost of a cold start is concentrated at the beginning: in chunks of 128 with a 4 GB expert memory limit, the first timed chunk to meet uncached experts takes 0.75 s with mapped slots (0.32 s warm) and 0.84 s one at a time (0.46 s warm), and the chunks after it fall back (0.56, 0.49 and 0.39 s for the next three with mapped slots).
+- The median decode step is 0.6–1.1 ms/token higher by midpoints, and the slowest step rises from 43–50 ms to 52–58 ms.
+- In this session the warm gain in chunks of 128 is 43–45%, below the 53–54% of the first two sessions; sessions differ by more than the two runs within a session do, so comparisons are made within a session only.
+- The timing example computes the first two chunks of the prompt once before the clock starts, so the cold-start throughput of "1,024 tokens in one pass" was not captured; the whole process takes 7–8 s longer on a cold start (18.5–18.6 s against 10.7–11.1 s for mapped slots), most of it outside the timed region.
 
 ### Choosing the threshold
 
@@ -186,6 +239,25 @@ Checked on an M3 Ultra 256 GB with the released weights and 5 prompts (44 to 1,3
 
 - The decode steps of mapped slots take the one-at-a-time path, whose products differ from those of resident experts, so decode step logits are not bit-identical.
 - Slots every pass were compared in a separate check: the logits compared were bit-identical, and two concurrent requests through the batcher with the multi-token prediction head produced the same tokens; the 25 decode tokens were not counted the way the table does.
+- **The condition for bit-identity.** The prompts of the table are read in one pass each; every pass is at least the threshold long and uses the slots. Under a limit, chunks shorter than 32 tokens take the one-at-a-time path; when a prompt is read in chunks some of which are that short, the state after the prompt is no longer bit-identical to resident experts, and outputs with and without mapped slots may differ token for token. A user of the library that cuts prompts at the positions where it keeps state observed this: of 13 requests, the opening equalled that of resident experts in 4 with mapped slots and in 5 without.
+
+### Where the difference between one at a time and resident comes from
+
+The outputs of the one-at-a-time path are not bit-identical to resident experts. To decide whether this is a defect of the implementation, the two paths were compared layer by layer on an M3 Ultra 256 GB, with a forward pass of resident experts in float32 as the reference (4 prompts of 44 to 1,300 tokens; 3 of them in the layer-by-layer comparison).
+
+| Comparison | Result |
+|---|---|
+| Given the same input state, the experts the router selects in the 40 layers | all equal |
+| Given the same input state, the experts' output of each layer in a single decode step | bit-identical |
+| Given the same input state, the experts' output of each layer while reading the prompt (3 prompts × 40 layers) | Of the 120 (prompt, layer) pairs, in 42 at most 0.2% of the values differ, relative RMS difference 1.6×10⁻⁵–2.0×10⁻⁴; in 78, 10–37% of the values differ, relative RMS difference 0.6×10⁻³–3.9×10⁻³ |
+| Relative distance of each layer's expert output from the float32 reference | 1.1×10⁻²–1.4×10⁻¹ for both paths, within 1% of each other |
+| Logits of the one-at-a-time path under three limits (none, 4 GB, 1.35 GB) | all 100 rows bit-identical |
+| Of 100 decode steps given the same preceding tokens, those selecting the token of the float32 reference | 92 one at a time, 92 resident |
+| Largest difference in decode step logits | 12.78 between one at a time and resident; 12.62 between the float32 reference and resident at the same step |
+
+- The two paths differ only in the passes that read a prompt, by about one rounding step of the storage precision (bfloat16), which is less than the distance of either path from the float32 reference. The difference accumulates through the layers: when each path continues from its own state, the relative RMS difference of the state grows from 1.7×10⁻⁵ at the first layer to the order of 10⁻¹.
+- Of the 9 steps where one at a time and resident select different tokens, in 8 the lead of the resident choice is at most 0.625 (one bfloat16 step at that magnitude is 0.125; 2 of the 8 are ties); in the remaining one the lead is 4.375, and there the float32 reference selects the token of the one-at-a-time path.
+- Conclusion: this is a rounding difference from a different order of operations, not a defect; the two paths are equally close to the float32 reference. Which compute kernel the difference arises in is a judgement from reading the source and was not verified layer by layer.
 
 All numbers are in [`data/LN-0009/results.csv`](../../../data/LN-0009/results.csv).
 
@@ -229,8 +301,8 @@ Under a limit, the whole limit belongs to the one-at-a-time path; the slots keep
   - 512 tokens in chunks of 4–64, to choose the threshold.
   - "Read a prompt, then decode" alternated four times, to test the cost of switching paths.
 - **Expert memory limit**: 6.75, 4, 3.4 and 1.35 GB, and none.
-- **Page cache**: all timings were taken with a warm page cache (the expert files had been read before; the machine was idle).
-- **Runs**: two per configuration. The numbers at threshold 16 and at threshold 32 come from two separate measurement sessions and are not compared across sessions.
+- **Page cache**: except in "Cold start", all timings were taken with a warm page cache (the expert files had been read before; the machine was idle). For a cold start, before every run each of the 40 expert files is mapped shared and read-only and `msync(MS_INVALIDATE)` is called on the mapping, which removes its pages from the page cache; the difference of the pageins count of `vm_stat` before and after the run confirms that the run read from the SSD.
+- **Runs**: two per configuration. The numbers come from four measurement sessions: threshold 16 (the main tables), the remeasurement at threshold 32, the remaining limits and loads at threshold 32, and the cold start; the last three ran the merged commit `45fb7ad`. Sessions are not compared with each other.
 - **Memory**: the peak process footprint is the "peak memory footprint" of `/usr/bin/time -l`; wired memory is the system-wide count of `vm_stat`, less its value at idle; MLX's active memory is its own count.
 - **Fallback count**: every run prints how many times MLX fell back to copying external memory.
 
@@ -272,21 +344,41 @@ $Q $RUN $E --experts-slots-copied
 - Multi-token prediction head: add `--mtp --rows 2`.
 - Four alternating rounds: add `--again 3`.
 - `--ids <file>` gives the prompt's token ids (a JSON list); without it the program generates ids, and the experts selected differ from those of real text.
+- Cold start: evict the pages of the expert files before every run, then run the commands for prompts in chunks above. Evict with this script (`python3 evict.py experts/*`):
+
+  ```python
+  import ctypes, mmap, os, sys
+  libc = ctypes.CDLL(None, use_errno=True)
+  libc.mmap.restype = ctypes.c_void_p
+  libc.mmap.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_longlong]
+  libc.msync.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_int]
+  libc.munmap.argtypes = [ctypes.c_void_p, ctypes.c_size_t]
+  for path in sys.argv[1:]:
+      n = os.path.getsize(path)
+      if n == 0: continue
+      fd = os.open(path, os.O_RDONLY)
+      p = libc.mmap(None, n, mmap.PROT_READ, mmap.MAP_SHARED, fd, 0)
+      if p in (None, ctypes.c_void_p(-1).value): raise OSError(ctypes.get_errno(), "mmap " + path)
+      if libc.msync(p, n, 2) != 0: raise OSError(ctypes.get_errno(), "msync " + path)  # MS_INVALIDATE
+      libc.munmap(p, n); os.close(fd)
+  ```
+
 - Each run prints the prompt's tokens/s, the median decode step, a line `experts in files` (whose `copied` is the number of fallbacks to a copy) and MLX's active memory. Take the process footprint with `/usr/bin/time -l` and wired memory with `vm_stat` during the run.
 
 ## Limitations
 
-- **Warm page cache only.** With in-place mapping, a page not yet cached is read on the fault at its first access. Other implementations that keep experts on SSD have reported mapping to be slow on cold reads; the behaviour of this method on cold reads was not measured and is its main unverified point.
+- **Cold starts were measured for prompts read in chunks only.** With in-place mapping, a page not yet cached is read on the fault at its first access. Prompts read in chunks and the decode steps after them were measured on a cold start (see "Cold start"); the cold-start throughput of a prompt read in one pass was not captured, because the timing example computes the first chunks once before the clock starts. A further condition is memory pressure, where the page cache cannot hold the expert files: it was tried once, the two runs of one configuration differed several-fold, and no reportable numbers were obtained.
 - **One machine, two runs per configuration.** No confidence intervals; other chips, SSDs and system versions were not measured.
 - **Wired memory is a system-wide rise**, not a per-process quantity, and includes whatever else changed in the system at the time.
 - **Every weight tensor must fill whole pages exactly.** The expert files of this model do; a model or quantization format that does not degrades to copied slots, with the throughput of the ablation table.
 - **The documented requirement for no-copy buffers.** Apple's [documentation](https://developer.apple.com/documentation/metal/mtldevice/makebuffer(bytesnocopy:length:options:deallocator:)) requires the memory of a no-copy buffer to lie in a single virtual-memory region. A range assembled page by page with `MAP_FIXED` was accepted on these two machines and the current system version (0 fallbacks to a copy); other system versions were not verified. Where it is refused the results stay correct, but the data is copied.
-- **Decode step logits are not bit-identical to resident experts.** This comes from the one-at-a-time path itself (22–24 of 25 greedy tokens equal to resident); with mapped slots all 25 tokens were equal, but only 5 prompts were checked. The effect on generation quality was not evaluated.
+- **Decode step logits are not bit-identical to resident experts; bit-identity after the prompt is conditional.** The former comes from the one-at-a-time path itself (22–24 of 25 greedy tokens equal to resident) and is a rounding difference (see "Where the difference between one at a time and resident comes from"); with mapped slots all 25 tokens were equal, but only 5 prompts, each read in one pass, were checked. When a prompt is read in chunks some of which are shorter than 32 tokens, those chunks take the one-at-a-time path and the state after the prompt is not bit-identical to resident experts. The effect on generation quality was not evaluated.
 - **Decode steps are not faster.** Under a limit a decode step remains about 9 ms/token slower than with resident experts; this method does not address that.
 - **The cause of slow decoding is an inference.** "Slots every pass decode slowly because the stacked tensor is rebuilt at every change of the slots" follows from the miss rates and the latencies; no profile was taken.
-- **Not checked**: mapped slots against the float32 reference outputs, with a logits hook, and with a draft model; bit-identical results on the M6 (the two machines' GPU algorithms differ); other limits and the alternating rounds at threshold 32.
+- **Not checked**: mapped slots against the float32 reference outputs, with a logits hook, and with a draft model; bit-identical results on the M6 (the two machines' GPU algorithms differ); the comparison of the one-at-a-time path with the float32 reference covers 4 prompts of 25 steps each, and the 1,300-token prompt was left out of the layer-by-layer comparison.
 - **Not measured through a server.** No HTTP, no concurrency.
 
 ## Changelog
 
 - 2026-12-16: first published.
+- 2026-12-16: added the cold-start measurements; added the remeasurement of the remaining limits, chunk sizes and alternating rounds at threshold 32; added where the difference between one at a time and resident comes from; stated the condition for bit-identity after the prompt (every pass uses the slots); in the limitations, "cold reads were not measured" became what was and was not measured.
