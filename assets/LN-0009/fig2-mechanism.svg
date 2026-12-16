@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <marker id="tip" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#3A1F14" />
+    </marker>
+  </defs>
+  <rect width="1600" height="900" fill="#FDF4E4" />
+  <g font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" fill="#3A1F14">
+    <text x="80" y="96" font-size="38" font-weight="700">被选中专家的文件页<tspan fill="#E8556B">原地映射进槽位</tspan>，成为一个堆叠张量</text>
+    <text x="80" y="138" font-size="20" fill="#7A6356">一层里一个权重张量的示意（每层 256 个专家，这里画出其中几个）· 没有字节被复制</text>
+
+    <rect x="80" y="176" width="440" height="640" rx="28" fill="#F5E9D6" />
+    <text x="116" y="232" font-size="26" font-weight="700">权重文件</text>
+    <text x="116" y="264" font-size="17" fill="#7A6356">在 SSD 上，经系统页缓存 · 每个专家占整数页</text>
+    <rect x="150" y="300" width="300" height="38" rx="9" fill="#E7D7C2" />
+    <text x="300" y="325" font-size="18" text-anchor="middle">专家 0</text>
+    <rect x="150" y="348" width="300" height="38" rx="9" fill="#E8556B" />
+    <text x="300" y="373" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">专家 1</text>
+    <rect x="150" y="396" width="300" height="38" rx="9" fill="#E7D7C2" />
+    <text x="300" y="421" font-size="18" text-anchor="middle">专家 2</text>
+    <rect x="150" y="444" width="300" height="38" rx="9" fill="#E7D7C2" />
+    <text x="300" y="469" font-size="18" text-anchor="middle">专家 3</text>
+    <rect x="150" y="492" width="300" height="38" rx="9" fill="#E8556B" />
+    <text x="300" y="517" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">专家 4</text>
+    <text x="300" y="566" font-size="22" text-anchor="middle" fill="#7A6356">…</text>
+    <rect x="150" y="588" width="300" height="38" rx="9" fill="#E8556B" />
+    <text x="300" y="613" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">专家 254</text>
+    <rect x="150" y="636" width="300" height="38" rx="9" fill="#E7D7C2" />
+    <text x="300" y="661" font-size="18" text-anchor="middle">专家 255</text>
+    <rect x="116" y="722" width="22" height="22" rx="6" fill="#E8556B" />
+    <text x="148" y="740" font-size="17">这次前向里路由选中的专家</text>
+    <text x="116" y="784" font-size="16" fill="#7A6356">其余专家不读入，不占内存</text>
+
+    <rect x="580" y="176" width="440" height="640" rx="28" fill="#F5E9D6" />
+    <path d="M452,367 C552,367 548,415 640,415" fill="none" stroke="#3A1F14" stroke-width="2.5" marker-end="url(#tip)" />
+    <path d="M452,511 C552,511 548,319 640,319" fill="none" stroke="#3A1F14" stroke-width="2.5" marker-end="url(#tip)" />
+    <path d="M452,607 C552,607 548,367 640,367" fill="none" stroke="#3A1F14" stroke-width="2.5" marker-end="url(#tip)" />
+    <text x="616" y="232" font-size="26" font-weight="700">这一层保留的地址区间</text>
+    <text x="616" y="264" font-size="17" fill="#7A6356">mmap(MAP_FIXED)：与文件是同一批物理页</text>
+    <rect x="650" y="300" width="300" height="38" rx="9" fill="#E8556B" />
+    <text x="800" y="325" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">槽位 0 ← 专家 4</text>
+    <rect x="650" y="348" width="300" height="38" rx="9" fill="#E8556B" />
+    <text x="800" y="373" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">槽位 1 ← 专家 254</text>
+    <rect x="650" y="396" width="300" height="38" rx="9" fill="#E8556B" />
+    <text x="800" y="421" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">槽位 2 ← 专家 1</text>
+    <rect x="651" y="445" width="298" height="36" rx="9" fill="none" stroke="#7A6356" stroke-width="2" stroke-dasharray="7,6" />
+    <text x="800" y="469" font-size="17" text-anchor="middle" fill="#7A6356">槽位 3（空）</text>
+    <rect x="651" y="493" width="298" height="36" rx="9" fill="none" stroke="#7A6356" stroke-width="2" stroke-dasharray="7,6" />
+    <text x="800" y="517" font-size="17" text-anchor="middle" fill="#7A6356">槽位 4（空）</text>
+    <text x="800" y="566" font-size="22" text-anchor="middle" fill="#7A6356">…</text>
+    <text x="616" y="630" font-size="17">专家→槽位表：4→0　254→1　1→2</text>
+    <text x="616" y="700" font-size="16" fill="#7A6356">空槽位只保留地址（PROT_NONE），不占物理内存</text>
+    <text x="616" y="742" font-size="16" fill="#7A6356">槽位用尽时换出最久未用的专家：</text>
+    <text x="616" y="768" font-size="16" fill="#7A6356">在原地址重新映射匿名空页，文件页随之释放</text>
+
+    <rect x="1080" y="176" width="440" height="640" rx="28" fill="#F5E9D6" />
+    <path d="M952,367 L1138,367" fill="none" stroke="#3A1F14" stroke-width="2.5" marker-end="url(#tip)" />
+    <text x="1116" y="232" font-size="26" font-weight="700">一个堆叠张量</text>
+    <text x="1116" y="264" font-size="17" fill="#7A6356">以区间起点为数据指针 · Metal 免拷贝缓冲</text>
+    <rect x="1150" y="300" width="300" height="134" rx="9" fill="#E8556B" />
+    <line x1="1150" y1="345" x2="1450" y2="345" stroke="#FDF4E4" stroke-width="2" />
+    <line x1="1150" y1="390" x2="1450" y2="390" stroke="#FDF4E4" stroke-width="2" />
+    <text x="1300" y="329" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">专家 4</text>
+    <text x="1300" y="374" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">专家 254</text>
+    <text x="1300" y="419" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">专家 1</text>
+    <text x="1300" y="464" font-size="17" text-anchor="middle">形状 [已填槽位数, …]</text>
+    <path d="M1300,482 L1300,520" fill="none" stroke="#3A1F14" stroke-width="2.5" marker-end="url(#tip)" />
+    <rect x="1151" y="527" width="298" height="52" rx="12" fill="#FDF4E4" stroke="#3A1F14" stroke-width="2" />
+    <text x="1300" y="560" font-size="18" text-anchor="middle">按槽位号取行</text>
+    <path d="M1300,582 L1300,620" fill="none" stroke="#3A1F14" stroke-width="2.5" marker-end="url(#tip)" />
+    <rect x="1151" y="627" width="298" height="52" rx="12" fill="#FDF4E4" stroke="#3A1F14" stroke-width="2" />
+    <text x="1300" y="660" font-size="18" text-anchor="middle">一层一次批量矩阵运算</text>
+    <text x="1116" y="742" font-size="16" fill="#7A6356">取行和运算与专家全部驻留内存时相同</text>
+    <text x="1116" y="768" font-size="16" fill="#7A6356">GPU 读到的就是页缓存里的文件页</text>
+  </g>
+</svg>

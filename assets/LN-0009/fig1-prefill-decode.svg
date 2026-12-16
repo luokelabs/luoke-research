@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <rect width="1600" height="900" fill="#FDF4E4" />
+  <g font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" fill="#3A1F14">
+    <text x="80" y="96" font-size="38" font-weight="700">专家内存上限 4 GB：<tspan fill="#E8556B">读提示词快 29–54%，解码步不变</tspan></text>
+    <text x="80" y="138" font-size="20" fill="#7A6356">Qwen4-35B-A3B（oQ3e）· M6 32 GB · 左：4,096 token 的提示词按块读入 · 右：1,024 token 的提示词后解码 256 步 · 每个配置两次</text>
+
+    <rect x="80" y="176" width="700" height="640" rx="28" fill="#F5E9D6" />
+    <text x="116" y="232" font-size="26" font-weight="700">读提示词（token/秒）</text>
+    <text x="116" y="264" font-size="17" fill="#7A6356">越高越快 · 括号里是映射槽位相对逐专家的提高</text>
+
+    <text x="116" y="310" font-size="19" font-weight="700">一块 128 token</text>
+    <text x="116" y="345" font-size="17">全驻留</text>
+    <rect x="250" y="324" width="186" height="30" rx="9" fill="#B8A696" />
+    <text x="446" y="346" font-size="18" font-weight="700">657–735</text>
+    <text x="116" y="383" font-size="17">逐专家</text>
+    <rect x="250" y="362" width="71" height="30" rx="9" fill="#7A6356" />
+    <text x="331" y="384" font-size="18" font-weight="700">267–269</text>
+    <text x="116" y="421" font-size="17">映射槽位</text>
+    <rect x="250" y="400" width="110" height="30" rx="9" fill="#E8556B" />
+    <text x="370" y="422" font-size="18" font-weight="700">412–413 (+54%)</text>
+
+    <text x="116" y="470" font-size="19" font-weight="700">一块 512 token</text>
+    <text x="116" y="505" font-size="17">全驻留</text>
+    <rect x="250" y="484" width="323" height="30" rx="9" fill="#B8A696" />
+    <text x="583" y="506" font-size="18" font-weight="700">1,168–1,255</text>
+    <text x="116" y="543" font-size="17">逐专家</text>
+    <rect x="250" y="522" width="175" height="30" rx="9" fill="#7A6356" />
+    <text x="435" y="544" font-size="18" font-weight="700">655–660</text>
+    <text x="116" y="581" font-size="17">映射槽位</text>
+    <rect x="250" y="560" width="240" height="30" rx="9" fill="#E8556B" />
+    <text x="500" y="582" font-size="18" font-weight="700">897–900 (+37%)</text>
+
+    <text x="116" y="630" font-size="19" font-weight="700">一块 1,024 token</text>
+    <text x="116" y="665" font-size="17">全驻留</text>
+    <rect x="250" y="644" width="381" height="30" rx="9" fill="#B8A696" />
+    <text x="641" y="666" font-size="18" font-weight="700">1,407–1,451</text>
+    <text x="116" y="703" font-size="17">逐专家</text>
+    <rect x="250" y="682" width="246" height="30" rx="9" fill="#7A6356" />
+    <text x="506" y="704" font-size="18" font-weight="700">923</text>
+    <text x="116" y="741" font-size="17">映射槽位</text>
+    <rect x="250" y="720" width="319" height="30" rx="9" fill="#E8556B" />
+    <text x="579" y="742" font-size="18" font-weight="700">1,184–1,206 (+29%)</text>
+
+    <text x="116" y="790" font-size="16" fill="#7A6356">全驻留：专家全部在内存，是吞吐的上界</text>
+
+    <rect x="820" y="176" width="700" height="640" rx="28" fill="#F5E9D6" />
+    <text x="856" y="232" font-size="26" font-weight="700">解码步延迟</text>
+    <text x="856" y="264" font-size="17" fill="#7A6356">越低越快</text>
+
+    <text x="856" y="310" font-size="19" font-weight="700">多 token 预测头关（毫秒/token）</text>
+    <text x="856" y="345" font-size="17">全驻留</text>
+    <rect x="996" y="324" width="105" height="30" rx="9" fill="#B8A696" />
+    <text x="1111" y="346" font-size="18" font-weight="700">24.0–24.4</text>
+    <text x="856" y="383" font-size="17">逐专家</text>
+    <rect x="996" y="362" width="144" height="30" rx="9" fill="#7A6356" />
+    <text x="1150" y="384" font-size="18" font-weight="700">33.1–33.4</text>
+    <text x="856" y="421" font-size="17">映射槽位</text>
+    <rect x="996" y="400" width="144" height="30" rx="9" fill="#E8556B" />
+    <text x="1150" y="422" font-size="18" font-weight="700">33.1–33.4</text>
+    <text x="856" y="459" font-size="17">全程槽位</text>
+    <rect x="997" y="439" width="284" height="28" rx="9" fill="#E7D7C2" stroke="#7A6356" stroke-width="2" />
+    <text x="1292" y="460" font-size="18" font-weight="700">66.2</text>
+
+    <text x="856" y="520" font-size="19" font-weight="700">多 token 预测头开（毫秒/步，每步 2 个 token）</text>
+    <text x="856" y="555" font-size="17">全驻留</text>
+    <rect x="996" y="534" width="133" height="30" rx="9" fill="#B8A696" />
+    <text x="1139" y="556" font-size="18" font-weight="700">30.7–31.0</text>
+    <text x="856" y="593" font-size="17">逐专家</text>
+    <rect x="996" y="572" width="187" height="30" rx="9" fill="#7A6356" />
+    <text x="1193" y="594" font-size="18" font-weight="700">43.1–43.3</text>
+    <text x="856" y="631" font-size="17">映射槽位</text>
+    <rect x="996" y="610" width="187" height="30" rx="9" fill="#E8556B" />
+    <text x="1193" y="632" font-size="18" font-weight="700">43.2–43.4</text>
+    <text x="856" y="669" font-size="17">全程槽位</text>
+    <rect x="997" y="649" width="378" height="28" rx="9" fill="#E7D7C2" stroke="#7A6356" stroke-width="2" />
+    <text x="1386" y="670" font-size="18" font-weight="700">87.8–87.9</text>
+
+    <text x="856" y="738" font-size="16" fill="#7A6356">映射槽位：读提示词走槽位，解码步走逐专家路径</text>
+    <text x="856" y="764" font-size="16" fill="#7A6356">全程槽位：所有前向都走槽位；槽位每次变动都要重建堆叠张量，</text>
+    <text x="856" y="790" font-size="16" fill="#7A6356">解码步因此变慢，所以解码步保留逐专家路径</text>
+  </g>
+</svg>

@@ -1,0 +1,102 @@
+table,row,condition,metric,low,high,unit
+prompt-and-decode,resident,no limit; 1024 tokens in one pass then 256 steps; head off,prompt reading,1562,1562,tok/s
+prompt-and-decode,resident,no limit; 1024 tokens in one pass then 256 steps; head off,decode step,24.0,24.4,ms/token
+prompt-and-decode,slots every pass,no limit; same load,prompt reading,1574,1574,tok/s
+prompt-and-decode,slots every pass,no limit; same load,decode step,23.33,23.33,ms/token
+prompt-and-decode,one at a time,limit 6.75 GB; same load,prompt reading,993,1006,tok/s
+prompt-and-decode,one at a time,limit 6.75 GB; same load,decode step,32.9,33.0,ms/token
+prompt-and-decode,mapped slots,limit 6.75 GB; same load; threshold 16,prompt reading,1241,1242,tok/s
+prompt-and-decode,mapped slots,limit 6.75 GB; same load; threshold 16,decode step,32.6,32.6,ms/token
+prompt-and-decode,slots every pass,limit 6.75 GB; same load,prompt reading,1310,1321,tok/s
+prompt-and-decode,slots every pass,limit 6.75 GB; same load,decode step,62.6,63.3,ms/token
+prompt-and-decode,one at a time,limit 4 GB; same load,prompt reading,958,959,tok/s
+prompt-and-decode,one at a time,limit 4 GB; same load,decode step,33.1,33.4,ms/token
+prompt-and-decode,mapped slots,limit 4 GB; same load; threshold 16,prompt reading,1243,1244,tok/s
+prompt-and-decode,mapped slots,limit 4 GB; same load; threshold 16,decode step,33.1,33.4,ms/token
+prompt-and-decode,slots every pass,limit 4 GB; same load,prompt reading,1277,1278,tok/s
+prompt-and-decode,slots every pass,limit 4 GB; same load,decode step,66.2,66.2,ms/token
+prompt-and-decode,one at a time,limit 1.35 GB; same load,prompt reading,952,953,tok/s
+prompt-and-decode,one at a time,limit 1.35 GB; same load,decode step,37.3,37.7,ms/token
+prompt-and-decode,mapped slots,limit 1.35 GB; same load; threshold 16,prompt reading,1238,1243,tok/s
+prompt-and-decode,mapped slots,limit 1.35 GB; same load; threshold 16,decode step,37.0,37.0,ms/token
+prompt-and-decode,slots every pass,limit 1.35 GB; same load,prompt reading,1255,1257,tok/s
+prompt-and-decode,slots every pass,limit 1.35 GB; same load,decode step,52.5,52.7,ms/token
+head-on,resident,no limit; 2-token steps,decode step,30.7,31.0,ms/step
+head-on,one at a time,limit 4 GB; 2-token steps,decode step,43.1,43.3,ms/step
+head-on,mapped slots,limit 4 GB; 2-token steps; threshold 16,decode step,43.2,43.4,ms/step
+head-on,slots every pass,limit 4 GB; 2-token steps,decode step,87.8,87.9,ms/step
+head-on,one at a time,limit 1.35 GB; 2-token steps,decode step,52.3,52.5,ms/step
+head-on,mapped slots,limit 1.35 GB; 2-token steps; threshold 16,decode step,50.9,51.0,ms/step
+head-on,slots every pass,limit 1.35 GB; 2-token steps,decode step,62.5,62.5,ms/step
+by-chunk,resident,4096 tokens; chunks of 128,prompt reading,657,735,tok/s
+by-chunk,one at a time,limit 4 GB; 4096 tokens; chunks of 128,prompt reading,267,269,tok/s
+by-chunk,mapped slots,limit 4 GB; 4096 tokens; chunks of 128; threshold 16,prompt reading,412,413,tok/s
+by-chunk,slots every pass,limit 4 GB; 4096 tokens; chunks of 128,prompt reading,439,442,tok/s
+by-chunk,resident,4096 tokens; chunks of 512,prompt reading,1168,1255,tok/s
+by-chunk,one at a time,limit 4 GB; 4096 tokens; chunks of 512,prompt reading,655,660,tok/s
+by-chunk,mapped slots,limit 4 GB; 4096 tokens; chunks of 512; threshold 16,prompt reading,897,900,tok/s
+by-chunk,slots every pass,limit 4 GB; 4096 tokens; chunks of 512,prompt reading,924,930,tok/s
+by-chunk,resident,4096 tokens; chunks of 1024,prompt reading,1407,1451,tok/s
+by-chunk,one at a time,limit 4 GB; 4096 tokens; chunks of 1024,prompt reading,923,923,tok/s
+by-chunk,mapped slots,limit 4 GB; 4096 tokens; chunks of 1024; threshold 16,prompt reading,1184,1206,tok/s
+by-chunk,slots every pass,limit 4 GB; 4096 tokens; chunks of 1024,prompt reading,1230,1240,tok/s
+threshold-32,resident,second session; 1024 tokens in one pass,prompt reading,1556,1556,tok/s
+threshold-32,one at a time,second session; limit 4 GB; 1024 tokens in one pass,prompt reading,915,922,tok/s
+threshold-32,mapped slots,second session; limit 4 GB; 1024 tokens in one pass; threshold 32,prompt reading,1198,1200,tok/s
+threshold-32,resident,second session; 256 steps; head off,decode step,24.4,24.4,ms/token
+threshold-32,one at a time,second session; limit 4 GB; 256 steps; head off,decode step,34.1,34.1,ms/token
+threshold-32,mapped slots,second session; limit 4 GB; 256 steps; head off; threshold 32,decode step,34.0,35.6,ms/token
+threshold-32,one at a time,second session; limit 4 GB; 2-token steps,decode step,44.0,44.0,ms/step
+threshold-32,mapped slots,second session; limit 4 GB; 2-token steps; threshold 32,decode step,44.3,44.3,ms/step
+threshold-32,one at a time,second session; limit 4 GB; 4096 tokens; chunks of 128,prompt reading,228,245,tok/s
+threshold-32,mapped slots,second session; limit 4 GB; 4096 tokens; chunks of 128; threshold 32,prompt reading,361,362,tok/s
+threshold-32,one at a time,second session; limit 4 GB; 4096 tokens; chunks of 512,prompt reading,617,641,tok/s
+threshold-32,mapped slots,second session; limit 4 GB; 4096 tokens; chunks of 512; threshold 32,prompt reading,823,826,tok/s
+crossover,one at a time,limit 4 GB; 512 tokens; chunks of 4,prompt reading,73,74,tok/s
+crossover,slots every pass,limit 4 GB; 512 tokens; chunks of 4,prompt reading,60,60,tok/s
+crossover,one at a time,limit 4 GB; 512 tokens; chunks of 8,prompt reading,102,108,tok/s
+crossover,slots every pass,limit 4 GB; 512 tokens; chunks of 8,prompt reading,87,88,tok/s
+crossover,one at a time,limit 4 GB; 512 tokens; chunks of 16,prompt reading,143,146,tok/s
+crossover,slots every pass,limit 4 GB; 512 tokens; chunks of 16,prompt reading,124,124,tok/s
+crossover,one at a time,limit 4 GB; 512 tokens; chunks of 32,prompt reading,141,143,tok/s
+crossover,slots every pass,limit 4 GB; 512 tokens; chunks of 32,prompt reading,167,167,tok/s
+crossover,one at a time,limit 4 GB; 512 tokens; chunks of 64,prompt reading,191,192,tok/s
+crossover,slots every pass,limit 4 GB; 512 tokens; chunks of 64,prompt reading,220,221,tok/s
+alternating,one at a time,limit 4 GB; four rounds; chunks of 512,prompt reading,603,695,tok/s
+alternating,one at a time,limit 4 GB; four rounds; chunks of 512,median decode step,35.5,37.6,ms/token
+alternating,one at a time,limit 4 GB; four rounds; chunks of 512,first step after the prompt,42,45,ms
+alternating,mapped slots,limit 4 GB; four rounds; chunks of 512; threshold 16,prompt reading,885,928,tok/s
+alternating,mapped slots,limit 4 GB; four rounds; chunks of 512; threshold 16,median decode step,33.5,35.4,ms/token
+alternating,mapped slots,limit 4 GB; four rounds; chunks of 512; threshold 16,first step after the prompt,43,47,ms
+alternating,slots every pass,limit 4 GB; four rounds; chunks of 512,prompt reading,903,969,tok/s
+alternating,slots every pass,limit 4 GB; four rounds; chunks of 512,median decode step,71,80,ms/token
+ablation,one at a time,limit 3.4 GB,prompt reading,957,957,tok/s
+ablation,one at a time,limit 3.4 GB,decode step,33.73,33.73,ms/token
+ablation,one at a time,limit 3.4 GB,peak process footprint,4.54,4.54,GB
+ablation,slots every pass (mapped in place),limit 3.4 GB,prompt reading,1269,1272,tok/s
+ablation,slots every pass (mapped in place),limit 3.4 GB,decode step,65.08,65.08,ms/token
+ablation,slots every pass (mapped in place),limit 3.4 GB,peak process footprint,4.13,4.15,GB
+ablation,copied slots,limit 3.4 GB,prompt reading,276,299,tok/s
+ablation,copied slots,limit 3.4 GB,decode step,63.27,63.27,ms/token
+ablation,copied slots,limit 3.4 GB,peak process footprint,7.94,7.94,GB
+ablation,copied slots,limit 1.35 GB,prompt reading,228,246,tok/s
+ablation,copied slots,limit 1.35 GB,decode step,61.00,61.00,ms/token
+ablation,copied slots,limit 1.35 GB,peak process footprint,5.79,5.82,GB
+memory,resident,decoding,wired memory over idle (system-wide),15.7,15.7,GiB
+memory,one at a time,limit 4 GB; decoding,wired memory over idle (system-wide),6.4,6.4,GiB
+memory,mapped slots,limit 4 GB; decoding,wired memory over idle (system-wide),5.9,6.5,GiB
+memory,slots every pass,limit 4 GB; decoding,wired memory over idle (system-wide),6.5,6.5,GiB
+memory,one at a time,limit 4 GB; reading an 8192-token prompt,wired memory over idle (system-wide),6.9,6.9,GiB
+memory,mapped slots,limit 4 GB; reading an 8192-token prompt,wired memory over idle (system-wide),3.1,3.1,GiB
+memory,slots every pass,limit 4 GB; reading an 8192-token prompt,wired memory over idle (system-wide),3.1,3.1,GiB
+memory,mapped slots,limit 4 GB,MLX peak active memory,6.98,6.98,GB
+memory,one at a time,limit 4 GB,MLX peak active memory,7.88,7.88,GB
+memory,slots every pass,no limit,peak process footprint,4.37,4.37,GB
+memory,resident,no limit,peak process footprint,18.47,18.47,GB
+miss-rate,slots every pass,limit 6.75 GB; 256 decode steps,selected experts not in a slot,6,6,%
+miss-rate,slots every pass,limit 4 GB; 256 decode steps,selected experts not in a slot,13,13,%
+miss-rate,slots every pass,limit 1.35 GB; 256 decode steps,selected experts not in a slot,35,35,%
+agreement,mapped slots,limits 1.35 and 4 GB; 5 prompts; released weights,greedy tokens equal to resident of 25,25,25,tokens
+agreement,mapped slots,limits 1.35 and 4 GB; 5 prompts; released weights,largest difference in decode step logits,5.9,5.9,logit
+agreement,one at a time,limits 1.35 and 4 GB; 5 prompts; released weights,greedy tokens equal to resident of 25,22,24,tokens
+agreement,one at a time,limits 1.35 and 4 GB; 5 prompts; released weights,largest difference in decode step logits,12.8,12.8,logit

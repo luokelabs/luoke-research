@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <marker id="tip" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#3A1F14" />
+    </marker>
+  </defs>
+  <rect width="1600" height="900" fill="#FDF4E4" />
+  <g font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" fill="#3A1F14">
+    <text x="80" y="96" font-size="38" font-weight="700">Selected experts' file pages, <tspan fill="#E8556B">mapped in place</tspan>, form one stacked tensor</text>
+    <text x="80" y="138" font-size="20" fill="#7A6356">One weight tensor of one layer (256 experts per layer, a few drawn here) · no byte is copied</text>
+
+    <rect x="80" y="176" width="440" height="640" rx="28" fill="#F5E9D6" />
+    <text x="116" y="232" font-size="26" font-weight="700">Weight file</text>
+    <text x="116" y="264" font-size="17" fill="#7A6356">on SSD, via the page cache · whole pages</text>
+    <rect x="150" y="300" width="300" height="38" rx="9" fill="#E7D7C2" />
+    <text x="300" y="325" font-size="18" text-anchor="middle">expert 0</text>
+    <rect x="150" y="348" width="300" height="38" rx="9" fill="#E8556B" />
+    <text x="300" y="373" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">expert 1</text>
+    <rect x="150" y="396" width="300" height="38" rx="9" fill="#E7D7C2" />
+    <text x="300" y="421" font-size="18" text-anchor="middle">expert 2</text>
+    <rect x="150" y="444" width="300" height="38" rx="9" fill="#E7D7C2" />
+    <text x="300" y="469" font-size="18" text-anchor="middle">expert 3</text>
+    <rect x="150" y="492" width="300" height="38" rx="9" fill="#E8556B" />
+    <text x="300" y="517" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">expert 4</text>
+    <text x="300" y="566" font-size="22" text-anchor="middle" fill="#7A6356">…</text>
+    <rect x="150" y="588" width="300" height="38" rx="9" fill="#E8556B" />
+    <text x="300" y="613" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">expert 254</text>
+    <rect x="150" y="636" width="300" height="38" rx="9" fill="#E7D7C2" />
+    <text x="300" y="661" font-size="18" text-anchor="middle">expert 255</text>
+    <rect x="116" y="722" width="22" height="22" rx="6" fill="#E8556B" />
+    <text x="148" y="740" font-size="17">experts the router selected in this pass</text>
+    <text x="116" y="784" font-size="16" fill="#7A6356">the others are not read and take no memory</text>
+
+    <rect x="580" y="176" width="440" height="640" rx="28" fill="#F5E9D6" />
+    <path d="M452,367 C552,367 548,415 640,415" fill="none" stroke="#3A1F14" stroke-width="2.5" marker-end="url(#tip)" />
+    <path d="M452,511 C552,511 548,319 640,319" fill="none" stroke="#3A1F14" stroke-width="2.5" marker-end="url(#tip)" />
+    <path d="M452,607 C552,607 548,367 640,367" fill="none" stroke="#3A1F14" stroke-width="2.5" marker-end="url(#tip)" />
+    <text x="616" y="232" font-size="26" font-weight="700">Address range of the layer</text>
+    <text x="616" y="264" font-size="17" fill="#7A6356">mmap(MAP_FIXED): the file's own pages</text>
+    <rect x="650" y="300" width="300" height="38" rx="9" fill="#E8556B" />
+    <text x="800" y="325" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">slot 0 ← expert 4</text>
+    <rect x="650" y="348" width="300" height="38" rx="9" fill="#E8556B" />
+    <text x="800" y="373" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">slot 1 ← expert 254</text>
+    <rect x="650" y="396" width="300" height="38" rx="9" fill="#E8556B" />
+    <text x="800" y="421" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">slot 2 ← expert 1</text>
+    <rect x="651" y="445" width="298" height="36" rx="9" fill="none" stroke="#7A6356" stroke-width="2" stroke-dasharray="7,6" />
+    <text x="800" y="469" font-size="17" text-anchor="middle" fill="#7A6356">slot 3 (empty)</text>
+    <rect x="651" y="493" width="298" height="36" rx="9" fill="none" stroke="#7A6356" stroke-width="2" stroke-dasharray="7,6" />
+    <text x="800" y="517" font-size="17" text-anchor="middle" fill="#7A6356">slot 4 (empty)</text>
+    <text x="800" y="566" font-size="22" text-anchor="middle" fill="#7A6356">…</text>
+    <text x="616" y="630" font-size="17">expert-to-slot table: 4→0  254→1  1→2</text>
+    <text x="616" y="700" font-size="16" fill="#7A6356">an empty slot is addresses only (PROT_NONE)</text>
+    <text x="616" y="742" font-size="16" fill="#7A6356">when slots run out, the least recently used expert</text>
+    <text x="616" y="768" font-size="16" fill="#7A6356">is evicted: empty pages mapped at its address</text>
+
+    <rect x="1080" y="176" width="440" height="640" rx="28" fill="#F5E9D6" />
+    <path d="M952,367 L1138,367" fill="none" stroke="#3A1F14" stroke-width="2.5" marker-end="url(#tip)" />
+    <text x="1116" y="232" font-size="26" font-weight="700">One stacked tensor</text>
+    <text x="1116" y="264" font-size="17" fill="#7A6356">data pointer = range start · Metal no-copy</text>
+    <rect x="1150" y="300" width="300" height="134" rx="9" fill="#E8556B" />
+    <line x1="1150" y1="345" x2="1450" y2="345" stroke="#FDF4E4" stroke-width="2" />
+    <line x1="1150" y1="390" x2="1450" y2="390" stroke="#FDF4E4" stroke-width="2" />
+    <text x="1300" y="329" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">expert 4</text>
+    <text x="1300" y="374" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">expert 254</text>
+    <text x="1300" y="419" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">expert 1</text>
+    <text x="1300" y="464" font-size="17" text-anchor="middle">shape [filled slots, …]</text>
+    <path d="M1300,482 L1300,520" fill="none" stroke="#3A1F14" stroke-width="2.5" marker-end="url(#tip)" />
+    <rect x="1151" y="527" width="298" height="52" rx="12" fill="#FDF4E4" stroke="#3A1F14" stroke-width="2" />
+    <text x="1300" y="560" font-size="18" text-anchor="middle">gather rows by slot index</text>
+    <path d="M1300,582 L1300,620" fill="none" stroke="#3A1F14" stroke-width="2.5" marker-end="url(#tip)" />
+    <rect x="1151" y="627" width="298" height="52" rx="12" fill="#FDF4E4" stroke="#3A1F14" stroke-width="2" />
+    <text x="1300" y="660" font-size="18" text-anchor="middle">one batched operation per layer</text>
+    <text x="1116" y="742" font-size="16" fill="#7A6356">the gather and the operations of resident experts</text>
+    <text x="1116" y="768" font-size="16" fill="#7A6356">the GPU reads the file's pages in the page cache</text>
+  </g>
+</svg>
