@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect width="1600" height="900" fill="#FDF4E4" />
+<text x="80" y="96" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" font-weight="700" fill="#3A1F14">Windows 11 to Ubuntu 26.04.1: <tspan fill="#E8556B">16 of 18 configurations finish sooner</tspan></text>
+<text x="80.0" y="138.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">Ryzen AI Max 390 128 GB · Qwen4-35B-A3B Q4 · llama.cpp · median of 3 runs</text>
+<rect x="80" y="176" width="700" height="620" rx="28" fill="#F5E9D6" />
+<text x="116.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">ROCm with MTP: total time (s)</text>
+<text x="116.0" y="264.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">Lower is better · input / output tokens</text>
+<rect x="820" y="176" width="700" height="620" rx="28" fill="#F5E9D6" />
+<text x="856.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">Prompt speed at 16,384 tokens (tokens/s)</text>
+<text x="856.0" y="264.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">Higher is better · MTP on</text>
+<rect x="116" y="288" width="28" height="16" rx="8" fill="#B8A696" />
+<text x="154.0" y="302.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">Windows 11</text>
+<rect x="286" y="288" width="28" height="16" rx="8" fill="#E8556B" />
+<text x="324.0" y="302.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">Ubuntu 26.04.1</text>
+<rect x="170" y="676.7" width="60" height="43.3" rx="8" fill="#B8A696" />
+<text x="200.0" y="666.7" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle" font-weight="700">2.34</text>
+<rect x="242" y="680.2" width="60" height="39.8" rx="8" fill="#E8556B" />
+<text x="272.0" y="670.2" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle" font-weight="700">2.15</text>
+<text x="236.0" y="750.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#7A6356" text-anchor="middle">512 / 128</text>
+<text x="236.0" y="776.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#E8556B" text-anchor="middle" font-weight="700">−8.1%</text>
+<rect x="370" y="611.0" width="60" height="109.0" rx="8" fill="#B8A696" />
+<text x="400.0" y="601.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle" font-weight="700">5.89</text>
+<rect x="442" y="618.0" width="60" height="102.0" rx="8" fill="#E8556B" />
+<text x="472.0" y="608.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle" font-weight="700">5.51</text>
+<text x="436.0" y="750.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#7A6356" text-anchor="middle">2,048 / 256</text>
+<text x="436.0" y="776.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#E8556B" text-anchor="middle" font-weight="700">−6.4%</text>
+<rect x="570" y="387.2" width="60" height="332.8" rx="8" fill="#B8A696" />
+<text x="600.0" y="377.2" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle" font-weight="700">17.99</text>
+<rect x="642" y="399.4" width="60" height="320.6" rx="8" fill="#E8556B" />
+<text x="672.0" y="389.4" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle" font-weight="700">17.33</text>
+<text x="636.0" y="750.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#7A6356" text-anchor="middle">16,384 / 128</text>
+<text x="636.0" y="776.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#E8556B" text-anchor="middle" font-weight="700">−3.7%</text>
+<line x1="140" y1="720" x2="740" y2="720" stroke="#E7D7C2" stroke-width="2" />
+<rect x="856" y="288" width="28" height="16" rx="8" fill="#B8A696" />
+<text x="894.0" y="302.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">Windows 11</text>
+<rect x="1026" y="288" width="28" height="16" rx="8" fill="#E8556B" />
+<text x="1064.0" y="302.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">Ubuntu 26.04.1</text>
+<rect x="950" y="399.3" width="76" height="320.7" rx="8" fill="#B8A696" />
+<text x="988.0" y="389.3" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle" font-weight="700">1,040</text>
+<rect x="1038" y="390.3" width="76" height="329.7" rx="8" fill="#E8556B" />
+<text x="1076.0" y="380.3" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle" font-weight="700">1,069</text>
+<text x="1032.0" y="750.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="middle">ROCm</text>
+<text x="1032.0" y="776.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#E8556B" text-anchor="middle" font-weight="700">+2.8%</text>
+<rect x="1220" y="554.6" width="76" height="165.4" rx="8" fill="#B8A696" />
+<text x="1258.0" y="544.6" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle" font-weight="700">536</text>
+<rect x="1308" y="402.5" width="76" height="317.5" rx="8" fill="#E8556B" />
+<text x="1346.0" y="392.5" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle" font-weight="700">1,030</text>
+<text x="1302.0" y="750.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="middle">Vulkan</text>
+<text x="1302.0" y="776.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#E8556B" text-anchor="middle" font-weight="700">+92.0%</text>
+<line x1="900" y1="720" x2="1480" y2="720" stroke="#E7D7C2" stroke-width="2" />
+</svg>
