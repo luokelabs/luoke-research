@@ -98,3 +98,33 @@ datasets:
     source: https://github.com/luokelabs/luoke-bench
     licence: Apache-2.0 脚本 + 上游语音语料许可（仅公开分数）
     class: internal-eval-only
+  wikisql-20:
+    name: WikiSQL 20 题抽样子集（按固定清单，记录上游版本和行号）
+    source: https://github.com/salesforce/WikiSQL
+    licence: BSD-3-Clause（仅公开分数）
+    class: public
+  cruxeval-o-20:
+    name: CRUXEval-O 20 题抽样子集（预测 Python 函数的输出）
+    source: https://github.com/facebookresearch/cruxeval
+    licence: MIT（仅公开分数）
+    class: public
+  gsm8k-20:
+    name: GSM8K 测试集 20 题抽样子集
+    source: https://github.com/openai/grade-school-math
+    licence: MIT（仅公开分数）
+    class: public
+  ifeval-20:
+    name: IFEval 单约束任务 20 题抽样子集
+    source: https://huggingface.co/datasets/google/IFEval
+    licence: Apache-2.0（仅公开分数）
+    class: public
+  longbench-retrieval-10:
+    name: LongBench 检索任务 10 题抽样子集
+    source: https://huggingface.co/datasets/zai-org/LongBench
+    licence: MIT（仅公开分数）
+    class: public
+  radeon-bench-stress-90:
+    name: radeon-bench 自编压力题 90 道（SQL、Python 执行追踪、推理、结构化输出各 20 题，检索 10 题）
+    source: https://github.com/Keith-CY/radeon-bench
+    licence: 仓库未声明许可（仅公开分数）
+    class: internal-eval-only

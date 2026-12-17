@@ -107,8 +107,8 @@ ARTICLE_PATH = re.compile(r"^articles/(\d{4})/(\d{2})/(LN-\d{4})-(" + SLUG + r")
 WEEK_FILE_PRIVATE = re.compile(r"^weekly/(\d{4})-W(\d{2})\.md$")
 WEEK_FILE_PUBLIC = re.compile(r"^digests/(\d{4})-W(\d{2})\.(zh|en)\.md$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-# "<chip> <N> GB", e.g. "M3 Ultra 256 GB", "M2 16 GB", "M4 Pro 48 GB".
-HARDWARE = re.compile(r"^M\d{1,2}(?: (?:Pro|Max|Ultra))? \d{1,4} GB$")
+# "<chip> <N> GB", e.g. "M3 Ultra 256 GB", "M2 16 GB", "M4 Pro 48 GB", "Ryzen AI Max 390 128 GB".
+HARDWARE = re.compile(r"^(?:M\d{1,2}(?: (?:Pro|Max|Ultra))?|Ryzen AI(?: Max\+?)? \d{3}) \d{1,4} GB$")
 HARDWARE_SPECIAL = ("cloud",)
 
 # File types and sizes.
