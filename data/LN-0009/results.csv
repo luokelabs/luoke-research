@@ -299,3 +299,164 @@ read-ahead-predicted,one at a time,session 6; 10 GB wired; limit 4 GB; partly ca
 read-ahead-predicted,one at a time,session 6; 10 GB wired; limit 4 GB; partly cached; 4096 tokens in chunks of 512; predicted read-ahead 0.9; 3 runs,prompt reading,178,222,tok/s
 read-ahead-predicted,mapped slots,session 6; 10 GB wired; limit 4 GB; partly cached; 4096 tokens in chunks of 512; default read-ahead; 3 runs,prompt reading,626,658,tok/s
 read-ahead-predicted,mapped slots,session 6; 10 GB wired; limit 4 GB; partly cached; 4096 tokens in chunks of 512; predicted read-ahead 0.9; 3 runs,prompt reading,189,207,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; no limit; warm; 4096 tokens in chunks of 512; no read-ahead,prompt reading,25,26,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; no limit; warm; 4096 tokens in chunks of 512; default read-ahead,prompt reading,27,28,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; no limit; warm; 1024 tokens in one pass; no read-ahead,prompt reading,48,50,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; no limit; warm; 1024 tokens in one pass; default read-ahead,prompt reading,94,95,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; no limit; cold start; 4096 tokens in chunks of 512; no read-ahead,prompt reading,25,26,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; no limit; cold start; 4096 tokens in chunks of 512; default read-ahead,prompt reading,28,28,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; no limit; cold start; 1024 tokens in one pass; no read-ahead,prompt reading,40,41,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; no limit; cold start; 1024 tokens in one pass; default read-ahead,prompt reading,85,86,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 6.75 GB; warm; 4096 tokens in chunks of 512; no read-ahead,prompt reading,24,25,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 6.75 GB; warm; 4096 tokens in chunks of 512; default read-ahead,prompt reading,58,59,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 6.75 GB; warm; 1024 tokens in one pass; no read-ahead,prompt reading,49,49,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 6.75 GB; warm; 1024 tokens in one pass; default read-ahead,prompt reading,97,97,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 6.75 GB; cold start; 4096 tokens in chunks of 512; no read-ahead,prompt reading,25,25,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 6.75 GB; cold start; 4096 tokens in chunks of 512; default read-ahead,prompt reading,58,58,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 6.75 GB; cold start; 1024 tokens in one pass; no read-ahead,prompt reading,40,41,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 6.75 GB; cold start; 1024 tokens in one pass; default read-ahead,prompt reading,86,86,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 4 GB; warm; 4096 tokens in chunks of 512; no read-ahead,prompt reading,25,25,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 4 GB; warm; 4096 tokens in chunks of 512; default read-ahead,prompt reading,59,59,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 4 GB; warm; 4096 tokens in chunks of 128; no read-ahead,prompt reading,9,9,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 4 GB; warm; 4096 tokens in chunks of 128; default read-ahead,prompt reading,22,23,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 4 GB; warm; 1024 tokens in one pass; no read-ahead,prompt reading,49,49,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 4 GB; warm; 1024 tokens in one pass; default read-ahead,prompt reading,97,98,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 4 GB; cold start; 4096 tokens in chunks of 512; no read-ahead,prompt reading,24,24,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 4 GB; cold start; 4096 tokens in chunks of 512; default read-ahead,prompt reading,58,59,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 4 GB; cold start; 4096 tokens in chunks of 128; no read-ahead,prompt reading,9,9,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 4 GB; cold start; 4096 tokens in chunks of 128; default read-ahead,prompt reading,22,23,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 4 GB; cold start; 1024 tokens in one pass; no read-ahead,prompt reading,42,42,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 4 GB; cold start; 1024 tokens in one pass; default read-ahead,prompt reading,86,86,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 1.35 GB; warm; 4096 tokens in chunks of 512; no read-ahead,prompt reading,25,25,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 1.35 GB; warm; 4096 tokens in chunks of 512; default read-ahead,prompt reading,59,59,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 1.35 GB; warm; 4096 tokens in chunks of 128; no read-ahead,prompt reading,9,9,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 1.35 GB; warm; 4096 tokens in chunks of 128; default read-ahead,prompt reading,37,38,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 1.35 GB; warm; 1024 tokens in one pass; no read-ahead,prompt reading,47,49,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 1.35 GB; warm; 1024 tokens in one pass; default read-ahead,prompt reading,96,96,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 1.35 GB; cold start; 4096 tokens in chunks of 512; no read-ahead,prompt reading,25,25,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 1.35 GB; cold start; 4096 tokens in chunks of 512; default read-ahead,prompt reading,59,59,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 1.35 GB; cold start; 4096 tokens in chunks of 128; no read-ahead,prompt reading,9,9,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 1.35 GB; cold start; 4096 tokens in chunks of 128; default read-ahead,prompt reading,39,40,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 1.35 GB; cold start; 1024 tokens in one pass; no read-ahead,prompt reading,41,42,tok/s
+16gb-prompt,one at a time,M2 16 GB; session 8; limit 1.35 GB; cold start; 1024 tokens in one pass; default read-ahead,prompt reading,85,86,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; no limit; warm; 4096 tokens in chunks of 512; no read-ahead,prompt reading,24,24,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; no limit; warm; 4096 tokens in chunks of 512; default read-ahead,prompt reading,24,24,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; no limit; warm; 1024 tokens in one pass; no read-ahead,prompt reading,44,45,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; no limit; warm; 1024 tokens in one pass; default read-ahead,prompt reading,34,35,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; no limit; cold start; 4096 tokens in chunks of 512; no read-ahead,prompt reading,24,25,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; no limit; cold start; 4096 tokens in chunks of 512; default read-ahead,prompt reading,23,24,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; no limit; cold start; 1024 tokens in one pass; no read-ahead,prompt reading,41,41,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; no limit; cold start; 1024 tokens in one pass; default read-ahead,prompt reading,31,31,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 6.75 GB; warm; 4096 tokens in chunks of 512; no read-ahead,prompt reading,51,51,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 6.75 GB; warm; 4096 tokens in chunks of 512; default read-ahead,prompt reading,76,78,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 6.75 GB; warm; 1024 tokens in one pass; no read-ahead,prompt reading,78,79,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 6.75 GB; warm; 1024 tokens in one pass; default read-ahead,prompt reading,104,106,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 6.75 GB; cold start; 4096 tokens in chunks of 512; no read-ahead,prompt reading,46,48,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 6.75 GB; cold start; 4096 tokens in chunks of 512; default read-ahead,prompt reading,75,76,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 6.75 GB; cold start; 1024 tokens in one pass; no read-ahead,prompt reading,52,52,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 6.75 GB; cold start; 1024 tokens in one pass; default read-ahead,prompt reading,88,89,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 4 GB; warm; 4096 tokens in chunks of 512; no read-ahead,prompt reading,52,52,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 4 GB; warm; 4096 tokens in chunks of 512; default read-ahead,prompt reading,77,78,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 4 GB; warm; 4096 tokens in chunks of 128; no read-ahead,prompt reading,18,19,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 4 GB; warm; 4096 tokens in chunks of 128; default read-ahead,prompt reading,29,30,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 4 GB; warm; 1024 tokens in one pass; no read-ahead,prompt reading,84,84,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 4 GB; warm; 1024 tokens in one pass; default read-ahead,prompt reading,108,109,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 4 GB; cold start; 4096 tokens in chunks of 512; no read-ahead,prompt reading,47,48,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 4 GB; cold start; 4096 tokens in chunks of 512; default read-ahead,prompt reading,76,76,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 4 GB; cold start; 4096 tokens in chunks of 128; no read-ahead,prompt reading,19,19,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 4 GB; cold start; 4096 tokens in chunks of 128; default read-ahead,prompt reading,30,31,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 4 GB; cold start; 1024 tokens in one pass; no read-ahead,prompt reading,53,53,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 4 GB; cold start; 1024 tokens in one pass; default read-ahead,prompt reading,88,89,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 1.35 GB; warm; 4096 tokens in chunks of 512; no read-ahead,prompt reading,51,53,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 1.35 GB; warm; 4096 tokens in chunks of 512; default read-ahead,prompt reading,76,78,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 1.35 GB; warm; 4096 tokens in chunks of 128; no read-ahead,prompt reading,19,19,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 1.35 GB; warm; 4096 tokens in chunks of 128; default read-ahead,prompt reading,30,30,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 1.35 GB; warm; 1024 tokens in one pass; no read-ahead,prompt reading,79,80,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 1.35 GB; warm; 1024 tokens in one pass; default read-ahead,prompt reading,104,104,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 1.35 GB; cold start; 4096 tokens in chunks of 512; no read-ahead,prompt reading,48,49,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 1.35 GB; cold start; 4096 tokens in chunks of 512; default read-ahead,prompt reading,74,75,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 1.35 GB; cold start; 4096 tokens in chunks of 128; no read-ahead,prompt reading,18,19,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 1.35 GB; cold start; 4096 tokens in chunks of 128; default read-ahead,prompt reading,30,30,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 1.35 GB; cold start; 1024 tokens in one pass; no read-ahead,prompt reading,52,53,tok/s
+16gb-prompt,mapped slots,M2 16 GB; session 8; limit 1.35 GB; cold start; 1024 tokens in one pass; default read-ahead,prompt reading,88,89,tok/s
+16gb-decode,one at a time,M2 16 GB; session 8; no limit; warm; 256 steps after 1024 tokens; no read-ahead,decode step median,100.23,105.24,ms/token
+16gb-decode,one at a time,M2 16 GB; session 8; no limit; warm; 256 steps after 1024 tokens; default read-ahead,decode step median,102.60,103.63,ms/token
+16gb-decode,one at a time,M2 16 GB; session 8; no limit; cold start; 256 steps after 1024 tokens; no read-ahead,decode step median,101.79,103.36,ms/token
+16gb-decode,one at a time,M2 16 GB; session 8; no limit; cold start; 256 steps after 1024 tokens; default read-ahead,decode step median,94.12,101.51,ms/token
+16gb-decode,one at a time,M2 16 GB; session 8; limit 6.75 GB; warm; 256 steps after 1024 tokens; no read-ahead,decode step median,133.75,138.85,ms/token
+16gb-decode,one at a time,M2 16 GB; session 8; limit 6.75 GB; warm; 256 steps after 1024 tokens; default read-ahead,decode step median,102.74,102.81,ms/token
+16gb-decode,one at a time,M2 16 GB; session 8; limit 6.75 GB; cold start; 256 steps after 1024 tokens; no read-ahead,decode step median,136.31,141.07,ms/token
+16gb-decode,one at a time,M2 16 GB; session 8; limit 6.75 GB; cold start; 256 steps after 1024 tokens; default read-ahead,decode step median,100.08,100.30,ms/token
+16gb-decode,one at a time,M2 16 GB; session 8; limit 4 GB; warm; 256 steps after 1024 tokens; no read-ahead,decode step median,136.66,138.41,ms/token
+16gb-decode,one at a time,M2 16 GB; session 8; limit 4 GB; warm; 256 steps after 1024 tokens; default read-ahead,decode step median,89.78,90.46,ms/token
+16gb-decode,one at a time,M2 16 GB; session 8; limit 4 GB; cold start; 256 steps after 1024 tokens; no read-ahead,decode step median,137.79,139.56,ms/token
+16gb-decode,one at a time,M2 16 GB; session 8; limit 4 GB; cold start; 256 steps after 1024 tokens; default read-ahead,decode step median,86.23,91.34,ms/token
+16gb-decode,one at a time,M2 16 GB; session 8; limit 1.35 GB; warm; 256 steps after 1024 tokens; no read-ahead,decode step median,140.00,140.67,ms/token
+16gb-decode,one at a time,M2 16 GB; session 8; limit 1.35 GB; warm; 256 steps after 1024 tokens; default read-ahead,decode step median,91.47,93.41,ms/token
+16gb-decode,one at a time,M2 16 GB; session 8; limit 1.35 GB; cold start; 256 steps after 1024 tokens; no read-ahead,decode step median,143.35,146.04,ms/token
+16gb-decode,one at a time,M2 16 GB; session 8; limit 1.35 GB; cold start; 256 steps after 1024 tokens; default read-ahead,decode step median,90.01,91.19,ms/token
+16gb-decode,mapped slots,M2 16 GB; session 8; no limit; warm; 256 steps after 1024 tokens; no read-ahead,decode step median,18454.51,18808.63,ms/token
+16gb-decode,mapped slots,M2 16 GB; session 8; no limit; warm; 256 steps after 1024 tokens; default read-ahead,decode step median,18722.68,19000.82,ms/token
+16gb-decode,mapped slots,M2 16 GB; session 8; no limit; cold start; 256 steps after 1024 tokens; no read-ahead,decode step median,18143.95,18544.15,ms/token
+16gb-decode,mapped slots,M2 16 GB; session 8; no limit; cold start; 256 steps after 1024 tokens; default read-ahead,decode step median,18617.03,18891.79,ms/token
+16gb-decode,mapped slots,M2 16 GB; session 8; limit 6.75 GB; warm; 256 steps after 1024 tokens; no read-ahead,decode step median,78.65,79.32,ms/token
+16gb-decode,mapped slots,M2 16 GB; session 8; limit 6.75 GB; warm; 256 steps after 1024 tokens; default read-ahead,decode step median,68.84,69.60,ms/token
+16gb-decode,mapped slots,M2 16 GB; session 8; limit 6.75 GB; cold start; 256 steps after 1024 tokens; no read-ahead,decode step median,78.84,81.25,ms/token
+16gb-decode,mapped slots,M2 16 GB; session 8; limit 6.75 GB; cold start; 256 steps after 1024 tokens; default read-ahead,decode step median,68.73,69.88,ms/token
+16gb-decode,mapped slots,M2 16 GB; session 8; limit 4 GB; warm; 256 steps after 1024 tokens; no read-ahead,decode step median,77.08,77.41,ms/token
+16gb-decode,mapped slots,M2 16 GB; session 8; limit 4 GB; warm; 256 steps after 1024 tokens; default read-ahead,decode step median,68.06,68.46,ms/token
+16gb-decode,mapped slots,M2 16 GB; session 8; limit 4 GB; cold start; 256 steps after 1024 tokens; no read-ahead,decode step median,79.34,79.86,ms/token
+16gb-decode,mapped slots,M2 16 GB; session 8; limit 4 GB; cold start; 256 steps after 1024 tokens; default read-ahead,decode step median,67.50,67.63,ms/token
+16gb-decode,mapped slots,M2 16 GB; session 8; limit 1.35 GB; warm; 256 steps after 1024 tokens; no read-ahead,decode step median,83.74,84.24,ms/token
+16gb-decode,mapped slots,M2 16 GB; session 8; limit 1.35 GB; warm; 256 steps after 1024 tokens; default read-ahead,decode step median,73.63,74.14,ms/token
+16gb-decode,mapped slots,M2 16 GB; session 8; limit 1.35 GB; cold start; 256 steps after 1024 tokens; no read-ahead,decode step median,86.21,86.52,ms/token
+16gb-decode,mapped slots,M2 16 GB; session 8; limit 1.35 GB; cold start; 256 steps after 1024 tokens; default read-ahead,decode step median,73.24,73.24,ms/token
+long-prompt,one at a time,session 7; warm; 8192 tokens in chunks of 2048; limit 4 GB,prompt reading,1144,1159,tok/s
+long-prompt,mapped slots,session 7; warm; 8192 tokens in chunks of 2048; limit 4 GB,prompt reading,1314,1371,tok/s
+long-prompt,one at a time,session 7; warm; 8192 tokens in chunks of 2048; limit 1.35 GB,prompt reading,1121,1145,tok/s
+long-prompt,mapped slots,session 7; warm; 8192 tokens in chunks of 2048; limit 1.35 GB,prompt reading,1328,1364,tok/s
+long-prompt,one at a time,session 7; warm; 8192 tokens in chunks of 512; limit 4 GB,prompt reading,641,652,tok/s
+long-prompt,mapped slots,session 7; warm; 8192 tokens in chunks of 512; limit 4 GB,prompt reading,850,854,tok/s
+long-prompt,one at a time,session 7; warm; 8192 tokens in chunks of 512; limit 1.35 GB,prompt reading,637,639,tok/s
+long-prompt,mapped slots,session 7; warm; 8192 tokens in chunks of 512; limit 1.35 GB,prompt reading,849,853,tok/s
+long-prompt,one at a time,session 7; warm; 32768 tokens in chunks of 2048; limit 4 GB,prompt reading,1008,1016,tok/s
+long-prompt,mapped slots,session 7; warm; 32768 tokens in chunks of 2048; limit 4 GB,prompt reading,1185,1186,tok/s
+long-prompt,one at a time,session 7; warm; 32768 tokens in chunks of 2048; limit 1.35 GB,prompt reading,1020,1021,tok/s
+long-prompt,mapped slots,session 7; warm; 32768 tokens in chunks of 2048; limit 1.35 GB,prompt reading,1182,1184,tok/s
+long-prompt,one at a time,session 7; warm; 32768 tokens in chunks of 512; limit 4 GB,prompt reading,601,602,tok/s
+long-prompt,mapped slots,session 7; warm; 32768 tokens in chunks of 512; limit 4 GB,prompt reading,778,779,tok/s
+long-prompt,one at a time,session 7; warm; 32768 tokens in chunks of 512; limit 1.35 GB,prompt reading,604,604,tok/s
+long-prompt,mapped slots,session 7; warm; 32768 tokens in chunks of 512; limit 1.35 GB,prompt reading,777,778,tok/s
+long-prompt-cache,resident,session 7; warm; 131072 tokens in chunks of 2048; buffer cache kept; 1 run,prompt reading,338,338,tok/s
+long-prompt-cache,resident,session 7; warm; 131072 tokens in chunks of 2048; buffer cache returned every chunk; 1 run,prompt reading,988,988,tok/s
+long-prompt-cache,one at a time,session 7; warm; 131072 tokens in chunks of 2048; limit 4 GB; buffer cache kept; 1 run,prompt reading,500,500,tok/s
+long-prompt-cache,one at a time,session 7; warm; 131072 tokens in chunks of 2048; limit 4 GB; buffer cache returned every chunk; 1 run,prompt reading,811,811,tok/s
+long-prompt-cache,mapped slots,session 7; warm; 131072 tokens in chunks of 2048; limit 4 GB; buffer cache kept; 1 run,prompt reading,526,526,tok/s
+long-prompt-cache,mapped slots,session 7; warm; 131072 tokens in chunks of 2048; limit 4 GB; buffer cache returned every chunk; 1 run,prompt reading,918,918,tok/s
+long-prompt-cache,one at a time,session 7; warm; 131072 tokens in chunks of 2048; limit 1.35 GB; buffer cache kept; 1 run,prompt reading,487,487,tok/s
+long-prompt-cache,one at a time,session 7; warm; 131072 tokens in chunks of 2048; limit 1.35 GB; buffer cache returned every chunk; 1 run,prompt reading,815,815,tok/s
+long-prompt-cache,mapped slots,session 7; warm; 131072 tokens in chunks of 2048; limit 1.35 GB; buffer cache kept; 1 run,prompt reading,532,532,tok/s
+long-prompt-cache,mapped slots,session 7; warm; 131072 tokens in chunks of 2048; limit 1.35 GB; buffer cache returned every chunk; 1 run,prompt reading,928,928,tok/s
+long-prompt-cache,one at a time,session 7; warm; 131072 tokens in chunks of 512; limit 4 GB; buffer cache kept; 1 run,prompt reading,225,225,tok/s
+long-prompt-cache,one at a time,session 7; warm; 131072 tokens in chunks of 512; limit 4 GB; buffer cache returned every chunk; 1 run,prompt reading,511,511,tok/s
+long-prompt-cache,mapped slots,session 7; warm; 131072 tokens in chunks of 512; limit 4 GB; buffer cache kept; 1 run,prompt reading,241,241,tok/s
+long-prompt-cache,mapped slots,session 7; warm; 131072 tokens in chunks of 512; limit 4 GB; buffer cache returned every chunk; 1 run,prompt reading,666,666,tok/s
+long-prompt-cache,one at a time,session 7; warm; 262144 tokens in chunks of 2048; limit 4 GB; buffer cache kept; 1 run,prompt reading,415,415,tok/s
+long-prompt-cache,one at a time,session 7; warm; 262144 tokens in chunks of 2048; limit 4 GB; buffer cache returned every chunk; 1 run,prompt reading,494,494,tok/s
+long-prompt-cache,mapped slots,session 7; warm; 262144 tokens in chunks of 2048; limit 4 GB; buffer cache kept; 1 run,prompt reading,432,432,tok/s
+long-prompt-cache,mapped slots,session 7; warm; 262144 tokens in chunks of 2048; limit 4 GB; buffer cache returned every chunk; 1 run,prompt reading,528,528,tok/s
+long-prompt-cache,one at a time,session 7; warm; 262144 tokens in chunks of 2048; limit 1.35 GB; buffer cache kept; 1 run,prompt reading,395,395,tok/s
+long-prompt-cache,one at a time,session 7; warm; 262144 tokens in chunks of 2048; limit 1.35 GB; buffer cache returned every chunk; 1 run,prompt reading,489,489,tok/s
+long-prompt-cache,mapped slots,session 7; warm; 262144 tokens in chunks of 2048; limit 1.35 GB; buffer cache kept; 1 run,prompt reading,436,436,tok/s
+long-prompt-cache,mapped slots,session 7; warm; 262144 tokens in chunks of 2048; limit 1.35 GB; buffer cache returned every chunk; 1 run,prompt reading,526,526,tok/s
+long-prompt-cache,one at a time,session 7; warm; 262144 tokens in chunks of 512; limit 4 GB; buffer cache kept; 1 run,prompt reading,175,175,tok/s
+long-prompt-cache,one at a time,session 7; warm; 262144 tokens in chunks of 512; limit 4 GB; buffer cache returned every chunk; 1 run,prompt reading,412,412,tok/s
+long-prompt-cache,mapped slots,session 7; warm; 262144 tokens in chunks of 512; limit 4 GB; buffer cache kept; 1 run,prompt reading,181,181,tok/s
+long-prompt-cache,mapped slots,session 7; warm; 262144 tokens in chunks of 512; limit 4 GB; buffer cache returned every chunk; 1 run,prompt reading,445,445,tok/s
+long-prompt-decode,one at a time,session 7; limit 4 GB; 256 steps after 8192 tokens,decode step median,34.27,34.47,ms/token
+long-prompt-decode,one at a time,session 7; limit 4 GB; 256 steps after 32768 tokens,decode step median,37.06,37.49,ms/token
+long-prompt-decode,one at a time,session 7; limit 4 GB; 256 steps after 131072 tokens; buffer cache returned every chunk; 1 run,decode step median,42.27,42.27,ms/token
+long-prompt-decode,one at a time,session 7; limit 4 GB; 256 steps after 262144 tokens; buffer cache returned every chunk; 1 run,decode step median,50.01,50.01,ms/token
+long-prompt-decode,resident,session 7; 256 steps after 8192 tokens,decode step median,24.91,25.13,ms/token
+long-prompt-decode,resident,session 7; 256 steps after 32768 tokens,decode step median,25.83,26.15,ms/token
+long-prompt-decode,resident,session 7; 256 steps after 131072 tokens; buffer cache returned every chunk; 1 run,decode step median,29.83,29.83,ms/token
