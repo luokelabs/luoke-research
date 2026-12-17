@@ -11,7 +11,7 @@ We also publish results for third-party models, including comparisons between cl
 - A Chinese and an English version share one id (from `LN-0001`) and are published together.
 - The body always has six sections: **Conclusions** (at most three) · **Data** (one or two tables or charts) · **Method** · **Reproduce** · **Limitations** · **Changelog**.
 - Titles are short (at most 40 characters in Chinese, 70 in English); the hardware, baseline and key numbers go in the subtitle under it (at most 70 in Chinese, 160 in English).
-- The header gives type, category, confidence, topics, models and hardware. Hardware is written as chip and memory only, e.g. "M3 Ultra 256 GB".
+- The header gives type, category, confidence, topics, models and hardware. Hardware is written as chip and memory only, e.g. "M3 Ultra 256 GB" or "Ryzen AI Max 390 128 GB".
 
 The metadata values are kept identical in both versions, so they are written in Chinese (except `category` and `topics`, below). Their meaning:
 

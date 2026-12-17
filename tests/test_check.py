@@ -466,6 +466,14 @@ class PublicTests(PublicBase):
             path.write_text(text, encoding="utf-8")
         self.assertClean("public")
 
+    def test_hardware_other_chips(self):
+        for name in ("zh", "en"):
+            path = self.root / ("articles/2026/12/LN-0001-long-prompts.%s.md" % name)
+            text = path.read_text(encoding="utf-8").replace(
+                "hardware: M3 Ultra 256 GB", "hardware: [Ryzen AI Max 390 128 GB, M2 16 GB]")
+            path.write_text(text, encoding="utf-8")
+        self.assertClean("public")
+
     def test_private_repository_links(self):
         gh = "https://github.com/" + ORG
         self.article(method="见 %s/secret-repo/pull/3 和 %s/other-secret#4；公开的 %s/open-thing 可以。"
