@@ -1,7 +1,7 @@
 ---
 id: LN-0010
-title: "Radeon 8050S 跑 Qwen4-35B-A3B，要等多久？"
-subtitle: "从 512 到 256K，实测 Q4、Q8 和多 token 预测，并与 NVIDIA DGX Spark 的公开成绩对照"
+title: "GEEKOM 小主机跑 Qwen4-35B-A3B，要等多久？"
+subtitle: "搭载 Radeon 8050S 和 128 GB 内存，实测 Q4、Q8 和多 token 预测，并对照 NVIDIA DGX Spark"
 date: 2026-12-17
 updated: 2026-12-17
 type: 对比评测
@@ -34,13 +34,15 @@ summary: "在这台 128 GB 小主机上，Ubuntu 搭配 ROCm 和 Q4 是我们首
 
 ## 结论
 
-螺壳实验室平时多在苹果芯片上测本地模型。这次我们用了一台 x86 小主机，搭载 AMD Ryzen AI Max 390，集成 Radeon 8050S，配有 128 GB 统一内存。用 llama.cpp 跑完四组实验后，我们会这样选。
+螺壳实验室平时多在苹果芯片上测本地模型。这次我们用了一台 GEEKOM 小主机，搭载 AMD Ryzen AI Max 390，集成 Radeon 8050S，配有 128 GB 统一内存。用 llama.cpp 跑完四组实验后，我们会这样选。
 
 - **系统优先试 Ubuntu。** 同一台机器上，18 组配置中有 16 组在 Ubuntu 下更早完成，耗时降幅的中位数为 8.4%。已经在 Windows 上用 ROCm 的读者，可以先看第一节里自己常用的那一档。
 - **量化从 Q4 开始。** 28 组对照里，Q4 的总耗时每组都更短，主模型缓冲区还少用 23.10 GiB。90 道公开题里，Q8 只多通过 1 题，却有 15 道题两者的结果不同。决定是否用 Q8，最好拿自己的任务复测。
 - **写代码看生成速度，读长文看首个 token 要等多久。** 打开 MTP 后，Q4 的代码生成速度提高了 79.5%。换成 32K 文档摘要，生成速度提高了 58.6%，整次请求却只省了 5.4% 的时间。
 
 和 **NVIDIA DGX Spark** 相比呢？8050S 的 Q8 生成速度接近 Gezel 公布的一组 Spark 成绩，读入速度差得更多。第五节列出两份 Spark 实测，解释为什么选用不同的参照会改变结论。
+
+我们测的是 GEEKOM 上一代机型。目前在售的新款是 [GEEKOM A9 MEGA](https://www.geekom.co.jp/products/geekom-a9-mega-minipc-ai-max-395-128gb-ram-2tb-ssd)，换成了 Ryzen AI Max+ 395 和 Radeon 8060S，配 128 GB 内存和 2 TB 固态硬盘。新款我们还没测，本文的成绩只对应上一代。
 
 ## 数据
 

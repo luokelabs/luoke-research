@@ -1,7 +1,7 @@
 ---
 id: LN-0010
-title: "How long do you wait for Qwen4-35B-A3B on a Radeon 8050S?"
-subtitle: "We tested Q4 and Q8 at up to 256K tokens, measured the impact of multi-token prediction and checked published NVIDIA DGX Spark results."
+title: "How long do you wait for Qwen4-35B-A3B on a GEEKOM mini PC?"
+subtitle: "Radeon 8050S, 128 GB of memory. We tested Q4, Q8 and multi-token prediction at up to 256K tokens, and checked published NVIDIA DGX Spark results."
 date: 2026-12-17
 updated: 2026-12-17
 type: 对比评测
@@ -34,13 +34,15 @@ The model wrote at nearly the same speed both times, 32.13 and 32.11 tokens per 
 
 ## Conclusions
 
-For this test, we moved from the Apple silicon machines we usually use at Luoke Labs to an x86 mini PC with an AMD Ryzen AI Max 390, integrated Radeon 8050S graphics and 128 GB of unified memory. Here is what we would choose after four experiments with llama.cpp.
+For this test, we moved from the Apple silicon machines we usually use at Luoke Labs to a GEEKOM mini PC with an AMD Ryzen AI Max 390, integrated Radeon 8050S graphics and 128 GB of unified memory. Here is what we would choose after four experiments with llama.cpp.
 
 - **Try Ubuntu first.** On the same machine, 16 of 18 configurations finished sooner under Ubuntu. The median reduction in elapsed time was 8.4%. If you already use ROCm on Windows, check the row closest to your workload in section 1 before switching.
 - **Start with Q4.** Q4 finished sooner in all 28 comparisons and used 23.10 GiB less space for the main model buffers. Q8 passed one more question out of 90, but the two models disagreed on 15. Try the tasks that matter to you.
 - **Watch generation speed for code and time to first token for long documents.** With MTP, Q4 generated code 79.5% faster. When summarizing 32K tokens, it generated 58.6% faster, yet the full request took only 5.4% less time.
 
 How close is the 8050S to an **NVIDIA DGX Spark**? Its Q8 generation rate came close to one of Gezel’s published results. The gap was wider during prompt processing. Section 5 puts our measurements alongside two independent Spark tests.
+
+We tested a previous-generation GEEKOM model. The current one is the [GEEKOM A9 MEGA](https://www.geekom.co.jp/products/geekom-a9-mega-minipc-ai-max-395-128gb-ram-2tb-ssd), with a Ryzen AI Max+ 395, Radeon 8060S graphics, 128 GB of memory and a 2 TB SSD. We haven’t tested it, so the results here apply only to the older machine.
 
 ## Data
 
