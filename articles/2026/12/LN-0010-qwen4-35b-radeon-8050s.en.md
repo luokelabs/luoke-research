@@ -1,7 +1,7 @@
 ---
 id: LN-0010
-title: "Qwen4-35B-A3B on Radeon 8050S: OS, 256K, Q4 vs Q8, and MTP"
-subtitle: "Ryzen AI Max 390 128 GB, llama.cpp + ROCm: ~13 min cold 256K prefill, Q8 is 6% slower, MTP speeds up code generation by ~79%"
+title: "How long do you wait for Qwen4-35B-A3B on a Radeon 8050S?"
+subtitle: "We tested Q4 and Q8 at up to 256K tokens, measured the impact of multi-token prediction and checked published NVIDIA DGX Spark results."
 date: 2026-12-17
 updated: 2026-12-17
 type: 对比评测
@@ -19,32 +19,40 @@ sources:
   - https://github.com/openai/grade-school-math
   - https://huggingface.co/datasets/google/IFEval
   - https://huggingface.co/datasets/zai-org/LongBench
+  - https://gezel.com/docs/model-scorecard/2026-12-09-spark-qwen4-sizes/
+  - https://gpuwerk.com/blog/qwen4-35b-a3b-dgx-spark/
 supersedes: []
 datasets: [wikisql-20, cruxeval-o-20, gsm8k-20, ifeval-20, longbench-retrieval-10, radeon-bench-stress-90]
 cover: ../../../assets/LN-0010/cover.svg
 lang: en
-summary: "On a Ryzen AI Max 390 mini PC (integrated Radeon 8050S, 128 GB unified memory), we benchmarked Qwen4-35B-A3B with llama.cpp across four axes. Moving the same Q4 weights from Windows 11 to Ubuntu 26.04.1 cut total time in 16 of 18 configurations (median reduction: 8.4%). Both Q4 and Q8 completed a 262,144-token prompt, waiting 768 s and 780 s for the first token; Q8 was slower in all 28 groups (median: +6.15%) and pushed available system memory down to 5.40 GiB. On 90 public questions, Q4 and Q8 passed 73 and 74 (both 73 after dropping one ambiguous item). With multi-token prediction (MTP) enabled, 91 of 96 request pairs generated faster: about 79% faster for code, versus 9–14% for writing."
+summary: "On this 128 GB mini PC, we’d start with Ubuntu, ROCm and Q4. Multi-token prediction (MTP) saved about ten seconds per coding request in our tests. For long documents, what matters most is how much the model has to read again."
 ---
 
-> This is a model testing note from Luoke Labs. We usually benchmark local models on Apple silicon; here we move to an x86 mini PC with an AMD Ryzen AI Max 390, an integrated Radeon 8050S, and 128 GB of unified memory. Four practical questions: which OS to run Qwen4-35B-A3B on, how long a context fits, whether Q8 justifies its extra memory, and where multi-token prediction (MTP) actually pays off.
+We gave Qwen4-35B-A3B a set of simulated benchmark logs and asked it to write a Python script to calculate medians and validate the samples. We fixed the input at 256K tokens and the output at 512. The first run with Q4 took **13 minutes and 5 seconds**. We sent exactly the same request again. It finished in **16 seconds**.
+
+The model wrote at nearly the same speed both times, 32.13 and 32.11 tokens per second. On the second pass, it could reuse the work it had done on 99.998% of the input. Give it a fresh batch of logs and it has to read them all over again.
 
 ## Conclusions
 
-- **Operating system: Ubuntu is faster in most configurations (3.7–8.1% less total time with ROCm and MTP), though the OS is not the only variable.** With identical Q4 weights and inputs, Ubuntu 26.04.1 finished sooner than Windows 11 in **16 of 18** llama.cpp configurations, with a median reduction of **8.4%**. Vulkan shifted much more sharply: at a 16,384-token prompt, prefill jumped from 536 to 1,030 tokens/s. Because the OS, drivers, and engine builds all changed together, these deltas cannot be attributed to the OS alone.
-- **256K context and quantization cost: both Q4 and Q8 fit, cold prefill takes ~13 minutes, and Q8 is consistently slower with tighter headroom.** At 262,144 tokens with no prefix reuse, the first token arrived in **768 s (Q4) and 780 s (Q8)**; repeating the same prefix (99.998% reused) completed the whole request in **16.1 s and 16.6 s**. Q8 took longer in all 28 groups (median: **+6.15%**), expanding main model buffers from 32.76 GiB to 55.86 GiB and pulling the lowest available system memory down to **5.40 GiB** (vs 14.99 GiB for Q4).
-- **Accuracy and MTP: no Q8 accuracy gain on a small sample; MTP gains depend heavily on the kind of task.** Across 90 public questions, Q4 and Q8 passed **73 and 74** (both 73 of 89 without one ambiguous item)—too small a sample to claim equivalence. With MTP on, **91 of 96** pairs generated faster: roughly **78–80%** faster for code, 57–63% for summaries, 15–18% for chat, and 9–14% for writing. Because output lengths shift, faster generation does not always mean an earlier finish.
+For this test, we moved from the Apple silicon machines we usually use at Luoke Labs to an x86 mini PC with an AMD Ryzen AI Max 390, integrated Radeon 8050S graphics and 128 GB of unified memory. Here is what we would choose after four experiments with llama.cpp.
 
----
+- **Try Ubuntu first.** On the same machine, 16 of 18 configurations finished sooner under Ubuntu. The median reduction in elapsed time was 8.4%. If you already use ROCm on Windows, check the row closest to your workload in section 1 before switching.
+- **Start with Q4.** Q4 finished sooner in all 28 comparisons and used 23.10 GiB less space for the main model buffers. Q8 passed one more question out of 90, but the two models disagreed on 15. Try the tasks that matter to you.
+- **Watch generation speed for code and time to first token for long documents.** With MTP, Q4 generated code 79.5% faster. When summarizing 32K tokens, it generated 58.6% faster, yet the full request took only 5.4% less time.
+
+How close is the 8050S to an **NVIDIA DGX Spark**? Its Q8 generation rate came close to one of Gezel’s published results. The gap was wider during prompt processing. Section 5 puts our measurements alongside two independent Spark tests.
 
 ## Data
 
-### 1. Windows 11 vs Ubuntu 26.04.1 (Q4, llama.cpp)
+**Prefill** measures how fast the model processes the prompt. **Decode** measures how fast it generates the response. Both rates are in tokens per second. **Time to first token** starts when we send the request and ends when the first output arrives. **Total time** runs all the way to the end of the response. We use 1K to mean 1,024 tokens.
 
-The 18 llama.cpp configurations cross two backends (ROCm, Vulkan) × three decoding modes (no speculation, MTP, another draft model) × three input/output sizes. The table below shows the three sizes for ROCm with MTP; the full set is in [platform.csv](../../../data/LN-0010/platform.csv). Each cell is the median of three runs, with reduction relative to Windows.
+### 1. How much time does switching to Ubuntu save?
+
+Start with ROCm and MTP, the combination we used for the rest of the study. With 512 tokens in and 128 out, Ubuntu finished **0.19 seconds** earlier than Windows. At 16K in and the same 128 out, the saving grew to **0.66 seconds**, even as it fell from 8.1% to 3.7% of total time.
 
 ![Total time and prompt speed on Windows 11 and Ubuntu 26.04.1](../../../assets/LN-0010/fig1-windows-ubuntu-en.svg)
 
-| Input / output tokens | System | Prompt speed (tokens/s) | Generation speed (tokens/s) | Total time (s) | Reduction on Ubuntu |
+| Input / output | System | Prefill (tokens/s) | Decode (tokens/s) | Total time (s) | Time saved on Ubuntu |
 |---|---|---:|---:|---:|---:|
 | 512 / 128 | Windows 11 | 1,048 | 68.78 | 2.34 | — |
 | 512 / 128 | Ubuntu 26.04.1 | 1,113 | 75.24 | 2.15 | 8.1% |
@@ -53,25 +61,28 @@ The 18 llama.cpp configurations cross two backends (ROCm, Vulkan) × three decod
 | 16,384 / 128 | Windows 11 | 1,040 | 59.89 | 17.99 | — |
 | 16,384 / 128 | Ubuntu 26.04.1 | 1,069 | 63.20 | 17.33 | 3.7% |
 
-- The two configurations where Ubuntu trailed were both ROCm without speculative decoding: 1.1% slower at 512 / 128 and 0.5% slower at 2,048 / 256.
-- As prompts grow longer, prefill dominates wall time, diluting the impact of faster generation on total latency.
+Both systems used the same Q4 weights. We tested two backends (ROCm and Vulkan) and three decoding modes (standard, MTP and DFlash2) at each of the three input and output lengths above. Each cell reports a median of three runs. Percentage changes use Windows 11 as the baseline and the values in [platform.csv](../../../data/LN-0010/platform.csv).
 
-Prompt speed of the two backends with MTP at 16,384 tokens in and 128 out:
+Ubuntu trailed in two cases, both on ROCm with speculative decoding off. It took 1.1% longer at 512 / 128 and 0.5% longer at 2,048 / 256. For someone working primarily at those settings, these measurements offer little reason to switch.
+
+#### The backend matters at 16K
+
+With MTP on and 128 tokens out, ROCm processed the prompt at similar rates on both systems. Vulkan processed just 536 tokens per second on Windows and nearly twice as many on Ubuntu.
 
 | Backend | Windows 11 (tokens/s) | Ubuntu 26.04.1 (tokens/s) | Change |
 |---|---:|---:|---:|
 | ROCm | 1,040 | 1,069 | +2.8% |
 | Vulkan | 536 | 1,030 | +92.0% |
 
-- The memory bandwidth microbenchmark (clpeak) is essentially unchanged across systems: 226.83 vs 224.60 GB/s.
+The two systems measured 226.83 and 224.60 GB/s in the clpeak memory bandwidth test, a difference of about 1%. Drivers, runtimes and engine builds changed along with the OS. We have yet to isolate the cause of the Vulkan gap.
 
-### 2. Inputs from 512 to 262,144 tokens (Ubuntu, ROCm with MTP)
+### 2. How long does a 256K prompt take to read?
 
-No prefix reuse, fixed 128 generated tokens, median of three runs. 1K = 1,024 tokens.
+We fixed the output at 128 tokens and disabled prefix reuse. With Q4 and an 8K input, the first token appeared after **7.26 seconds**. At 64K the wait grew to **88.31 seconds**. At 256K it reached **768.21 seconds**. That last request took 772.71 seconds in all. Once the first token appeared, the rest took about 4.5 seconds.
 
 ![Prompt speed and wait for the first token from 512 to 262,144 input tokens](../../../assets/LN-0010/fig2-context-length-en.svg)
 
-| Input | Quantization | First token (s) | Prompt speed (tokens/s) | Generation speed (tokens/s) | Total time (s) |
+| Input | Quantization | Time to first token (s) | Prefill (tokens/s) | Decode (tokens/s) | Total time (s) |
 |---|---|---:|---:|---:|---:|
 | 512 | Q4 | 0.47 | 1,100 | 75.16 | 2.16 |
 | 512 | Q8 | 0.50 | 1,022 | 58.59 | 2.67 |
@@ -90,12 +101,17 @@ No prefix reuse, fixed 128 generated tokens, median of three runs. 1K = 1,024 to
 | 256K | Q4 | 768.21 | 341 | 28.26 | 772.71 |
 | 256K | Q8 | 780.33 | 336 | 27.35 | 784.95 |
 
-- Prompt speed drops from ~1,170 tokens/s at 2K to ~340 tokens/s at 256K; generation also slows with context length, down to 27–28 tokens/s at 256K.
-- Q4 finished sooner across all 28 groups (including 8 sizes with 1,024 output tokens, 4 output lengths at a fixed 2K input, and 4 cold-read/prefix-reuse pairs). Group-by-group, Q8's wall-time increase over Q4 has a median of 6.15%, peaking at 23.7% (512-token input) and bottoming out at 1.5% (256K). Full table: [context.csv](../../../data/LN-0010/context.csv).
+Look at the 8K rows. Q8 generated 66.50 tokens/s against Q4’s 61.48. It also started answering 0.42 seconds later, so the full request still took 9.55 seconds against Q4’s 9.33.
 
-One cold read followed by a repeat request on the same prefix (512 output tokens):
+At the long end, doubling the input from 128K to 256K increased the wait for Q4’s first token by a factor of 3.1. For interactive questions, it is worth timing a version that retrieves just the relevant passages.
 
-| Input | Quantization | Total time of the first read (s) | Total time with the prefix reused (s) |
+[context.csv](../../../data/LN-0010/context.csv) also includes eight input lengths at 1,024 output tokens, four output lengths at a fixed 2K input, and the four initial and four repeat configurations below. We calculated how much longer Q8 took than Q4 in each of the 28 configurations. The increases ranged from 1.5% to 23.7%, with a median of **6.15%**.
+
+#### Reading the same material twice
+
+Both requests now generate 512 tokens. The first processes the entire input. The second repeats the exact request in the same server slot. Both columns report elapsed time through the end of the response.
+
+| Input | Quantization | First request (s) | Repeat request (s) |
 |---|---|---:|---:|
 | 8K | Q4 | 14.20 | 7.02 |
 | 8K | Q8 | 15.01 | 7.67 |
@@ -106,29 +122,31 @@ One cold read followed by a repeat request on the same prefix (512 output tokens
 | 256K | Q4 | 784.66 | 16.12 |
 | 256K | Q8 | 796.40 | 16.60 |
 
-- On reuse, 99.95–100% of the prefix hit the cache and the first token returned in 0.07–0.20 s. That reflects repeated-input overhead only, not how long a new document takes to read.
+On the second pass, at least 99.95% of the input came from the cache. The first token arrived in 0.07 to 0.20 seconds. This explains the 16-second repeat in our opening example. Putting a new question before a document can shorten the shared prefix. We tested only exact repeats here.
 
-Memory and load across the full run ([memory.csv](../../../data/LN-0010/memory.csv)):
+#### How much memory does Q8 leave free?
+
+The main model buffers grew from 32.76 GiB for Q4 to 55.86 GiB for Q8. Neither run used swap. During the Q8 run, available system memory fell as low as **5.40 GiB**. That low point matters if the machine will be running other services.
 
 | Over the whole run | Q4 | Q8 |
 |---|---:|---:|
 | Main model buffers, total (GiB) | 32.76 | 55.86 |
-| Of which on the GPU (GiB) | 21.70 | 35.09 |
-| Of which on the host (GiB) | 11.05 | 20.77 |
+| GPU buffers (GiB) | 21.70 | 35.09 |
+| Host buffers (GiB) | 11.05 | 20.77 |
 | Draft model buffers (GiB) | 1.86 | 1.86 |
-| Peak of the video memory counter (GiB) | 32.54 | 45.96 |
+| Peak VRAM counter (GiB) | 32.54 | 45.96 |
 | Lowest available system memory (GiB) | 14.99 | 5.40 |
 | Peak swap in use (GiB) | 0 | 0 |
 | Mean GPU busy rate (%) | 99.3 | 99.1 |
-| Mean of the power sensor (W) | 118.4 | 117.3 |
+| Mean sensor power (W) | 118.4 | 117.3 |
 
-- The buffer and video-memory counters overlap in scope and cannot be summed to get total unified memory usage. Power comes from the chip sensor, not the wall meter.
+[memory.csv](../../../data/LN-0010/memory.csv) covers the full run. Main model totals include both GPU and host buffers. The VRAM counter overlaps with some of those allocations, so adding the figures would double-count memory. Power readings come from a chip sensor. Measuring the whole machine requires a meter at the outlet.
 
-### 3. Accuracy of Q4 vs Q8
+### 3. Q8 passed one more question. Which answers changed?
 
-One generation per question per quantization, temperature 0, thinking off. Hitting the output cap counts as a fail. "Only Q4 passed" and "Only Q8 passed" mark the disagreements.
+Under the original rules, both models passed 66 public questions and both failed 9. Of the other 15, Q4 alone passed 7 and Q8 alone passed 8. **The gap was one question, but the choice of quantization changed the outcome on 15.**
 
-| Set | Questions | Q4 passed | Q8 passed | Only Q4 passed | Only Q8 passed |
+| Set | Questions | Q4 passed | Q8 passed | Q4 only | Q8 only |
 |---|---:|---:|---:|---:|---:|
 | WikiSQL | 20 | 17 | 19 | 1 | 3 |
 | CRUXEval-O | 20 | 11 | 10 | 4 | 3 |
@@ -136,20 +154,20 @@ One generation per question per quantization, temperature 0, thinking off. Hitti
 | IFEval | 20 | 16 | 16 | 1 | 1 |
 | LongBench retrieval | 10 | 10 | 10 | 0 | 0 |
 | Public questions, total | 90 | 73 | 74 | 7 | 8 |
-| Public questions without the ambiguous one | 89 | 73 | 73 | 7 | 7 |
-| Our own stress questions | 90 | 21 | 25 | 3 | 7 |
+| Excluding the ambiguous item | 89 | 73 | 73 | 7 | 7 |
+| Synthetic stress set | 90 | 21 | 25 | 3 | 7 |
 
-- The two quantizations disagreed on 15 public questions (7 won by Q4, 8 by Q8; two-sided exact binomial test p = 1.00). On the stress set, p = 0.344.
-- The ambiguous item is a GSM8K price comparison whose sign can be read two ways; it is excluded only in the sensitivity analysis.
-- Grading rules move the totals. Checking only the last line of Python answers shifts the public totals to 75 (Q4) and 77 (Q8). On the 10 stress retrieval items, strict grading passes 3 and 4, while checking array values alone passes 8 and 5. All variants are in [quality.csv](../../../data/LN-0010/quality.csv).
+One GSM8K price comparison allowed two readings of the sign of the difference. We kept the item in the main score and calculated a second score without it. Both models passed 73 of 89, with 14 disagreements. A two-sided exact binomial test on the disagreements gave p = 1.00 for the original public sample and p = 0.344 for the stress set. These small samples establish neither a general accuracy advantage nor equivalence.
 
-### 4. Multi-token prediction (MTP) on four kinds of task
+The grading rules also matter. Checking only the final line of Python answers brought the public totals to 75 for Q4 and 77 for Q8. On the ten synthetic retrieval items, strict grading gave Q4 three passes and Q8 four. Checking just the array values changed the counts to eight and five. The right rule depends on what the downstream program can parse. [quality.csv](../../../data/LN-0010/quality.csv) lists the alternatives.
 
-Four scenarios with 4 synthetic prompts each (2 Chinese, 2 English), generated until natural stop; the same prompt with MTP off and on forms a pair (12 pairs per scenario per quantization). Speeds are pair medians; gains and time saved are computed per pair before taking the median; acceptance rate is total accepted draft tokens divided by total proposed.
+### 4. Why does MTP help code more than prose?
+
+With multi-token prediction, a draft model proposes several tokens at once and the main model checks them together. The more it accepts, the more progress it makes in one step. We ran each prompt with MTP off and on, letting the model stop on its own up to an output limit.
 
 ![Generation speed and draft acceptance with MTP off and on, by scenario](../../../assets/LN-0010/fig3-mtp-scenarios-en.svg)
 
-| Scenario | Quantization | MTP off (tokens/s) | MTP on (tokens/s) | Draft acceptance | Generation gain | Time saved (s) |
+| Scenario | Quantization | MTP off (tokens/s) | MTP on (tokens/s) | Draft acceptance | Decode gain | Time saved (s) |
 |---|---|---:|---:|---:|---:|---:|
 | Chat | Q4 | 45.05 | 51.62 | 36.1% | 14.6% | 1.22 |
 | Chat | Q8 | 41.95 | 49.25 | 38.8% | 18.0% | 0.97 |
@@ -160,73 +178,96 @@ Four scenarios with 4 synthetic prompts each (2 Chinese, 2 English), generated u
 | Summary | Q4 | 39.98 | 63.75 | 66.5% | 63.1% | 2.44 |
 | Summary | Q8 | 37.53 | 59.36 | 67.1% | 56.9% | 4.35 |
 
-- With MTP on, 91 of 96 pairs generated faster and 86 finished the full response sooner. All 5 slower pairs came from the same Chinese writing prompt.
-- The higher the draft acceptance, the larger the gain: ~78–80% for code versus ~32–34% for writing.
-- Faster generation does not guarantee an earlier finish: even at temperature 0, outputs with MTP off and on never matched verbatim (0 of 96 pairs) and lengths shifted. On one chat prompt with Q8, MTP turned a 24-token reply into 251 tokens, raising total time from 0.88 s to 5.44 s.
+For code, the main model accepted about 78–80% of draft tokens, and the median saving was about ten seconds per request. For writing, it accepted only about a third. All 24 code requests with MTP on reached the 1,024-token limit. We did not check whether the code was complete or ran correctly.
 
-The summary scenario split by input length (6 pairs per length per quantization):
+**A faster stream can still finish later.** With MTP on, 91 of 96 pairs decoded faster and 86 finished sooner. Even at temperature zero, no pair produced identical text. Two prompts show how output length can change the outcome in either direction.
 
-| Input tokens | Quantization | Prompt speed with MTP on (tokens/s) | Generation gain | Reduction in total time |
+- We asked for a two-week reading plan for a subway commute. Q8’s median decode rate rose from 41.67 to 49.23 tokens/s. The answer grew from 24 to 251 tokens, stretching the wait from 0.88 to 5.44 seconds.
+- We asked for a short essay in Chinese about the morning the sign came down at a neighborhood photography shop. All five pairs that decoded more slowly came from this prompt. Each of those five answers was shorter and finished earlier.
+
+#### For summaries, the length of the source matters
+
+| Input tokens | Quantization | Prefill with MTP (tokens/s) | Decode gain | Time saved |
 |---|---|---:|---:|---:|
 | about 8,200 | Q4 | 1,098 | 67.0% | 17.8% |
 | about 8,200 | Q8 | 1,028 | 58.0% | 21.2% |
 | about 32,800 | Q4 | 915 | 58.6% | 5.4% |
 | about 32,800 | Q8 | 866 | 56.3% | 10.1% |
 
-- At 32K, prefill takes most of the wall time: nearly 60% faster generation cuts total latency by only 5–10%. Pair-level data is in [mtp-pairs.csv](../../../data/LN-0010/mtp-pairs.csv), scenario summaries in [mtp.csv](../../../data/LN-0010/mtp.csv).
+At about 8K input tokens, MTP cut Q4’s total time by 17.8%. At about 32K, most of the request went into reading the document. A 58.6% gain in decode speed saved just 5.4% overall. [mtp.csv](../../../data/LN-0010/mtp.csv) summarizes each workload. [mtp-pairs.csv](../../../data/LN-0010/mtp-pairs.csv) gives rates, lengths and elapsed times for each pair.
 
----
+### 5. How close is the Radeon 8050S to a DGX Spark?
+
+Start with Q8_0. The 8050S generated **67.84** tokens/s. Gezel measured **69.58** on an NVIDIA DGX Spark (GB10) in its general capability suite. The gap was wider during prefill, at **1,103** and **1,346** tokens/s respectively. Relative to Gezel’s figures, our decode rate was about **2.5%** lower and our prefill rate about **18.1%** lower.
+
+These are three independent tests of Qwen4-35B-A3B with llama.cpp and MTP. We tested only the 8050S. The Spark figures below use weights from ggml-org. We used Unsloth, so even a shared quantization label does not guarantee identical files.
+
+| Device and source | Main weights | Workload | Prefill (tokens/s) | Decode (tokens/s) |
+|---|---|---|---:|---:|
+| 8050S · This study | Q8_0 | 2K in, 512 out | 1,103 | 67.84 |
+| DGX Spark · [Gezel](https://gezel.com/docs/model-scorecard/2026-12-09-spark-qwen4-sizes/) | Q8_0 | General capability | 1,346 | 69.58 |
+| 8050S · This study | UD-Q4_K_M | 2K in, 512 out | 1,175 | 72.50 |
+| DGX Spark · [GPUwerk](https://gpuwerk.com/blog/qwen4-35b-a3b-dgx-spark/) | Q4_K_M | Mixed, 512 out | — | 64.4 |
+| DGX Spark · [Gezel](https://gezel.com/docs/model-scorecard/2026-12-09-spark-qwen4-sizes/) | Q4_K_M | General capability | 1,713 | 82.84 |
+
+**Does 2.5% measure the difference between the machines?** On the 8050S, we kept the same Q8 weights and 2K prompt and shortened the output from 512 to 128 tokens. Decode fell from 67.84 to 58.33 tokens/s. Changing output length alone moved the reading by 9.51 tokens/s, well beyond the 1.74 tokens/s separating the two Q8 results above.
+
+The Q4 results tell a similar story. GPUwerk and Gezel both tested ggml-org’s Q4_K_M on a Spark. One measured 64.4 tokens/s and the other 82.84. Our 72.50 falls between them. The apparent winner changes depending on which Spark report you pick.
+
+- **This study** uses group G17 in [context.csv](../../../data/LN-0010/context.csv). We used Unsloth weights, ROCm and one server slot. The model wrote code from benchmark logs. We fixed output length and took the median of three runs.
+- **GPUwerk** used llama.cpp v1.1.1 (`1579b02`) on December 6. Its 12 prompts covered code, prose, JSON and reasoning, with 512 output tokens each. We show the single-request mean across two runs. The dash means that the published table did not list prefill.
+- **Gezel** used llama.cpp b12977 and CUDA 13.0 on December 9–10. Each figure is the median of 33 trials, covering 11 general capability tasks repeated three times per quantization. Its 256K context window gives the available capacity. Actual prompts can be shorter.
+
+For generating code after a short prompt, the 8050S can reach rates seen in some published Spark tests. For a fresh document hundreds of thousands of tokens long, the useful comparison is **how long each machine takes to start answering on that same input**. These reports cannot tell us how long a Spark would take to read the logs in our opening example.
 
 ## Method
 
-- **Machine**: an x86 mini PC with an AMD Ryzen AI Max 390, integrated Radeon 8050S, and 128 GB unified memory (96 GiB assigned to the GPU in firmware).
-- **Model**: UD-Q4_K_M and Q8_0 from `unsloth/Qwen4-35B-A3B-GGUF`; MTP uses the Q8_0 draft model from the same repository, proposing up to 3 tokens at a time. Logs confirm all 42 layers of the main model on the GPU.
-- **Software**: Ubuntu 26.04.1 (kernel 7.0), llama.cpp b13304, ROCm 10.0.0; flags `-t 8 -b 2048 -ub 512 -fa on`, FP16 KV cache, one slot. The Windows side uses the corresponding llama.cpp build on Windows 11.
-- **Operating system comparison**: 173 generations per system, of which the 18 llama.cpp configurations ran 3 times each (54 total); the remainder tested a separate set of ONNX weights and interface, excluded from the tables above. Temperature 0, seed 8050, prompt reuse off, 18,432-token context window. An initial startup check on Ubuntu was misconfigured; after fixing it, all 18 streaming configs were rerun and only successful requests are counted.
-- **Long inputs**: a fixed synthetic coding task across 8 input sizes (512 to 262,144). 28 groups per quantization × 3 runs = 168 requests. Fixed seed, temperature 0, EOS ignored (locking output lengths), context shift off, max slot 264,192 tokens. Times exclude server startup and warm-up. Sensors were polled every ~2 s (11,170 samples).
-- **Questions**: public items follow a fixed manifest—20 each from WikiSQL, CRUXEval-O, GSM8K, and IFEval (single-constraint), plus 10 LongBench retrieval items—recording upstream revisions, IDs, and hashes. Our 90 stress items cover SQL, Python execution tracing, reasoning, and structured output (20 each), plus 10 retrieval items. One generation per question per quantization (360 graded answers).
-- **MTP**: chat, writing, code, and summary, each with 2 Chinese and 2 English synthetic prompts; 4 scenarios × 4 prompts × 2 quantizations × off/on × 3 rounds = 192 requests (96 pairs). Output caps: 512 (chat), 1,024 (writing/code), 768 (summary); summary inputs are ~8K or ~32K. Context 40,960, thinking off, prefix reuse off, run order rotated between rounds.
+- **Machine and software.** AMD Ryzen AI Max 390, Radeon 8050S and 128 GB unified memory, with 96 GiB assigned to graphics in firmware. The context, quality and MTP experiments ran on Ubuntu 26.04.1 (kernel 7.0), llama.cpp b13304 and ROCm 10.0.0 with one slot, an FP16 KV cache and `-t 8 -b 2048 -ub 512 -fa on`.
+- **Weights.** Q4 and Q8 refer to [Unsloth’s](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) UD-Q4_K_M and Q8_0 files. Both used the same Q8_0 draft model with MTP, proposing up to three tokens per step. The logs confirmed that all 42 main model layers were offloaded to the GPU.
+- **Operating systems.** We recorded 173 generations on each of Windows 11 and Ubuntu. The 18 llama.cpp streaming configurations ran three times each, for 54 generations per OS. The rest used separate ONNX weights and a different interface. We kept those results separate. We set the context window to 18,432, temperature to zero and the seed to 8050, with prefix reuse off. After correcting a startup check on Ubuntu, we reran all 18 streaming configurations and counted only successful requests.
+- **Context and quantization.** One synthetic coding task, eight input lengths, 28 configurations per quantization and three trials each yielded 168 requests. We used ROCm and MTP, temperature zero and a fixed seed. We ignored end-of-sequence tokens to control output length and disabled context shifting. The largest slot held 264,192 tokens. Timings exclude server startup and warm-up. We collected 11,170 sensor samples at roughly two-second intervals.
+- **Answer quality.** A fixed manifest records the upstream revision, ID and hash of each public question. We used only single-constraint IFEval items. The stress set included 20 items each for SQL, Python tracing, reasoning and structured output, plus ten for retrieval. Both models ran with MTP on, thinking off and temperature zero. Each answered every question once, giving 360 grades. The primary rule counted answers that hit the output cap as failures.
+- **MTP pairs.** Each of four workloads had two Chinese and two English prompts. We ran both quantizations with MTP off and on for three rounds, varying the order, for 192 requests. We set the context window to 40,960 and disabled thinking and prefix reuse. Output limits were 512 tokens for chat, 1,024 for writing and code, and 768 for summaries.
+- **MTP statistics.** Each workload had 12 pairs per quantization, with six pairs per length for summaries. Speeds are medians. We calculated gains and time saved within each prompt and round before taking the median. Draft acceptance is the total number of tokens accepted divided by the total proposed.
 
 ## Reproduce
 
-Scripts and full result tables are in [Keith-CY/radeon-bench](https://github.com/Keith-CY/radeon-bench/tree/94e9186cf6061a63d915eba37da493755d0e0284). Run all commands below from the root of that commit.
+The scripts and measurements are in [Keith-CY/radeon-bench](https://github.com/Keith-CY/radeon-bench/tree/94e9186cf6061a63d915eba37da493755d0e0284). These four commands check the published results without downloading model weights.
 
 ```bash
 git clone https://github.com/Keith-CY/radeon-bench
 cd radeon-bench
 git checkout 94e9186cf6061a63d915eba37da493755d0e0284
-
-# 1. Ubuntu side of the OS comparison (Windows entry point: 2-All.cmd)
-python3 -I -u linux/bench.py all
-
-# 2. long inputs
-python3 -I -u linux/context.py Q4
-python3 -I -u linux/context.py Q8
-
-# 3. questions
-python3 -I -u linux/quality/prepare.py
-python3 -I -u linux/quality/evaluate.py public
-python3 -I -u linux/quality/evaluate.py stress
-
-# 4. MTP
-python3 -I -u linux/scenarios.py
-
-# offline check of repository result tables
 python3 -I tools/verify_data.py
 ```
 
-- Weight revisions and hashes, engine and ROCm versions, and prompt hashes are stored in metadata under each directory in the repository's `data/` folder.
-- Tables in this article's `data/LN-0010/` are extracted from that repository's result tables with minor column renames.
+To rerun inference on a matching Ubuntu machine, follow the [setup instructions](https://github.com/Keith-CY/radeon-bench/tree/94e9186cf6061a63d915eba37da493755d0e0284/linux) and use Python 3.12 or later. The initial setup downloads the weights and runtime. Use `2-All.cmd` for the Windows side of the comparison.
+
+```bash
+# First-time setup and verification
+python3 -I -u linux/assets.py fetch
+python3 -I -u linux/assets.py check
+
+# Platform comparison and context sweep
+python3 -I -u linux/bench.py all
+python3 -I -u linux/context.py Q4
+python3 -I -u linux/context.py Q8
+
+# Public questions, synthetic stress tests and MTP workloads
+python3 -I -u linux/quality/prepare.py
+python3 -I -u linux/quality/evaluate.py public
+python3 -I -u linux/quality/evaluate.py stress
+python3 -I -u linux/scenarios.py
+```
+
+See the [measurement notes and metadata](https://github.com/Keith-CY/radeon-bench/tree/94e9186cf6061a63d915eba37da493755d0e0284/data) for weight revisions, file hashes, engine versions and prompt hashes. The six accompanying CSV files contain our local results with a few column names changed. The original Spark reports are linked in section 5.
 
 ## Limitations
 
-- **One machine.** All four test suites ran on the same mini PC and were not repeated on a second identical unit.
-- **The operating system comparison changes more than the OS.** Drivers, ROCm, and engine builds changed simultaneously, and Windows numbers retain only the precision shown in the report. The large Vulkan swing was not investigated.
-- **Three runs per group.** Tables report medians without confidence intervals.
-- **Long inputs tested one slot and one synthetic coding task.** Completing 256K proves capacity only; answer quality at that length was not tested. Free memory with Q8 dropped to 5.40 GiB, and neither concurrency nor longer outputs were measured.
-- **Small question samples.** Each public set has 10–20 locally sampled items graded by our own rules, so these are not official benchmark scores; each question was generated once. 90 items cannot prove Q4 and Q8 equivalent. Most stress items failed on both, giving poor separation.
-- **MTP tests did not grade output quality.** All 24 code requests with MTP on hit the output cap; completeness and runnability were not checked. The three rounds repeat the same 16 prompts rather than 96 distinct questions.
-- **Power and memory figures are sensor and counter readings**, not wall power or exact unified-memory usage.
+- These are preliminary measurements on one machine. We ran each OS and context configuration three times and repeated each MTP prompt three times per setting. We did not estimate confidence intervals. Windows figures retain the precision of the original report.
+- The 256K test establishes that this prompt fits in a single slot. Retrieval accuracy at that length, memory headroom under concurrency and whole-system energy efficiency remain open questions.
+- We sampled 10 to 20 questions per public dataset and used local grading rules. Both models failed 62 of the synthetic stress items, limiting the sample’s ability to distinguish them.
+- The 96 MTP pairs include repeated runs of the same 16 prompts. We did not grade those replies. The Spark reports differ in prompts, weight sources, engine builds and aggregation, limiting cross-study comparisons.
 
 ## Changelog
 
