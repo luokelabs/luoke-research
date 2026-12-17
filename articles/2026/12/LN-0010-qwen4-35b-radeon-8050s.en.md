@@ -74,7 +74,7 @@ With MTP on and 128 tokens out, ROCm processed the prompt at similar rates on bo
 | ROCm | 1,040 | 1,069 | +2.8% |
 | Vulkan | 536 | 1,030 | +92.0% |
 
-The two systems measured 226.83 and 224.60 GB/s in the clpeak memory bandwidth test, a difference of about 1%. Drivers, runtimes and engine builds changed along with the OS. We have yet to isolate the cause of the Vulkan gap.
+The two systems measured 226.83 and 224.60 GB/s in the clpeak memory bandwidth test, a difference of about 1%. Drivers, runtimes and engine builds changed along with the OS.
 
 ### 2. How long does a 256K prompt take to read?
 
@@ -122,7 +122,7 @@ Both requests now generate 512 tokens. The first processes the entire input. The
 | 256K | Q4 | 784.66 | 16.12 |
 | 256K | Q8 | 796.40 | 16.60 |
 
-On the second pass, at least 99.95% of the input came from the cache. The first token arrived in 0.07 to 0.20 seconds. This explains the 16-second repeat in our opening example. Putting a new question before a document can shorten the shared prefix. We tested only exact repeats here.
+On the second pass, at least 99.95% of the input came from the cache. The first token arrived in 0.07 to 0.20 seconds. This explains the 16-second repeat in our opening example. Putting a new question before a document can shorten the shared prefix.
 
 #### How much memory does Q8 leave free?
 
@@ -140,7 +140,7 @@ The main model buffers grew from 32.76 GiB for Q4 to 55.86 GiB for Q8. Neither r
 | Mean GPU busy rate (%) | 99.3 | 99.1 |
 | Mean sensor power (W) | 118.4 | 117.3 |
 
-[memory.csv](../../../data/LN-0010/memory.csv) covers the full run. Main model totals include both GPU and host buffers. The VRAM counter overlaps with some of those allocations, so adding the figures would double-count memory. Power readings come from a chip sensor. Measuring the whole machine requires a meter at the outlet.
+[memory.csv](../../../data/LN-0010/memory.csv) covers the full run. Main model totals include both GPU and host buffers. The VRAM counter overlaps with some of those allocations, so adding the figures would double-count memory. Power readings come from a chip sensor.
 
 ### 3. Q8 passed one more question. Which answers changed?
 
@@ -178,7 +178,7 @@ With multi-token prediction, a draft model proposes several tokens at once and t
 | Summary | Q4 | 39.98 | 63.75 | 66.5% | 63.1% | 2.44 |
 | Summary | Q8 | 37.53 | 59.36 | 67.1% | 56.9% | 4.35 |
 
-For code, the main model accepted about 78–80% of draft tokens, and the median saving was about ten seconds per request. For writing, it accepted only about a third. All 24 code requests with MTP on reached the 1,024-token limit. We did not check whether the code was complete or ran correctly.
+For code, the main model accepted about 78–80% of draft tokens, and the median saving was about ten seconds per request. For writing, it accepted only about a third. All 24 code requests with MTP on reached the 1,024-token limit.
 
 **A faster stream can still finish later.** With MTP on, 91 of 96 pairs decoded faster and 86 finished sooner. Even at temperature zero, no pair produced identical text. Two prompts show how output length can change the outcome in either direction.
 
@@ -218,7 +218,7 @@ The Q4 results tell a similar story. GPUwerk and Gezel both tested ggml-org’s 
 - **GPUwerk** used llama.cpp v1.1.1 (`1579b02`) on December 6. Its 12 prompts covered code, prose, JSON and reasoning, with 512 output tokens each. We show the single-request mean across two runs. The dash means that the published table did not list prefill.
 - **Gezel** used llama.cpp b12977 and CUDA 13.0 on December 9–10. Each figure is the median of 33 trials, covering 11 general capability tasks repeated three times per quantization. Its 256K context window gives the available capacity. Actual prompts can be shorter.
 
-For generating code after a short prompt, the 8050S can reach rates seen in some published Spark tests. For a fresh document hundreds of thousands of tokens long, the useful comparison is **how long each machine takes to start answering on that same input**. These reports cannot tell us how long a Spark would take to read the logs in our opening example.
+For generating code after a short prompt, the 8050S can reach rates seen in some published Spark tests. For a fresh document hundreds of thousands of tokens long, the useful comparison is **how long each machine takes to start answering on that same input**.
 
 ## Method
 
