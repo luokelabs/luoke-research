@@ -21,6 +21,8 @@ sources:
 supersedes: []
 datasets: [ifeval-64, humaneval-plus-32, cmmlu-64, wikitext-2]
 cover: ../../../assets/LN-0002/cover.svg
+ogLine: "31–39% faster decode than MLX  ·  about 40% of the energy"
+ogDescription: "在 32 GB 的 Mac mini（M6）上，把 Gemma 4 31B 完整跑在了 ANE 上。生成比 MLX 和 llama.cpp 快 31%–39%，每 token 耗电大约只有 GPU 的四成。"
 lang: zh
 summary: "在 32 GB 的 Mac mini（M6）上通过 Core AI 将 Gemma 4 31B 完整运行在 Apple 神经引擎（ANE）上，配合 GPU 上的 QAT MTP 草稿做推测解码：生成比 MLX 和 llama.cpp 快 31%–39%，预填追平 GPU 且省电 35%，每生成 token 整机耗电仅约 GPU 的四成。"
 ---

@@ -19,6 +19,8 @@ sources:
 supersedes: []
 datasets: [miracl-zh, t2-zh, miracl-en, xm3600-zh, mvision-zh, vidore-en]
 cover: ../../../assets/LN-0003/cover.svg
+ogLine: Six retrieval benchmarks on an M2 16 GB Mac mini
+ogDescription: 在 M2 16 GB 上用六组中英文文本、照片、截图和 PDF 做了检索对比。中文扫描 PDF 页上，Mistral 是 0.771，EmbeddingGemma 2 是 0.317。
 lang: zh
 summary: "在 16 GB Mac mini（M2）上用 6 组中英文文本、照片、截图和 PDF 公开检索集，将 Mistral Multimodal Embed 1B 与 EmbeddingGemma 2 做纯向量检索对比：文本检索 Mistral 明显落后且慢约 3 倍、多占约 2 GB 内存；图片检索互有胜负，Mistral 仅在中文扫描 PDF 页上大幅领先（nDCG@10 0.771 对 0.317），整体不足以替代或单独加挂。"
 ---

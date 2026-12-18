@@ -71,6 +71,8 @@ ARTICLE_TOPICS = tuple(TOPICS.values())
 LENGTH_MAX = {
     "title": {"zh": 40, "en": 70},   # zh 40: room for a benchmark name plus model and size, e.g. LN-0004
     "subtitle": {"zh": 70, "en": 160},
+    "ogLine": {"zh": 100, "en": 100},
+    "ogDescription": {"zh": 120, "en": 220},
 }
 DATASET_CLASSES = ("public", "internal-eval-only", "real-user")
 
@@ -85,11 +87,11 @@ ARTICLE_KEYS = (
     "id", "title", "date", "updated", "type", "category", "confidence", "topics",
     "models", "hardware", "sources", "supersedes", "lang", "summary",
 )
-ARTICLE_OPTIONAL = ("subtitle", "datasets", "cover", "hero", "og")
+ARTICLE_OPTIONAL = ("subtitle", "datasets", "cover", "hero", "og", "ogLine", "ogDescription")
 # Article images: paths relative to the article, inside assets/LN-NNNN/ of the same article.
 #   cover  16:9 card image for lists, no title text on it
 #   hero   image at the top of the article (the site falls back to cover)
-#   og     1200x630 share image (the site falls back to cover)
+#   og     1200x630 share image (if omitted, the website generates one from title, ogLine and cover)
 IMAGE_FIELDS = ("cover", "hero", "og")
 ARTICLE_LISTS = ("topics", "models", "sources", "supersedes", "datasets")
 ARTICLE_SECTIONS = {
@@ -97,7 +99,7 @@ ARTICLE_SECTIONS = {
     "en": ("Conclusions", "Data", "Method", "Reproduce", "Limitations", "Changelog"),
 }
 # Fields that may differ between the zh and en versions of an article.
-PER_LANGUAGE = ("lang", "title", "subtitle", "summary")
+PER_LANGUAGE = ("lang", "title", "subtitle", "summary", "ogDescription")
 
 RECORD_ID = re.compile(r"^R-\d{4}$")
 ARTICLE_ID = re.compile(r"^LN-\d{4}$")
@@ -695,7 +697,7 @@ class Checker:
                 self.add(rel, line_of("date"), "date %s does not match the folder %s/%s" % (date, year, month))
             if date and updated and updated < date:
                 self.add(rel, line_of("updated"), "updated is before date")
-            for key in ("title", "subtitle", "summary"):
+            for key in ("title", "subtitle", "summary", "ogLine", "ogDescription"):
                 if key in meta and (not isinstance(meta[key], str) or not meta[key].strip()):
                     self.add(rel, line_of(key), "%s must be a non-empty string" % key)
             for key, limits in LENGTH_MAX.items():
