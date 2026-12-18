@@ -1,7 +1,7 @@
 ---
 id: LN-0009
 title: "Experts on SSD: mapping file pages in place into a stacked tensor"
-subtitle: "M6 32 GB, Qwen4-35B-A3B: with no expert limit prompts read 16–24% faster than one expert at a time and level with resident experts; under a limit, the 24–54% first published is roughly level since the one-at-a-time path improved"
+subtitle: "M6 32 GB, Qwen4-35B-A3B: with no expert limit, prompts read 16–24% faster than one expert at a time; under a limit the two paths are roughly level"
 date: 2026-12-16
 updated: 2026-12-19
 type: 方法
