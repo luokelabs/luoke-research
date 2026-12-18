@@ -460,3 +460,29 @@ long-prompt-decode,one at a time,session 7; limit 4 GB; 256 steps after 262144 t
 long-prompt-decode,resident,session 7; 256 steps after 8192 tokens,decode step median,24.91,25.13,ms/token
 long-prompt-decode,resident,session 7; 256 steps after 32768 tokens,decode step median,25.83,26.15,ms/token
 long-prompt-decode,resident,session 7; 256 steps after 131072 tokens; buffer cache returned every chunk; 1 run,decode step median,29.83,29.83,ms/token
+decode-change,one at a time,M6 32 GB; before (main 3db0f95); limit 1.35 GB; warm; 256 steps after 1024 tokens; head off; 4 runs,decode step median,38.91,40.62,ms/token
+decode-change,one at a time,M6 32 GB; after (88accbd); limit 1.35 GB; warm; 256 steps after 1024 tokens; head off; 2 runs,decode step median,30.88,32.44,ms/token
+decode-change,one at a time,M6 32 GB; before (main 3db0f95); limit 4 GB; warm; 256 steps after 1024 tokens; head off; 6 runs,decode step median,34.79,36.88,ms/token
+decode-change,one at a time,M6 32 GB; after (88accbd); limit 4 GB; warm; 256 steps after 1024 tokens; head off; 2 runs,decode step median,29.97,30.19,ms/token
+decode-change,one at a time,M6 32 GB; before (main 3db0f95); limit 6.75 GB; warm; 256 steps after 1024 tokens; head off; 3 runs,decode step median,33.76,34.57,ms/token
+decode-change,one at a time,M6 32 GB; after (88accbd); limit 6.75 GB; warm; 256 steps after 1024 tokens; head off; 2 runs,decode step median,28.64,29.55,ms/token
+decode-change,one at a time,M6 32 GB; before (main 3db0f95); no limit; warm; 256 steps after 1024 tokens; head off; 1 run,decode step median,32.84,32.84,ms/token
+decode-change,one at a time,M6 32 GB; after (88accbd); no limit; warm; 256 steps after 1024 tokens; head off; 2 runs,decode step median,28.21,29.10,ms/token
+decode-change,resident,M6 32 GB; same session; warm; 256 steps after 1024 tokens; head off; 6 runs,decode step median,24.45,25.10,ms/token
+decode-change,one at a time,M6 32 GB; before (main 3db0f95); limit 4 GB; warm; 256 steps after 1024 tokens; head on; 2 runs,decode step median,45.91,46.42,ms/step
+decode-change,one at a time,M6 32 GB; after (88accbd); limit 4 GB; warm; 256 steps after 1024 tokens; head on; 2 runs,decode step median,40.52,40.84,ms/step
+decode-change,resident,M6 32 GB; same session; warm; 256 steps after 1024 tokens; head on; 2 runs,decode step median,31.17,31.37,ms/step
+decode-change,one at a time,M6 32 GB; before (main 3db0f95); limit 4 GB; warm; 1024 tokens in one pass; 6 runs,prompt reading,927,988,tok/s
+decode-change,one at a time,M6 32 GB; after (88accbd); limit 4 GB; warm; 1024 tokens in one pass; 2 runs,prompt reading,1177,1191,tok/s
+decode-change,one at a time,M6 32 GB; before (main 3db0f95); limits 1.35 and 6.75 GB; warm; 1024 tokens in one pass; 7 runs,prompt reading,918,963,tok/s
+decode-change,one at a time,M6 32 GB; after (88accbd); limits 1.35 and 6.75 GB; warm; 1024 tokens in one pass; 4 runs,prompt reading,1184,1206,tok/s
+decode-change,one at a time,M6 32 GB; before (main 3db0f95); no limit; warm; 1024 tokens in one pass; 1 run,prompt reading,1324,1324,tok/s
+decode-change,one at a time,M6 32 GB; after (88accbd); no limit; warm; 1024 tokens in one pass; 2 runs,prompt reading,1351,1356,tok/s
+decode-change,one at a time,M6 32 GB; before (main 3db0f95); limit 4 GB; warm; 4096 tokens in chunks of 512; 3 runs,prompt reading,619,659,tok/s
+decode-change,one at a time,M6 32 GB; after (88accbd); limit 4 GB; warm; 4096 tokens in chunks of 512; 2 runs,prompt reading,849,882,tok/s
+decode-change,one at a time,M6 32 GB; before (main 3db0f95); limit 4 GB; warm; 4096 tokens in chunks of 128; 2 runs,prompt reading,260,263,tok/s
+decode-change,one at a time,M6 32 GB; after (88accbd); limit 4 GB; warm; 4096 tokens in chunks of 128; 2 runs,prompt reading,444,445,tok/s
+decode-change,one at a time,M6 32 GB; before (main 3db0f95); limit 4 GB; warm; 8 steps after 4096 tokens in chunks of 512; 3 runs,decode step median,38.92,39.19,ms/token
+decode-change,one at a time,M6 32 GB; after (88accbd); limit 4 GB; warm; 8 steps after 4096 tokens in chunks of 512; 2 runs,decode step median,31.17,32.78,ms/token
+decode-change,one at a time,M6 32 GB; before (main 3db0f95); limit 4 GB; warm; 8 steps after 4096 tokens in chunks of 128; 2 runs,decode step median,37.80,38.76,ms/token
+decode-change,one at a time,M6 32 GB; after (88accbd); limit 4 GB; warm; 8 steps after 4096 tokens in chunks of 128; 2 runs,decode step median,31.07,31.71,ms/token
