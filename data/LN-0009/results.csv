@@ -486,3 +486,48 @@ decode-change,one at a time,M6 32 GB; before (main 3db0f95); limit 4 GB; warm; 8
 decode-change,one at a time,M6 32 GB; after (88accbd); limit 4 GB; warm; 8 steps after 4096 tokens in chunks of 512; 2 runs,decode step median,31.17,32.78,ms/token
 decode-change,one at a time,M6 32 GB; before (main 3db0f95); limit 4 GB; warm; 8 steps after 4096 tokens in chunks of 128; 2 runs,decode step median,37.80,38.76,ms/token
 decode-change,one at a time,M6 32 GB; after (88accbd); limit 4 GB; warm; 8 steps after 4096 tokens in chunks of 128; 2 runs,decode step median,31.07,31.71,ms/token
+current-main,one at a time,M6 32 GB; main 001fd8b; limit 1.35 GB; warm; read-ahead off; 1024 tokens in one pass; 3 runs,prompt reading,1177,1218,tok/s
+current-main,mapped slots,M6 32 GB; main 001fd8b; limit 1.35 GB; warm; read-ahead off; 1024 tokens in one pass; 3 runs,prompt reading,1221,1260,tok/s
+current-main,one at a time,M6 32 GB; main 001fd8b; limit 4 GB; warm; read-ahead off; 1024 tokens in one pass; 3 runs,prompt reading,1175,1219,tok/s
+current-main,mapped slots,M6 32 GB; main 001fd8b; limit 4 GB; warm; read-ahead off; 1024 tokens in one pass; 3 runs,prompt reading,1220,1264,tok/s
+current-main,one at a time,M6 32 GB; main 001fd8b; limit 6.75 GB; warm; read-ahead off; 1024 tokens in one pass; 3 runs,prompt reading,1190,1226,tok/s
+current-main,mapped slots,M6 32 GB; main 001fd8b; limit 6.75 GB; warm; read-ahead off; 1024 tokens in one pass; 3 runs,prompt reading,1215,1257,tok/s
+current-main,one at a time,M6 32 GB; main 001fd8b; no limit; warm; read-ahead off; 1024 tokens in one pass; 3 runs,prompt reading,1348,1360,tok/s
+current-main,mapped slots,M6 32 GB; main 001fd8b; no limit; warm; read-ahead off; 1024 tokens in one pass; 3 runs,prompt reading,1568,1574,tok/s
+current-main,resident,M6 32 GB; main 001fd8b; no limit; warm; 1024 tokens in one pass; 3 runs,prompt reading,1548,1549,tok/s
+current-main,one at a time,M6 32 GB; main 001fd8b; limit 1.35 GB; warm; read-ahead off; 4096 tokens in chunks of 1024; 3 runs,prompt reading,1131,1168,tok/s
+current-main,mapped slots,M6 32 GB; main 001fd8b; limit 1.35 GB; warm; read-ahead off; 4096 tokens in chunks of 1024; 3 runs,prompt reading,1163,1207,tok/s
+current-main,one at a time,M6 32 GB; main 001fd8b; limit 4 GB; warm; read-ahead off; 4096 tokens in chunks of 1024; 3 runs,prompt reading,1134,1169,tok/s
+current-main,mapped slots,M6 32 GB; main 001fd8b; limit 4 GB; warm; read-ahead off; 4096 tokens in chunks of 1024; 3 runs,prompt reading,1178,1220,tok/s
+current-main,one at a time,M6 32 GB; main 001fd8b; limit 6.75 GB; warm; read-ahead off; 4096 tokens in chunks of 1024; 3 runs,prompt reading,1133,1169,tok/s
+current-main,mapped slots,M6 32 GB; main 001fd8b; limit 6.75 GB; warm; read-ahead off; 4096 tokens in chunks of 1024; 3 runs,prompt reading,1157,1201,tok/s
+current-main,one at a time,M6 32 GB; main 001fd8b; no limit; warm; read-ahead off; 4096 tokens in chunks of 1024; 3 runs,prompt reading,1298,1301,tok/s
+current-main,mapped slots,M6 32 GB; main 001fd8b; no limit; warm; read-ahead off; 4096 tokens in chunks of 1024; 3 runs,prompt reading,1510,1518,tok/s
+current-main,resident,M6 32 GB; main 001fd8b; no limit; warm; 4096 tokens in chunks of 1024; 3 runs,prompt reading,1464,1464,tok/s
+current-main,one at a time,M6 32 GB; main 001fd8b; limit 1.35 GB; warm; read-ahead off; 4096 tokens in chunks of 512; 3 runs,prompt reading,883,921,tok/s
+current-main,mapped slots,M6 32 GB; main 001fd8b; limit 1.35 GB; warm; read-ahead off; 4096 tokens in chunks of 512; 3 runs,prompt reading,840,898,tok/s
+current-main,one at a time,M6 32 GB; main 001fd8b; limit 4 GB; warm; read-ahead off; 4096 tokens in chunks of 512; 3 runs,prompt reading,885,924,tok/s
+current-main,mapped slots,M6 32 GB; main 001fd8b; limit 4 GB; warm; read-ahead off; 4096 tokens in chunks of 512; 3 runs,prompt reading,858,917,tok/s
+current-main,one at a time,M6 32 GB; main 001fd8b; limit 6.75 GB; warm; read-ahead off; 4096 tokens in chunks of 512; 3 runs,prompt reading,881,921,tok/s
+current-main,mapped slots,M6 32 GB; main 001fd8b; limit 6.75 GB; warm; read-ahead off; 4096 tokens in chunks of 512; 3 runs,prompt reading,836,893,tok/s
+current-main,one at a time,M6 32 GB; main 001fd8b; no limit; warm; read-ahead off; 4096 tokens in chunks of 512; 3 runs,prompt reading,1082,1087,tok/s
+current-main,mapped slots,M6 32 GB; main 001fd8b; no limit; warm; read-ahead off; 4096 tokens in chunks of 512; 3 runs,prompt reading,1335,1345,tok/s
+current-main,resident,M6 32 GB; main 001fd8b; no limit; warm; 4096 tokens in chunks of 512; 3 runs,prompt reading,1263,1267,tok/s
+current-main,one at a time,M6 32 GB; main 001fd8b; limit 1.35 GB; warm; read-ahead off; 4096 tokens in chunks of 128; 3 runs,prompt reading,433,484,tok/s
+current-main,mapped slots,M6 32 GB; main 001fd8b; limit 1.35 GB; warm; read-ahead off; 4096 tokens in chunks of 128; 3 runs,prompt reading,365,401,tok/s
+current-main,one at a time,M6 32 GB; main 001fd8b; limit 4 GB; warm; read-ahead off; 4096 tokens in chunks of 128; 3 runs,prompt reading,422,484,tok/s
+current-main,mapped slots,M6 32 GB; main 001fd8b; limit 4 GB; warm; read-ahead off; 4096 tokens in chunks of 128; 3 runs,prompt reading,370,411,tok/s
+current-main,one at a time,M6 32 GB; main 001fd8b; limit 6.75 GB; warm; read-ahead off; 4096 tokens in chunks of 128; 3 runs,prompt reading,435,485,tok/s
+current-main,mapped slots,M6 32 GB; main 001fd8b; limit 6.75 GB; warm; read-ahead off; 4096 tokens in chunks of 128; 3 runs,prompt reading,364,401,tok/s
+current-main,one at a time,M6 32 GB; main 001fd8b; no limit; warm; read-ahead off; 4096 tokens in chunks of 128; 3 runs,prompt reading,642,646,tok/s
+current-main,mapped slots,M6 32 GB; main 001fd8b; no limit; warm; read-ahead off; 4096 tokens in chunks of 128; 3 runs,prompt reading,765,779,tok/s
+current-main,resident,M6 32 GB; main 001fd8b; no limit; warm; 4096 tokens in chunks of 128; 3 runs,prompt reading,726,731,tok/s
+current-main,one at a time,M6 32 GB; main 001fd8b; limit 1.35 GB; warm; read-ahead off; 256 steps after 1024 tokens in one pass; head off; 3 runs,decode step median,29.84,30.90,ms/token
+current-main,mapped slots,M6 32 GB; main 001fd8b; limit 1.35 GB; warm; read-ahead off; 256 steps after 1024 tokens in one pass; head off; 3 runs,decode step median,29.49,30.62,ms/token
+current-main,one at a time,M6 32 GB; main 001fd8b; limit 4 GB; warm; read-ahead off; 256 steps after 1024 tokens in one pass; head off; 3 runs,decode step median,28.33,28.83,ms/token
+current-main,mapped slots,M6 32 GB; main 001fd8b; limit 4 GB; warm; read-ahead off; 256 steps after 1024 tokens in one pass; head off; 3 runs,decode step median,28.38,28.83,ms/token
+current-main,one at a time,M6 32 GB; main 001fd8b; limit 6.75 GB; warm; read-ahead off; 256 steps after 1024 tokens in one pass; head off; 3 runs,decode step median,27.84,28.18,ms/token
+current-main,mapped slots,M6 32 GB; main 001fd8b; limit 6.75 GB; warm; read-ahead off; 256 steps after 1024 tokens in one pass; head off; 3 runs,decode step median,27.80,28.29,ms/token
+current-main,one at a time,M6 32 GB; main 001fd8b; no limit; warm; read-ahead off; 256 steps after 1024 tokens in one pass; head off; 3 runs,decode step median,27.73,28.06,ms/token
+current-main,mapped slots,M6 32 GB; main 001fd8b; no limit; warm; read-ahead off; 256 steps after 1024 tokens in one pass; head off; 3 runs,decode step median,23.76,23.86,ms/token
+current-main,resident,M6 32 GB; main 001fd8b; no limit; warm; 256 steps after 1024 tokens in one pass; head off; 3 runs,decode step median,24.49,24.58,ms/token
