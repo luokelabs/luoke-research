@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0" y="0" width="1600" height="900" fill="#FDF4E4" />
+<rect x="88" y="108" width="1424" height="684" rx="32" fill="#F5E9D6" />
+<line x1="200" y1="700.0" x2="1400" y2="700.0" stroke="#E7D7C2" stroke-width="2" />
+<line x1="200" y1="540.0" x2="1400" y2="540.0" stroke="#E7D7C2" stroke-width="2" stroke-dasharray="6,8" />
+<line x1="200" y1="380.0" x2="1400" y2="380.0" stroke="#E7D7C2" stroke-width="2" stroke-dasharray="6,8" />
+<line x1="200" y1="220.0" x2="1400" y2="220.0" stroke="#E7D7C2" stroke-width="2" stroke-dasharray="6,8" />
+<polyline points="200.0,344.8 466.7,315.2 733.3,330.6 866.7,353.2 1000.0,386.2 1133.3,417.4 1266.7,447.5 1400.0,476.3" fill="none" stroke="#4A2D22" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="200.0" cy="344.8" r="17" fill="#FFF8EE" stroke="#4A2D22" stroke-width="7" />
+<circle cx="466.7" cy="315.2" r="17" fill="#FFF8EE" stroke="#4A2D22" stroke-width="7" />
+<circle cx="733.3" cy="330.6" r="17" fill="#FFF8EE" stroke="#4A2D22" stroke-width="7" />
+<circle cx="866.7" cy="353.2" r="17" fill="#FFF8EE" stroke="#4A2D22" stroke-width="7" />
+<circle cx="1000.0" cy="386.2" r="17" fill="#FFF8EE" stroke="#4A2D22" stroke-width="7" />
+<circle cx="1133.3" cy="417.4" r="17" fill="#FFF8EE" stroke="#4A2D22" stroke-width="7" />
+<circle cx="1266.7" cy="447.5" r="17" fill="#FFF8EE" stroke="#4A2D22" stroke-width="7" />
+<circle cx="1400.0" cy="476.3" r="17" fill="#FFF8EE" stroke="#4A2D22" stroke-width="7" />
+<polyline points="200.0,303.1 466.7,281.7 733.3,300.3 866.7,326.7 1000.0,369.1 1133.3,428.2 1266.7,498.1 1400.0,566.3" fill="none" stroke="#E8556B" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="200.0" cy="303.1" r="17" fill="#FFF8EE" stroke="#E8556B" stroke-width="7" />
+<circle cx="466.7" cy="281.7" r="17" fill="#FFF8EE" stroke="#E8556B" stroke-width="7" />
+<circle cx="733.3" cy="300.3" r="17" fill="#FFF8EE" stroke="#E8556B" stroke-width="7" />
+<circle cx="866.7" cy="326.7" r="17" fill="#FFF8EE" stroke="#E8556B" stroke-width="7" />
+<circle cx="1000.0" cy="369.1" r="17" fill="#FFF8EE" stroke="#E8556B" stroke-width="7" />
+<circle cx="1133.3" cy="428.2" r="17" fill="#FFF8EE" stroke="#E8556B" stroke-width="7" />
+<circle cx="1266.7" cy="498.1" r="17" fill="#FFF8EE" stroke="#E8556B" stroke-width="7" />
+<circle cx="1400.0" cy="566.3" r="17" fill="#FFF8EE" stroke="#E8556B" stroke-width="7" />
+</svg>
