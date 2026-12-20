@@ -14,6 +14,7 @@ sources:
   - https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF
   - https://github.com/ggml-org/llama.cpp
 supersedes: []
+cover: ../../../assets/LN-0011/cover.svg
 lang: zh
 summary: "这个模型在显卡里占 60 GiB。输入不超过 32K 时 ROCm 读得更快，64K 起 Vulkan 领先，256K 时 ROCm 的首 token 等待多出 10 分半钟。ROCm 用内存映射加载会卡住，改成直接读盘后 12 秒加载完。"
 ---
@@ -36,6 +37,8 @@ Qwen3.8-Flash-Next 的 UD-IQ4_XS 量化有 93.67 GB，放进显卡的部分占 6
 
 两轮都用直接读盘加载。差值以 Vulkan 为基准，正数表示 ROCm 的数值更大。
 
+![ROCm 和 Vulkan 的读入速度、生成速度随输入长度的变化](../../../assets/LN-0011/fig1-prefill-decode.svg)
+
 | 输入 token | ROCm 读入 | Vulkan 读入 | 读入差 | ROCm 生成 | Vulkan 生成 | 生成差 |
 |---|---:|---:|---:|---:|---:|---:|
 | 512 | 496 | 444 | +11.7% | 28.16 | 29.08 | -3.1% |
@@ -50,6 +53,8 @@ Qwen3.8-Flash-Next 的 UD-IQ4_XS 量化有 93.67 GB，放进显卡的部分占 6
 输出固定为 128 个 token，只有 2,048 这一档是 256 个。两个后端的速度都随输入变长而下降，ROCm 降得更快：从 512 到 256K，ROCm 的读入速度降到原来的 34%，Vulkan 降到 63%。
 
 换成等待时间来看：
+
+![ROCm 和 Vulkan 的首 token 等待，以及 ROCm 相对 Vulkan 的总耗时差](../../../assets/LN-0011/fig2-first-token.svg)
 
 | 输入 token | ROCm 首 token（秒） | Vulkan 首 token（秒） | ROCm 总耗时（秒） | Vulkan 总耗时（秒） | 总耗时差 |
 |---|---:|---:|---:|---:|---:|

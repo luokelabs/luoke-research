@@ -14,6 +14,7 @@ sources:
   - https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF
   - https://github.com/ggml-org/llama.cpp
 supersedes: []
+cover: ../../../assets/LN-0011/cover.svg
 lang: en
 summary: "The model takes 60 GiB on the GPU. Up to 32K input tokens ROCm reads faster; from 64K Vulkan leads, and at 256K ROCm waits ten and a half minutes longer for the first token. ROCm stalls when loading through mmap and loads in 12 seconds with direct I/O."
 ---
@@ -36,6 +37,8 @@ Below, **prefill** is the speed of processing the input and **decode** is the ou
 
 Both runs load with direct I/O. Differences use Vulkan as the baseline; a positive number means the ROCm value is larger.
 
+![Prefill and decode speed of ROCm and Vulkan by input length](../../../assets/LN-0011/fig1-prefill-decode-en.svg)
+
 | Input tokens | ROCm prefill | Vulkan prefill | Prefill diff | ROCm decode | Vulkan decode | Decode diff |
 |---|---:|---:|---:|---:|---:|---:|
 | 512 | 496 | 444 | +11.7% | 28.16 | 29.08 | -3.1% |
@@ -50,6 +53,8 @@ Both runs load with direct I/O. Differences use Vulkan as the baseline; a positi
 Output is fixed at 128 tokens, except the 2,048 row, which generates 256. Both backends slow down as the input grows, and ROCm slows down more: from 512 to 256K, ROCm's prefill speed falls to 34% of its starting value and Vulkan's to 63%.
 
 The same runs as waiting time:
+
+![Time to first token for ROCm and Vulkan, and ROCm total time relative to Vulkan](../../../assets/LN-0011/fig2-first-token-en.svg)
 
 | Input tokens | ROCm first token (s) | Vulkan first token (s) | ROCm total (s) | Vulkan total (s) | Total diff |
 |---|---:|---:|---:|---:|---:|

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect width="1600" height="900" fill="#FDF4E4" />
+<text x="80" y="96" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" font-weight="700" fill="#3A1F14">512 to 262,144 tokens: <tspan fill="#E8556B">Vulkan leads from 64K</tspan></text>
+<text x="80.0" y="138.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">Ryzen AI Max 390 128 GB · Qwen3.8-Flash-Next UD-IQ4_XS · llama.cpp b13304 · direct I/O load · median of 3</text>
+<rect x="80" y="176" width="700" height="620" rx="28" fill="#F5E9D6" />
+<text x="116.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">Prefill (tokens/s)</text>
+<text x="116.0" y="264.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">Higher is faster · x axis is input length</text>
+<rect x="116" y="288" width="28" height="16" rx="8" fill="#E8556B" />
+<text x="154.0" y="302.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">ROCm</text>
+<rect x="226" y="288" width="28" height="16" rx="8" fill="#B8A696" />
+<text x="264.0" y="302.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">Vulkan</text>
+<line x1="180" y1="720.0" x2="690" y2="720.0" stroke="#E7D7C2" stroke-width="2" />
+<text x="166.0" y="725.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">0</text>
+<line x1="180" y1="593.3" x2="690" y2="593.3" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="166.0" y="598.3" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">200</text>
+<line x1="180" y1="466.7" x2="690" y2="466.7" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="166.0" y="471.7" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">400</text>
+<line x1="180" y1="340.0" x2="690" y2="340.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="166.0" y="345.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">600</text>
+<text x="180.0" y="748.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">512</text>
+<text x="293.3" y="748.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">2K</text>
+<text x="406.7" y="748.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">8K</text>
+<text x="463.3" y="748.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">16K</text>
+<text x="520.0" y="748.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">32K</text>
+<text x="576.7" y="748.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">64K</text>
+<text x="633.3" y="748.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">128K</text>
+<text x="690.0" y="748.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">256K</text>
+<polyline points="180.0,438.8 293.3,415.3 406.7,427.6 463.3,445.5 520.0,471.6 576.7,496.3 633.3,520.1 690.0,542.9" fill="none" stroke="#B8A696" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="180.0" cy="438.8" r="6" fill="#B8A696" />
+<circle cx="293.3" cy="415.3" r="6" fill="#B8A696" />
+<circle cx="406.7" cy="427.6" r="6" fill="#B8A696" />
+<circle cx="463.3" cy="445.5" r="6" fill="#B8A696" />
+<circle cx="520.0" cy="471.6" r="6" fill="#B8A696" />
+<circle cx="576.7" cy="496.3" r="6" fill="#B8A696" />
+<circle cx="633.3" cy="520.1" r="6" fill="#B8A696" />
+<circle cx="690.0" cy="542.9" r="6" fill="#B8A696" />
+<polyline points="180.0,405.8 293.3,388.9 406.7,403.5 463.3,424.5 520.0,458.0 576.7,504.8 633.3,560.2 690.0,614.2" fill="none" stroke="#E8556B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="180.0" cy="405.8" r="6" fill="#E8556B" />
+<circle cx="293.3" cy="388.9" r="6" fill="#E8556B" />
+<circle cx="406.7" cy="403.5" r="6" fill="#E8556B" />
+<circle cx="463.3" cy="424.5" r="6" fill="#E8556B" />
+<circle cx="520.0" cy="458.0" r="6" fill="#E8556B" />
+<circle cx="576.7" cy="504.8" r="6" fill="#E8556B" />
+<circle cx="633.3" cy="560.2" r="6" fill="#E8556B" />
+<circle cx="690.0" cy="614.2" r="6" fill="#E8556B" />
+<text x="293.3" y="372.9" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#E8556B" text-anchor="middle" font-weight="700">523</text>
+<text x="293.3" y="449.3" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#7A6356" text-anchor="middle" font-weight="700">481</text>
+<text x="704.0" y="620.2" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#E8556B" text-anchor="start" font-weight="700">167</text>
+<text x="704.0" y="548.9" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#7A6356" text-anchor="start" font-weight="700">280</text>
+<rect x="820" y="176" width="700" height="620" rx="28" fill="#F5E9D6" />
+<text x="856.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">Decode (tokens/s)</text>
+<text x="856.0" y="264.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">Higher is faster · x axis is input length</text>
+<rect x="856" y="288" width="28" height="16" rx="8" fill="#E8556B" />
+<text x="894.0" y="302.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">ROCm</text>
+<rect x="966" y="288" width="28" height="16" rx="8" fill="#B8A696" />
+<text x="1004.0" y="302.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">Vulkan</text>
+<line x1="920" y1="720.0" x2="1430" y2="720.0" stroke="#E7D7C2" stroke-width="2" />
+<text x="906.0" y="725.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">0</text>
+<line x1="920" y1="593.3" x2="1430" y2="593.3" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="906.0" y="598.3" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">10</text>
+<line x1="920" y1="466.7" x2="1430" y2="466.7" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="906.0" y="471.7" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">20</text>
+<line x1="920" y1="340.0" x2="1430" y2="340.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="906.0" y="345.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">30</text>
+<text x="920.0" y="748.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">512</text>
+<text x="1033.3" y="748.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">2K</text>
+<text x="1146.7" y="748.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">8K</text>
+<text x="1203.3" y="748.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">16K</text>
+<text x="1260.0" y="748.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">32K</text>
+<text x="1316.7" y="748.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">64K</text>
+<text x="1373.3" y="748.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">128K</text>
+<text x="1430.0" y="748.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">256K</text>
+<polyline points="920.0,351.7 1033.3,353.8 1146.7,358.7 1203.3,369.4 1260.0,377.1 1316.7,390.9 1373.3,422.3 1430.0,461.6" fill="none" stroke="#B8A696" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="920.0" cy="351.7" r="6" fill="#B8A696" />
+<circle cx="1033.3" cy="353.8" r="6" fill="#B8A696" />
+<circle cx="1146.7" cy="358.7" r="6" fill="#B8A696" />
+<circle cx="1203.3" cy="369.4" r="6" fill="#B8A696" />
+<circle cx="1260.0" cy="377.1" r="6" fill="#B8A696" />
+<circle cx="1316.7" cy="390.9" r="6" fill="#B8A696" />
+<circle cx="1373.3" cy="422.3" r="6" fill="#B8A696" />
+<circle cx="1430.0" cy="461.6" r="6" fill="#B8A696" />
+<polyline points="920.0,363.3 1033.3,366.5 1146.7,380.3 1203.3,394.1 1260.0,416.6 1316.7,456.4 1373.3,511.4 1430.0,573.1" fill="none" stroke="#E8556B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="920.0" cy="363.3" r="6" fill="#E8556B" />
+<circle cx="1033.3" cy="366.5" r="6" fill="#E8556B" />
+<circle cx="1146.7" cy="380.3" r="6" fill="#E8556B" />
+<circle cx="1203.3" cy="394.1" r="6" fill="#E8556B" />
+<circle cx="1260.0" cy="416.6" r="6" fill="#E8556B" />
+<circle cx="1316.7" cy="456.4" r="6" fill="#E8556B" />
+<circle cx="1373.3" cy="511.4" r="6" fill="#E8556B" />
+<circle cx="1430.0" cy="573.1" r="6" fill="#E8556B" />
+<text x="920.0" y="335.7" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#7A6356" text-anchor="start" font-weight="700">29.08</text>
+<text x="920.0" y="397.3" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#E8556B" text-anchor="start" font-weight="700">28.16</text>
+<text x="1444.0" y="579.1" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#E8556B" text-anchor="start" font-weight="700">11.59</text>
+<text x="1444.0" y="467.6" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#7A6356" text-anchor="start" font-weight="700">20.40</text>
+<text x="80.0" y="846.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">128 output tokens (256 at 2K) · YaRN on at 256K</text>
+</svg>
