@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 540" width="1160" height="540" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
+  <rect width="1160" height="540" rx="20" fill="#FDF4E4"/>
+  <text x="40" y="44" font-size="21.5" font-weight="700" fill="#3A1F14">iPhone 17 Pro Max：单项 60 秒循环整机净耗电与吞吐对比</text>
+  <text x="40" y="68" font-size="13" fill="#7A5E52">手机拔线、解锁常亮 · Mac 端 xctrace Power Profiler（%/h × 19 Wh ÷ 100）· 扣除稳态空闲（ANE 0.54 W，GPU 0.81 W）</text>
+  <rect x="40" y="84" width="13" height="13" rx="3" fill="#E8556B"/>
+  <text x="59" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">ANE（Core ML + Core AI）</text>
+  <rect x="265" y="84" width="13" height="13" rx="3" fill="#627DDD"/>
+  <text x="284" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">GPU（MLX Swift）</text>
+  <rect x="435" y="84" width="13" height="13" rx="3" fill="#4DA86A"/>
+  <text x="454" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">ANE 净省电比例</text>
+  <rect x="36" y="114" width="548" height="378" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="56" y="142" font-size="14.5" font-weight="700" fill="#3A1F14">单条净耗电（J）— 越低越好</text>
+  <rect x="54" y="156" width="512" height="96" rx="11" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="70" y="178" font-size="13" font-weight="700" fill="#3A1F14">整段转写（ASR-1.7B）</text>
+  <rect x="466" y="163" width="88" height="22" rx="11" fill="#7AD293" opacity="0.32"/>
+  <text x="510" y="178" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4DA86A">省电 34%</text>
+  <line x1="152.0" y1="188" x2="152.0" y2="234" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="152.0" y="247" text-anchor="middle" font-size="10" fill="#7A5E52">0 J</text>
+  <line x1="214.0" y1="188" x2="214.0" y2="234" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="214.0" y="247" text-anchor="middle" font-size="10" fill="#7A5E52">2 J</text>
+  <line x1="276.0" y1="188" x2="276.0" y2="234" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="276.0" y="247" text-anchor="middle" font-size="10" fill="#7A5E52">4 J</text>
+  <line x1="338.0" y1="188" x2="338.0" y2="234" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="338.0" y="247" text-anchor="middle" font-size="10" fill="#7A5E52">6 J</text>
+  <line x1="400.0" y1="188" x2="400.0" y2="234" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="400.0" y="247" text-anchor="middle" font-size="10" fill="#7A5E52">8 J</text>
+  <line x1="462.0" y1="188" x2="462.0" y2="234" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="462.0" y="247" text-anchor="middle" font-size="10" fill="#7A5E52">10 J</text>
+  <text x="142" y="205" text-anchor="end" font-size="11.5" font-weight="700" fill="#E8556B">ANE</text>
+  <rect x="152" y="192" width="165.2" height="16" rx="4" fill="#E8556B"/>
+  <text x="324.2" y="204.5" font-size="11.5" font-weight="700" fill="#E8556B">5.33 J</text>
+  <text x="142" y="227" text-anchor="end" font-size="11.5" font-weight="500" fill="#627DDD">GPU MLX</text>
+  <rect x="152" y="214" width="252.0" height="16" rx="4" fill="#627DDD"/>
+  <text x="411.0" y="226.5" font-size="11.5" font-weight="400" fill="#7A5E52">8.13 J</text>
+  <rect x="54" y="264" width="512" height="96" rx="11" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="70" y="286" font-size="13" font-weight="700" fill="#3A1F14">流式转写（全请求，草稿 + 复用）</text>
+  <rect x="466" y="271" width="88" height="22" rx="11" fill="#7AD293" opacity="0.32"/>
+  <text x="510" y="286" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4DA86A">省电 35%</text>
+  <line x1="152.0" y1="296" x2="152.0" y2="342" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="152.0" y="355" text-anchor="middle" font-size="10" fill="#7A5E52">0 J</text>
+  <line x1="229.5" y1="296" x2="229.5" y2="342" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="229.5" y="355" text-anchor="middle" font-size="10" fill="#7A5E52">6 J</text>
+  <line x1="307.0" y1="296" x2="307.0" y2="342" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="307.0" y="355" text-anchor="middle" font-size="10" fill="#7A5E52">12 J</text>
+  <line x1="384.5" y1="296" x2="384.5" y2="342" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="384.5" y="355" text-anchor="middle" font-size="10" fill="#7A5E52">18 J</text>
+  <line x1="462.0" y1="296" x2="462.0" y2="342" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="462.0" y="355" text-anchor="middle" font-size="10" fill="#7A5E52">24 J</text>
+  <text x="142" y="313" text-anchor="end" font-size="11.5" font-weight="700" fill="#E8556B">ANE</text>
+  <rect x="152" y="300" width="164.9" height="16" rx="4" fill="#E8556B"/>
+  <text x="323.9" y="312.5" font-size="11.5" font-weight="700" fill="#E8556B">12.77 J</text>
+  <text x="142" y="335" text-anchor="end" font-size="11.5" font-weight="500" fill="#627DDD">GPU MLX</text>
+  <rect x="152" y="322" width="255.4" height="16" rx="4" fill="#627DDD"/>
+  <text x="414.4" y="334.5" font-size="11.5" font-weight="400" fill="#7A5E52">19.77 J</text>
+  <rect x="54" y="372" width="512" height="96" rx="11" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="70" y="394" font-size="13" font-weight="700" fill="#3A1F14">0.8B 整理（草稿 + 前缀缓存）</text>
+  <rect x="466" y="379" width="88" height="22" rx="11" fill="#7AD293" opacity="0.32"/>
+  <text x="510" y="394" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4DA86A">省电 63%</text>
+  <line x1="152.0" y1="404" x2="152.0" y2="450" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="152.0" y="463" text-anchor="middle" font-size="10" fill="#7A5E52">0 J</text>
+  <line x1="229.5" y1="404" x2="229.5" y2="450" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="229.5" y="463" text-anchor="middle" font-size="10" fill="#7A5E52">0.4 J</text>
+  <line x1="307.0" y1="404" x2="307.0" y2="450" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="307.0" y="463" text-anchor="middle" font-size="10" fill="#7A5E52">0.8 J</text>
+  <line x1="384.5" y1="404" x2="384.5" y2="450" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="384.5" y="463" text-anchor="middle" font-size="10" fill="#7A5E52">1.2 J</text>
+  <line x1="462.0" y1="404" x2="462.0" y2="450" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="462.0" y="463" text-anchor="middle" font-size="10" fill="#7A5E52">1.6 J</text>
+  <text x="142" y="421" text-anchor="end" font-size="11.5" font-weight="700" fill="#E8556B">ANE</text>
+  <rect x="152" y="408" width="93.0" height="16" rx="4" fill="#E8556B"/>
+  <text x="252.0" y="420.5" font-size="11.5" font-weight="700" fill="#E8556B">0.48 J</text>
+  <text x="142" y="443" text-anchor="end" font-size="11.5" font-weight="500" fill="#627DDD">GPU MLX</text>
+  <rect x="152" y="430" width="253.8" height="16" rx="4" fill="#627DDD"/>
+  <text x="412.8" y="442.5" font-size="11.5" font-weight="400" fill="#7A5E52">1.31 J</text>
+  <rect x="604" y="114" width="520" height="378" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="624" y="142" font-size="14.5" font-weight="700" fill="#3A1F14">省电来源：60 秒完成条数对比整机功率</text>
+  <rect x="622" y="156" width="484" height="96" rx="11" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="638" y="178" font-size="13" font-weight="700" fill="#3A1F14">整段转写</text>
+  <rect x="996" y="163" width="98" height="22" rx="11" fill="#AE85F0" opacity="0.25"/>
+  <text x="1045" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="#6F47BE">吞吐 1.25×</text>
+  <text x="720" y="205" text-anchor="end" font-size="11.5" font-weight="700" fill="#E8556B">ANE</text>
+  <rect x="730" y="192" width="226.1" height="17" rx="4" fill="#E8556B"/>
+  <text x="964.1" y="205" font-size="11.5" font-weight="700" fill="#E8556B">100 条 (9.19 W)</text>
+  <text x="720" y="229" text-anchor="end" font-size="11.5" font-weight="500" fill="#627DDD">GPU MLX</text>
+  <rect x="730" y="216" width="180.9" height="17" rx="4" fill="#627DDD"/>
+  <text x="918.9" y="229" font-size="11.5" font-weight="400" fill="#7A5E52">80 条 (11.56 W)</text>
+  <rect x="622" y="264" width="484" height="96" rx="11" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="638" y="286" font-size="13" font-weight="700" fill="#3A1F14">流式转写</text>
+  <rect x="996" y="271" width="98" height="22" rx="11" fill="#AE85F0" opacity="0.25"/>
+  <text x="1045" y="286" text-anchor="middle" font-size="11" font-weight="700" fill="#6F47BE">吞吐 1.67×</text>
+  <text x="720" y="313" text-anchor="end" font-size="11.5" font-weight="700" fill="#E8556B">ANE</text>
+  <rect x="730" y="300" width="226.1" height="17" rx="4" fill="#E8556B"/>
+  <text x="964.1" y="313" font-size="11.5" font-weight="700" fill="#E8556B">40 条 (8.84 W)</text>
+  <text x="720" y="337" text-anchor="end" font-size="11.5" font-weight="500" fill="#627DDD">GPU MLX</text>
+  <rect x="730" y="324" width="135.7" height="17" rx="4" fill="#627DDD"/>
+  <text x="873.7" y="337" font-size="11.5" font-weight="400" fill="#7A5E52">24 条 (8.64 W)</text>
+  <rect x="622" y="372" width="484" height="96" rx="11" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="638" y="394" font-size="13" font-weight="700" fill="#3A1F14">0.8B 整理</text>
+  <rect x="996" y="379" width="98" height="22" rx="11" fill="#AE85F0" opacity="0.25"/>
+  <text x="1045" y="394" text-anchor="middle" font-size="11" font-weight="700" fill="#6F47BE">吞吐 2.39×</text>
+  <text x="720" y="421" text-anchor="end" font-size="11.5" font-weight="700" fill="#E8556B">ANE</text>
+  <rect x="730" y="408" width="226.1" height="17" rx="4" fill="#E8556B"/>
+  <text x="964.1" y="421" font-size="11.5" font-weight="700" fill="#E8556B">852 条 (7.41 W)</text>
+  <text x="720" y="445" text-anchor="end" font-size="11.5" font-weight="500" fill="#627DDD">GPU MLX</text>
+  <rect x="730" y="432" width="94.5" height="17" rx="4" fill="#627DDD"/>
+  <text x="832.5" y="445" font-size="11.5" font-weight="400" fill="#7A5E52">356 条 (8.48 W)</text>
+  <text x="40" y="518" font-size="12" fill="#7A5E52">满载时两边瞬时功率接近（ANE 7.4–9.2 W 对 GPU 8.5–11.6 W），ANE 省电 34%–63% 核心来自「干得更快、同样 60 秒多跑 1.25×–2.39×」。</text>
+</svg>
