@@ -3,7 +3,7 @@ id: LN-0011
 title: "Qwen3.8-Flash-Next on a Radeon 8050S: ROCm or Vulkan?"
 subtitle: "Ryzen AI Max 390 with 128 GB. Two llama.cpp backends from 512 to 256K input tokens. ROCm only loads after a change of load mode."
 date: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-21
 type: 对比评测
 category: model-testing
 confidence: 初步
@@ -106,7 +106,7 @@ The two backends use almost the same memory. The VRAM peak comes at 256K and lea
 - **Server flags**: one slot, FP16 KV cache, `-t 8 -b 2048 -ub 512 -fa on`, with multi-token prediction, prompt caching and context shift turned off. The full flags are recorded in the two `run-*-dio.json` files.
 - **Inputs**: synthetic prompts cut by token count to 512, 2,048, 8,192, 16,384, 32,768, 65,536, 131,072 and 262,144. Both backends get byte-identical prompts, and the hashes are in the run records. Temperature 0, seed 8050.
 - **Context window**: the first four sizes share an 18,432 window. Each of the last four gets a window 2,048 larger than its input, and the server restarts for each window. At 256K, input plus output exceeds the model's native 262,144, so YaRN is on with a scale factor of 1.0078.
-- **Runs and order**: 3 per size, 24 requests per backend, all completed, none truncated. ROCm ran first. Vulkan ran after it ended and the VRAM was confirmed free. Timing excludes server startup.
+- **Runs and order**: 3 per size, 24 requests per backend, all completed, none truncated. ROCm ran first. Vulkan ran after it ended and the VRAM was confirmed free. Timing excludes server startup. The next day we ran one more round with the order swapped and the same settings, as a check.
 - **Memory sampling**: about once per second, reading available system memory, swap and the GPU driver's VRAM counter.
 
 ## Reproduce
@@ -126,10 +126,11 @@ When the server is ready, send streaming requests to `/v1/chat/completions` with
 ## Limitations
 
 - One machine, one model, one engine build, three runs per size, and no confidence intervals.
-- Each backend ran once, one after the other, and we did not repeat with the order swapped. The spread within a size is far smaller than the gap between backends, but we have not ruled out an effect of order.
+- The numbers in the text come from one round with ROCm first and Vulkan second. We later repeated the round with the order swapped. Against the numbers in the text, prefill and decode speeds differ by less than 0.7% for ROCm and less than 2.1% for Vulkan at every size, and Vulkan's lead from 64K is unchanged. Per-request rows for that round are in [requests-rocm-dio-swap.csv](../../../data/LN-0011/requests-rocm-dio-swap.csv) and [requests-vulkan-dio-swap.csv](../../../data/LN-0011/requests-vulkan-dio-swap.csv).
 - We did not investigate why ROCm slows down more on long inputs, and we did not evaluate answer quality.
 - The mmap load failure is an observation: two timeouts and one manual run watched for about 3 minutes. We did not read driver or engine code to confirm the cause, and a machine with more system memory may not show it.
 
 ## Changelog
 
 - 2026-12-19: First published.
+- 2026-12-21: Repeated one round with the two backends in swapped order; the results agree. Limitations rewritten to match, and the data files for that round added.
