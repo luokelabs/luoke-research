@@ -1,48 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 540" width="1160" height="540" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
   <rect width="1160" height="540" rx="20" fill="#FDF4E4"/>
-  <text x="40" y="44" font-size="21" font-weight="700" fill="#3A1F14">Full-ANE Dual-Model Architecture: Zero GPU Wakeups During Live Voice Input</text>
-  <text x="40" y="68" font-size="13" fill="#7A5E52">Core ML 8 s Audio Encoder → Core AI Qwen3-ASR-1.7B (p64 draft verify) → Core AI Qwen3.5-0.8B Tree-Entry (t2/t8/p64 + DeltaNet prefix cache)</text>
+  <text x="40" y="44" font-size="21" font-weight="700" fill="#3A1F14">Inside Qwen3.5-0.8B on iPhone ANE: Tree-Entry Graph &amp; DeltaNet Prefix Cache</text>
+  <text x="40" y="68" font-size="13" fill="#7A5E52">3×8-layer Core AI build (lut4_c3p, 18 Gated DeltaNet + 6 Attn) · t2/t8/p64 entries · 386-tok snapshot · 8-split pm argmax</text>
   <rect x="36" y="92" width="1088" height="196" rx="16" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
-  <rect x="52" y="108" width="844" height="164" rx="14" fill="#FDF4E4" stroke="#E8556B" stroke-width="2" stroke-dasharray="7 5"/>
-  <text x="70" y="132" font-size="12" font-weight="700" fill="#E8556B">Apple Neural Engine (ANE) — Full Pipeline Resident</text>
-  <rect x="68" y="146" width="178" height="108" rx="12" fill="#FFF8EE" stroke="#4DA86A" stroke-width="2.2"/>
-  <rect x="68" y="146" width="178" height="32" rx="12" fill="#4DA86A"/>
-  <rect x="68" y="166" width="178" height="12" fill="#4DA86A"/>
-  <text x="157.0" y="167" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFF8EE">1. Audio Encoder</text>
-  <text x="157.0" y="204" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A1F14">Core ML FP16 (e17m)</text>
-  <text x="157.0" y="232" text-anchor="middle" font-size="10.5" fill="#7A5E52">8 s window · ~20 ms · ANE</text>
-  <rect x="274" y="146" width="212" height="108" rx="12" fill="#FFF8EE" stroke="#E8556B" stroke-width="2.2"/>
-  <rect x="274" y="146" width="212" height="32" rx="12" fill="#E8556B"/>
-  <rect x="274" y="166" width="212" height="12" fill="#E8556B"/>
-  <text x="380.0" y="167" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFF8EE">2. Qwen3-ASR-1.7B</text>
-  <text x="380.0" y="204" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A1F14">Core AI 4×7 layers (cai_q4m)</text>
-  <text x="380.0" y="232" text-anchor="middle" font-size="10.5" fill="#7A5E52">LUT4 + INT8 down_proj · p64 draft</text>
-  <rect x="514" y="146" width="152" height="108" rx="12" fill="#FFF8EE" stroke="#F09C54" stroke-width="2.2"/>
-  <rect x="514" y="146" width="152" height="32" rx="12" fill="#F09C54"/>
-  <rect x="514" y="166" width="152" height="12" fill="#F09C54"/>
-  <text x="590.0" y="167" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFF8EE">3. Punctuation Norm</text>
-  <text x="590.0" y="204" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A1F14">ASCII normalizer</text>
-  <text x="590.0" y="232" text-anchor="middle" font-size="10.5" fill="#7A5E52">Fixes full-width CJK punct drift</text>
-  <rect x="694" y="146" width="186" height="108" rx="12" fill="#FFF8EE" stroke="#AE85F0" stroke-width="2.2"/>
-  <rect x="694" y="146" width="186" height="32" rx="12" fill="#AE85F0"/>
-  <rect x="694" y="166" width="186" height="12" fill="#AE85F0"/>
-  <text x="787.0" y="167" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFF8EE">4. Qwen3.5-0.8B Tidy</text>
-  <text x="787.0" y="204" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A1F14">Core AI 3×8 tree (lut4_c3p)</text>
-  <text x="787.0" y="232" text-anchor="middle" font-size="10.5" fill="#7A5E52">18 DeltaNet + 6 Attn · t2/t8/p64</text>
-  <rect x="920" y="146" width="188" height="108" rx="12" fill="#FFF8EE" stroke="#4DA86A" stroke-width="2.2"/>
-  <rect x="920" y="146" width="188" height="32" rx="12" fill="#4DA86A"/>
-  <rect x="920" y="166" width="188" height="12" fill="#4DA86A"/>
-  <text x="1014.0" y="167" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFF8EE">5. Live UI Render</text>
-  <text x="1014.0" y="204" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A1F14">Monotonic anti-flicker</text>
-  <text x="1014.0" y="232" text-anchor="middle" font-size="10.5" fill="#7A5E52">0.28 s final lag · 2.4 GB RAM</text>
-  <line x1="246" y1="200" x2="268" y2="200" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M 263 194 L 272 200 L 263 206" fill="none" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="486" y1="200" x2="508" y2="200" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M 503 194 L 512 200 L 503 206" fill="none" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="666" y1="200" x2="688" y2="200" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M 683 194 L 692 200 L 683 206" fill="none" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="880" y1="200" x2="914" y2="200" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M 909 194 L 918 200 L 909 206" fill="none" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="242" y="108" width="866" height="164" rx="14" fill="#FDF4E4" stroke="#AE85F0" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="260" y="132" font-size="12" font-weight="700" fill="#6F47BE">Qwen3.5-0.8B on Apple Neural Engine (Core AI Tree Runtime)</text>
+  <rect x="54" y="146" width="166" height="108" rx="12" fill="#FFF8EE" stroke="#F09C54" stroke-width="2.2"/>
+  <rect x="54" y="146" width="166" height="32" rx="12" fill="#F09C54"/>
+  <rect x="54" y="166" width="166" height="12" fill="#F09C54"/>
+  <text x="137.0" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="#FFF8EE">1. Raw + ASCII Norm</text>
+  <text x="137.0" y="204" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A1F14">From ASR-1.7B (ANE)</text>
+  <text x="137.0" y="232" text-anchor="middle" font-size="10.5" fill="#7A5E52">Normalizes full-width punct</text>
+  <rect x="256" y="146" width="186" height="108" rx="12" fill="#FFF8EE" stroke="#4DA86A" stroke-width="2.2"/>
+  <rect x="256" y="146" width="186" height="32" rx="12" fill="#4DA86A"/>
+  <rect x="256" y="166" width="186" height="12" fill="#4DA86A"/>
+  <text x="349.0" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="#FFF8EE">2. Prefix Snapshot</text>
+  <text x="349.0" y="204" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A1F14">386 fixed prompt tok</text>
+  <text x="349.0" y="232" text-anchor="middle" font-size="10.5" fill="#7A5E52">Copy rec/conv only (no KV)</text>
+  <rect x="468" y="146" width="186" height="108" rx="12" fill="#FFF8EE" stroke="#E8556B" stroke-width="2.2"/>
+  <rect x="468" y="146" width="186" height="32" rx="12" fill="#E8556B"/>
+  <rect x="468" y="166" width="186" height="12" fill="#E8556B"/>
+  <text x="561.0" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="#FFF8EE">3. Transcript Prefill</text>
+  <text x="561.0" y="204" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A1F14">Core AI p64 entry</text>
+  <text x="561.0" y="232" text-anchor="middle" font-size="10.5" fill="#7A5E52">19 ms vs. 38–43 ms GPU</text>
+  <rect x="680" y="146" width="198" height="108" rx="12" fill="#FFF8EE" stroke="#AE85F0" stroke-width="2.2"/>
+  <rect x="680" y="146" width="198" height="32" rx="12" fill="#AE85F0"/>
+  <rect x="680" y="166" width="198" height="12" fill="#AE85F0"/>
+  <text x="779.0" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="#FFF8EE">4. Tree Verify Loop</text>
+  <text x="779.0" y="204" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A1F14">3×8 chunks (t2 / t8)</text>
+  <text x="779.0" y="232" text-anchor="middle" font-size="10.5" fill="#7A5E52">18 DeltaNet + 6 Full Attn</text>
+  <rect x="904" y="146" width="188" height="108" rx="12" fill="#FFF8EE" stroke="#E8556B" stroke-width="2.2"/>
+  <rect x="904" y="146" width="188" height="32" rx="12" fill="#E8556B"/>
+  <rect x="904" y="166" width="188" height="12" fill="#E8556B"/>
+  <text x="998.0" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="#FFF8EE">5. 8-Split pm Head</text>
+  <text x="998.0" y="204" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A1F14">248k vocab → 1/8 scan</text>
+  <text x="998.0" y="232" text-anchor="middle" font-size="10.5" fill="#7A5E52">59–103 ms · 0.52 GB RAM</text>
+  <line x1="220" y1="200" x2="250" y2="200" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 245 194 L 254 200 L 245 206" fill="none" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="442" y1="200" x2="462" y2="200" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 457 194 L 466 200 L 457 206" fill="none" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="654" y1="200" x2="674" y2="200" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 669 194 L 678 200 L 669 206" fill="none" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="878" y1="200" x2="898" y2="200" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 893 194 L 902 200 L 893 206" fill="none" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="36" y="306" width="534" height="190" rx="14" fill="#FFF8EE" stroke="#E8556B" stroke-width="1.8"/>
   <text x="56" y="336" font-size="14.5" font-weight="700" fill="#E8556B">ANE Core AI Tree-Entry Step (Single Forward Call)</text>
   <rect x="56" y="352" width="160" height="28" rx="6" fill="#E8556B"/>
@@ -52,13 +52,13 @@
   <rect x="422" y="352" width="128" height="28" rx="6" fill="#7AD293" opacity="0.35"/>
   <text x="486" y="370" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4DA86A">1 ANE Call</text>
   <circle cx="62" cy="406" r="3.5" fill="#E8556B"/>
-  <text x="74" y="410" font-size="11.5" fill="#3A1F14">Packs [K committed tokens + D transcript draft tokens] (K + D ≤ 8) into one t8 call</text>
+  <text x="74" y="410" font-size="11.5" fill="#3A1F14">Packs [K committed + D transcript draft] (K + D ≤ 8) into one t8 call</text>
   <circle cx="62" cy="434" r="3.5" fill="#E8556B"/>
-  <text x="74" y="438" font-size="11.5" fill="#3A1F14">386-token few-shot prefix cached once (snapshot rec/conv only) → 19 ms transcript prefill</text>
+  <text x="74" y="438" font-size="11.5" fill="#3A1F14">Tree mask commits first K rows only; draft rows never pollute DeltaNet</text>
   <circle cx="62" cy="462" r="3.5" fill="#E8556B"/>
-  <text x="74" y="466" font-size="11.5" fill="#3A1F14">8-partition output head: check max partition pm first, scan 1/8 of 248k vocab → 59–103 ms</text>
+  <text x="74" y="466" font-size="11.5" fill="#3A1F14">All entries pass t8 parity on A19 Pro (max diff ≤ 0.0474, load 77.2 ms)</text>
   <rect x="590" y="306" width="534" height="190" rx="14" fill="#FFF8EE" stroke="#627DDD" stroke-width="1.8"/>
-  <text x="610" y="336" font-size="14.5" font-weight="700" fill="#627DDD">Why MLX GPU Takes 2× Longer on iPhone A19 Pro</text>
+  <text x="610" y="336" font-size="14.5" font-weight="700" fill="#627DDD">MLX Swift GPU Step (Two Calls + State Snapshot)</text>
   <rect x="610" y="352" width="122" height="28" rx="6" fill="#627DDD"/>
   <text x="671" y="370" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF8EE">Call 1: Commit K</text>
   <rect x="740" y="352" width="96" height="28" rx="6" fill="#F09C54"/>
@@ -68,10 +68,10 @@
   <rect x="988" y="352" width="116" height="28" rx="6" fill="#F4E7D1" stroke="#627DDD" stroke-width="1.2"/>
   <text x="1046" y="370" text-anchor="middle" font-size="11" font-weight="600" fill="#627DDD">Restore</text>
   <circle cx="616" cy="406" r="3.5" fill="#627DDD"/>
-  <text x="628" y="410" font-size="11.5" fill="#3A1F14">DeltaNet state cannot be trimmed on reject → 2 calls per step</text>
+  <text x="628" y="410" font-size="11.5" fill="#3A1F14">DeltaNet recurrent state cannot be trimmed on reject → 2 calls/step</text>
   <circle cx="616" cy="434" r="3.5" fill="#627DDD"/>
-  <text x="628" y="438" font-size="11.5" fill="#3A1F14">Call 1 commits K → snapshot → Call 2 checks draft → restore</text>
+  <text x="628" y="438" font-size="11.5" fill="#3A1F14">Call 1 commits K → snapshot rec/conv → Call 2 checks draft → restore</text>
   <circle cx="616" cy="462" r="3.5" fill="#627DDD"/>
-  <text x="628" y="466" font-size="11.5" fill="#3A1F14">Mobile GPU + ~0.3 s wakeups draw 8.39 W (vs. 5.62 W ANE)</text>
-  <text x="40" y="522" font-size="11.5" fill="#7A5E52">First-time A19 Pro compile of all 0.8B tree entries takes 88.1 s (one-off); cached warm load of t2/t8/p64 takes 77.2 ms with 100% argmax parity (max diff ≤ 0.0474).</text>
+  <text x="628" y="466" font-size="11.5" fill="#3A1F14">Adds ~2× mobile latency (126–175 ms) and wakes GPU every 0.3 s</text>
+  <text x="40" y="522" font-size="11.5" fill="#7A5E52">One-time A19 Pro compile of all tree entries takes 88.1 s; warm load of t2/t8/p64 takes 77.2 ms. Drafts match 3→2→1 suffix in raw transcript (5–10 calls vs. 10–16).</text>
 </svg>

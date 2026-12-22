@@ -1,136 +1,136 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 620" width="1160" height="620" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
   <rect width="1160" height="620" rx="20" fill="#FDF4E4"/>
-  <text x="40" y="44" font-size="21" font-weight="700" fill="#3A1F14">实时流式端到端全流程（24 条，151.5 s 音频）：为什么必须双模型全上 ANE</text>
-  <text x="40" y="68" font-size="13" fill="#7A5E52">圆桌 iOS 实时示例页（每约 0.3 s 刷新，静音）· 拔线 Mac 端 xctrace Power Profiler · 所有配置均 24/24 整理全对</text>
+  <text x="40" y="44" font-size="21" font-weight="700" fill="#3A1F14">把 0.8B 整理迁上 ANE，才真正破除实时语音的「半 ANE 功耗陷阱」</text>
+  <text x="40" y="68" font-size="13" fill="#7A5E52">圆桌实时示例页（24 条 / 151.5 s 音频，每约 0.3 s 刷新，静音）· 拔线 Mac 端 xctrace Power Profiler · 均 24/24 全对</text>
   <rect x="40" y="84" width="13" height="13" rx="3" fill="#E8556B"/>
-  <text x="59" y="95" font-size="12" font-weight="600" fill="#3A1F14">全 ANE（转写 + 0.8B 整理全上 ANE）</text>
-  <rect x="315" y="84" width="13" height="13" rx="3" fill="#627DDD"/>
-  <text x="334" y="95" font-size="12" font-weight="600" fill="#3A1F14">全 GPU（MLX 转写 + MLX 整理）</text>
-  <rect x="560" y="84" width="13" height="13" rx="3" fill="#F09C54"/>
-  <text x="579" y="95" font-size="12" font-weight="600" fill="#3A1F14">半 ANE（ANE 转写 + MLX 整理）</text>
-  <rect x="805" y="84" width="13" height="13" rx="3" fill="#7A5E52"/>
-  <text x="824" y="95" font-size="12" font-weight="600" fill="#3A1F14">反面对照（CoreAI-GPU 转写）</text>
+  <text x="59" y="95" font-size="12" font-weight="600" fill="#3A1F14">全 ANE（ASR + 0.8B 全上 ANE）</text>
+  <rect x="295" y="84" width="13" height="13" rx="3" fill="#F09C54"/>
+  <text x="314" y="95" font-size="12" font-weight="600" fill="#3A1F14">半 ANE（ASR ANE + 0.8B 留 GPU）</text>
+  <rect x="555" y="84" width="13" height="13" rx="3" fill="#627DDD"/>
+  <text x="574" y="95" font-size="12" font-weight="600" fill="#3A1F14">全 GPU（MLX 转写 + MLX 0.8B）</text>
+  <rect x="815" y="84" width="13" height="13" rx="3" fill="#7A5E52"/>
+  <text x="834" y="95" font-size="12" font-weight="600" fill="#3A1F14">反面对照（CoreAI-GPU*）</text>
   <rect x="36" y="112" width="356" height="304" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
   <text x="54" y="140" font-size="13.5" font-weight="700" fill="#3A1F14">运行中整机功率（W）— 越低越好</text>
-  <line x1="148.0" y1="154" x2="148.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="148.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">0</text>
-  <line x1="180.0" y1="154" x2="180.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="180.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">2</text>
-  <line x1="212.0" y1="154" x2="212.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="212.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">4</text>
-  <line x1="244.0" y1="154" x2="244.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="244.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">6</text>
-  <line x1="276.0" y1="154" x2="276.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="276.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">8</text>
-  <line x1="308.0" y1="154" x2="308.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="308.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">10</text>
-  <text x="140" y="179" text-anchor="end" font-size="11" font-weight="700" fill="#E8556B">全 ANE</text>
-  <rect x="148" y="166" width="89.9" height="17" rx="4" fill="#E8556B"/>
-  <text x="243.9" y="179" font-size="11" font-weight="700" fill="#E8556B">5.62 W</text>
-  <text x="148" y="196" font-size="10" fill="#4DA86A">比全 GPU 低 33%</text>
-  <text x="140" y="223" text-anchor="end" font-size="11" font-weight="500" fill="#3A1F14">半 ANE</text>
-  <rect x="148" y="210" width="113.3" height="17" rx="4" fill="#F09C54"/>
-  <text x="267.3" y="223" font-size="11" font-weight="400" fill="#7A5E52">7.08 W</text>
-  <text x="148" y="240" font-size="10" fill="#7A5E52">每 0.3 s 唤醒 GPU</text>
-  <text x="140" y="267" text-anchor="end" font-size="11" font-weight="500" fill="#3A1F14">全 GPU（同轮）</text>
-  <rect x="148" y="254" width="115.5" height="17" rx="4" fill="#627DDD"/>
-  <text x="269.5" y="267" font-size="11" font-weight="400" fill="#7A5E52">7.22 W</text>
-  <text x="148" y="284" font-size="10" fill="#7A5E52">与半 ANE 同次录制</text>
-  <text x="140" y="311" text-anchor="end" font-size="11" font-weight="500" fill="#3A1F14">全 GPU（终轮）</text>
-  <rect x="148" y="298" width="134.2" height="17" rx="4" fill="#627DDD"/>
-  <text x="288.2" y="311" font-size="11" font-weight="400" fill="#7A5E52">8.39 W</text>
-  <text x="148" y="328" font-size="10" fill="#7A5E52">与全 ANE 同次录制</text>
-  <text x="140" y="355" text-anchor="end" font-size="11" font-weight="500" fill="#3A1F14">CoreAI-GPU*</text>
-  <rect x="148" y="342" width="134.4" height="17" rx="4" fill="#7A5E52"/>
-  <text x="288.4" y="355" font-size="11" font-weight="400" fill="#7A5E52">8.40 W</text>
-  <text x="148" y="372" font-size="10" fill="#7A5E52">不公平反面对照</text>
+  <line x1="166.0" y1="154" x2="166.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="166.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">0</text>
+  <line x1="195.0" y1="154" x2="195.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="195.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">2</text>
+  <line x1="224.0" y1="154" x2="224.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="224.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">4</text>
+  <line x1="253.0" y1="154" x2="253.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="253.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">6</text>
+  <line x1="282.0" y1="154" x2="282.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="282.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">8</text>
+  <line x1="311.0" y1="154" x2="311.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="311.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">10</text>
+  <text x="158" y="179" text-anchor="end" font-size="10.5" font-weight="700" fill="#E8556B">全 ANE（0.8B ANE）</text>
+  <rect x="166" y="166" width="81.5" height="17" rx="4" fill="#E8556B"/>
+  <text x="253.5" y="179" font-size="11" font-weight="700" fill="#E8556B">5.62 W</text>
+  <text x="166" y="196" font-size="10" fill="#4DA86A">比全 GPU 低 33%</text>
+  <text x="158" y="223" text-anchor="end" font-size="10.5" font-weight="500" fill="#3A1F14">半 ANE（0.8B GPU）</text>
+  <rect x="166" y="210" width="102.7" height="17" rx="4" fill="#F09C54"/>
+  <text x="274.7" y="223" font-size="11" font-weight="400" fill="#7A5E52">7.08 W</text>
+  <text x="166" y="240" font-size="10" fill="#7A5E52">0.8B 每 0.3 s 唤醒 GPU</text>
+  <text x="158" y="267" text-anchor="end" font-size="10.5" font-weight="500" fill="#3A1F14">全 GPU（同半轮）</text>
+  <rect x="166" y="254" width="104.7" height="17" rx="4" fill="#627DDD"/>
+  <text x="276.7" y="267" font-size="11" font-weight="400" fill="#7A5E52">7.22 W</text>
+  <text x="166" y="284" font-size="10" fill="#7A5E52">与半 ANE 几乎打平</text>
+  <text x="158" y="311" text-anchor="end" font-size="10.5" font-weight="500" fill="#3A1F14">全 GPU（终轮）</text>
+  <rect x="166" y="298" width="121.7" height="17" rx="4" fill="#627DDD"/>
+  <text x="293.7" y="311" font-size="11" font-weight="400" fill="#7A5E52">8.39 W</text>
+  <text x="166" y="328" font-size="10" fill="#7A5E52">与全 ANE 同次录制</text>
+  <text x="158" y="355" text-anchor="end" font-size="10.5" font-weight="500" fill="#3A1F14">CoreAI-GPU*</text>
+  <rect x="166" y="342" width="121.8" height="17" rx="4" fill="#7A5E52"/>
+  <text x="293.8" y="355" font-size="11" font-weight="400" fill="#7A5E52">8.40 W</text>
+  <text x="166" y="372" font-size="10" fill="#7A5E52">不公平反面对照</text>
   <rect x="406" y="112" width="368" height="304" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
   <text x="424" y="140" font-size="13.5" font-weight="700" fill="#3A1F14">单条净耗电（J）与单次刷新耗电</text>
-  <line x1="516.0" y1="154" x2="516.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="516.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">0</text>
-  <line x1="555.8" y1="154" x2="555.8" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="555.8" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">25</text>
-  <line x1="595.5" y1="154" x2="595.5" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="595.5" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">50</text>
-  <line x1="635.3" y1="154" x2="635.3" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="635.3" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">75</text>
-  <line x1="675.1" y1="154" x2="675.1" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="675.1" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">100</text>
-  <text x="508" y="179" text-anchor="end" font-size="11" font-weight="700" fill="#E8556B">全 ANE</text>
-  <rect x="516" y="166" width="63.6" height="17" rx="4" fill="#E8556B"/>
-  <text x="585.6" y="179" font-size="11" font-weight="700" fill="#E8556B">40.0 J</text>
-  <text x="516" y="196" font-size="10" fill="#4DA86A">单刷 2.21 J · 每条省 38% / 每刷省 48%</text>
-  <text x="508" y="223" text-anchor="end" font-size="11" font-weight="500" fill="#3A1F14">半 ANE</text>
-  <rect x="516" y="210" width="83.4" height="17" rx="4" fill="#F09C54"/>
-  <text x="605.4" y="223" font-size="11" font-weight="400" fill="#7A5E52">52.4 J</text>
-  <text x="516" y="240" font-size="10" fill="#7A5E52">单刷 3.03 J · 几乎没拉开差距</text>
-  <text x="508" y="267" text-anchor="end" font-size="11" font-weight="500" fill="#3A1F14">全 GPU（同轮）</text>
-  <rect x="516" y="254" width="86.5" height="17" rx="4" fill="#627DDD"/>
-  <text x="608.5" y="267" font-size="11" font-weight="400" fill="#7A5E52">54.4 J</text>
-  <text x="516" y="284" font-size="10" fill="#7A5E52">单刷 3.77 J</text>
-  <text x="508" y="311" text-anchor="end" font-size="11" font-weight="500" fill="#3A1F14">全 GPU（终轮）</text>
-  <rect x="516" y="298" width="103.1" height="17" rx="4" fill="#627DDD"/>
-  <text x="625.1" y="311" font-size="11" font-weight="400" fill="#7A5E52">64.8 J</text>
-  <text x="516" y="328" font-size="10" fill="#7A5E52">单刷 4.21 J</text>
-  <text x="508" y="355" text-anchor="end" font-size="11" font-weight="500" fill="#3A1F14">CoreAI-GPU*</text>
-  <rect x="516" y="342" width="157.8" height="17" rx="4" fill="#7A5E52"/>
-  <text x="679.8" y="355" font-size="11" font-weight="400" fill="#7A5E52">99.2 J</text>
-  <text x="516" y="372" font-size="10" fill="#7A5E52">单刷 22.90 J · 超实时积压</text>
+  <line x1="536.0" y1="154" x2="536.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="536.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">0</text>
+  <line x1="571.2" y1="154" x2="571.2" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="571.2" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">25</text>
+  <line x1="606.5" y1="154" x2="606.5" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="606.5" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">50</text>
+  <line x1="641.7" y1="154" x2="641.7" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="641.7" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">75</text>
+  <line x1="676.9" y1="154" x2="676.9" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="676.9" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">100</text>
+  <text x="528" y="179" text-anchor="end" font-size="10.5" font-weight="700" fill="#E8556B">全 ANE（0.8B ANE）</text>
+  <rect x="536" y="166" width="56.4" height="17" rx="4" fill="#E8556B"/>
+  <text x="598.4" y="179" font-size="11" font-weight="700" fill="#E8556B">40.0 J</text>
+  <text x="536" y="196" font-size="10" fill="#4DA86A">单刷 2.21 J · 每条省 38% / 每刷省 48%</text>
+  <text x="528" y="223" text-anchor="end" font-size="10.5" font-weight="500" fill="#3A1F14">半 ANE（0.8B GPU）</text>
+  <rect x="536" y="210" width="73.8" height="17" rx="4" fill="#F09C54"/>
+  <text x="615.8" y="223" font-size="11" font-weight="400" fill="#7A5E52">52.4 J</text>
+  <text x="536" y="240" font-size="10" fill="#7A5E52">单刷 3.03 J · 几乎没拉开差距</text>
+  <text x="528" y="267" text-anchor="end" font-size="10.5" font-weight="500" fill="#3A1F14">全 GPU（同半轮）</text>
+  <rect x="536" y="254" width="76.7" height="17" rx="4" fill="#627DDD"/>
+  <text x="618.7" y="267" font-size="11" font-weight="400" fill="#7A5E52">54.4 J</text>
+  <text x="536" y="284" font-size="10" fill="#7A5E52">单刷 3.77 J</text>
+  <text x="528" y="311" text-anchor="end" font-size="10.5" font-weight="500" fill="#3A1F14">全 GPU（终轮）</text>
+  <rect x="536" y="298" width="91.3" height="17" rx="4" fill="#627DDD"/>
+  <text x="633.3" y="311" font-size="11" font-weight="400" fill="#7A5E52">64.8 J</text>
+  <text x="536" y="328" font-size="10" fill="#7A5E52">单刷 4.21 J</text>
+  <text x="528" y="355" text-anchor="end" font-size="10.5" font-weight="500" fill="#3A1F14">CoreAI-GPU*</text>
+  <rect x="536" y="342" width="139.8" height="17" rx="4" fill="#7A5E52"/>
+  <text x="681.8" y="355" font-size="11" font-weight="400" fill="#7A5E52">99.2 J</text>
+  <text x="536" y="372" font-size="10" fill="#7A5E52">单刷 22.90 J · 超实时积压</text>
   <rect x="788" y="112" width="336" height="304" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
-  <text x="806" y="140" font-size="13.5" font-weight="700" fill="#3A1F14">播完到出最终结果延迟（s）— 越低越好</text>
-  <line x1="898.0" y1="154" x2="898.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="898.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">0</text>
-  <line x1="923.8" y1="154" x2="923.8" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="923.8" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">0.5</text>
-  <line x1="949.7" y1="154" x2="949.7" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="949.7" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">1</text>
-  <line x1="975.5" y1="154" x2="975.5" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="975.5" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">1.5</text>
-  <line x1="1001.3" y1="154" x2="1001.3" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="1001.3" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">2</text>
-  <line x1="1027.2" y1="154" x2="1027.2" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="1027.2" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">2.5</text>
-  <text x="890" y="179" text-anchor="end" font-size="11" font-weight="700" fill="#E8556B">全 ANE</text>
-  <rect x="898" y="166" width="14.5" height="17" rx="4" fill="#E8556B"/>
-  <text x="918.5" y="179" font-size="11" font-weight="700" fill="#E8556B">0.28 s</text>
-  <text x="898" y="196" font-size="10" fill="#4DA86A">快 2.0×（刷新 434 次）</text>
-  <text x="890" y="223" text-anchor="end" font-size="11" font-weight="500" fill="#3A1F14">半 ANE</text>
-  <rect x="898" y="210" width="24.3" height="17" rx="4" fill="#F09C54"/>
-  <text x="928.3" y="223" font-size="11" font-weight="400" fill="#7A5E52">0.47 s</text>
-  <text x="898" y="240" font-size="10" fill="#7A5E52">刷新 415 次</text>
-  <text x="890" y="267" text-anchor="end" font-size="11" font-weight="500" fill="#3A1F14">全 GPU（终轮）</text>
-  <rect x="898" y="254" width="28.4" height="17" rx="4" fill="#627DDD"/>
-  <text x="932.4" y="267" font-size="11" font-weight="400" fill="#7A5E52">0.55 s</text>
-  <text x="898" y="284" font-size="10" fill="#7A5E52">刷新 369 次</text>
-  <text x="890" y="311" text-anchor="end" font-size="11" font-weight="500" fill="#3A1F14">全 GPU（同轮）</text>
-  <rect x="898" y="298" width="31.0" height="17" rx="4" fill="#627DDD"/>
-  <text x="935.0" y="311" font-size="11" font-weight="400" fill="#7A5E52">0.60 s</text>
-  <text x="898" y="328" font-size="10" fill="#7A5E52">刷新 346 次</text>
-  <text x="890" y="355" text-anchor="end" font-size="11" font-weight="500" fill="#3A1F14">CoreAI-GPU*</text>
-  <rect x="898" y="342" width="139.0" height="17" rx="4" fill="#7A5E52"/>
-  <text x="1043.0" y="355" font-size="11" font-weight="400" fill="#7A5E52">2.69 s</text>
-  <text x="898" y="372" font-size="10" fill="#7A5E52">仅 104 次（超实时）</text>
+  <text x="806" y="140" font-size="13.5" font-weight="700" fill="#3A1F14">播完出终稿延迟（s）— 越低越好</text>
+  <line x1="918.0" y1="154" x2="918.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="918.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">0</text>
+  <line x1="941.0" y1="154" x2="941.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="941.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">0.5</text>
+  <line x1="964.0" y1="154" x2="964.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="964.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">1</text>
+  <line x1="987.0" y1="154" x2="987.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="987.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">1.5</text>
+  <line x1="1010.0" y1="154" x2="1010.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="1010.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">2</text>
+  <line x1="1033.0" y1="154" x2="1033.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="1033.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">2.5</text>
+  <text x="910" y="179" text-anchor="end" font-size="10.5" font-weight="700" fill="#E8556B">全 ANE（0.8B ANE）</text>
+  <rect x="918" y="166" width="12.9" height="17" rx="4" fill="#E8556B"/>
+  <text x="936.9" y="179" font-size="11" font-weight="700" fill="#E8556B">0.28 s</text>
+  <text x="918" y="196" font-size="10" fill="#4DA86A">整理 64 ms · 刷新 434 次</text>
+  <text x="910" y="223" text-anchor="end" font-size="10.5" font-weight="500" fill="#3A1F14">半 ANE（0.8B GPU）</text>
+  <rect x="918" y="210" width="21.6" height="17" rx="4" fill="#F09C54"/>
+  <text x="945.6" y="223" font-size="11" font-weight="400" fill="#7A5E52">0.47 s</text>
+  <text x="918" y="240" font-size="10" fill="#7A5E52">整理 106 ms · 刷新 415 次</text>
+  <text x="910" y="267" text-anchor="end" font-size="10.5" font-weight="500" fill="#3A1F14">全 GPU（终轮）</text>
+  <rect x="918" y="254" width="25.3" height="17" rx="4" fill="#627DDD"/>
+  <text x="949.3" y="267" font-size="11" font-weight="400" fill="#7A5E52">0.55 s</text>
+  <text x="918" y="284" font-size="10" fill="#7A5E52">整理 112 ms · 刷新 369 次</text>
+  <text x="910" y="311" text-anchor="end" font-size="10.5" font-weight="500" fill="#3A1F14">全 GPU（同半轮）</text>
+  <rect x="918" y="298" width="27.6" height="17" rx="4" fill="#627DDD"/>
+  <text x="951.6" y="311" font-size="11" font-weight="400" fill="#7A5E52">0.60 s</text>
+  <text x="918" y="328" font-size="10" fill="#7A5E52">整理 115 ms · 刷新 346 次</text>
+  <text x="910" y="355" text-anchor="end" font-size="10.5" font-weight="500" fill="#3A1F14">CoreAI-GPU*</text>
+  <rect x="918" y="342" width="123.7" height="17" rx="4" fill="#7A5E52"/>
+  <text x="1047.7" y="355" font-size="11" font-weight="400" fill="#7A5E52">2.69 s</text>
+  <text x="918" y="372" font-size="10" fill="#7A5E52">仅 104 次（超实时）</text>
   <rect x="36" y="430" width="1088" height="142" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
-  <text x="56" y="458" font-size="14" font-weight="700" fill="#3A1F14">终轮对比：全 ANE 相对全 GPU 核心收益</text>
+  <text x="56" y="458" font-size="14" font-weight="700" fill="#3A1F14">补齐 0.8B 到 ANE 后的系统级收益（全 ANE 对比全 GPU）</text>
   <rect x="54" y="472" width="198" height="84" rx="11" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
-  <text x="70" y="502" font-size="22" font-weight="700" fill="#E8556B">5.62 W</text>
-  <text x="160" y="501" font-size="11.5" fill="#7A5E52">对 8.39 W</text>
-  <text x="70" y="534" font-size="11.5" font-weight="600" fill="#3A1F14">整机功率降 33%</text>
+  <text x="70" y="502" font-size="22" font-weight="700" fill="#AE85F0">64 ms</text>
+  <text x="160" y="501" font-size="11.5" fill="#7A5E52">对 112 ms</text>
+  <text x="70" y="534" font-size="11.5" font-weight="600" fill="#3A1F14">0.8B 实时整理均耗时 −43%</text>
   <rect x="267" y="472" width="198" height="84" rx="11" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
-  <text x="283" y="502" font-size="22" font-weight="700" fill="#4DA86A">40.0 J</text>
-  <text x="373" y="501" font-size="11.5" fill="#7A5E52">对 64.8 J</text>
-  <text x="283" y="534" font-size="11.5" font-weight="600" fill="#3A1F14">单条净耗电省 38%</text>
+  <text x="283" y="502" font-size="22" font-weight="700" fill="#E8556B">5.62 W</text>
+  <text x="373" y="501" font-size="11.5" fill="#7A5E52">对 8.39 W</text>
+  <text x="283" y="534" font-size="11.5" font-weight="600" fill="#3A1F14">整机功率降 33%</text>
   <rect x="480" y="472" width="198" height="84" rx="11" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
-  <text x="496" y="502" font-size="22" font-weight="700" fill="#AE85F0">2.21 J</text>
-  <text x="586" y="501" font-size="11.5" fill="#7A5E52">对 4.21 J</text>
-  <text x="496" y="534" font-size="11.5" font-weight="600" fill="#3A1F14">单次刷新省电 48%</text>
+  <text x="496" y="502" font-size="22" font-weight="700" fill="#4DA86A">40.0 J</text>
+  <text x="586" y="501" font-size="11.5" fill="#7A5E52">对 64.8 J</text>
+  <text x="496" y="534" font-size="11.5" font-weight="600" fill="#3A1F14">单条净耗电省 38%</text>
   <rect x="693" y="472" width="198" height="84" rx="11" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
-  <text x="709" y="502" font-size="22" font-weight="700" fill="#E8556B">0.28 s</text>
-  <text x="799" y="501" font-size="11.5" fill="#7A5E52">对 0.55 s</text>
-  <text x="709" y="534" font-size="11.5" font-weight="600" fill="#3A1F14">播完出终稿快一倍</text>
+  <text x="709" y="502" font-size="22" font-weight="700" fill="#E8556B">2.21 J</text>
+  <text x="799" y="501" font-size="11.5" fill="#7A5E52">对 4.21 J</text>
+  <text x="709" y="534" font-size="11.5" font-weight="600" fill="#3A1F14">单次刷新省电 48%</text>
   <rect x="906" y="472" width="198" height="84" rx="11" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
-  <text x="922" y="502" font-size="22" font-weight="700" fill="#4DA86A">0.09 核</text>
-  <text x="1012" y="501" font-size="11.5" fill="#7A5E52">对 0.35 核</text>
-  <text x="922" y="534" font-size="11.5" font-weight="600" fill="#3A1F14">CPU 占用降 74%</text>
-  <text x="40" y="598" font-size="11.5" fill="#7A5E52">*CoreAI-GPU 是把 ANE 专供 LUT4 模型强塞给 GPU 跑（2,411 ms/次）；换成同 4 位原生 MLX Swift（305–333 ms）才是公平的 GPU 基线。</text>
+  <text x="922" y="502" font-size="22" font-weight="700" fill="#4DA86A">0.28 s</text>
+  <text x="1012" y="501" font-size="11.5" fill="#7A5E52">对 0.55 s</text>
+  <text x="922" y="534" font-size="11.5" font-weight="600" fill="#3A1F14">播完出终稿快一倍</text>
+  <text x="40" y="598" font-size="11.5" fill="#7A5E52">*CoreAI-GPU 是把 ANE 专供 ASR 图强塞给 GPU 跑（2,411 ms/次）；换成同 4 位原生 MLX Swift（305–333 ms）才是公平的 GPU 基线。</text>
 </svg>

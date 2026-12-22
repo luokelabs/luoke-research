@@ -1,48 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 540" width="1160" height="540" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
   <rect width="1160" height="540" rx="20" fill="#FDF4E4"/>
-  <text x="40" y="44" font-size="21" font-weight="700" fill="#3A1F14">全 ANE 双模型流水线架构：实时语音输入全程零 GPU 唤醒</text>
-  <text x="40" y="68" font-size="13" fill="#7A5E52">Core ML 8 秒编码器 → Core AI Qwen3-ASR-1.7B（p64 草稿验证）→ Core AI Qwen3.5-0.8B 树形入口（t2/t8/p64 + DeltaNet 前缀缓存）</text>
+  <text x="40" y="44" font-size="21" font-weight="700" fill="#3A1F14">Qwen3.5-0.8B 树形 ANE 内部机制：单步验证与 DeltaNet 前缀缓存</text>
+  <text x="40" y="68" font-size="13" fill="#7A5E52">Core AI 3×8 层构建（lut4_c3p，18 层 Gated DeltaNet + 6 全注意力）· t2/t8/p64 入口 · 386 token 快照 · 8 分段 pm argmax</text>
   <rect x="36" y="92" width="1088" height="196" rx="16" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
-  <rect x="52" y="108" width="844" height="164" rx="14" fill="#FDF4E4" stroke="#E8556B" stroke-width="2" stroke-dasharray="7 5"/>
-  <text x="70" y="132" font-size="12" font-weight="700" fill="#E8556B">Apple 神经引擎（ANE）— 双模型全程驻留，GPU 保持空闲</text>
-  <rect x="68" y="146" width="178" height="108" rx="12" fill="#FFF8EE" stroke="#4DA86A" stroke-width="2.2"/>
-  <rect x="68" y="146" width="178" height="32" rx="12" fill="#4DA86A"/>
-  <rect x="68" y="166" width="178" height="12" fill="#4DA86A"/>
-  <text x="157.0" y="167" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFF8EE">1. 音频编码器</text>
-  <text x="157.0" y="204" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A1F14">Core ML FP16（e17m）</text>
-  <text x="157.0" y="232" text-anchor="middle" font-size="10.5" fill="#7A5E52">8 秒窗 · 约 20 ms · ANE</text>
-  <rect x="274" y="146" width="212" height="108" rx="12" fill="#FFF8EE" stroke="#E8556B" stroke-width="2.2"/>
-  <rect x="274" y="146" width="212" height="32" rx="12" fill="#E8556B"/>
-  <rect x="274" y="166" width="212" height="12" fill="#E8556B"/>
-  <text x="380.0" y="167" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFF8EE">2. Qwen3-ASR-1.7B</text>
-  <text x="380.0" y="204" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A1F14">Core AI 4×7 层（cai_q4m）</text>
-  <text x="380.0" y="232" text-anchor="middle" font-size="10.5" fill="#7A5E52">LUT4 + INT8 down_proj · p64 草稿</text>
-  <rect x="514" y="146" width="152" height="108" rx="12" fill="#FFF8EE" stroke="#F09C54" stroke-width="2.2"/>
-  <rect x="514" y="146" width="152" height="32" rx="12" fill="#F09C54"/>
-  <rect x="514" y="166" width="152" height="12" fill="#F09C54"/>
-  <text x="590.0" y="167" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFF8EE">3. 标点归一化</text>
-  <text x="590.0" y="204" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A1F14">半角标点过滤</text>
-  <text x="590.0" y="232" text-anchor="middle" font-size="10.5" fill="#7A5E52">消除全角标点诱发量化漂移</text>
-  <rect x="694" y="146" width="186" height="108" rx="12" fill="#FFF8EE" stroke="#AE85F0" stroke-width="2.2"/>
-  <rect x="694" y="146" width="186" height="32" rx="12" fill="#AE85F0"/>
-  <rect x="694" y="166" width="186" height="12" fill="#AE85F0"/>
-  <text x="787.0" y="167" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFF8EE">4. Qwen3.5-0.8B 整理</text>
-  <text x="787.0" y="204" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A1F14">Core AI 3×8 树形（lut4_c3p）</text>
-  <text x="787.0" y="232" text-anchor="middle" font-size="10.5" fill="#7A5E52">18 层 DeltaNet + 6 全注意力</text>
-  <rect x="920" y="146" width="188" height="108" rx="12" fill="#FFF8EE" stroke="#4DA86A" stroke-width="2.2"/>
-  <rect x="920" y="146" width="188" height="32" rx="12" fill="#4DA86A"/>
-  <rect x="920" y="166" width="188" height="12" fill="#4DA86A"/>
-  <text x="1014.0" y="167" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFF8EE">5. 实时防闪烁界面</text>
-  <text x="1014.0" y="204" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A1F14">单向增长 / 整段替换</text>
-  <text x="1014.0" y="232" text-anchor="middle" font-size="10.5" fill="#7A5E52">播完 0.28 s 出稿 · 2.4 GB</text>
-  <line x1="246" y1="200" x2="268" y2="200" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M 263 194 L 272 200 L 263 206" fill="none" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="486" y1="200" x2="508" y2="200" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M 503 194 L 512 200 L 503 206" fill="none" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="666" y1="200" x2="688" y2="200" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M 683 194 L 692 200 L 683 206" fill="none" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="880" y1="200" x2="914" y2="200" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M 909 194 L 918 200 L 909 206" fill="none" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="242" y="108" width="866" height="164" rx="14" fill="#FDF4E4" stroke="#AE85F0" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="260" y="132" font-size="12" font-weight="700" fill="#6F47BE">Qwen3.5-0.8B 驻留 Apple 神经引擎（Core AI 树形运行时）</text>
+  <rect x="54" y="146" width="166" height="108" rx="12" fill="#FFF8EE" stroke="#F09C54" stroke-width="2.2"/>
+  <rect x="54" y="146" width="166" height="32" rx="12" fill="#F09C54"/>
+  <rect x="54" y="166" width="166" height="12" fill="#F09C54"/>
+  <text x="137.0" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="#FFF8EE">1. 转写 + 标点归一</text>
+  <text x="137.0" y="204" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A1F14">承接 ASR-1.7B 输出</text>
+  <text x="137.0" y="232" text-anchor="middle" font-size="10.5" fill="#7A5E52">无中文时全角转半角</text>
+  <rect x="256" y="146" width="186" height="108" rx="12" fill="#FFF8EE" stroke="#4DA86A" stroke-width="2.2"/>
+  <rect x="256" y="146" width="186" height="32" rx="12" fill="#4DA86A"/>
+  <rect x="256" y="166" width="186" height="12" fill="#4DA86A"/>
+  <text x="349.0" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="#FFF8EE">2. 前缀状态快照</text>
+  <text x="349.0" y="204" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A1F14">386 token 固定示例</text>
+  <text x="349.0" y="232" text-anchor="middle" font-size="10.5" fill="#7A5E52">只拷 rec/conv，不拷 KV</text>
+  <rect x="468" y="146" width="186" height="108" rx="12" fill="#FFF8EE" stroke="#E8556B" stroke-width="2.2"/>
+  <rect x="468" y="146" width="186" height="32" rx="12" fill="#E8556B"/>
+  <rect x="468" y="166" width="186" height="12" fill="#E8556B"/>
+  <text x="561.0" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="#FFF8EE">3. 转写段预填</text>
+  <text x="561.0" y="204" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A1F14">Core AI p64 入口</text>
+  <text x="561.0" y="232" text-anchor="middle" font-size="10.5" fill="#7A5E52">19 ms 对 GPU 38–43 ms</text>
+  <rect x="680" y="146" width="198" height="108" rx="12" fill="#FFF8EE" stroke="#AE85F0" stroke-width="2.2"/>
+  <rect x="680" y="146" width="198" height="32" rx="12" fill="#AE85F0"/>
+  <rect x="680" y="166" width="198" height="12" fill="#AE85F0"/>
+  <text x="779.0" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="#FFF8EE">4. 树形草稿循环</text>
+  <text x="779.0" y="204" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A1F14">3×8 层（t2 / t8）</text>
+  <text x="779.0" y="232" text-anchor="middle" font-size="10.5" fill="#7A5E52">18 DeltaNet + 6 全注意力</text>
+  <rect x="904" y="146" width="188" height="108" rx="12" fill="#FFF8EE" stroke="#E8556B" stroke-width="2.2"/>
+  <rect x="904" y="146" width="188" height="32" rx="12" fill="#E8556B"/>
+  <rect x="904" y="166" width="188" height="12" fill="#E8556B"/>
+  <text x="998.0" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="#FFF8EE">5. 8 分段 pm 输出头</text>
+  <text x="998.0" y="204" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A1F14">24.8 万词表只扫 1/8</text>
+  <text x="998.0" y="232" text-anchor="middle" font-size="10.5" fill="#7A5E52">59–103 ms · 0.52 GB</text>
+  <line x1="220" y1="200" x2="250" y2="200" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 245 194 L 254 200 L 245 206" fill="none" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="442" y1="200" x2="462" y2="200" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 457 194 L 466 200 L 457 206" fill="none" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="654" y1="200" x2="674" y2="200" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 669 194 L 678 200 L 669 206" fill="none" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="878" y1="200" x2="898" y2="200" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 893 194 L 902 200 L 893 206" fill="none" stroke="#3A1F14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="36" y="306" width="534" height="190" rx="14" fill="#FFF8EE" stroke="#E8556B" stroke-width="1.8"/>
   <text x="56" y="336" font-size="14.5" font-weight="700" fill="#E8556B">ANE 树形入口单步机制（每次仅 1 次前向调用）</text>
   <rect x="56" y="352" width="160" height="28" rx="6" fill="#E8556B"/>
@@ -52,13 +52,13 @@
   <rect x="422" y="352" width="128" height="28" rx="6" fill="#7AD293" opacity="0.35"/>
   <text x="486" y="370" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4DA86A">单次 ANE 调用</text>
   <circle cx="62" cy="406" r="3.5" fill="#E8556B"/>
-  <text x="74" y="410" font-size="11.5" fill="#3A1F14">单次 t8 调用同时打包 [已知 K 个提交 token + D 个转写草稿]（K + D ≤ 8），掩码内仅提交前 K 行</text>
+  <text x="74" y="410" font-size="11.5" fill="#3A1F14">单次 t8 调用打包 [已知 K 个提交 + D 个转写草稿]（K + D ≤ 8）</text>
   <circle cx="62" cy="434" r="3.5" fill="#E8556B"/>
-  <text x="74" y="438" font-size="11.5" fill="#3A1F14">386 token 固定示例前缀缓存仅算一次（只拷 DeltaNet rec/conv 状态）→ 单条转写预填 19 ms</text>
+  <text x="74" y="438" font-size="11.5" fill="#3A1F14">树形掩码仅写入前 K 行提交状态，草稿探索行不污染 DeltaNet 状态</text>
   <circle cx="62" cy="462" r="3.5" fill="#E8556B"/>
-  <text x="74" y="466" font-size="11.5" fill="#3A1F14">输出头 8 分段：先用分段最大值 pm 定位，仅扫 1/8 词表（避开 24.8 万全扫）→ 单条 59–103 ms</text>
+  <text x="74" y="466" font-size="11.5" fill="#3A1F14">全入口在 A19 Pro 对拍 t8 argmax 100% 一致（最大差 0.0474，热载 77.2 ms）</text>
   <rect x="590" y="306" width="534" height="190" rx="14" fill="#FFF8EE" stroke="#627DDD" stroke-width="1.8"/>
-  <text x="610" y="336" font-size="14.5" font-weight="700" fill="#627DDD">为什么 MLX GPU 在 iPhone A19 Pro 上慢近一倍且更费电</text>
+  <text x="610" y="336" font-size="14.5" font-weight="700" fill="#627DDD">MLX Swift GPU 单步机制（两次前向 + 状态快照）</text>
   <rect x="610" y="352" width="122" height="28" rx="6" fill="#627DDD"/>
   <text x="671" y="370" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF8EE">调用 1：提交 K</text>
   <rect x="740" y="352" width="96" height="28" rx="6" fill="#F09C54"/>
@@ -68,10 +68,10 @@
   <rect x="988" y="352" width="116" height="28" rx="6" fill="#F4E7D1" stroke="#627DDD" stroke-width="1.2"/>
   <text x="1046" y="370" text-anchor="middle" font-size="11" font-weight="600" fill="#627DDD">猜错恢复</text>
   <circle cx="616" cy="406" r="3.5" fill="#627DDD"/>
-  <text x="628" y="410" font-size="11.5" fill="#3A1F14">DeltaNet 循环状态在草稿猜错后不可截断回退 → 每步拆成两次模型调用</text>
+  <text x="628" y="410" font-size="11.5" fill="#3A1F14">DeltaNet 循环状态猜错不可回退截断 → 每步拆成两次模型调用</text>
   <circle cx="616" cy="434" r="3.5" fill="#627DDD"/>
-  <text x="628" y="438" font-size="11.5" fill="#3A1F14">调用 1 提交已知 K token → 拍状态快照 → 调用 2 验证草稿 → 猜错后恢复快照</text>
+  <text x="628" y="438" font-size="11.5" fill="#3A1F14">调用 1 提交已知 K → 拍 rec/conv 快照 → 调用 2 验草稿 → 猜错恢复</text>
   <circle cx="616" cy="462" r="3.5" fill="#627DDD"/>
-  <text x="628" y="466" font-size="11.5" fill="#3A1F14">手机端 GPU 带宽缩水叠加每 0.3 s 高频唤醒，整机功率达 8.39 W（全 ANE 仅 5.62 W）</text>
-  <text x="40" y="522" font-size="11.5" fill="#7A5E52">iPhone 17 Pro Max 首次编译 0.8B 全部树形入口需 88.1 秒（一次性），之后热加载 t2/t8/p64 仅 77.2 ms；全入口对拍 t8 argmax 100% 一致（最大差 ≤ 0.0474）。</text>
+  <text x="628" y="466" font-size="11.5" fill="#3A1F14">手机端慢近一倍（126–175 ms），实时流式每 0.3 s 唤醒 GPU 抬高整机功率</text>
+  <text x="40" y="522" font-size="11.5" fill="#7A5E52">iPhone 17 Pro Max 首次全入口编译需 88.1 秒（一次性），之后热加载 t2/t8/p64 仅 77.2 ms；3→2→1 后缀草稿把步数从 10–16 压到 5–10 步。</text>
 </svg>

@@ -1,77 +1,77 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 580" width="1160" height="580" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
   <rect width="1160" height="580" rx="20" fill="#FDF4E4"/>
-  <text x="40" y="44" font-size="21.5" font-weight="700" fill="#3A1F14">iPhone 17 Pro Max：单项隔离延迟与 Mac（M6）跨端反转</text>
-  <text x="40" y="68" font-size="13" fill="#7A5E52">严格同 4 位口径（ASR 4 位 + down_proj 8 位；0.8B 4 位）· 4 条英文口语（4.1–9.4 s）· 5 遍 / 9 遍中位数</text>
+  <text x="40" y="44" font-size="21.5" font-weight="700" fill="#3A1F14">Qwen3.5-0.8B 口语整理：四档优化消融与 Mac（M6）跨端反转</text>
+  <text x="40" y="68" font-size="13" fill="#7A5E52">严格同 4 位量化 · 两边输入完全相同的 4 条转写原文（每条 9 遍中位数）· 4/4 与逐字贪心一字不差</text>
   <rect x="40" y="84" width="13" height="13" rx="3" fill="#E8556B"/>
-  <text x="59" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">ANE（Core ML + Core AI）</text>
-  <rect x="265" y="84" width="13" height="13" rx="3" fill="#627DDD"/>
-  <text x="284" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">GPU（MLX Swift）</text>
-  <rect x="435" y="84" width="13" height="13" rx="3" fill="#4DA86A"/>
-  <text x="454" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">ANE 提速幅度</text>
+  <text x="59" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">ANE（Core AI 树形 t2/t8/p64）</text>
+  <rect x="305" y="84" width="13" height="13" rx="3" fill="#627DDD"/>
+  <text x="324" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">GPU（MLX Swift 4 位 + DeltaNet 快照）</text>
+  <rect x="605" y="84" width="13" height="13" rx="3" fill="#4DA86A"/>
+  <text x="624" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">ANE 提速幅度</text>
   <rect x="36" y="114" width="650" height="412" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
-  <text x="56" y="144" font-size="14.5" font-weight="700" fill="#3A1F14">iPhone 17 Pro Max 单项延迟（ms，均值与 4 条范围）— 越低越好</text>
-  <line x1="205.0" y1="162" x2="205.0" y2="486" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="205.0" y="506" text-anchor="middle" font-size="11.5" fill="#7A5E52">0</text>
-  <line x1="282.3" y1="162" x2="282.3" y2="486" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="282.3" y="506" text-anchor="middle" font-size="11.5" fill="#7A5E52">200</text>
-  <line x1="359.5" y1="162" x2="359.5" y2="486" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="359.5" y="506" text-anchor="middle" font-size="11.5" fill="#7A5E52">400</text>
-  <line x1="436.8" y1="162" x2="436.8" y2="486" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="436.8" y="506" text-anchor="middle" font-size="11.5" fill="#7A5E52">600</text>
-  <line x1="514.1" y1="162" x2="514.1" y2="486" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="514.1" y="506" text-anchor="middle" font-size="11.5" fill="#7A5E52">800</text>
-  <text x="193" y="201" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">ASR 整段转写</text>
-  <rect x="205" y="178" width="234.9" height="16" rx="4" fill="#E8556B"/>
-  <line x1="405.9" y1="186" x2="499.0" y2="186" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
-  <text x="507.0" y="190" font-size="11.5" font-weight="700" fill="#E8556B">520–761 ms</text>
-  <rect x="205" y="200" width="259.6" height="16" rx="4" fill="#627DDD"/>
-  <line x1="424.8" y1="208" x2="523.0" y2="208" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
-  <text x="531.0" y="212" font-size="11.5" fill="#7A5E52">569–823 ms</text>
-  <rect x="605" y="185" width="68" height="22" rx="11" fill="#7AD293" opacity="0.28"/>
-  <text x="639" y="200" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4DA86A">快 8–14%</text>
-  <text x="193" y="263" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">ASR 流式末次</text>
-  <rect x="205" y="240" width="79.2" height="16" rx="4" fill="#E8556B"/>
-  <line x1="239.8" y1="248" x2="330.2" y2="248" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
-  <text x="338.2" y="252" font-size="11.5" font-weight="700" fill="#E8556B">90–324 ms</text>
-  <rect x="205" y="262" width="115.1" height="16" rx="4" fill="#627DDD"/>
-  <line x1="293.9" y1="270" x2="354.1" y2="270" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
-  <text x="362.1" y="274" font-size="11.5" fill="#7A5E52">230–386 ms</text>
-  <rect x="605" y="247" width="68" height="22" rx="11" fill="#7AD293" opacity="0.28"/>
-  <text x="639" y="262" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4DA86A">均快 31%</text>
-  <text x="193" y="325" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">0.8B 基线逐字</text>
-  <rect x="205" y="302" width="95.8" height="16" rx="4" fill="#E8556B"/>
-  <line x1="287.7" y1="310" x2="308.9" y2="310" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
-  <text x="316.9" y="314" font-size="11.5" font-weight="700" fill="#E8556B">214–269 ms</text>
-  <rect x="205" y="324" width="118.2" height="16" rx="4" fill="#627DDD"/>
-  <line x1="317.8" y1="332" x2="329.4" y2="332" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
-  <text x="337.4" y="336" font-size="11.5" fill="#7A5E52">292–322 ms</text>
-  <rect x="605" y="309" width="68" height="22" rx="11" fill="#7AD293" opacity="0.28"/>
-  <text x="639" y="324" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4DA86A">快 19%</text>
-  <text x="193" y="387" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">0.8B 只用缓存</text>
-  <rect x="205" y="364" width="52.2" height="16" rx="4" fill="#E8556B"/>
-  <line x1="244.0" y1="372" x2="265.3" y2="372" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
-  <text x="273.3" y="376" font-size="11.5" font-weight="700" fill="#E8556B">101–156 ms</text>
-  <rect x="205" y="386" width="63.4" height="16" rx="4" fill="#627DDD"/>
-  <line x1="251.8" y1="394" x2="278.8" y2="394" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
-  <text x="286.8" y="398" font-size="11.5" fill="#7A5E52">121–191 ms</text>
-  <rect x="605" y="371" width="68" height="22" rx="11" fill="#7AD293" opacity="0.28"/>
-  <text x="639" y="386" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4DA86A">快 18%</text>
-  <text x="193" y="449" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">0.8B 草稿+缓存</text>
-  <rect x="205" y="426" width="27.0" height="16" rx="4" fill="#E8556B"/>
-  <line x1="227.8" y1="434" x2="244.8" y2="434" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
-  <text x="252.8" y="438" font-size="11.5" font-weight="700" fill="#E8556B">59–103 ms</text>
-  <rect x="205" y="448" width="56.8" height="16" rx="4" fill="#627DDD"/>
-  <line x1="253.7" y1="456" x2="272.6" y2="456" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
-  <text x="280.6" y="460" font-size="11.5" fill="#7A5E52">126–175 ms</text>
-  <rect x="605" y="433" width="68" height="22" rx="11" fill="#7AD293" opacity="0.28"/>
-  <text x="639" y="448" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4DA86A">快 2.1×</text>
+  <text x="56" y="144" font-size="14.5" font-weight="700" fill="#3A1F14">iPhone 17 Pro Max：0.8B 整理耗时（ms，均值与 4 条范围）— 越低越好</text>
+  <line x1="198.0" y1="162" x2="198.0" y2="486" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="198.0" y="506" text-anchor="middle" font-size="11.5" fill="#7A5E52">0</text>
+  <line x1="271.3" y1="162" x2="271.3" y2="486" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="271.3" y="506" text-anchor="middle" font-size="11.5" fill="#7A5E52">80</text>
+  <line x1="344.7" y1="162" x2="344.7" y2="486" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="344.7" y="506" text-anchor="middle" font-size="11.5" fill="#7A5E52">160</text>
+  <line x1="418.0" y1="162" x2="418.0" y2="486" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="418.0" y="506" text-anchor="middle" font-size="11.5" fill="#7A5E52">240</text>
+  <line x1="491.3" y1="162" x2="491.3" y2="486" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="491.3" y="506" text-anchor="middle" font-size="11.5" fill="#7A5E52">320</text>
+  <text x="186" y="201" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">基线：逐字无缓存</text>
+  <rect x="198" y="178" width="227.3" height="16" rx="4" fill="#E8556B"/>
+  <line x1="394.2" y1="186" x2="444.6" y2="186" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
+  <text x="452.6" y="190" font-size="11.5" font-weight="700" fill="#E8556B">214–269 ms</text>
+  <rect x="198" y="200" width="280.5" height="16" rx="4" fill="#627DDD"/>
+  <line x1="465.7" y1="208" x2="493.2" y2="208" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
+  <text x="501.2" y="212" font-size="11.5" fill="#7A5E52">292–322 ms</text>
+  <rect x="602" y="185" width="70" height="22" rx="11" fill="#7AD293" opacity="0.26"/>
+  <text x="637" y="200" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4DA86A">快 19%</text>
+  <text x="186" y="263" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">只用转写草稿</text>
+  <rect x="198" y="240" width="167.8" height="16" rx="4" fill="#E8556B"/>
+  <line x1="354.8" y1="248" x2="396.9" y2="248" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
+  <text x="404.9" y="252" font-size="11.5" font-weight="700" fill="#E8556B">171–217 ms</text>
+  <rect x="198" y="262" width="268.6" height="16" rx="4" fill="#627DDD"/>
+  <line x1="455.6" y1="270" x2="487.7" y2="270" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
+  <text x="495.7" y="274" font-size="11.5" fill="#7A5E52">281–316 ms</text>
+  <rect x="602" y="247" width="70" height="22" rx="11" fill="#7AD293" opacity="0.26"/>
+  <text x="637" y="262" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4DA86A">快 37%</text>
+  <text x="186" y="325" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">只用前缀缓存</text>
+  <rect x="198" y="302" width="123.8" height="16" rx="4" fill="#E8556B"/>
+  <line x1="290.6" y1="310" x2="341.0" y2="310" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
+  <text x="349.0" y="314" font-size="11.5" font-weight="700" fill="#E8556B">101–156 ms</text>
+  <rect x="198" y="324" width="150.3" height="16" rx="4" fill="#627DDD"/>
+  <line x1="308.9" y1="332" x2="373.1" y2="332" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
+  <text x="381.1" y="336" font-size="11.5" fill="#7A5E52">121–191 ms</text>
+  <rect x="602" y="309" width="70" height="22" rx="11" fill="#7AD293" opacity="0.26"/>
+  <text x="637" y="324" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4DA86A">快 18%</text>
+  <rect x="48" y="356" width="628" height="54" rx="9" fill="#FDF4E4" stroke="#E8556B" stroke-width="1.2" opacity="0.9"/>
+  <text x="186" y="387" text-anchor="end" font-size="12.5" font-weight="700" fill="#E8556B">草稿 + 前缀缓存</text>
+  <rect x="198" y="364" width="64.2" height="16" rx="4" fill="#E8556B"/>
+  <line x1="252.1" y1="372" x2="292.4" y2="372" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
+  <text x="300.4" y="376" font-size="11.5" font-weight="700" fill="#E8556B">59–103 ms</text>
+  <rect x="198" y="386" width="134.8" height="16" rx="4" fill="#627DDD"/>
+  <line x1="313.5" y1="394" x2="358.4" y2="394" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
+  <text x="366.4" y="398" font-size="11.5" fill="#7A5E52">126–175 ms</text>
+  <rect x="602" y="371" width="70" height="22" rx="11" fill="#7AD293" opacity="0.42"/>
+  <text x="637" y="386" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4DA86A">快 2.1×</text>
+  <text x="186" y="449" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">缓存后转写预填</text>
+  <rect x="198" y="426" width="17.4" height="16" rx="4" fill="#E8556B"/>
+  <text x="223.4" y="438" font-size="11.5" font-weight="700" fill="#E8556B">19 ms</text>
+  <rect x="198" y="448" width="37.6" height="16" rx="4" fill="#627DDD"/>
+  <line x1="233.8" y1="456" x2="237.4" y2="456" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
+  <text x="245.4" y="460" font-size="11.5" fill="#7A5E52">39–43 ms</text>
+  <rect x="602" y="433" width="70" height="22" rx="11" fill="#7AD293" opacity="0.26"/>
+  <text x="637" y="448" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4DA86A">快 2.1×</text>
   <rect x="706" y="114" width="418" height="412" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
-  <text x="726" y="144" font-size="14.5" font-weight="700" fill="#3A1F14">0.8B 整理（草稿 + 缓存）：Mac M6 对 iPhone</text>
+  <text x="726" y="144" font-size="14.5" font-weight="700" fill="#3A1F14">跨端反转：Mac（M6）对 iPhone（A19 Pro）</text>
   <rect x="724" y="166" width="382" height="154" rx="12" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
   <text x="742" y="192" font-size="13.5" font-weight="700" fill="#3A1F14">Mac mini（M6 32 GB）</text>
-  <text x="742" y="211" font-size="11.5" fill="#7A5E52">桌面 GPU 全流程快约 10%</text>
-  <rect x="976" y="178" width="116" height="24" rx="12" fill="#F4E7D1" opacity="1.0"/>
-  <text x="1034" y="194" text-anchor="middle" font-size="11" font-weight="700" fill="#7A5E52">GPU 略占上风</text>
+  <text x="742" y="211" font-size="11.5" fill="#7A5E52">桌面 GPU 与 ANE 几乎打平</text>
+  <rect x="984" y="178" width="108" height="24" rx="12" fill="#F4E7D1" opacity="1.0"/>
+  <text x="1038" y="194" text-anchor="middle" font-size="11" font-weight="700" fill="#7A5E52">两边接近</text>
   <line x1="800.0" y1="224" x2="800.0" y2="290" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
   <text x="800.0" y="306" text-anchor="middle" font-size="10.5" fill="#7A5E52">0</text>
   <line x1="856.2" y1="224" x2="856.2" y2="290" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
@@ -90,11 +90,11 @@
   <rect x="800" y="263" width="108.0" height="18" rx="4" fill="#627DDD" opacity="0.22"/>
   <rect x="874.2" y="263" width="33.8" height="18" rx="4" fill="#627DDD"/>
   <text x="916.0" y="276" font-size="11.5" fill="#7A5E52">66–96 ms</text>
-  <rect x="724" y="338" width="382" height="154" rx="12" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
+  <rect x="724" y="338" width="382" height="154" rx="12" fill="#FDF4E4" stroke="#E8556B" stroke-width="1.5"/>
   <text x="742" y="364" font-size="13.5" font-weight="700" fill="#3A1F14">iPhone 17 Pro Max（A19 Pro）</text>
   <text x="742" y="383" font-size="11.5" fill="#7A5E52">ANE 几乎不降速，GPU 慢近一倍</text>
-  <rect x="976" y="350" width="116" height="24" rx="12" fill="#7AD293" opacity="0.35"/>
-  <text x="1034" y="366" text-anchor="middle" font-size="11" font-weight="700" fill="#4DA86A">ANE 快 1.7–2.5×</text>
+  <rect x="984" y="350" width="108" height="24" rx="12" fill="#7AD293" opacity="0.38"/>
+  <text x="1038" y="366" text-anchor="middle" font-size="11" font-weight="700" fill="#4DA86A">ANE 快 2.1×</text>
   <line x1="800.0" y1="396" x2="800.0" y2="462" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
   <text x="800.0" y="478" text-anchor="middle" font-size="10.5" fill="#7A5E52">0</text>
   <line x1="856.2" y1="396" x2="856.2" y2="462" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
@@ -113,5 +113,5 @@
   <rect x="800" y="435" width="196.9" height="18" rx="4" fill="#627DDD" opacity="0.22"/>
   <rect x="941.8" y="435" width="55.1" height="18" rx="4" fill="#627DDD"/>
   <text x="1004.9" y="448" font-size="11.5" fill="#7A5E52">126–175 ms</text>
-  <text x="40" y="556" font-size="12" fill="#7A5E52">两边 0.8B 整理均 4/4 正确且与逐字生成完全一致。iPhone 上前缀缓存后仅算转写段预填：ANE 19 ms 对 GPU 38–43 ms。</text>
+  <text x="40" y="556" font-size="11.5" fill="#7A5E52">关键对比「只用转写草稿」：ANE 单步树形验证直降 43–96 ms；GPU 因 DeltaNet 不可回退需两次调用+快照，几乎无提速（292–322 → 281–316 ms）。</text>
 </svg>
