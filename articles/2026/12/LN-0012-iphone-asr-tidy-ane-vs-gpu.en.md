@@ -1,7 +1,7 @@
 ---
 id: LN-0012
-title: "On-Device Voice Transcription + Cleanup on iPhone: Full ANE vs. GPU"
-subtitle: "Core AI tree-entry + prefix cache runs 0.8B cleanup in 59–103 ms (2× faster, −63% energy) and drops full live voice pipeline power to 5.62 W."
+title: "Voice Transcription and Cleanup on the iPhone ANE"
+subtitle: "Cleaning up a recording on the Apple Neural Engine takes 59–103 ms with 63% less energy than GPU. Paired with transcription, final text arrives in 0.28 s."
 date: 2026-12-21
 updated: 2026-12-22
 type: 对比评测
