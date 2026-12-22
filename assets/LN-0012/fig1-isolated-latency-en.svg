@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 580" width="1160" height="580" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
+  <rect width="1160" height="580" rx="20" fill="#FDF4E4"/>
+  <text x="40" y="44" font-size="21.5" font-weight="700" fill="#3A1F14">Qwen3.5-0.8B Voice Cleanup: Four-Tier Ablation &amp; Cross-Device Flip</text>
+  <text x="40" y="68" font-size="13" fill="#7A5E52">Matched 4-bit precision · Identical ANE transcripts on 4 English clips (9-run median each) · 4/4 bit-identical to plain greedy</text>
+  <rect x="40" y="84" width="13" height="13" rx="3" fill="#E8556B"/>
+  <text x="59" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">ANE (Core AI Tree t2/t8/p64)</text>
+  <rect x="295" y="84" width="13" height="13" rx="3" fill="#627DDD"/>
+  <text x="314" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">GPU (MLX Swift 4-bit + DeltaNet snapshot)</text>
+  <rect x="615" y="84" width="13" height="13" rx="3" fill="#4DA86A"/>
+  <text x="634" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">ANE speedup</text>
+  <rect x="36" y="114" width="650" height="412" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="56" y="144" font-size="14.5" font-weight="700" fill="#3A1F14">iPhone 17 Pro Max: 0.8B Cleanup Latency (ms) — lower is better</text>
+  <line x1="198.0" y1="162" x2="198.0" y2="486" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="198.0" y="506" text-anchor="middle" font-size="11.5" fill="#7A5E52">0</text>
+  <line x1="271.3" y1="162" x2="271.3" y2="486" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="271.3" y="506" text-anchor="middle" font-size="11.5" fill="#7A5E52">80</text>
+  <line x1="344.7" y1="162" x2="344.7" y2="486" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="344.7" y="506" text-anchor="middle" font-size="11.5" fill="#7A5E52">160</text>
+  <line x1="418.0" y1="162" x2="418.0" y2="486" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="418.0" y="506" text-anchor="middle" font-size="11.5" fill="#7A5E52">240</text>
+  <line x1="491.3" y1="162" x2="491.3" y2="486" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="491.3" y="506" text-anchor="middle" font-size="11.5" fill="#7A5E52">320</text>
+  <text x="186" y="201" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">Plain Greedy</text>
+  <rect x="198" y="178" width="227.3" height="16" rx="4" fill="#E8556B"/>
+  <line x1="394.2" y1="186" x2="444.6" y2="186" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
+  <text x="452.6" y="190" font-size="11.5" font-weight="700" fill="#E8556B">214–269 ms</text>
+  <rect x="198" y="200" width="280.5" height="16" rx="4" fill="#627DDD"/>
+  <line x1="465.7" y1="208" x2="493.2" y2="208" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
+  <text x="501.2" y="212" font-size="11.5" fill="#7A5E52">292–322 ms</text>
+  <rect x="602" y="185" width="70" height="22" rx="11" fill="#7AD293" opacity="0.26"/>
+  <text x="637" y="200" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4DA86A">19% faster</text>
+  <text x="186" y="263" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">Draft Only</text>
+  <rect x="198" y="240" width="167.8" height="16" rx="4" fill="#E8556B"/>
+  <line x1="354.8" y1="248" x2="396.9" y2="248" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
+  <text x="404.9" y="252" font-size="11.5" font-weight="700" fill="#E8556B">171–217 ms</text>
+  <rect x="198" y="262" width="268.6" height="16" rx="4" fill="#627DDD"/>
+  <line x1="455.6" y1="270" x2="487.7" y2="270" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
+  <text x="495.7" y="274" font-size="11.5" fill="#7A5E52">281–316 ms</text>
+  <rect x="602" y="247" width="70" height="22" rx="11" fill="#7AD293" opacity="0.26"/>
+  <text x="637" y="262" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4DA86A">37% faster</text>
+  <text x="186" y="325" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">Prefix Cache Only</text>
+  <rect x="198" y="302" width="123.8" height="16" rx="4" fill="#E8556B"/>
+  <line x1="290.6" y1="310" x2="341.0" y2="310" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
+  <text x="349.0" y="314" font-size="11.5" font-weight="700" fill="#E8556B">101–156 ms</text>
+  <rect x="198" y="324" width="150.3" height="16" rx="4" fill="#627DDD"/>
+  <line x1="308.9" y1="332" x2="373.1" y2="332" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
+  <text x="381.1" y="336" font-size="11.5" fill="#7A5E52">121–191 ms</text>
+  <rect x="602" y="309" width="70" height="22" rx="11" fill="#7AD293" opacity="0.26"/>
+  <text x="637" y="324" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4DA86A">18% faster</text>
+  <rect x="48" y="356" width="628" height="54" rx="9" fill="#FDF4E4" stroke="#E8556B" stroke-width="1.2" opacity="0.9"/>
+  <text x="186" y="387" text-anchor="end" font-size="12.5" font-weight="700" fill="#E8556B">Draft + Cache</text>
+  <rect x="198" y="364" width="64.2" height="16" rx="4" fill="#E8556B"/>
+  <line x1="252.1" y1="372" x2="292.4" y2="372" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
+  <text x="300.4" y="376" font-size="11.5" font-weight="700" fill="#E8556B">59–103 ms</text>
+  <rect x="198" y="386" width="134.8" height="16" rx="4" fill="#627DDD"/>
+  <line x1="313.5" y1="394" x2="358.4" y2="394" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
+  <text x="366.4" y="398" font-size="11.5" fill="#7A5E52">126–175 ms</text>
+  <rect x="602" y="371" width="70" height="22" rx="11" fill="#7AD293" opacity="0.42"/>
+  <text x="637" y="386" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4DA86A">2.1× faster</text>
+  <text x="186" y="449" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">Transcript Prefill</text>
+  <rect x="198" y="426" width="17.4" height="16" rx="4" fill="#E8556B"/>
+  <text x="223.4" y="438" font-size="11.5" font-weight="700" fill="#E8556B">19 ms</text>
+  <rect x="198" y="448" width="37.6" height="16" rx="4" fill="#627DDD"/>
+  <line x1="233.8" y1="456" x2="237.4" y2="456" stroke="#3A1F14" stroke-width="2" opacity="0.55"/>
+  <text x="245.4" y="460" font-size="11.5" fill="#7A5E52">39–43 ms</text>
+  <rect x="602" y="433" width="70" height="22" rx="11" fill="#7AD293" opacity="0.26"/>
+  <text x="637" y="448" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4DA86A">2.1× faster</text>
+  <rect x="706" y="114" width="418" height="412" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="726" y="144" font-size="14.5" font-weight="700" fill="#3A1F14">Mac mini (M6) vs. iPhone (A19 Pro) Flip</text>
+  <rect x="724" y="166" width="382" height="154" rx="12" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="742" y="192" font-size="13.5" font-weight="700" fill="#3A1F14">Mac mini (M6 32 GB)</text>
+  <text x="742" y="211" font-size="11.5" fill="#7A5E52">Desktop GPU matches ANE on 0.8B</text>
+  <rect x="984" y="178" width="108" height="24" rx="12" fill="#F4E7D1" opacity="1.0"/>
+  <text x="1038" y="194" text-anchor="middle" font-size="11" font-weight="700" fill="#7A5E52">Roughly tied</text>
+  <line x1="800.0" y1="224" x2="800.0" y2="290" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="800.0" y="306" text-anchor="middle" font-size="10.5" fill="#7A5E52">0</text>
+  <line x1="856.2" y1="224" x2="856.2" y2="290" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="856.2" y="306" text-anchor="middle" font-size="10.5" fill="#7A5E52">50</text>
+  <line x1="912.5" y1="224" x2="912.5" y2="290" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="912.5" y="306" text-anchor="middle" font-size="10.5" fill="#7A5E52">100</text>
+  <line x1="968.8" y1="224" x2="968.8" y2="290" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="968.8" y="306" text-anchor="middle" font-size="10.5" fill="#7A5E52">150</text>
+  <line x1="1025.0" y1="224" x2="1025.0" y2="290" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="1025.0" y="306" text-anchor="middle" font-size="10.5" fill="#7A5E52">200</text>
+  <text x="790" y="246" text-anchor="end" font-size="12" font-weight="700" fill="#E8556B">ANE</text>
+  <rect x="800" y="232" width="105.8" height="18" rx="4" fill="#E8556B" opacity="0.24"/>
+  <rect x="863.0" y="232" width="42.8" height="18" rx="4" fill="#E8556B"/>
+  <text x="913.8" y="245" font-size="11.5" font-weight="700" fill="#E8556B">56–94 ms</text>
+  <text x="790" y="277" text-anchor="end" font-size="12" font-weight="600" fill="#627DDD">GPU</text>
+  <rect x="800" y="263" width="108.0" height="18" rx="4" fill="#627DDD" opacity="0.22"/>
+  <rect x="874.2" y="263" width="33.8" height="18" rx="4" fill="#627DDD"/>
+  <text x="916.0" y="276" font-size="11.5" fill="#7A5E52">66–96 ms</text>
+  <rect x="724" y="338" width="382" height="154" rx="12" fill="#FDF4E4" stroke="#E8556B" stroke-width="1.5"/>
+  <text x="742" y="364" font-size="13.5" font-weight="700" fill="#3A1F14">iPhone 17 Pro Max (A19 Pro)</text>
+  <text x="742" y="383" font-size="11.5" fill="#7A5E52">ANE stays flat; mobile GPU slows ~2×</text>
+  <rect x="984" y="350" width="108" height="24" rx="12" fill="#7AD293" opacity="0.38"/>
+  <text x="1038" y="366" text-anchor="middle" font-size="11" font-weight="700" fill="#4DA86A">ANE 2.1× faster</text>
+  <line x1="800.0" y1="396" x2="800.0" y2="462" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="800.0" y="478" text-anchor="middle" font-size="10.5" fill="#7A5E52">0</text>
+  <line x1="856.2" y1="396" x2="856.2" y2="462" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="856.2" y="478" text-anchor="middle" font-size="10.5" fill="#7A5E52">50</text>
+  <line x1="912.5" y1="396" x2="912.5" y2="462" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="912.5" y="478" text-anchor="middle" font-size="10.5" fill="#7A5E52">100</text>
+  <line x1="968.8" y1="396" x2="968.8" y2="462" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="968.8" y="478" text-anchor="middle" font-size="10.5" fill="#7A5E52">150</text>
+  <line x1="1025.0" y1="396" x2="1025.0" y2="462" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="1025.0" y="478" text-anchor="middle" font-size="10.5" fill="#7A5E52">200</text>
+  <text x="790" y="418" text-anchor="end" font-size="12" font-weight="700" fill="#E8556B">ANE</text>
+  <rect x="800" y="404" width="115.9" height="18" rx="4" fill="#E8556B" opacity="0.24"/>
+  <rect x="866.4" y="404" width="49.5" height="18" rx="4" fill="#E8556B"/>
+  <text x="923.9" y="417" font-size="11.5" font-weight="700" fill="#E8556B">59–103 ms</text>
+  <text x="790" y="449" text-anchor="end" font-size="12" font-weight="600" fill="#627DDD">GPU</text>
+  <rect x="800" y="435" width="196.9" height="18" rx="4" fill="#627DDD" opacity="0.22"/>
+  <rect x="941.8" y="435" width="55.1" height="18" rx="4" fill="#627DDD"/>
+  <text x="1004.9" y="448" font-size="11.5" fill="#7A5E52">126–175 ms</text>
+  <text x="40" y="556" font-size="11.5" fill="#7A5E52">Notice 'Draft Only': ANE drops 43–96 ms via single-call tree verify, while GPU barely moves (292–322 → 281–316 ms) due to 2-call DeltaNet snapshot overhead.</text>
+</svg>

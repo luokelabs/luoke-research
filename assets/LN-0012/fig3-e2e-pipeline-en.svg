@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 620" width="1160" height="620" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
+  <rect width="1160" height="620" rx="20" fill="#FDF4E4"/>
+  <text x="40" y="44" font-size="21" font-weight="700" fill="#3A1F14">Moving 0.8B Cleanup onto ANE Breaks the Live-Streaming 'Half-ANE Trap'</text>
+  <text x="40" y="68" font-size="13" fill="#7A5E52">24 clips (151.5 s real-time audio, ~0.3 s refresh cadence, muted) · Unplugged xctrace Power Profiler · 24/24 exact across all configs</text>
+  <rect x="40" y="84" width="13" height="13" rx="3" fill="#E8556B"/>
+  <text x="59" y="95" font-size="12" font-weight="600" fill="#3A1F14">Full ANE (ASR + 0.8B on ANE)</text>
+  <rect x="285" y="84" width="13" height="13" rx="3" fill="#F09C54"/>
+  <text x="304" y="95" font-size="12" font-weight="600" fill="#3A1F14">Half-ANE (ASR ANE + 0.8B on GPU)</text>
+  <rect x="545" y="84" width="13" height="13" rx="3" fill="#627DDD"/>
+  <text x="564" y="95" font-size="12" font-weight="600" fill="#3A1F14">Full GPU (MLX ASR + MLX 0.8B)</text>
+  <rect x="790" y="84" width="13" height="13" rx="3" fill="#7A5E52"/>
+  <text x="809" y="95" font-size="12" font-weight="600" fill="#3A1F14">Unfair CoreAI-GPU*</text>
+  <rect x="36" y="112" width="356" height="304" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="54" y="140" font-size="13.5" font-weight="700" fill="#3A1F14">Whole-Device Active Power (W) — lower</text>
+  <line x1="166.0" y1="154" x2="166.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="166.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">0</text>
+  <line x1="195.0" y1="154" x2="195.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="195.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">2</text>
+  <line x1="224.0" y1="154" x2="224.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="224.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">4</text>
+  <line x1="253.0" y1="154" x2="253.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="253.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">6</text>
+  <line x1="282.0" y1="154" x2="282.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="282.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">8</text>
+  <line x1="311.0" y1="154" x2="311.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="311.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">10</text>
+  <text x="158" y="179" text-anchor="end" font-size="10.5" font-weight="700" fill="#E8556B">Full ANE (0.8B ANE)</text>
+  <rect x="166" y="166" width="81.5" height="17" rx="4" fill="#E8556B"/>
+  <text x="253.5" y="179" font-size="11" font-weight="700" fill="#E8556B">5.62 W</text>
+  <text x="166" y="196" font-size="10" fill="#4DA86A">−33% vs Full GPU</text>
+  <text x="158" y="223" text-anchor="end" font-size="10.5" font-weight="500" fill="#3A1F14">Half-ANE (0.8B GPU)</text>
+  <rect x="166" y="210" width="102.7" height="17" rx="4" fill="#F09C54"/>
+  <text x="274.7" y="223" font-size="11" font-weight="400" fill="#7A5E52">7.08 W</text>
+  <text x="166" y="240" font-size="10" fill="#7A5E52">0.8B wakes GPU / 0.3 s</text>
+  <text x="158" y="267" text-anchor="end" font-size="10.5" font-weight="500" fill="#3A1F14">Full GPU (r1)</text>
+  <rect x="166" y="254" width="104.7" height="17" rx="4" fill="#627DDD"/>
+  <text x="276.7" y="267" font-size="11" font-weight="400" fill="#7A5E52">7.22 W</text>
+  <text x="166" y="284" font-size="10" fill="#7A5E52">tied w/ Half-ANE</text>
+  <text x="158" y="311" text-anchor="end" font-size="10.5" font-weight="500" fill="#3A1F14">Full GPU (final)</text>
+  <rect x="166" y="298" width="121.7" height="17" rx="4" fill="#627DDD"/>
+  <text x="293.7" y="311" font-size="11" font-weight="400" fill="#7A5E52">8.39 W</text>
+  <text x="166" y="328" font-size="10" fill="#7A5E52">paired final trace</text>
+  <text x="158" y="355" text-anchor="end" font-size="10.5" font-weight="500" fill="#3A1F14">CoreAI-GPU*</text>
+  <rect x="166" y="342" width="121.8" height="17" rx="4" fill="#7A5E52"/>
+  <text x="293.8" y="355" font-size="11" font-weight="400" fill="#7A5E52">8.40 W</text>
+  <text x="166" y="372" font-size="10" fill="#7A5E52">unfair ANE graph</text>
+  <rect x="406" y="112" width="368" height="304" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="424" y="140" font-size="13.5" font-weight="700" fill="#3A1F14">Net Energy / Clip (J) &amp; per Refresh</text>
+  <line x1="536.0" y1="154" x2="536.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="536.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">0</text>
+  <line x1="571.2" y1="154" x2="571.2" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="571.2" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">25</text>
+  <line x1="606.5" y1="154" x2="606.5" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="606.5" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">50</text>
+  <line x1="641.7" y1="154" x2="641.7" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="641.7" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">75</text>
+  <line x1="676.9" y1="154" x2="676.9" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="676.9" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">100</text>
+  <text x="528" y="179" text-anchor="end" font-size="10.5" font-weight="700" fill="#E8556B">Full ANE (0.8B ANE)</text>
+  <rect x="536" y="166" width="56.4" height="17" rx="4" fill="#E8556B"/>
+  <text x="598.4" y="179" font-size="11" font-weight="700" fill="#E8556B">40.0 J</text>
+  <text x="536" y="196" font-size="10" fill="#4DA86A">2.21 J/pass · −38% / −48%</text>
+  <text x="528" y="223" text-anchor="end" font-size="10.5" font-weight="500" fill="#3A1F14">Half-ANE (0.8B GPU)</text>
+  <rect x="536" y="210" width="73.8" height="17" rx="4" fill="#F09C54"/>
+  <text x="615.8" y="223" font-size="11" font-weight="400" fill="#7A5E52">52.4 J</text>
+  <text x="536" y="240" font-size="10" fill="#7A5E52">3.03 J/pass · trapped near GPU</text>
+  <text x="528" y="267" text-anchor="end" font-size="10.5" font-weight="500" fill="#3A1F14">Full GPU (r1)</text>
+  <rect x="536" y="254" width="76.7" height="17" rx="4" fill="#627DDD"/>
+  <text x="618.7" y="267" font-size="11" font-weight="400" fill="#7A5E52">54.4 J</text>
+  <text x="536" y="284" font-size="10" fill="#7A5E52">3.77 J/pass</text>
+  <text x="528" y="311" text-anchor="end" font-size="10.5" font-weight="500" fill="#3A1F14">Full GPU (final)</text>
+  <rect x="536" y="298" width="91.3" height="17" rx="4" fill="#627DDD"/>
+  <text x="633.3" y="311" font-size="11" font-weight="400" fill="#7A5E52">64.8 J</text>
+  <text x="536" y="328" font-size="10" fill="#7A5E52">4.21 J/pass</text>
+  <text x="528" y="355" text-anchor="end" font-size="10.5" font-weight="500" fill="#3A1F14">CoreAI-GPU*</text>
+  <rect x="536" y="342" width="139.8" height="17" rx="4" fill="#7A5E52"/>
+  <text x="681.8" y="355" font-size="11" font-weight="400" fill="#7A5E52">99.2 J</text>
+  <text x="536" y="372" font-size="10" fill="#7A5E52">22.90 J/pass · behind real-time</text>
+  <rect x="788" y="112" width="336" height="304" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="806" y="140" font-size="13.5" font-weight="700" fill="#3A1F14">Post-Speech Final Lag (s) — lower</text>
+  <line x1="918.0" y1="154" x2="918.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="918.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">0</text>
+  <line x1="941.0" y1="154" x2="941.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="941.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">0.5</text>
+  <line x1="964.0" y1="154" x2="964.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="964.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">1</text>
+  <line x1="987.0" y1="154" x2="987.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="987.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">1.5</text>
+  <line x1="1010.0" y1="154" x2="1010.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="1010.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">2</text>
+  <line x1="1033.0" y1="154" x2="1033.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="1033.0" y="402" text-anchor="middle" font-size="10.5" fill="#7A5E52">2.5</text>
+  <text x="910" y="179" text-anchor="end" font-size="10.5" font-weight="700" fill="#E8556B">Full ANE (0.8B ANE)</text>
+  <rect x="918" y="166" width="12.9" height="17" rx="4" fill="#E8556B"/>
+  <text x="936.9" y="179" font-size="11" font-weight="700" fill="#E8556B">0.28 s</text>
+  <text x="918" y="196" font-size="10" fill="#4DA86A">64 ms tidy · 434 passes</text>
+  <text x="910" y="223" text-anchor="end" font-size="10.5" font-weight="500" fill="#3A1F14">Half-ANE (0.8B GPU)</text>
+  <rect x="918" y="210" width="21.6" height="17" rx="4" fill="#F09C54"/>
+  <text x="945.6" y="223" font-size="11" font-weight="400" fill="#7A5E52">0.47 s</text>
+  <text x="918" y="240" font-size="10" fill="#7A5E52">106 ms tidy · 415 passes</text>
+  <text x="910" y="267" text-anchor="end" font-size="10.5" font-weight="500" fill="#3A1F14">Full GPU (final)</text>
+  <rect x="918" y="254" width="25.3" height="17" rx="4" fill="#627DDD"/>
+  <text x="949.3" y="267" font-size="11" font-weight="400" fill="#7A5E52">0.55 s</text>
+  <text x="918" y="284" font-size="10" fill="#7A5E52">112 ms tidy · 369 passes</text>
+  <text x="910" y="311" text-anchor="end" font-size="10.5" font-weight="500" fill="#3A1F14">Full GPU (r1)</text>
+  <rect x="918" y="298" width="27.6" height="17" rx="4" fill="#627DDD"/>
+  <text x="951.6" y="311" font-size="11" font-weight="400" fill="#7A5E52">0.60 s</text>
+  <text x="918" y="328" font-size="10" fill="#7A5E52">115 ms tidy · 346 passes</text>
+  <text x="910" y="355" text-anchor="end" font-size="10.5" font-weight="500" fill="#3A1F14">CoreAI-GPU*</text>
+  <rect x="918" y="342" width="123.7" height="17" rx="4" fill="#7A5E52"/>
+  <text x="1047.7" y="355" font-size="11" font-weight="400" fill="#7A5E52">2.69 s</text>
+  <text x="918" y="372" font-size="10" fill="#7A5E52">104 passes (fails RT)</text>
+  <rect x="36" y="430" width="1088" height="142" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="56" y="458" font-size="14" font-weight="700" fill="#3A1F14">System-Level Gain After Moving 0.8B to ANE (Full ANE vs. Full GPU)</text>
+  <rect x="54" y="472" width="198" height="84" rx="11" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="70" y="502" font-size="22" font-weight="700" fill="#AE85F0">64 ms</text>
+  <text x="160" y="501" font-size="11.5" fill="#7A5E52">vs. 112 ms</text>
+  <text x="70" y="534" font-size="11.5" font-weight="600" fill="#3A1F14">0.8B live tidy mean (−43%)</text>
+  <rect x="267" y="472" width="198" height="84" rx="11" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="283" y="502" font-size="22" font-weight="700" fill="#E8556B">5.62 W</text>
+  <text x="373" y="501" font-size="11.5" fill="#7A5E52">vs. 8.39 W</text>
+  <text x="283" y="534" font-size="11.5" font-weight="600" fill="#3A1F14">Whole-device power (−33%)</text>
+  <rect x="480" y="472" width="198" height="84" rx="11" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="496" y="502" font-size="22" font-weight="700" fill="#4DA86A">40.0 J</text>
+  <text x="586" y="501" font-size="11.5" fill="#7A5E52">vs. 64.8 J</text>
+  <text x="496" y="534" font-size="11.5" font-weight="600" fill="#3A1F14">Net energy / clip (−38%)</text>
+  <rect x="693" y="472" width="198" height="84" rx="11" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="709" y="502" font-size="22" font-weight="700" fill="#E8556B">2.21 J</text>
+  <text x="799" y="501" font-size="11.5" fill="#7A5E52">vs. 4.21 J</text>
+  <text x="709" y="534" font-size="11.5" font-weight="600" fill="#3A1F14">Net energy / pass (−48%)</text>
+  <rect x="906" y="472" width="198" height="84" rx="11" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="922" y="502" font-size="22" font-weight="700" fill="#4DA86A">0.28 s</text>
+  <text x="1012" y="501" font-size="11.5" fill="#7A5E52">vs. 0.55 s</text>
+  <text x="922" y="534" font-size="11.5" font-weight="600" fill="#3A1F14">Post-speech lag (−49%)</text>
+  <text x="40" y="598" font-size="11.5" fill="#7A5E52">*CoreAI-GPU forces the ANE-specialized Core AI ASR graph onto GPU (2,411 ms/pass). Native MLX Swift (305–333 ms) is the fair GPU baseline.</text>
+</svg>
