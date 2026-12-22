@@ -11,6 +11,8 @@ topics: [ANE, Speech, Decoding, Memory and caching, Engine performance]
 models: [Qwen3.5-0.8B-Base, Qwen3-ASR-1.7B]
 hardware: M6 32 GB
 sources:
+  - https://huggingface.co/luokelabs/Qwen3.5-0.8B-Base-CoreAI-ANE
+  - https://huggingface.co/luokelabs/Qwen3-ASR-1.7B-CoreAI-ANE
   - https://github.com/luokelabs/roundtable-demo
   - https://luoke.ai/zh/blog/qwen3-asr-ane-mac-iphone
   - https://huggingface.co/Qwen/Qwen3.5-0.8B-Base
@@ -25,7 +27,7 @@ lang: en
 summary: "In our previous study, Qwen3.5-0.8B was slower on Mac ANE for tiny IME re-ranking. Moving Qwen3.5-0.8B spoken-text cleanup (removing fillers, false starts, and stutters, formatting numbers) onto the iPhone 17 Pro Max (A19 Pro 12 GB) flips that verdict completely. Using Core AI tree-entry graphs (t2/t8/p64), single-call transcript draft verification, a 386-token DeltaNet prefix cache, and 8-partition argmax, 0.8B runs in 59–103 ms on iPhone ANE—1.7–2.5× faster than matched 4-bit MLX Swift GPU (126–175 ms) and 63% lower net energy (0.48 J vs. 1.31 J). Plugging 0.8B ANE behind streaming ASR also eliminates the 'half-ANE power trap,' cutting whole-device live power from 8.39 W to 5.62 W (−33%), net energy per utterance by 38% (40.0 J vs. 64.8 J), and post-speech finalization lag to 0.28 s."
 ---
 
-> This is a research publication from Luoke Labs: in our previous article, [Qwen3-ASR-1.7B on Mac and iPhone ANE](https://luoke.ai/zh/blog/qwen3-asr-ane-mac-iphone), we highlighted a counterexample—running **Qwen3.5-0.8B** on a Mac (M6) for 1–8 token typing completion was ~3× slower on ANE than on GPU. Here we return specifically to **Qwen3.5-0.8B** for **on-device spoken-text cleanup** (stripping fillers, self-corrections, and stutters, and formatting spoken numbers as digits), measuring what happens when we port it as a Core AI tree-entry runtime onto the **iPhone 17 Pro Max (A19 Pro 12 GB) Neural Engine**. Our Swift Core AI real-time speech reference lives in [luokelabs/roundtable-demo](https://github.com/luokelabs/roundtable-demo).
+> This is a research publication from Luoke Labs: in our previous article, [Qwen3-ASR-1.7B on Mac and iPhone ANE](https://luoke.ai/zh/blog/qwen3-asr-ane-mac-iphone), we highlighted a counterexample—running **Qwen3.5-0.8B** on a Mac (M6) for 1–8 token typing completion was ~3× slower on ANE than on GPU. Here we return specifically to **Qwen3.5-0.8B** for **on-device spoken-text cleanup** (stripping fillers, self-corrections, and stutters, and formatting spoken numbers as digits), measuring what happens when we port it as a Core AI tree-entry runtime onto the **iPhone 17 Pro Max (A19 Pro 12 GB) Neural Engine**. Prebuilt 0.8B Core AI ANE weights are published at [luokelabs/Qwen3.5-0.8B-Base-CoreAI-ANE](https://huggingface.co/luokelabs/Qwen3.5-0.8B-Base-CoreAI-ANE), and our Swift Core AI real-time speech reference lives in [luokelabs/roundtable-demo](https://github.com/luokelabs/roundtable-demo).
 
 ## Conclusions
 
@@ -140,7 +142,8 @@ Standalone 0.8B on ANE takes just **0.52 GB**. On GPU, forgetting to cap the MLX
 ## Reproduce
 
 1. **Requirements**: An iPhone with A17 Pro or newer running iOS 27, Xcode 27 (with Metal Toolchain), and `mlx-swift 0.32.3`.
-2. **Code & upstream weights**:
+2. **Code & weights**:
+   - Prebuilt ANE weights: [luokelabs/Qwen3.5-0.8B-Base-CoreAI-ANE](https://huggingface.co/luokelabs/Qwen3.5-0.8B-Base-CoreAI-ANE) (`lut4_c3p` tree-entry build + FP16 embeddings, ready for `hf download`), [luokelabs/Qwen3-ASR-1.7B-CoreAI-ANE](https://huggingface.co/luokelabs/Qwen3-ASR-1.7B-CoreAI-ANE)
    - Swift Core AI real-time speech reference: [luokelabs/roundtable-demo](https://github.com/luokelabs/roundtable-demo)
    - Upstream models: [Qwen/Qwen3.5-0.8B-Base](https://huggingface.co/Qwen/Qwen3.5-0.8B-Base), [Qwen/Qwen3-ASR-1.7B](https://huggingface.co/Qwen/Qwen3-ASR-1.7B)
    - Core AI graph builder & Swift bridge reference: [Anemll/anemll-forge](https://github.com/Anemll/anemll-forge)
