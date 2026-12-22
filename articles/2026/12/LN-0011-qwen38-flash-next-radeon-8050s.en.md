@@ -3,7 +3,7 @@ id: LN-0011
 title: "Qwen3.8-Flash-Next on a Radeon 8050S: ROCm or Vulkan?"
 subtitle: "Ryzen AI Max 390 with 128 GB. Two llama.cpp backends from 512 to 256K input tokens. ROCm only loads after a change of load mode."
 date: 2026-12-19
-updated: 2026-12-21
+updated: 2026-12-22
 type: 对比评测
 category: model-testing
 confidence: 初步
@@ -127,10 +127,12 @@ When the server is ready, send streaming requests to `/v1/chat/completions` with
 
 - One machine, one model, one engine build, three runs per size, and no confidence intervals.
 - The numbers in the text come from one round with ROCm first and Vulkan second. We later repeated the round with the order swapped. Against the numbers in the text, prefill and decode speeds differ by less than 0.7% for ROCm and less than 2.1% for Vulkan at every size, and Vulkan's lead from 64K is unchanged. Per-request rows for that round are in [requests-rocm-dio-swap.csv](../../../data/LN-0011/requests-rocm-dio-swap.csv) and [requests-vulkan-dio-swap.csv](../../../data/LN-0011/requests-vulkan-dio-swap.csv).
-- We did not investigate why ROCm slows down more on long inputs, and we did not evaluate answer quality.
+- We looked into why ROCm slows down more on long inputs: the time goes into attention over the history, and neither switching the attention kernel nor changing how query heads are grouped made it faster. We did not find the mechanism.
+- We did not evaluate answer quality.
 - The mmap load failure is an observation: two timeouts and one manual run watched for about 3 minutes. We did not read driver or engine code to confirm the cause, and a machine with more system memory may not show it.
 
 ## Changelog
 
 - 2026-12-19: First published.
 - 2026-12-21: Repeated one round with the two backends in swapped order; the results agree. Limitations rewritten to match, and the data files for that round added.
+- 2026-12-22: Limitations now report what we found when looking into the ROCm slowdown on long inputs.

@@ -3,7 +3,7 @@ id: LN-0011
 title: "8050S 跑 Qwen3.8-Flash-Next：ROCm 或 Vulkan"
 subtitle: "Ryzen AI Max 390、128 GB 内存，llama.cpp 两个后端从 512 测到 256K；ROCm 要换加载方式"
 date: 2026-12-19
-updated: 2026-12-21
+updated: 2026-12-22
 type: 对比评测
 category: model-testing
 confidence: 初步
@@ -127,10 +127,12 @@ llama-server -m Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00004.gguf \
 
 - 只有一台机器、一个模型、一个引擎版本，每档只测三次，没有估计置信区间。
 - 正文的数来自先 ROCm 后 Vulkan 的一轮。之后我们调换顺序重跑了一轮，各档读入和生成速度与正文相比，ROCm 相差不到 0.7%，Vulkan 不到 2.1%，64K 起 Vulkan 领先的幅度没有变化。这一轮的逐次请求见 [requests-rocm-dio-swap.csv](../../../data/LN-0011/requests-rocm-dio-swap.csv) 和 [requests-vulkan-dio-swap.csv](../../../data/LN-0011/requests-vulkan-dio-swap.csv)。
-- 没有查 ROCm 在长输入下为什么慢得更多，也没有评估回答质量。
+- 查过 ROCm 在长输入下为什么慢得更多：慢在注意力读历史这一段，换注意力内核的种类和分组方式都没有更快的，机制没有查出来。
+- 没有评估回答质量。
 - 内存映射下的加载失败只做了观察：两次超时，加上一次约 3 分钟的手动观察。我们没有读驱动和引擎的代码去确认原因，系统内存更大的机器上未必出现。
 
 ## 变更记录
 
 - 2026-12-19：首发。
 - 2026-12-21：调换两个后端的顺序重跑一轮，结果一致。「局限」里相应改写，补上这一轮的数据文件。
+- 2026-12-22：「局限」里补上对 ROCm 长输入变慢的排查结果。
