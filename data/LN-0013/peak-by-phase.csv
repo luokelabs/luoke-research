@@ -1,0 +1,10 @@
+machine,configuration,step_tokens,after_load_gb,first_requests_gb,decode_gb,prefill_gb
+M6 32 GB,swift-bindings,2048,17.82,19.02,18.19,21.14
+M6 32 GB,swift-bindings,1024,17.82,19.04,18.19,20.36
+M6 32 GB,mlx-rt,1024,18.02,19.59,19.19,20.72
+M6 32 GB,mlx-rt,2048,17.58,19.59,19.19,21.25
+M6 32 GB,mlx-rt-no-images,1024,17.27,18.69,18.30,19.83
+M3 Ultra 256 GB,swift-bindings,2048,18.18,19.40,18.48,22.59
+M3 Ultra 256 GB,swift-bindings,1024,18.10,19.40,18.48,21.14
+M3 Ultra 256 GB,mlx-rt,1024,,20.06,19.47,21.06
+M3 Ultra 256 GB,mlx-rt,2048,,20.06,19.47,22.14

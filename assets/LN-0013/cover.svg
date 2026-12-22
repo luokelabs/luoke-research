@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0.0" y="0.0" width="1600.0" height="900.0" rx="0" fill="#FDF4E4" />
+<rect x="88.0" y="108.0" width="400.0" height="684.0" rx="32" fill="#F5E9D6" />
+<rect x="520.0" y="108.0" width="992.0" height="684.0" rx="32" fill="#F5E9D6" />
+<rect x="152.0" y="190.0" width="272.0" height="250.0" rx="34" fill="#4A2D22" />
+<rect x="182.0" y="222.0" width="34.0" height="34.0" rx="7" fill="#E8556B" />
+<rect x="226.0" y="222.0" width="34.0" height="34.0" rx="7" fill="#E8556B" opacity="0.72" />
+<rect x="270.0" y="222.0" width="34.0" height="34.0" rx="7" fill="#E8556B" />
+<rect x="314.0" y="222.0" width="34.0" height="34.0" rx="7" fill="#E8556B" />
+<rect x="358.0" y="222.0" width="34.0" height="34.0" rx="7" fill="#E8556B" opacity="0.72" />
+<rect x="182.0" y="268.0" width="34.0" height="34.0" rx="7" fill="#E8556B" />
+<rect x="226.0" y="268.0" width="34.0" height="34.0" rx="7" fill="#E8556B" />
+<rect x="270.0" y="268.0" width="34.0" height="34.0" rx="7" fill="#E8556B" opacity="0.72" />
+<rect x="314.0" y="268.0" width="34.0" height="34.0" rx="7" fill="#E8556B" />
+<rect x="358.0" y="268.0" width="34.0" height="34.0" rx="7" fill="#E8556B" />
+<rect x="182.0" y="314.0" width="34.0" height="34.0" rx="7" fill="#E8556B" opacity="0.72" />
+<rect x="226.0" y="314.0" width="34.0" height="34.0" rx="7" fill="#E8556B" />
+<rect x="270.0" y="314.0" width="34.0" height="34.0" rx="7" fill="#E8556B" />
+<rect x="314.0" y="314.0" width="34.0" height="34.0" rx="7" fill="#E8556B" opacity="0.72" />
+<rect x="358.0" y="314.0" width="34.0" height="34.0" rx="7" fill="#E8556B" />
+<rect x="182.0" y="360.0" width="34.0" height="34.0" rx="7" fill="#E8556B" />
+<rect x="226.0" y="360.0" width="34.0" height="34.0" rx="7" fill="#E8556B" opacity="0.72" />
+<rect x="270.0" y="360.0" width="34.0" height="34.0" rx="7" fill="#E8556B" />
+<rect x="314.0" y="360.0" width="34.0" height="34.0" rx="7" fill="#E8556B" />
+<rect x="358.0" y="360.0" width="34.0" height="34.0" rx="7" fill="#E8556B" opacity="0.72" />
+<path d="M288 440 V500" fill="none" stroke="#4A2D22" stroke-width="7" stroke-linecap="round" />
+<rect x="152.0" y="504.0" width="272.0" height="84.0" rx="22" fill="#E8556B" />
+<rect x="176.0" y="530.0" width="26.0" height="32.0" rx="7" fill="#FFF8EE" opacity="0.85" />
+<rect x="214.0" y="530.0" width="26.0" height="32.0" rx="7" fill="#FFF8EE" opacity="0.85" />
+<rect x="252.0" y="530.0" width="26.0" height="32.0" rx="7" fill="#FFF8EE" opacity="0.85" />
+<rect x="290.0" y="530.0" width="26.0" height="32.0" rx="7" fill="#FFF8EE" opacity="0.85" />
+<rect x="328.0" y="530.0" width="26.0" height="32.0" rx="7" fill="#FFF8EE" opacity="0.85" />
+<rect x="366.0" y="530.0" width="26.0" height="32.0" rx="7" fill="#FFF8EE" opacity="0.85" />
+<rect x="152.0" y="636.0" width="272.0" height="84.0" rx="22" fill="#B8A696" opacity="0.75" />
+<rect x="176.0" y="662.0" width="26.0" height="32.0" rx="7" fill="#FFF8EE" opacity="0.6" />
+<rect x="214.0" y="662.0" width="26.0" height="32.0" rx="7" fill="#FFF8EE" opacity="0.6" />
+<rect x="252.0" y="662.0" width="26.0" height="32.0" rx="7" fill="#FFF8EE" opacity="0.6" />
+<rect x="290.0" y="662.0" width="26.0" height="32.0" rx="7" fill="#FFF8EE" opacity="0.6" />
+<rect x="328.0" y="662.0" width="26.0" height="32.0" rx="7" fill="#FFF8EE" opacity="0.6" />
+<rect x="366.0" y="662.0" width="26.0" height="32.0" rx="7" fill="#FFF8EE" opacity="0.6" />
+<path d="M436 678 C470 678 470 546 440 546" fill="none" stroke="#B8A696" stroke-width="6" stroke-linecap="round" stroke-dasharray="4 14" />
+<path d="M584 724H1442" fill="none" stroke="#E7D7C2" stroke-width="5" stroke-linecap="round" />
+<rect x="620.0" y="383.6" width="62.0" height="316.4" rx="12" fill="#4A2D22" opacity="0.42" />
+<rect x="690.0" y="389.8" width="62.0" height="310.2" rx="12" fill="#E8556B" />
+<rect x="804.0" y="252.1" width="62.0" height="447.9" rx="12" fill="#4A2D22" opacity="0.42" />
+<rect x="874.0" y="292.3" width="62.0" height="407.7" rx="12" fill="#E8556B" />
+<rect x="1028.0" y="481.1" width="62.0" height="218.9" rx="12" fill="#4A2D22" opacity="0.42" />
+<rect x="1098.0" y="496.4" width="62.0" height="203.6" rx="12" fill="#E8556B" />
+<rect x="1212.0" y="378.9" width="62.0" height="321.1" rx="12" fill="#4A2D22" opacity="0.42" />
+<rect x="1282.0" y="443.6" width="62.0" height="256.4" rx="12" fill="#E8556B" />
+<path d="M1010 172V724" fill="none" stroke="#B8A696" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 14" />
+</svg>

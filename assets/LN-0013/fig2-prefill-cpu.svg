@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0.0" y="0.0" width="1600.0" height="900.0" rx="0" fill="#FDF4E4" />
+<text x="80" y="96" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="36" font-weight="700" fill="#3A1F14">读 1.6 万 token 的提示词：<tspan fill="#E8556B">主机侧的 CPU 时间差 4–23 倍</tspan></text>
+<text x="80.0" y="138.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">Qwen4-35B-A3B · 同一个提交编出的两个实现 · 每格 3 次取中位数</text>
+<rect x="80.0" y="166.0" width="28.0" height="16.0" rx="8" fill="#B8A696" />
+<text x="118.0" y="180.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">此前的实现（MLX 的 Swift 绑定）</text>
+<rect x="444.9" y="166.0" width="28.0" height="16.0" rx="8" fill="#E8556B" />
+<text x="482.9" y="180.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">现在的实现（mlx-rt）</text>
+<rect x="80.0" y="208.0" width="820.0" height="600.0" rx="28" fill="#F5E9D6" />
+<text x="116.0" y="262.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">每千 token 的 CPU 时间（毫秒）</text>
+<text x="116.0" y="294.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">各自默认的段长 · 所有线程合计 · 越低越省</text>
+<line x1="180.0" y1="730.0" x2="860.0" y2="730.0" stroke="#E7D7C2" stroke-width="2" />
+<text x="166.0" y="735.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">0</text>
+<line x1="180.0" y1="642.5" x2="860.0" y2="642.5" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="166.0" y="647.5" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">350</text>
+<line x1="180.0" y1="555.0" x2="860.0" y2="555.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="166.0" y="560.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">700</text>
+<line x1="180.0" y1="467.5" x2="860.0" y2="467.5" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="166.0" y="472.5" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">1,050</text>
+<line x1="180.0" y1="380.0" x2="860.0" y2="380.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="166.0" y="385.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">1,400</text>
+<path d="M268.0 730.0 V666.0 Q268.0 660.0 274.0 660.0 H352.0 Q358.0 660.0 358.0 666.0 V730.0 Z" fill="#B8A696" />
+<text x="313.0" y="648.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="middle" font-weight="700">280</text>
+<path d="M362.0 730.0 V717.8 Q362.0 711.8 368.0 711.8 H446.0 Q452.0 711.8 452.0 717.8 V730.0 Z" fill="#E8556B" />
+<text x="407.0" y="699.8" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="middle" font-weight="700">73</text>
+<text x="361.0" y="610.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#E8556B" text-anchor="middle" font-weight="700">3.8 倍</text>
+<text x="361.0" y="764.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle">M6 32 GB</text>
+<path d="M598.0 730.0 V426.2 Q598.0 420.2 604.0 420.2 H682.0 Q688.0 420.2 688.0 426.2 V730.0 Z" fill="#B8A696" />
+<text x="643.0" y="408.2" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="middle" font-weight="700">1,239</text>
+<path d="M692.0 730.0 V722.8 Q692.0 716.8 698.0 716.8 H776.0 Q782.0 716.8 782.0 722.8 V730.0 Z" fill="#E8556B" />
+<text x="737.0" y="704.8" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="middle" font-weight="700">53</text>
+<text x="691.0" y="370.2" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#E8556B" text-anchor="middle" font-weight="700">23 倍</text>
+<text x="691.0" y="764.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle">M3 Ultra 256 GB</text>
+<rect x="940.0" y="208.0" width="580.0" height="600.0" rx="28" fill="#F5E9D6" />
+<text x="976.0" y="262.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">发起计算的线程在等按行读表</text>
+<text x="976.0" y="294.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">占它采样数的比例 · M3 Ultra 256 GB · 每毫秒采样一次</text>
+<line x1="1030.0" y1="730.0" x2="1480.0" y2="730.0" stroke="#E7D7C2" stroke-width="2" />
+<text x="1016.0" y="735.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">0%</text>
+<line x1="1030.0" y1="642.5" x2="1480.0" y2="642.5" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="1016.0" y="647.5" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">4%</text>
+<line x1="1030.0" y1="555.0" x2="1480.0" y2="555.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="1016.0" y="560.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">8%</text>
+<line x1="1030.0" y1="467.5" x2="1480.0" y2="467.5" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="1016.0" y="472.5" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">12%</text>
+<line x1="1030.0" y1="380.0" x2="1480.0" y2="380.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="1016.0" y="385.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">16%</text>
+<path d="M1080.0 730.0 V473.5 Q1080.0 467.5 1086.0 467.5 H1184.0 Q1190.0 467.5 1190.0 473.5 V730.0 Z" fill="#B8A696" />
+<text x="1135.0" y="455.5" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="middle" font-weight="700">12%</text>
+<text x="1135.0" y="764.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle">此前的实现</text>
+<text x="1135.0" y="790.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="14" fill="#7A6356" text-anchor="middle">栈顶是 pread：8,646 次</text>
+<path d="M1310.0 730.0 V727.2 Q1310.0 721.2 1316.0 721.2 H1414.0 Q1420.0 721.2 1420.0 727.2 V730.0 Z" fill="#E8556B" />
+<text x="1365.0" y="709.2" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="middle" font-weight="700">0.4%</text>
+<text x="1365.0" y="764.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle">现在的实现</text>
+<text x="1365.0" y="790.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="14" fill="#7A6356" text-anchor="middle">栈顶是 pread：167 次</text>
+</svg>

@@ -1,0 +1,7 @@
+machine,configuration,load_s,request_1_s,request_2_s,request_3_s,load_plus_request_1_s
+M6 32 GB,swift-bindings,5.23,1.20,1.10,1.12,6.43
+M6 32 GB,swift-bindings-no-calibration,3.09,1.21,1.10,1.12,4.29
+M6 32 GB,mlx-rt,2.84,1.62,0.94,0.88,4.46
+M3 Ultra 256 GB,swift-bindings,2.73,0.76,0.73,0.76,3.49
+M3 Ultra 256 GB,swift-bindings-no-calibration,1.31,0.78,0.73,0.76,2.09
+M3 Ultra 256 GB,mlx-rt,0.55,0.58,0.57,0.58,1.13

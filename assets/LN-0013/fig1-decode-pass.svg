@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0.0" y="0.0" width="1600.0" height="900.0" rx="0" fill="#FDF4E4" />
+<text x="80" y="96" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="36" font-weight="700" fill="#3A1F14">出字的一次前向：<tspan fill="#E8556B">差距在多 token 预测那条路上</tspan></text>
+<text x="80.0" y="138.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">Qwen4-35B-A3B · 同一个提交编出的两个实现 · 每格 3 次取中位数 · 毫秒/前向，越低越快</text>
+<rect x="80.0" y="166.0" width="28.0" height="16.0" rx="8" fill="#B8A696" />
+<text x="118.0" y="180.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">此前的实现（MLX 的 Swift 绑定）</text>
+<rect x="444.9" y="166.0" width="28.0" height="16.0" rx="8" fill="#E8556B" />
+<text x="482.9" y="180.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">现在的实现（mlx-rt）</text>
+<rect x="80.0" y="208.0" width="700.0" height="600.0" rx="28" fill="#F5E9D6" />
+<text x="116.0" y="262.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">M6 32 GB</text>
+<text x="116.0" y="296.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#E8556B" text-anchor="start" font-weight="700">开着时的差距有 85% 在预测层那条路上</text>
+<line x1="170.0" y1="730.0" x2="740.0" y2="730.0" stroke="#E7D7C2" stroke-width="2" />
+<text x="156.0" y="735.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">0</text>
+<line x1="170.0" y1="640.0" x2="740.0" y2="640.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="156.0" y="645.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">10</text>
+<line x1="170.0" y1="550.0" x2="740.0" y2="550.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="156.0" y="555.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">20</text>
+<line x1="170.0" y1="460.0" x2="740.0" y2="460.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="156.0" y="465.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">30</text>
+<line x1="170.0" y1="370.0" x2="740.0" y2="370.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="156.0" y="375.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">40</text>
+<path d="M228.0 730.0 V508.2 Q228.0 502.2 234.0 502.2 H312.0 Q318.0 502.2 318.0 508.2 V730.0 Z" fill="#B8A696" />
+<text x="273.0" y="490.2" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="middle" font-weight="700">25.31</text>
+<path d="M322.0 730.0 V512.6 Q322.0 506.6 328.0 506.6 H406.0 Q412.0 506.6 412.0 512.6 V730.0 Z" fill="#E8556B" />
+<text x="367.0" y="494.6" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="middle" font-weight="700">24.82</text>
+<text x="321.0" y="450.2" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="middle">相差 0.49 毫秒</text>
+<text x="321.0" y="764.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle">预测层关</text>
+<path d="M508.0 730.0 V413.5 Q508.0 407.5 514.0 407.5 H592.0 Q598.0 407.5 598.0 413.5 V730.0 Z" fill="#B8A696" />
+<text x="553.0" y="395.5" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="middle" font-weight="700">35.83</text>
+<path d="M602.0 730.0 V442.4 Q602.0 436.4 608.0 436.4 H686.0 Q692.0 436.4 692.0 442.4 V730.0 Z" fill="#E8556B" />
+<text x="647.0" y="424.4" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="middle" font-weight="700">32.62</text>
+<text x="601.0" y="355.5" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#E8556B" text-anchor="middle" font-weight="700">相差 3.21 毫秒</text>
+<text x="601.0" y="764.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle">预测层开（默认）</text>
+<rect x="820.0" y="208.0" width="700.0" height="600.0" rx="28" fill="#F5E9D6" />
+<text x="856.0" y="262.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">M3 Ultra 256 GB</text>
+<text x="856.0" y="296.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#E8556B" text-anchor="start" font-weight="700">开着时的差距有 76% 在预测层那条路上</text>
+<line x1="910.0" y1="730.0" x2="1480.0" y2="730.0" stroke="#E7D7C2" stroke-width="2" />
+<text x="896.0" y="735.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">0</text>
+<line x1="910.0" y1="640.0" x2="1480.0" y2="640.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="896.0" y="645.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">10</text>
+<line x1="910.0" y1="550.0" x2="1480.0" y2="550.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="896.0" y="555.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">20</text>
+<line x1="910.0" y1="460.0" x2="1480.0" y2="460.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="896.0" y="465.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">30</text>
+<line x1="910.0" y1="370.0" x2="1480.0" y2="370.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="896.0" y="375.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="end">40</text>
+<path d="M968.0 730.0 V578.4 Q968.0 572.4 974.0 572.4 H1052.0 Q1058.0 572.4 1058.0 578.4 V730.0 Z" fill="#B8A696" />
+<text x="1013.0" y="560.4" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="middle" font-weight="700">17.51</text>
+<path d="M1062.0 730.0 V589.4 Q1062.0 583.4 1068.0 583.4 H1146.0 Q1152.0 583.4 1152.0 589.4 V730.0 Z" fill="#E8556B" />
+<text x="1107.0" y="571.4" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="middle" font-weight="700">16.29</text>
+<text x="1061.0" y="520.4" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="middle">相差 1.22 毫秒</text>
+<text x="1061.0" y="764.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle">预测层关</text>
+<path d="M1248.0 730.0 V504.8 Q1248.0 498.8 1254.0 498.8 H1332.0 Q1338.0 498.8 1338.0 504.8 V730.0 Z" fill="#B8A696" />
+<text x="1293.0" y="486.8" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="middle" font-weight="700">25.69</text>
+<path d="M1342.0 730.0 V551.4 Q1342.0 545.4 1348.0 545.4 H1426.0 Q1432.0 545.4 1432.0 551.4 V730.0 Z" fill="#E8556B" />
+<text x="1387.0" y="533.4" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="middle" font-weight="700">20.51</text>
+<text x="1341.0" y="446.8" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#E8556B" text-anchor="middle" font-weight="700">相差 5.18 毫秒</text>
+<text x="1341.0" y="764.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle">预测层开（默认）</text>
+</svg>
