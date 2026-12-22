@@ -128,3 +128,8 @@ datasets:
     source: https://github.com/Keith-CY/radeon-bench
     licence: 仓库未声明许可（仅公开分数）
     class: internal-eval-only
+  luoke-voice-tidy-4:
+    name: 英文口语转写与整理 4 条诊断音频集（改口、口头禅、重复、口语数字，24 kHz 单声道 4.1–9.4 s，每轮 25.25 s）
+    source: https://github.com/luokelabs/roundtable-demo
+    licence: Apache-2.0（仅公开汇总延迟、功耗与正确率指标）
+    class: internal-eval-only
