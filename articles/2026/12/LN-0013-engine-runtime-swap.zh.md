@@ -1,7 +1,7 @@
 ---
 id: LN-0013
-title: "同一个模型换一个运行库：快在哪里、为什么"
-subtitle: "M6 32 GB、M3 Ultra 256 GB：出字快 11–22%，差距的 76–85% 在多 token 预测那条路上"
+title: "Qwen4-35B-A3B 换到 mlx-rt：出字快 11–22%，快在哪里"
+subtitle: "M6 32 GB、M3 Ultra 256 GB：差距的 76–85% 在多 token 预测那条路上"
 date: 2026-12-22
 updated: 2026-12-22
 type: 对比评测

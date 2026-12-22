@@ -1,7 +1,7 @@
 ---
 id: LN-0013
-title: "One model, another runtime: where the speed comes from"
-subtitle: "M6 32 GB and M3 Ultra 256 GB, Qwen4-35B-A3B: decoding is 11–22% faster, and 76–85% of the gap sits in the multi-token prediction path."
+title: "Moving Qwen4-35B-A3B to mlx-rt: decoding 11–22% faster, and why"
+subtitle: "M6 32 GB and M3 Ultra 256 GB: 76–85% of the gap sits in the multi-token prediction path."
 date: 2026-12-22
 updated: 2026-12-22
 type: 对比评测
