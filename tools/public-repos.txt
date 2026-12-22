@@ -23,3 +23,4 @@ gemma-4-31B-it-CoreAI-ANE
 roundtable-demo
 Qwen3-ASR-1.7B-CoreAI-ANE
 Qwen3.5-0.8B-Base-CoreAI-ANE
+qwen3.5-0.8b-ane

@@ -11,6 +11,7 @@ topics: [ANE, Speech, Decoding, Memory and caching, Engine performance]
 models: [Qwen3.5-0.8B-Base, Qwen3-ASR-1.7B]
 hardware: M6 32 GB
 sources:
+  - https://github.com/luokelabs/qwen3.5-0.8b-ane
   - https://huggingface.co/luokelabs/Qwen3.5-0.8B-Base-CoreAI-ANE
   - https://huggingface.co/luokelabs/Qwen3-ASR-1.7B-CoreAI-ANE
   - https://github.com/luokelabs/roundtable-demo
@@ -27,7 +28,7 @@ lang: zh
 summary: "我们在前文曾指出 Qwen3.5-0.8B 在 Mac 上做极短输入法联想时不适合放上 ANE；但放到 iPhone 17 Pro Max（A19 Pro 12 GB）上做语音口语整理（去口头禅、去改口、去重复、数字转阿拉伯数字）时，结论完全反转。借助 Core AI 树形入口（t2/t8/p64）、转写草稿单步验证、386 token DeltaNet 前缀缓存与分段 argmax，0.8B 在 iPhone ANE 上只需 59–103 ms，比同 4 位 MLX Swift GPU（126–175 ms）快 1.7–2.5 倍、净省电 63%（0.48 J 对 1.31 J）。把它接进实时流式语音链路后，还彻底消除了「只放 ASR 上 ANE、0.8B 留 GPU」的半 ANE 功耗陷阱：整机功率从 8.39 W 降至 5.62 W（低 33%），单条净耗电省 38%（40.0 J 对 64.8 J），播完出终稿减半至 0.28 秒。"
 ---
 
-> 这是螺壳实验室的研究性发布：在上一篇 [把 Qwen3-ASR-1.7B 放上 Mac 与 iPhone 的神经引擎](https://luoke.ai/zh/blog/qwen3-asr-ane-mac-iphone) 中，我们曾记录过一个反例——在 Mac（M6）上用 **Qwen3.5-0.8B** 做 1–8 token 的输入法打字联想时，ANE 反而比 GPU 慢约 3 倍。本文专门回到 **Qwen3.5-0.8B**，聚焦端侧语音输入里的**「口语实时整理」**任务（去口头禅、去改口、去重复、口语数字转阿拉伯数字），实测把它做成 Core AI 树形运行时并搬上 **iPhone 17 Pro Max（A19 Pro 12 GB）神经引擎**后的真实速度、功耗与端到端收益。0.8B Core AI ANE 预构建权重见 [luokelabs/Qwen3.5-0.8B-Base-CoreAI-ANE](https://huggingface.co/luokelabs/Qwen3.5-0.8B-Base-CoreAI-ANE)，Swift 端 Core AI 实时语音推理参考实现见 [luokelabs/roundtable-demo](https://github.com/luokelabs/roundtable-demo)。
+> 这是螺壳实验室的研究性发布：在上一篇 [把 Qwen3-ASR-1.7B 放上 Mac 与 iPhone 的神经引擎](https://luoke.ai/zh/blog/qwen3-asr-ane-mac-iphone) 中，我们曾记录过一个反例——在 Mac（M6）上用 **Qwen3.5-0.8B** 做 1–8 token 的输入法打字联想时，ANE 反而比 GPU 慢约 3 倍。本文专门回到 **Qwen3.5-0.8B**，聚焦端侧语音输入里的**「口语实时整理」**任务（去口头禅、去改口、去重复、口语数字转阿拉伯数字），实测把它做成 Core AI 树形运行时并搬上 **iPhone 17 Pro Max（A19 Pro 12 GB）神经引擎**后的真实速度、功耗与端到端收益。0.8B 量化导出与测速脚本见 [luokelabs/qwen3.5-0.8b-ane](https://github.com/luokelabs/qwen3.5-0.8b-ane)，预构建 Core AI ANE 权重见 [luokelabs/Qwen3.5-0.8B-Base-CoreAI-ANE](https://huggingface.co/luokelabs/Qwen3.5-0.8B-Base-CoreAI-ANE)，Swift 端 Core AI 实时语音推理参考实现见 [luokelabs/roundtable-demo](https://github.com/luokelabs/roundtable-demo)。
 
 ## 结论
 
@@ -143,6 +144,7 @@ iOS 27 上 App 内读不到电池电流（采样数恒为 0），系统按进程
 
 1. **环境要求**：A17 Pro 及以上芯片、升级至 iOS 27 的 iPhone，搭配 Xcode 27（含 Metal Toolchain）与 `mlx-swift 0.32.3`。
 2. **代码与权重**：
+   - 0.8B 量化、Core AI 树形导出与测速脚本：[luokelabs/qwen3.5-0.8b-ane](https://github.com/luokelabs/qwen3.5-0.8b-ane)（含 `quant/gptq.sh`、`export/tree_build.py`、`check.py` 与 `tidy.py`）
    - 预构建 ANE 权重：[luokelabs/Qwen3.5-0.8B-Base-CoreAI-ANE](https://huggingface.co/luokelabs/Qwen3.5-0.8B-Base-CoreAI-ANE)（含 `lut4_c3p` 树形入口与 FP16 词嵌入，可直接 `hf download`）、[luokelabs/Qwen3-ASR-1.7B-CoreAI-ANE](https://huggingface.co/luokelabs/Qwen3-ASR-1.7B-CoreAI-ANE)
    - Swift Core AI 实时语音驱动参考：[luokelabs/roundtable-demo](https://github.com/luokelabs/roundtable-demo)
    - 上游原始权重：[Qwen/Qwen3.5-0.8B-Base](https://huggingface.co/Qwen/Qwen3.5-0.8B-Base)、[Qwen/Qwen3-ASR-1.7B](https://huggingface.co/Qwen/Qwen3-ASR-1.7B)
