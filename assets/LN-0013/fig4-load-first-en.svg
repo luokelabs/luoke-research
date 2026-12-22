@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0.0" y="0.0" width="1600.0" height="900.0" rx="0" fill="#FDF4E4" />
+<text x="80" y="96" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="36" font-weight="700" fill="#3A1F14">Load plus first request: <tspan fill="#E8556B">like for like, not faster on the M6</tspan></text>
+<text x="80.0" y="138.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">Qwen4-35B-A3B · Seconds, shorter is faster · dark is the load, light is the first request after it</text>
+<rect x="80.0" y="166.0" width="28.0" height="16.0" rx="8" fill="#B8A696" />
+<text x="118.0" y="180.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">Earlier implementation (Swift bindings of MLX)</text>
+<rect x="617.7" y="166.0" width="28.0" height="16.0" rx="8" fill="#E8556B" />
+<text x="655.7" y="180.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">Current implementation (mlx-rt)</text>
+<rect x="80.0" y="208.0" width="700.0" height="600.0" rx="28" fill="#F5E9D6" />
+<text x="116.0" y="262.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">M6 32 GB</text>
+<line x1="116.0" y1="300.0" x2="116.0" y2="730.0" stroke="#E7D7C2" stroke-width="2" />
+<text x="116.0" y="758.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">0</text>
+<line x1="194.0" y1="300.0" x2="194.0" y2="730.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="194.0" y="758.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">1</text>
+<line x1="272.0" y1="300.0" x2="272.0" y2="730.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="272.0" y="758.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">2</text>
+<line x1="350.0" y1="300.0" x2="350.0" y2="730.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="350.0" y="758.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">3</text>
+<line x1="428.0" y1="300.0" x2="428.0" y2="730.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="428.0" y="758.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">4</text>
+<line x1="506.0" y1="300.0" x2="506.0" y2="730.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="506.0" y="758.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">5</text>
+<line x1="584.0" y1="300.0" x2="584.0" y2="730.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="584.0" y="758.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">6</text>
+<line x1="662.0" y1="300.0" x2="662.0" y2="730.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="662.0" y="758.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">7</text>
+<text x="124.0" y="340.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">Earlier, default</text>
+<rect x="116.0" y="354.0" width="405.9" height="54.0" rx="0" fill="#B8A696" />
+<path d="M524.9 354.0 H611.5 Q617.5 354.0 617.5 360.0 V402.0 Q617.5 408.0 611.5 408.0 H524.9 Z" fill="#B8A696" opacity="0.5" />
+<text x="320.0" y="387.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle">5.23</text>
+<text x="570.7" y="387.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle">1.20</text>
+<text x="629.5" y="388.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">6.43 s</text>
+<text x="124.0" y="476.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">Earlier, no draft calibration at load</text>
+<rect x="116.0" y="490.0" width="239.0" height="54.0" rx="0" fill="#B8A696" />
+<path d="M358.0 490.0 H445.4 Q451.4 490.0 451.4 496.0 V538.0 Q451.4 544.0 445.4 544.0 H358.0 Z" fill="#B8A696" opacity="0.5" />
+<text x="236.5" y="523.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle">3.09</text>
+<text x="404.2" y="523.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle">1.21</text>
+<text x="463.4" y="524.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">4.29 s</text>
+<text x="124.0" y="612.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">Current, default</text>
+<rect x="116.0" y="626.0" width="219.5" height="54.0" rx="0" fill="#E8556B" />
+<path d="M338.5 626.0 H457.9 Q463.9 626.0 463.9 632.0 V674.0 Q463.9 680.0 457.9 680.0 H338.5 Z" fill="#E8556B" opacity="0.5" />
+<text x="226.8" y="659.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle">2.84</text>
+<text x="400.7" y="659.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle">1.62</text>
+<text x="475.9" y="660.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">4.46 s</text>
+<rect x="820.0" y="208.0" width="700.0" height="600.0" rx="28" fill="#F5E9D6" />
+<text x="856.0" y="262.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">M3 Ultra 256 GB</text>
+<line x1="856.0" y1="300.0" x2="856.0" y2="730.0" stroke="#E7D7C2" stroke-width="2" />
+<text x="856.0" y="758.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">0</text>
+<line x1="934.0" y1="300.0" x2="934.0" y2="730.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="934.0" y="758.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">1</text>
+<line x1="1012.0" y1="300.0" x2="1012.0" y2="730.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="1012.0" y="758.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">2</text>
+<line x1="1090.0" y1="300.0" x2="1090.0" y2="730.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="1090.0" y="758.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">3</text>
+<line x1="1168.0" y1="300.0" x2="1168.0" y2="730.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="1168.0" y="758.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">4</text>
+<line x1="1246.0" y1="300.0" x2="1246.0" y2="730.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="1246.0" y="758.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">5</text>
+<line x1="1324.0" y1="300.0" x2="1324.0" y2="730.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="1324.0" y="758.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">6</text>
+<line x1="1402.0" y1="300.0" x2="1402.0" y2="730.0" stroke="#E7D7C2" stroke-width="1.5" stroke-dasharray="4,4" />
+<text x="1402.0" y="758.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">7</text>
+<text x="864.0" y="340.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">Earlier, default</text>
+<rect x="856.0" y="354.0" width="210.9" height="54.0" rx="0" fill="#B8A696" />
+<path d="M1069.9 354.0 H1122.2 Q1128.2 354.0 1128.2 360.0 V402.0 Q1128.2 408.0 1122.2 408.0 H1069.9 Z" fill="#B8A696" opacity="0.5" />
+<text x="962.5" y="387.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle">2.73</text>
+<text x="1098.6" y="387.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#3A1F14" text-anchor="middle">0.76</text>
+<text x="1140.2" y="388.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">3.49 s</text>
+<text x="864.0" y="476.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">Earlier, no draft calibration at load</text>
+<rect x="856.0" y="490.0" width="100.2" height="54.0" rx="0" fill="#B8A696" />
+<path d="M959.2 490.0 H1013.0 Q1019.0 490.0 1019.0 496.0 V538.0 Q1019.0 544.0 1013.0 544.0 H959.2 Z" fill="#B8A696" opacity="0.5" />
+<text x="907.1" y="523.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="middle">1.31</text>
+<text x="988.6" y="523.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#3A1F14" text-anchor="middle">0.78</text>
+<text x="1031.0" y="524.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">2.09 s</text>
+<text x="864.0" y="612.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">Current, default</text>
+<rect x="856.0" y="626.0" width="40.9" height="54.0" rx="0" fill="#E8556B" />
+<path d="M899.9 626.0 H938.1 Q944.1 626.0 944.1 632.0 V674.0 Q944.1 680.0 938.1 680.0 H899.9 Z" fill="#E8556B" opacity="0.5" />
+<text x="877.5" y="659.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#3A1F14" text-anchor="middle">0.55</text>
+<text x="921.5" y="659.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#3A1F14" text-anchor="middle">0.58</text>
+<text x="956.1" y="660.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">1.13 s</text>
+</svg>

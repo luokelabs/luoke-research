@@ -1,0 +1,7 @@
+machine,configuration,last_turn_total_ms
+M6 32 GB,swift-bindings,2080
+M6 32 GB,swift-bindings-snapshots,648
+M6 32 GB,mlx-rt,489
+M3 Ultra 256 GB,swift-bindings,1692
+M3 Ultra 256 GB,swift-bindings-snapshots,486
+M3 Ultra 256 GB,mlx-rt,290

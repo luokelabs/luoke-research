@@ -1,0 +1,9 @@
+machine,implementation,mtp,ms_per_pass,tokens_per_pass,tokens_per_s,cpu_ms_per_pass,million_instructions_per_pass
+M6 32 GB,swift-bindings,off,25.31,1.00,39.5,11.03,142
+M6 32 GB,mlx-rt,off,24.82,1.01,40.6,10.12,120
+M6 32 GB,swift-bindings,on,35.83,1.61,44.8,14.62,188
+M6 32 GB,mlx-rt,on,32.62,1.63,49.9,11.74,139
+M3 Ultra 256 GB,swift-bindings,off,17.51,1.00,57.1,14.10,145
+M3 Ultra 256 GB,mlx-rt,off,16.29,1.01,61.7,10.97,111
+M3 Ultra 256 GB,swift-bindings,on,25.69,1.61,62.7,19.36,191
+M3 Ultra 256 GB,mlx-rt,on,20.51,1.57,76.7,13.14,129

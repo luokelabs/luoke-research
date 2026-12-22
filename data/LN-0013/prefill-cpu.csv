@@ -1,0 +1,9 @@
+machine,implementation,step_tokens,is_default,prompt_tokens,tokens_per_s,cpu_ms_per_1k_tokens
+M6 32 GB,swift-bindings,2048,yes,16384,1134,280
+M6 32 GB,swift-bindings,1024,no,16384,1005,300
+M6 32 GB,mlx-rt,1024,yes,16384,1223,73
+M6 32 GB,mlx-rt,2048,no,16384,1329,170
+M3 Ultra 256 GB,swift-bindings,2048,yes,16384,1577,1239
+M3 Ultra 256 GB,swift-bindings,1024,no,16384,1521,1226
+M3 Ultra 256 GB,mlx-rt,1024,yes,16384,1966,53
+M3 Ultra 256 GB,mlx-rt,2048,no,16384,2064,43

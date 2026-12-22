@@ -1,0 +1,7 @@
+comparison,pairs,identical_pairs,common_prefix_share_pct_low,common_prefix_share_pct_high
+same configuration rerun,9,9,100,100
+same implementation with step size or calibration or images or prefix cache changed,27,27,100,100
+mlx-rt with multi-token prediction on vs off,27,0,2.5,2.6
+swift-bindings with multi-token prediction on vs off,27,0,1.9,2.0
+mlx-rt vs swift-bindings at defaults,27,0,2.5,2.9
+mlx-rt vs swift-bindings with multi-token prediction off,27,0,0.4,1.9

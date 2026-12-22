@@ -1,0 +1,3 @@
+machine,implementation,pread_samples_in_process,share_of_submitting_thread_samples_waiting_on_row_reads_pct
+M3 Ultra 256 GB,swift-bindings,8646,12
+M3 Ultra 256 GB,mlx-rt,167,0.4
