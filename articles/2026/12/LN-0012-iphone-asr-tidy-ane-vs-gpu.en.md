@@ -1,6 +1,6 @@
 ---
 id: LN-0012
-title: "Running Qwen3.5-0.8B Voice Cleanup on the iPhone Neural Engine"
+title: "On-Device Voice Transcription + Cleanup on iPhone: Full ANE vs. GPU"
 subtitle: "Core AI tree-entry + prefix cache runs 0.8B cleanup in 59–103 ms (2× faster, −63% energy) and drops full live voice pipeline power to 5.62 W."
 date: 2026-12-21
 updated: 2026-12-22
