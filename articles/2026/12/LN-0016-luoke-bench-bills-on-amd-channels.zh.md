@@ -1,7 +1,7 @@
 ---
 id: LN-0016
 title: "Qwen4-35B-A3B 跑四条通道读 55 张账单，读对 36 或 37 张"
-subtitle: "Ryzen AI Max 390 128 GB 上测 Vulkan、ROCm、CPU 与 NPU：读对 36 或 37 张，用时 8 到 29 分钟"
+subtitle: "Ryzen AI Max 390 128 GB：Vulkan、ROCm、CPU、NPU 各读对 36 或 37 张，用时 8 到 29 分钟"
 date: 2026-12-23
 updated: 2026-12-23
 type: 对比评测
