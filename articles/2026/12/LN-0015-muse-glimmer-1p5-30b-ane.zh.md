@@ -188,10 +188,16 @@ Muse Glimmer 1.5 的滑动窗口为 2048 token（每 4 层中有 3 层滑动、1
 ```bash
 git clone https://github.com/luokelabs/glimmer1.5-30b-ane && cd glimmer1.5-30b-ane
 scripts/setup.sh                 # 创建 Python 3.12 运行环境、拉取指定提交的 ANEMLL Forge、编译 Swift 桥接
-scripts/download.sh              # 下载 4K ANE 权重（~13 GB）、MLX INT4（~17.4 GB）与 DFlash-2 草稿（~1.9 GB）
+scripts/download.sh              # 下载 4K ANE 权重（13.3 GB）、MLX INT4（17.4 GB）与 DFlash-2 草稿（1.9 GB）
 ```
 
 首次加载会触发 Core AI 编译（需几分钟，每个 macOS 版本编译一次），之后加载只需数秒；如遇下载中断，重跑 `scripts/download.sh` 可跳过已完成文件。
+
+用最优方案（树形草稿 + GPU 12 层混合预填）直接运行提示集：
+
+```bash
+GPU_LAYERS=12 TREE=1 .venv/bin/python ane_spec.py models/glimmer15-ane-4k eval/prompts/spec_prompts.json --max 128 --out out.json
+```
 
 复现表 1 中纯 GPU 与最优方案（树形草稿 + GPU 12 层混合预填）的同口径测速与功耗（需安装 `mactop`：`brew install mactop`）：
 

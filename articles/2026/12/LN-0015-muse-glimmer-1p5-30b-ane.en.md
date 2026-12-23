@@ -188,10 +188,16 @@ Set up the environment and download all required weights (the 4K ANE weights liv
 ```bash
 git clone https://github.com/luokelabs/glimmer1.5-30b-ane && cd glimmer1.5-30b-ane
 scripts/setup.sh                 # create Python 3.12 runtime venv, clone pinned ANEMLL Forge, build Swift bridge
-scripts/download.sh              # download 4K ANE model (~13 GB), MLX INT4 (~17.4 GB), and DFlash-2 (~1.9 GB)
+scripts/download.sh              # download 4K ANE model (13.3 GB), MLX INT4 (17.4 GB), and DFlash-2 (1.9 GB)
 ```
 
 The first load triggers Core AI compilation (several minutes, once per macOS version); subsequent loads take a few seconds. If a download stalls, re-running `scripts/download.sh` resumes cleanly.
+
+Run prompts directly with the best setup (tree drafting + 12-layer GPU hybrid prefill):
+
+```bash
+GPU_LAYERS=12 TREE=1 .venv/bin/python ane_spec.py models/glimmer15-ane-4k eval/prompts/spec_prompts.json --max 128 --out out.json
+```
 
 Reproduce the head-to-head pure GPU vs. best ANE setup (tree drafting + 12-layer GPU prefill) benchmarks from Table 1 (install `mactop` via `brew install mactop` for power sampling):
 
