@@ -21,7 +21,7 @@
   <line x1="56" y1="316" x2="564" y2="316" stroke="#E9DCCB" stroke-width="1"/>
   <text x="196" y="206" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">iPhone 短句 (12 条)</text>
   <rect x="208.0" y="184" width="70.8" height="16" rx="4" fill="#E8556B"/>
-  <text x="285.8" y="196.5" font-size="11.5" font-weight="700" fill="#E8556B">177 ms (快 31%)</text>
+  <text x="285.8" y="196.5" font-size="11.5" font-weight="700" fill="#E8556B">177 ms (快 30%)</text>
   <rect x="208.0" y="205" width="101.2" height="16" rx="4" fill="#627DDD"/>
   <text x="316.2" y="217.5" font-size="11.5" font-weight="400" fill="#7A5E52">253 ms</text>
   <text x="196" y="280" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">iPhone 对话 (26 s)</text>

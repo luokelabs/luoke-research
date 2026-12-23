@@ -1,7 +1,7 @@
 ---
 id: LN-0014
 title: "在 Mac 和 iPhone 的 ANE 上跑 MOSS 说话人转写"
-subtitle: "端到端 0.9B 说话人转写实测：iPhone 上 ANE 快 31% 且省电 31%，M6 上 GPU 更快但 ANE 省电 39%。"
+subtitle: "端到端 0.9B 说话人转写实测：iPhone 上 ANE 快 30% 且省电 31%，M6 上 GPU 更快但 ANE 省电 39%。"
 date: 2026-12-23
 updated: 2026-12-23
 type: 对比评测
@@ -26,14 +26,14 @@ supersedes: []
 datasets: [luoke-bench-voice-300]
 cover: ../../../assets/LN-0014/cover.svg
 lang: zh
-summary: "我们将端到端语音转写与说话人分离模型 MOSS-Transcribe-Diarize（0.9B）全链路迁至 Mac（M6 32 GB）与 iPhone 17 Pro Max（A19 Pro 12 GB）的 Apple 神经引擎（ANE），并与同口径 MLX GPU 做了端到端对比。结果显示结论按设备分化：iPhone 上 ANE 短句快 31%（177 对 253 ms）、流式净省电 31%（2.88 对 4.18 J/秒音频）；M6 上 GPU 全阶段算力更快（长对话 226 对 347 ms），ANE 的价值集中在扣待机省电 39% 与释放 GPU。进一步将 ANE 压至全 8 位（包体 1.40 GB）、扩展至 75 秒滑动窗口并叠加 13 MB 声纹模型后，在 iPhone 拔线 10 分钟连续多人转写中，ANE 全程不降速（1.00 → 1.05 秒）、单次更新净省电 41%（8.2 对 13.8 J）、峰值内存仅 1.65 GB；而 GPU 在第 5 分钟触发严重发热降频，更新拉长约 2.5 倍（0.97 → 2.45 秒）。代码、Swift 运行时与预转换模型权重均已公开。"
+summary: "我们将端到端语音转写与说话人分离模型 MOSS-Transcribe-Diarize（0.9B）全链路迁至 Mac（M6 32 GB）与 iPhone 17 Pro Max（A19 Pro 12 GB）的 Apple 神经引擎（ANE），并与同口径 MLX GPU 做了端到端对比。结果显示结论按设备分化：iPhone 上 ANE 短句快 30%（177 对 253 ms）、流式净省电 31%（2.88 对 4.18 J/秒音频）；M6 上 GPU 全阶段算力更快（长对话 226 对 347 ms），ANE 的价值集中在扣待机省电 39% 与释放 GPU。进一步将 ANE 压至全 8 位（包体 1.40 GB）、扩展至 75 秒滑动窗口并叠加 13 MB 声纹模型后，在 iPhone 拔线 10 分钟连续多人转写中，ANE 全程不降速（1.00 → 1.05 秒）、单次更新净省电 41%（8.2 对 13.8 J）、峰值内存仅 1.65 GB；而 GPU 在第 5 分钟触发严重发热降频，更新拉长约 2.5 倍（0.97 → 2.45 秒）。代码、Swift 运行时与预转换模型权重均已公开。"
 ---
 
 > 这是螺壳实验室的研究性发布：系统评估将端到端语音转写与说话人分离模型 [OpenMOSS-Team/MOSS-Transcribe-Diarize](https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize)（0.9B，Apache-2.0）搬上 Mac 与 iPhone Apple 神经引擎（ANE）的速度、能耗、发热与内存边界，以及在多人会议原型中的工程落地经验。导出脚本、评测工具与独立 Swift 运行时已开源在 [luokelabs/moss-transcribe-diarize-ane](https://github.com/luokelabs/moss-transcribe-diarize-ane)，预转换好的 ANE / GPU 模型权重已发布至 [Hugging Face](https://huggingface.co/luokelabs/MOSS-Transcribe-Diarize-CoreAI-ANE)；此前关于纯转写模型 Qwen3-ASR-1.7B 上 ANE 的实测见 [在 Mac 和 iPhone 的 ANE 上运行 Qwen3-ASR-1.7B](https://luoke.ai/zh/blog/qwen3-asr-ane-mac-iphone)。
 
 ## 结论
 
-- **同一套模型，iPhone 选 ANE，M6 桌面端看场景**：在两边拉平相同优化（8 / 20 / 30 s 短窗口编码、流式草稿错位重对齐、单次最多核对 64 个草稿 token）后，**iPhone 17 Pro Max** 上 ANE 短句终稿比 GPU 快 **31%**（**177 对 253 ms**）、对话稳态更优（619 对 644 ms；p90 为 1,121 对 1,853 ms）、流式每秒音频净省电 **31%**（**2.88 对 4.18 J**）；而在 **M6 32 GB** 上，GPU 无论编码、预填还是解码都更快（短句 **104 对 114 ms**，26 s 对话 **226 对 347 ms**），ANE 真正的优势是**扣待机净省电 39%**（**23.4 对 38.6 J/条**）、整机功率低 37%（23.3 对 37.2 W），且全程释放 GPU 算力。
+- **同一套模型，iPhone 选 ANE，M6 桌面端看场景**：在两边拉平相同优化（8 / 20 / 30 s 短窗口编码、流式草稿错位重对齐、单次最多核对 64 个草稿 token）后，**iPhone 17 Pro Max** 上 ANE 短句终稿比 GPU 快 **30%**（**177 对 253 ms**）、对话稳态更优（619 对 644 ms；p90 为 1,121 对 1,853 ms）、流式每秒音频净省电 **31%**（**2.88 对 4.18 J**）；而在 **M6 32 GB** 上，GPU 无论编码、预填还是解码都更快（短句 **104 对 114 ms**，26 s 对话 **226 对 347 ms**），ANE 真正的优势是**扣待机净省电 39%**（**23.4 对 38.6 J/条**）、整机功率低 37%（23.3 对 37.2 W），且全程释放 GPU 算力。
 - **为什么同样上 ANE，Qwen3-ASR-1.7B 在 M6 能快 1.8 倍，MOSS 却跑不赢 GPU**：核心由模型结构决定。Qwen3-ASR-1.7B 采用原生 **8 s 分块编码器**（已满窗口的编码特征与音频 KV 可跨草稿直接复用）配 **1.7B 大解码器**（单步 ANE 打平 GPU）；而 MOSS 采用 **Whisper-medium 30 s 全局双向编码器**（每多说 1 s 前序帧全变，超过 90% 的提示行无法复用，ANE 30 s 编码需 142 ms）配 **0.6B 小解码器**（M6 GPU 单字仅 5.9 ms，ANE 固定调度与 KV 读写开销将其留在 7.9 ms）。
 - **全 8 位 ANE 手机圆桌：内存少超 1 GB，连续 10 分钟不热降频，单次更新省电 41%**：Core ML 多函数包虽在磁盘去重，但在 ANE 内存中每激活一个 fp16 短窗口仍各自驻留 ~610 MB 副本；改为「单编码器按需常驻」后，ANE 基准峰值内存从 **2.69 / 2.79 GB 降至 1.70 / 1.77 GB**。进一步将短窗口编码器与词嵌入表全部压至 8 位（整包从 **1.87 GB 降至 1.40 GB**，接近 GPU 的 1.32 GB）、解码器扩至 **CAP 2048（75 s 滑动窗口）**并叠加 13 MB `WeSpeaker-ResNet34-LM` 声纹后，ANE 版在手机多人圆桌实测中认人追平 GPU 120 s 版（圆桌 8/8、抢答 7/8、8 语种 7/8），峰值内存稳定在 **1.63–1.65 GB**（比 GPU 版少超 1 GB）。在**拔线 10 分钟连续转写**中，GPU 仅 5 分钟便触发严重发热（2 级）被迫降频，更新耗时从 0.97 s 跌至 **2.45 s**；ANE 全程稳在 **1.00 → 1.05 s**，多完成 52% 更新（**428 对 282 次**），单次更新净耗电低 **41%**（**8.2 对 13.8 J**）。
 
@@ -148,7 +148,7 @@ summary: "我们将端到端语音转写与说话人分离模型 MOSS-Transcribe
 | 4 段真人中文长录音（9–11 人，Mac） | 全对 / 15.7% / — | — | — | — |
 
 结果呈现非常清晰的工程取舍：
-- **ANE 8 位版在手机圆桌上更稳、更省内存**：三段短圆桌测试全程 `thermal 0` 不发热，峰值内存稳定在 **1.63–1.64 GB**（比 GPU 版省 **1.0–1.2 GB**），p90 与最慢卡顿均仅为 GPU 版的一半左右（最慢 3.88–4.67 s 对 6.29–8.25 s）。
+- **ANE 8 位版在手机圆桌上更稳、更省内存**：三段短圆桌测试全程 `thermal 0` 不发热，峰值内存稳定在 **1.63–1.64 GB**（比 GPU 版省 **1.0–1.2 GB**），最慢更新为 GPU 版的 48%–62%（3.88–4.67 s 对 6.29–8.25 s），p90 也更低（1.53–1.83 s 对 1.86–3.96 s，圆桌样例上两边接近）。
 - **GPU 120 s 版在错词率上略占优**：受 75 s 窗口与 8 位量化叠加影响，ANE 8 位版错词率比 GPU 120 s 版略高 1.0–2.6 个百分点（圆桌 5.2% 对 3.9%、抢答 8.8% 对 7.8%、8 语种 4.2% 对 1.6%），但重度抢话下两边仍远胜独立分离原方案（英文抢答原方案 WER 22.2%、DER 17.6%）。
 
 ### 7. 拔线 10 分钟连续转写：发热降频与单次更新能效
@@ -236,3 +236,4 @@ cd swift && xcodebuild -scheme mossbench -destination platform=macOS -configurat
 ## 变更记录
 
 - 2026-12-23：首发，整合 M6（32 GB）与 iPhone 17 Pro Max（A19 Pro 12 GB）上 MOSS-Transcribe-Diarize 的 ANE / GPU 同口径对比、单编码器内存优化、与 Qwen3-ASR-1.7B 的架构复盘、多人圆桌集成实测、iPhone 拔线 10 分钟连续转写发热与能耗对比、切窗卡顿根因排查与 Mac 端修复，并同步开源代码仓库 [luokelabs/moss-transcribe-diarize-ane](https://github.com/luokelabs/moss-transcribe-diarize-ane) 与预转换权重 [luokelabs/MOSS-Transcribe-Diarize-CoreAI-ANE](https://huggingface.co/luokelabs/MOSS-Transcribe-Diarize-CoreAI-ANE)。
+- 2026-12-23：更正 iPhone 短句提速的百分比（177 对 253 ms 是快 30%，此前误写为 31%）；第 6 节和图 4 里「约为 GPU 一半」改为实际比例和数值。实测数据不变。
