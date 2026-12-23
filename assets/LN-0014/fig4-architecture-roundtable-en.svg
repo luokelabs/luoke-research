@@ -56,8 +56,8 @@
   <text x="56" y="418" font-size="12" fill="#3A1F14">• Drop old encoder before loading new window: iPhone peak 2.69 → 1.70 GB</text>
   <rect x="574" y="330" width="510" height="114" rx="14" fill="#FFF8EE" stroke="#4DA86A" stroke-width="2"/>
   <text x="594" y="360" font-size="13.5" font-weight="700" fill="#4DA86A">iPhone Roundtable Live on Full 8-Bit ANE (1.40 GB Bundle)</text>
-  <text x="594" y="390" font-size="12" fill="#3A1F14">• 75 s window + 25 s incremental rewrite: p50 0.85–1.05 s, max 3.9–4.7 s (half GPU)</text>
-  <text x="594" y="418" font-size="12" fill="#3A1F14">• Peak 1.64 GB vs GPU 2.85 GB (thermal 0); speaker tracking matches GPU (8/8, 7/8, 7/8)</text>
+  <text x="594" y="390" font-size="12" fill="#3A1F14">• 75 s window, 25 s rewrite: p50 0.85–1.05 s, max 3.9–4.7 s (GPU 6.3–8.3 s)</text>
+  <text x="594" y="418" font-size="12" fill="#3A1F14">• Peak 1.64 GB vs 2.85 GB on GPU (thermal 0); same speaker ID (8/8, 7/8, 7/8)</text>
   <line x1="347" y1="294" x2="347" y2="328" stroke="#627DDD" stroke-width="2" stroke-dasharray="5,4"/>
   <line x1="504" y1="294" x2="504" y2="328" stroke="#627DDD" stroke-width="2" stroke-dasharray="5,4"/>
   <line x1="775" y1="294" x2="775" y2="328" stroke="#4DA86A" stroke-width="2" stroke-dasharray="5,4"/>

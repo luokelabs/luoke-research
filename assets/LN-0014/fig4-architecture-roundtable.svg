@@ -56,7 +56,7 @@
   <text x="56" y="418" font-size="12" fill="#3A1F14">• 切换编码窗口前显式释放旧模型：iPhone 峰值 2.69 → 1.70 GB，M6 2.79 → 1.77 GB</text>
   <rect x="574" y="330" width="510" height="114" rx="14" fill="#FFF8EE" stroke="#4DA86A" stroke-width="2"/>
   <text x="594" y="360" font-size="13.5" font-weight="700" fill="#4DA86A">iPhone 多人圆桌已跑通全 8 位 ANE 版（总包体 1.40 GB）</text>
-  <text x="594" y="390" font-size="12" fill="#3A1F14">• 75 s 滑动窗口 + 25 s 增量重写：中位 0.85–1.05 s，最慢 3.9–4.7 s（仅为 GPU 一半）</text>
+  <text x="594" y="390" font-size="12" fill="#3A1F14">• 75 s 窗口 + 25 s 增量重写：中位 0.85–1.05 s，最慢 3.9–4.7 s（GPU 6.3–8.3 s）</text>
   <text x="594" y="418" font-size="12" fill="#3A1F14">• 峰值 1.64 GB 对 GPU 2.85 GB（全程 thermal 0）；认人追平 GPU（8/8、7/8、7/8）</text>
   <line x1="347" y1="294" x2="347" y2="328" stroke="#627DDD" stroke-width="2" stroke-dasharray="5,4"/>
   <line x1="504" y1="294" x2="504" y2="328" stroke="#627DDD" stroke-width="2" stroke-dasharray="5,4"/>
