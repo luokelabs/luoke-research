@@ -3,7 +3,7 @@ id: LN-0012
 title: "在 iPhone 的 ANE 上完成语音转写和整理"
 subtitle: "用 Apple 神经引擎整理一条录音只需 59 至 103 毫秒，耗电比 GPU 少 63%。接上语音转写后，说完 0.28 秒出终稿。"
 date: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-23
 type: 对比评测
 category: model-engineering
 confidence: 初步
@@ -137,7 +137,7 @@ iOS 27 上 App 内读不到电池电流（采样数恒为 0），系统按进程
   - **ANE**：Core AI 3 块×8 层树形入口构建（`lut4_c3p`，每层混合 18 层 Gated DeltaNet + 6 层全注意力，4 位查表量化，避开 `T=1`/`T=16`，支持 `t2/t8/t12/t24/t32` 与 `p64` 预填；实跑仅加载 `t2/t8/p64`，输出头 8 分段配合 `pm` 快速 argmax）。
   - **GPU**：手写 Swift `mlx-swift 0.32.3` 实现（4 位每 64 一组，带 18 层 Gated DeltaNet Metal kernel 与显式状态快照/恢复，端到端 App 设 64 MB 缓存上限、单项功耗轮设 256 MB 上限）。
   - **整理算法**：407 token few-shot prompt（前 386 token 做前缀缓存；ANE 仅快照 `rec`/`conv`，GPU 快照 DeltaNet 数组与 KV offset）；草稿在原始转写中按 3→2→1 最长后缀匹配提取后续 token。单项测试两端输入完全相同（Mac ANE 转写原文），每条跑 9 遍取中位数。
-- **上游模型 Qwen3-ASR-1.7B（同 4 位 + `down_proj` 8 位）**：Core ML FP16 8 秒窗编码器（ANE 跑 `.all`，GPU 跑 `.cpuAndGPU`）配 Core AI 4×7 层主机 KV 解码器（`cai_q4m`）或同位宽 MLX Swift 解码器（`mlx_q4m`，`vmax = 64`）。单项流式每增加 1 秒请求一次（共 28 次请求，每条 5 遍中位数）；端到端实时流式按 1× 播放速率每约 0.3 秒触发一次「转写 → 整理」（静音运行，6 轮 × 4 条 = 24 条共 151.5 秒音频）。
+- **上游模型 Qwen3-ASR-1.7B（同 4 位 + `down_proj` 8 位）**：Core ML FP16 8 秒窗编码器（ANE 侧设 `.cpuAndNeuralEngine`，GPU 侧设 `.cpuAndGPU`）配 Core AI 4×7 层主机 KV 解码器（`cai_q4m`）或同位宽 MLX Swift 解码器（`mlx_q4m`，`vmax = 64`）。单项流式每增加 1 秒请求一次（共 28 次请求，每条 5 遍中位数）；端到端实时流式按 1× 播放速率每约 0.3 秒触发一次「转写 → 整理」（静音运行，6 轮 × 4 条 = 24 条共 151.5 秒音频）。
 - **整机功耗口径**：手机拔线、解锁常亮，从 Mac 端执行 `xcrun xctrace record --instrument "Power Profiler"` 采集 1 Hz `SystemPowerLevel`（`%/h`），乘 19 Wh ÷ 100 折算为瓦特，用 `toc` `start-date` 对齐手机墙钟并跳过窗口前 3 秒爬坡；单条净耗电 =（工作窗口功率 − 稳态空闲功率）× 窗口秒数 ÷ 完成条数。
 
 ## 怎么复现
@@ -171,5 +171,6 @@ iOS 27 上 App 内读不到电池电流（采样数恒为 0），系统按进程
 
 ## 变更记录
 
+- 2026-12-23：更正「怎么测的」里 ASR-1.7B 编码器在 ANE 侧的 Core ML 设置：实际是 `.cpuAndNeuralEngine`，此前误写为 `.all`。实测数据不变。
 - 2026-12-22：调整文章结构，将叙事重心与图表聚焦于 `Qwen3.5-0.8B` 口语整理上 iPhone ANE 的树形入口机制、消融提速、63% 节能及破除实时流式「半 ANE 功耗陷阱」。
 - 2026-12-21：首发，发布 iPhone 17 Pro Max（A19 Pro 12 GB）上「Qwen3-ASR-1.7B 转写 + Qwen3.5-0.8B 整理」同 4 位全链路 ANE 对 MLX GPU 实测对比。

@@ -3,7 +3,7 @@ id: LN-0012
 title: "Voice Transcription and Cleanup on the iPhone ANE"
 subtitle: "Cleaning up a recording on the Apple Neural Engine takes 59–103 ms with 63% less energy than GPU. Paired with transcription, final text arrives in 0.28 s."
 date: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-23
 type: 对比评测
 category: model-engineering
 confidence: 初步
@@ -137,7 +137,7 @@ Standalone 0.8B on ANE takes just **0.52 GB**. On GPU, forgetting to cap the MLX
   - **ANE**: 3-chunk × 8-layer Core AI tree-entry build (`lut4_c3p`, 18 Gated DeltaNet + 6 full-attention layers, 4-bit LUT, omitting `T=1`/`T=16`, exposing `t2/t8/t12/t24/t32` and `p64` prefill; runtime loads `t2/t8/p64` with an 8-partition `pm` argmax head).
   - **GPU**: Hand-written Swift `mlx-swift 0.32.3` model (4-bit group-64, 18 Gated DeltaNet Metal kernel layers + explicit state snapshot/restore; MLX cache capped at 64 MB in the live app and 256 MB in isolated power runs).
   - **Cleanup algorithm**: 407-token few-shot prompt (386 fixed prefix tokens cached; ANE snapshots only `rec`/`conv`, GPU snapshots DeltaNet arrays + KV offset); drafts use longest 3→2→1 suffix match in the raw transcript. Isolated runs feed identical Mac ANE transcripts to both sides (9-run medians per clip).
-- **Upstream model — Qwen3-ASR-1.7B (matched 4-bit + 8-bit `down_proj`)**: Core ML FP16 8 s encoder (`.all` on ANE, `.cpuAndGPU` on GPU) paired with a 4×7-layer Core AI host-KV decoder (`cai_q4m`) or matched MLX Swift decoder (`mlx_q4m`, `vmax = 64`). Isolated streaming issues 1 request/sec (28 requests, 5-run medians); live E2E streaming feeds 1× real-time audio with ~0.3 s "transcribe → clean" ticks (muted, 6 rounds × 4 clips = 24 utterances, 151.5 s audio).
+- **Upstream model — Qwen3-ASR-1.7B (matched 4-bit + 8-bit `down_proj`)**: Core ML FP16 8 s encoder (`.cpuAndNeuralEngine` for ANE, `.cpuAndGPU` for GPU) paired with a 4×7-layer Core AI host-KV decoder (`cai_q4m`) or matched MLX Swift decoder (`mlx_q4m`, `vmax = 64`). Isolated streaming issues 1 request/sec (28 requests, 5-run medians); live E2E streaming feeds 1× real-time audio with ~0.3 s "transcribe → clean" ticks (muted, 6 rounds × 4 clips = 24 utterances, 151.5 s audio).
 - **Whole-device power**: Unplugged, unlocked, screen kept awake; Mac runs `xcrun xctrace record --instrument "Power Profiler"` to log 1 Hz `SystemPowerLevel` (`%/h`), converted via 19 Wh / 100, aligned to phone wall-clock timestamps via `toc` `start-date` while skipping the first 3 s ramp of each window. Net energy per item = `(P_work − P_idle) × seconds / count`.
 
 ## Reproduce
@@ -171,5 +171,6 @@ Standalone 0.8B on ANE takes just **0.52 GB**. On GPU, forgetting to cap the MLX
 
 ## Changelog
 
+- 2026-12-23: Corrected the Core ML setting of the ASR-1.7B encoder on the ANE side in Method: it was `.cpuAndNeuralEngine`, not `.all` as first written. No measurements changed.
 - 2026-12-22: Refocused structure and figures around `Qwen3.5-0.8B` spoken-text cleanup on iPhone ANE (tree-entry mechanics, four-tier ablation, 63% energy savings, and breaking the live streaming "half-ANE power trap").
 - 2026-12-21: First version covering matched 4-bit Qwen3-ASR-1.7B + Qwen3.5-0.8B isolated latency, 60-second sustained whole-device energy, and three-stage real-time streaming benchmarks on iPhone 17 Pro Max (A19 Pro 12 GB).
