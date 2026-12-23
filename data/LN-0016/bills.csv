@@ -1,0 +1,5 @@
+channel,model,right,right_but_refused,caught,unusable,checked_but_wrong,not_run,read_right,run,seconds,slowest_bill_s,median_bill_s
+llama.cpp Vulkan,qwen4-35b-a3b-q4,22,15,14,0,0,4,37,51,493,58.9,4.6
+llama.cpp ROCm,qwen4-35b-a3b-q4,18,18,15,0,0,4,36,51,508,62.1,4.8
+llama.cpp CPU,qwen4-35b-a3b-q4,22,15,14,0,0,4,37,51,1324,149.6,13.4
+FastFlowLM NPU,qwen4-lowmem:35b-a3b,22,14,15,0,0,4,36,51,1711,192.7,17.7

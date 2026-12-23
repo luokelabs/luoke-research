@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0.0" y="0.0" width="1600.0" height="900.0" rx="0" fill="#FDF4E4" />
+<text x="80.0" y="96.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">32 bills right on all four channels, 11 wrong on all, <tspan fill="#E8556B">8 depend on the channel</tspan></text>
+<text x="80.0" y="138.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">One column per bill, one row per channel · the 4 bills too long to run are left out · one run per channel</text>
+<rect x="80.0" y="176.0" width="1440.0" height="620.0" rx="28" fill="#F5E9D6" />
+<text x="116.0" y="364.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">Vulkan</text>
+<text x="116.0" y="438.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">ROCm</text>
+<text x="116.0" y="512.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">CPU</text>
+<text x="116.0" y="586.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">NPU</text>
+<rect x="300.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="300.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="300.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="300.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="321.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="321.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="321.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="321.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="339.0" y="320.0" width="24.0" height="300.0" rx="8" fill="none" stroke="#E8556B" stroke-width="2.5" />
+<rect x="342.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="342.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="342.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="342.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="360.0" y="320.0" width="24.0" height="300.0" rx="8" fill="none" stroke="#E8556B" stroke-width="2.5" />
+<rect x="363.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="363.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="363.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="363.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="384.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="384.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="384.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="384.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="405.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="405.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="405.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="405.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="426.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="426.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="426.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="426.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="447.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="447.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="447.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="447.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<text x="382.5" y="302.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="16" fill="#3A1F14" text-anchor="middle" font-weight="700">China Mobile</text>
+<text x="382.5" y="648.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">phone bills</text>
+<rect x="482.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="482.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="482.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="482.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="503.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="503.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="503.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="503.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="524.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="524.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="524.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="524.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="545.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="545.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="545.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="545.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="566.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="566.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="566.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="566.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="587.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="587.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="587.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="587.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="608.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="608.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="608.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="608.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<text x="554.0" y="302.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="16" fill="#3A1F14" text-anchor="middle" font-weight="700">BOCOM</text>
+<text x="554.0" y="648.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">card statements</text>
+<rect x="643.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="643.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="643.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="643.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="664.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="664.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="664.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="664.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="685.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="685.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="685.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="685.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="706.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="706.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="706.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="706.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="727.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="727.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="727.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="727.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<text x="694.0" y="302.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="16" fill="#3A1F14" text-anchor="middle" font-weight="700">CCB</text>
+<text x="694.0" y="648.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">card statements</text>
+<rect x="762.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="762.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="762.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="762.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="780.0" y="320.0" width="24.0" height="300.0" rx="8" fill="none" stroke="#E8556B" stroke-width="2.5" />
+<rect x="783.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="783.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="783.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="783.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="804.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="804.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="804.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="804.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="825.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="825.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="825.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="825.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="846.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="846.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="846.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="846.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="867.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="867.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="867.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="867.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<text x="823.5" y="302.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="16" fill="#3A1F14" text-anchor="middle" font-weight="700">SPDB</text>
+<text x="823.5" y="648.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">card summaries</text>
+<rect x="899.0" y="320.0" width="24.0" height="300.0" rx="8" fill="none" stroke="#E8556B" stroke-width="2.5" />
+<rect x="902.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="902.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="902.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="902.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="920.0" y="320.0" width="24.0" height="300.0" rx="8" fill="none" stroke="#E8556B" stroke-width="2.5" />
+<rect x="923.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="923.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="923.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="923.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="944.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="944.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="944.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="944.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="965.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="965.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="965.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="965.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="986.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="986.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="986.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="986.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="1004.0" y="320.0" width="24.0" height="300.0" rx="8" fill="none" stroke="#E8556B" stroke-width="2.5" />
+<rect x="1007.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="1007.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="1007.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1007.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<text x="963.5" y="302.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="16" fill="#3A1F14" text-anchor="middle" font-weight="700">CMB</text>
+<text x="963.5" y="648.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">card statements</text>
+<rect x="1042.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="1042.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="1042.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="1042.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="1063.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1063.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1063.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1063.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1084.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1084.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1084.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1084.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1102.0" y="320.0" width="24.0" height="300.0" rx="8" fill="none" stroke="#E8556B" stroke-width="2.5" />
+<rect x="1105.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1105.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="1105.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="1105.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1126.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1126.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1126.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1126.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1147.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1147.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1147.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1147.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1168.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1168.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1168.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1168.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1189.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="1189.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="1189.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="1189.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="1210.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="1210.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="1210.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<rect x="1210.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#F3A9A2" />
+<text x="1135.0" y="302.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="16" fill="#3A1F14" text-anchor="middle" font-weight="700">CMB</text>
+<text x="1135.0" y="648.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">card summaries</text>
+<rect x="1245.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1245.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1245.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1245.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1266.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1266.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1266.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1266.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1287.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1287.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1287.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1287.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1308.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1308.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1308.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1308.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1329.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1329.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1329.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1329.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1350.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1350.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1350.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1350.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1371.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1371.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1371.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1371.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1392.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1392.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1392.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1392.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1413.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1413.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1413.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1413.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1431.0" y="320.0" width="24.0" height="300.0" rx="8" fill="none" stroke="#E8556B" stroke-width="2.5" />
+<rect x="1434.0" y="330.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1434.0" y="404.0" width="18.0" height="58.0" rx="6" fill="#4A2D22" />
+<rect x="1434.0" y="478.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<rect x="1434.0" y="552.0" width="18.0" height="58.0" rx="6" fill="#E8556B" />
+<text x="1348.5" y="302.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="16" fill="#3A1F14" text-anchor="middle" font-weight="700">CMB</text>
+<text x="1348.5" y="648.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" fill="#7A6356" text-anchor="middle">card notices</text>
+<rect x="116.0" y="716.0" width="28.0" height="16.0" rx="8" fill="#E8556B" />
+<text x="154.0" y="730.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#3A1F14" text-anchor="start">read right, accepted</text>
+<rect x="362.0" y="716.0" width="28.0" height="16.0" rx="8" fill="#F3A9A2" />
+<text x="400.0" y="730.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#3A1F14" text-anchor="start">read right, not accepted</text>
+<rect x="644.8" y="716.0" width="28.0" height="16.0" rx="8" fill="#4A2D22" />
+<text x="682.8" y="730.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#3A1F14" text-anchor="start">read wrong, caught</text>
+<rect x="872.4" y="712.0" width="22.0" height="24.0" rx="6" fill="none" stroke="#E8556B" stroke-width="2.5" />
+<text x="904.4" y="730.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#3A1F14" text-anchor="start">bills that depend on the channel</text>
+</svg>

@@ -1,0 +1,7 @@
+a,b,bills_with_a_different_verdict,bills_where_read_right_differs
+llama.cpp Vulkan,llama.cpp ROCm,7,5
+llama.cpp Vulkan,llama.cpp CPU,7,6
+llama.cpp Vulkan,FastFlowLM NPU,6,5
+llama.cpp ROCm,llama.cpp CPU,6,3
+llama.cpp ROCm,FastFlowLM NPU,7,4
+llama.cpp CPU,FastFlowLM NPU,4,3

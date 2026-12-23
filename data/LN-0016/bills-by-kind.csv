@@ -1,0 +1,8 @@
+issuer_kind,bills,llama.cpp Vulkan: read right,llama.cpp ROCm: read right,llama.cpp CPU: read right,FastFlowLM NPU: read right,llama.cpp Vulkan: caught,llama.cpp ROCm: caught,llama.cpp CPU: caught,FastFlowLM NPU: caught
+中国移动 phone_bill,8,5,3,3,3,3,5,5,5
+交通银行 card_statement,11,6,6,6,6,1,1,1,1
+中国建设银行 card_statement,5,3,3,3,3,2,2,2,2
+浦发银行 card_summary,6,5,6,6,6,1,0,0,0
+招商银行 card_statement,6,6,5,5,5,0,1,1,1
+招商银行 card_summary,9,3,4,4,3,6,5,5,6
+招商银行 card_notice,10,9,9,10,10,1,1,0,0
