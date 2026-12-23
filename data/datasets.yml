@@ -133,3 +133,18 @@ datasets:
     source: https://github.com/luokelabs/roundtable-demo
     licence: Apache-2.0（仅公开汇总延迟、功耗与正确率指标）
     class: internal-eval-only
+  gsm8k-100:
+    name: GSM8K 测试集 100 题抽样子集（seed 0）
+    source: https://github.com/openai/grade-school-math
+    licence: MIT（仅公开分数）
+    class: public
+  cmmlu-134:
+    name: CMMLU 134 题抽样子集（67 学科 × 2 题，seed 0）
+    source: https://huggingface.co/datasets/haonan-li/cmmlu
+    licence: CC-BY-NC-SA 4.0（评测基准，仅公开分数）
+    class: internal-eval-only
+  humaneval-plus-82:
+    name: HumanEval+ 82 题抽样子集（seed 0）
+    source: https://github.com/evalplus/evalplus
+    licence: Apache-2.0（仅公开分数）
+    class: public
