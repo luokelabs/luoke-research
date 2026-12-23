@@ -148,3 +148,13 @@ datasets:
     source: https://github.com/evalplus/evalplus
     licence: Apache-2.0（仅公开分数）
     class: public
+  luoke-bench-bills-55:
+    name: luoke-bench 账单读取 55 张（脱敏的真实账单：话费、信用卡账单、账单摘要、交易提醒；每张有逐项核过的答案）
+    source: https://github.com/luokelabs/luoke-bench
+    licence: Apache-2.0（题目和答案公开在 luokelabs/luoke-bench 的 mail/bills/dataset；这里只公开判定和用时）
+    class: public
+  luoke-bench-mail-48:
+    name: luoke-bench 邮件分拣的 48 条请求（虚构的邮件，测引擎速度用；提示词共 50,910 个 token）
+    source: https://github.com/luokelabs/luoke-bench
+    licence: Apache-2.0（这份请求文件不在公开仓库里，只公开速度）
+    class: internal-eval-only

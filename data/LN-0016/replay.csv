@@ -1,0 +1,8 @@
+channel,model,concurrency,completed,failed,requests_per_minute,first_token_median_s,request_median_s,output_tokens_per_s_total,decode_tokens_per_s_median,input_tokens,reused_tokens,output_tokens,same_as_one_at_a_time,seconds
+llama.cpp ROCm,qwen4-35b-a3b-q4,1,48,0,17.5,0.27,2.97,40.1,44.0,50910,42023,6591,,164.5
+llama.cpp ROCm,qwen4-35b-a3b-q4,4,48,0,33.7,0.97,5.73,76.6,27.4,50910,40986,6547,6,85.5
+llama.cpp ROCm,qwen4-35b-a3b-q4,8,48,0,38.4,1.89,8.93,87.6,16.9,50910,42768,6562,3,75.0
+llama.cpp Vulkan,qwen4-35b-a3b-q4,1,48,0,17.7,0.3,2.84,41.7,46.2,50910,42023,6791,,163.0
+llama.cpp Vulkan,qwen4-35b-a3b-q4,4,48,0,31.7,1.01,6.23,74.6,26.6,50910,40986,6779,2,90.9
+llama.cpp Vulkan,qwen4-35b-a3b-q4,8,48,0,39.4,1.95,9.68,90.2,16.8,50910,42768,6602,3,73.2
+FastFlowLM NPU,qwen4-lowmem:35b-a3b,1,48,0,2.1,0.84,29.34,13.8,14.3,50862,39104,19183,,1395.0
