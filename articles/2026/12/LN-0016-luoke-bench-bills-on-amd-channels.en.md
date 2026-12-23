@@ -110,6 +110,16 @@ The NPU's 2.1 requests per minute cannot be directly compared with GPU throughpu
 
 Recording: [the terminal panel during the ROCm and Vulkan replay](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-gpu.mp4), at 3x, 4 min 47 s. The NPU pass has its own: [6x, 4 min 30 s](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-npu.mp4).
 
+### 4. Outlook: where the NPU's potential lies
+
+This section is our judgment, not a measurement.
+
+- **What the data already shows**　The NPU read 36 bills right, as many as ROCm, and likewise had no wrong reading accepted; GPU utilization was 0% during the NPU replay. Background work that is not time-critical, such as reading bills or triaging mail, can go to the NPU on these scores, leaving the GPU and the 96 GiB assigned to it for work that needs an immediate answer.
+- **How far speed is behind**　For the 55 bills the NPU took 28:31 and Vulkan 8:13. In the replay the NPU produced 13.8 tokens/s in all against 40.1 to 41.7 for the GPU run sequentially, about a third. The NPU's output is 2.8 to 2.9 times as long as the GPU's; if the extra part can be removed each request gets faster, but we did not verify that, and it would not close the gap in decoding speed.
+- **Evidence still missing**　How much the NPU and the GPU slow each other down when each runs a task at the same time was not measured. Power was not measured with an outlet meter, so this article neither supports nor refutes the claim that the NPU uses less energy. The two sides do not run the same weights. Concurrency on the NPU was not measured.
+
+These four are what we will measure next. Until then, the NPU's potential here means good enough scores without occupying the GPU, not higher speed or lower energy use.
+
 ## Method
 
 - **Machine and software**　Ryzen AI Max 390 (12 cores, Radeon 8050S integrated graphics), 128 GB of unified memory with 96 GiB assigned to the GPU by firmware. Ubuntu 26.04.1 (kernel 7.0), ROCm and Vulkan builds of llama.cpp b13304, ROCm runtime 10.0.0; FastFlowLM 1.0.17, NPU firmware 1.1.2.65.

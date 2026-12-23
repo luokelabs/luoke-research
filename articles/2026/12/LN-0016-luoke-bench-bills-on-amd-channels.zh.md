@@ -110,6 +110,16 @@ NPU 的每分钟 2.1 条不能与 GPU 直接对比：处理同一批 48 条请�
 
 录像：[ROCm 和 Vulkan 重放时的终端面板](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-gpu.mp4)，3 倍速，4 分 47 秒。NPU 那一轮另有一段：[6 倍速，4 分 30 秒](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-npu.mp4)。
 
+### 四、展望：NPU 的潜力在哪
+
+这一节是我们的判断，不是测量结果。
+
+- **已经有数据的**　NPU 读对 36 张，和 ROCm 一样多，同样没有一张读错还被采信；NPU 重放期间 GPU 占用率为 0%。读账单、分拣邮件这类不赶时间的后台任务，按这次的成绩可以交给 NPU，显卡和划给它的 96 GiB 内存留给需要即时响应的任务。
+- **速度还差多少**　读完 55 张，NPU 用 28 分 31 秒，Vulkan 用 8 分 13 秒。重放里 NPU 的合计输出速度是 13.8 token/秒，GPU 串行是 40.1 到 41.7，约为三分之一。NPU 的输出比 GPU 长 2.8 到 2.9 倍，如果多出的部分可以去掉，每条请求会更快，但这一点没有核实，解码速度的差距也不会因此消失。
+- **还缺的证据**　NPU 和 GPU 同时各跑一个任务时互相拖慢多少，没有测。功耗没有用插座功率计测量，「NPU 更省电」这次既不能支持也不能否定。两边用的不是同一份权重。NPU 上的并发没有测。
+
+这四项是我们接下来要补的。在补齐之前，NPU 的潜力指的是「成绩够用、不占显卡」，不是「更快」或「更省电」。
+
 ## 怎么测的
 
 - **机器和软件**　Ryzen AI Max 390（12 核，Radeon 8050S 集显），128 GB 统一内存，固件为显卡划出 96 GiB。Ubuntu 26.04.1（内核 7.0），llama.cpp b13304 的 ROCm 与 Vulkan 构建，ROCm 运行库 10.0.0；FastFlowLM 1.0.17，NPU 固件 1.1.2.65。
