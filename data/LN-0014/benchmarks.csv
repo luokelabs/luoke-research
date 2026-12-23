@@ -23,3 +23,5 @@ iOS,iPhone 17 Pro Max A19 Pro 12 GB,ANE,full-8bit 75s CAP2048 roundtable,stream,
 iOS,iPhone 17 Pro Max A19 Pro 12 GB,GPU,MLX-8bit 120s roundtable,stream,roundtable-berlin-8spk,104,,,,1004,1863,,,,,,2.10,2.85
 iOS,iPhone 17 Pro Max A19 Pro 12 GB,GPU,MLX-8bit 120s roundtable,stream,roundtable-gameshow-8spk,113,,,,1118,2119,,,,,,2.10,2.66
 iOS,iPhone 17 Pro Max A19 Pro 12 GB,GPU,MLX-8bit 120s roundtable,stream,roundtable-8lang-8spk,46,,,,1015,3957,,,,,,2.10,2.64
+iOS,iPhone 17 Pro Max A19 Pro 12 GB,ANE,full-8bit 75s CAP2048 roundtable,stream,roundtable-10min-soak,428,,,,1028,1973,,,,6.32,8.2,J/update,,1.65
+iOS,iPhone 17 Pro Max A19 Pro 12 GB,GPU,MLX-8bit 120s roundtable,stream,roundtable-10min-soak,282,,,,1370,4527,,,,6.67,13.8,J/update,,2.69

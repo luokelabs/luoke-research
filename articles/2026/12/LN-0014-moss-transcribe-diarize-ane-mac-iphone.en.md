@@ -11,6 +11,7 @@ topics: [ANE, Speech, Quantization, Decoding, Memory and caching]
 models: [MOSS-Transcribe-Diarize, WeSpeaker-ResNet34-LM]
 hardware: M6 32 GB
 sources:
+  - https://github.com/luokelabs/moss-transcribe-diarize-ane
   - https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize
   - https://github.com/luokelabs/roundtable-demo
   - https://github.com/luokelabs/luoke-bench
@@ -24,16 +25,16 @@ supersedes: []
 datasets: [luoke-bench-voice-300]
 cover: ../../../assets/LN-0014/cover.svg
 lang: en
-summary: "We ported the 0.9B end-to-end speech transcription and diarization model MOSS-Transcribe-Diarize to the Apple Neural Engine (ANE) on both Mac (M6 32 GB) and iPhone 17 Pro Max (A19 Pro 12 GB), and ran a matched comparison against MLX GPU using the same distilled short-window encoder and 64-token re-aligned draft verification. Results split by device: on iPhone, ANE is 31% faster on short utterances (177 vs 253 ms) and uses 31% less net energy while streaming (2.88 vs 4.18 J/s of audio); on M6, the GPU is faster at every stage (226 vs 347 ms on 26 s dialogs), while ANE cuts net energy by 39% and frees the GPU. Compressing the short-window encoder and embeddings to full 8-bit (1.87 → 1.40 GB), extending the decoder to CAP 2048 (75 s sliding window), and adding a 13 MB voiceprint model brought ANE end-to-end into our iPhone roundtable demo: peak memory drops to 1.64 GB (>1 GB below GPU), worst-case updates halve to 3.9–4.7 s, and speaker tracking matches the 120 s GPU build."
+summary: "We ported the 0.9B end-to-end speech transcription and diarization model MOSS-Transcribe-Diarize to the Apple Neural Engine (ANE) on Mac (M6 32 GB) and iPhone 17 Pro Max (A19 Pro 12 GB) for a matched comparison against MLX GPU. Speed flips by device: on iPhone, ANE is 31% faster on short utterances (177 vs 253 ms) and uses 31% less streaming net energy (2.88 vs 4.18 J/s); on M6, GPU wins latency across every stage (226 vs 347 ms on 26 s dialogs) while ANE saves 39% net energy and frees the GPU. With full 8-bit compression (1.40 GB), a 75 s sliding window, and a 13 MB voiceprint model, ANE runs a 10-minute unplugged iPhone roundtable soak without thermal throttling (1.00 → 1.05 s updates, 41% less net energy per update at 8.2 vs 13.8 J, 1.65 GB peak memory), while GPU hits serious throttling at minute 5 and slows ~2.5× (0.97 → 2.45 s). Code and Swift runtime are now open-source."
 ---
 
-> This is a research note from Luoke Labs evaluating end-to-end porting of [OpenMOSS-Team/MOSS-Transcribe-Diarize](https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize) (0.9B, Apache-2.0) to the Apple Neural Engine (ANE) on Mac and iPhone, measuring latency, power, memory boundaries, and multi-speaker meeting integration. For our earlier pure-ASR ANE study on Qwen3-ASR-1.7B, see [Running Qwen3-ASR-1.7B on Mac and iPhone ANE](https://luoke.ai/zh/blog/qwen3-asr-ane-mac-iphone).
+> This is a research note from Luoke Labs evaluating end-to-end porting of [OpenMOSS-Team/MOSS-Transcribe-Diarize](https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize) (0.9B, Apache-2.0) to the Apple Neural Engine (ANE) on Mac and iPhone, measuring latency, power, thermals, memory boundaries, and multi-speaker meeting integration. Export scripts, benchmarks, and the standalone Swift runtime are open-sourced at [luokelabs/moss-transcribe-diarize-ane](https://github.com/luokelabs/moss-transcribe-diarize-ane); for our earlier pure-ASR ANE study on Qwen3-ASR-1.7B, see [Running Qwen3-ASR-1.7B on Mac and iPhone ANE](https://luoke.ai/zh/blog/qwen3-asr-ane-mac-iphone).
 
 ## Conclusions
 
 - **Same model, opposite speed winners by device — ANE for iPhone, workload-dependent on M6**: Under an apples-to-apples setup (distilled 8 / 20 / 30 s encoder windows, streaming draft re-alignment, and up to 64-token draft verification on both sides), **iPhone 17 Pro Max** ANE beats GPU by **31%** on short utterances (**177 vs 253 ms**), stays steadier on dialogs (619 vs 644 ms; p90 1,121 vs 1,853 ms), and cuts streaming net energy per audio second by **31%** (**2.88 vs 4.18 J**). On **M6 32 GB**, the GPU is faster across encoding, prefill, and decoding (**104 vs 114 ms** on short clips; **226 vs 347 ms** on 26 s dialogs), leaving ANE's advantage squarely in **39% lower net energy** (**23.4 vs 38.6 J/item**), 37% lower whole-machine power (23.3 vs 37.2 W), and zero GPU contention.
 - **Why Qwen3-ASR-1.7B beat the M6 GPU by 1.8× while MOSS does not**: Model architecture drives the difference. Qwen3-ASR-1.7B pairs a native **8 s chunked encoder** (completed chunks freeze so both encoder features and audio KV rows are reused across drafts) with a **1.7B decoder** (where single-token ANE matches GPU). MOSS pairs a **Whisper-medium 30 s global bidirectional encoder** (every new second shifts all prior frames, preventing >90% of prompt rows from being reused, and taking 142 ms on M6 ANE) with a small **0.6B decoder** (5.9 ms/token on M6 GPU vs 7.9 ms on ANE due to fixed dispatch and KV-read overhead).
-- **Full 8-bit compression + one-encoder-at-a-time lets ANE beat GPU by >1 GB in the iPhone roundtable demo**: Although multi-function Core ML packages deduplicate weights on disk, each activated fp16 window still wires ~610 MB on ANE; holding only the active window cuts benchmark peak memory from **2.69 / 2.79 GB down to 1.70 / 1.77 GB**. Further compressing the short-window encoder (628 → 314 MB) and embeddings (311 → 156 MB) to 8-bit (total bundle **1.87 → 1.40 GB**, near GPU's 1.32 GB), extending the decoder to **CAP 2048 (75 s sliding window)**, and pairing it with a 13 MB `WeSpeaker-ResNet34-LM` merger plus an empty-embedding fix brings ANE end-to-end into the iPhone roundtable demo: speaker tracking matches the 120 s GPU build (8/8 roundtable, 7/8 quiz show, 7/8 8-language), peak memory stays at **1.63–1.64 GB** (>1 GB below GPU's 2.64–2.85 GB), and worst-case updates drop to **3.9–4.7 s** (half of GPU's 6.3–8.2 s).
+- **Full 8-bit ANE in the iPhone roundtable: >1 GB less memory, zero thermal slowdown over 10 minutes, and 41% less energy per update**: Although multi-function Core ML packages deduplicate weights on disk, each activated fp16 window still wires ~610 MB on ANE; holding only the active window cuts benchmark peak memory from **2.69 / 2.79 GB down to 1.70 / 1.77 GB**. Quantizing the short-window encoder and embeddings to 8-bit (bundle **1.87 → 1.40 GB**, near GPU's 1.32 GB), extending the decoder to **CAP 2048 (75 s sliding window)**, and adding a 13 MB `WeSpeaker-ResNet34-LM` voiceprint brings ANE to parity with 120 s GPU on speaker tracking (8/8 roundtable, 7/8 quiz show, 7/8 8-language) at **1.63–1.65 GB** peak memory (>1 GB below GPU). In a **10-minute unplugged soak**, GPU hits serious throttling (level 2) at minute 5 and slows from 0.97 s to **2.45 s**, while ANE stays steady at **1.00 → 1.05 s**, completes 52% more updates (**428 vs 282**), and cuts net energy per update by **41%** (**8.2 vs 13.8 J**).
 
 ## Data
 
@@ -146,8 +147,30 @@ Four combined upgrades brought both **full 8-bit ANE** and **GPU** cleanly into 
 | 4 real Chinese long clips (9–11 spk, Mac) | All right / 15.7% / — | — | — | — |
 
 The trade-off on iPhone is now crisp:
-- **8-bit ANE wins on stability, memory, and tail latency**: All three runs stayed at `thermal 0`, peak memory held steady at **1.63–1.64 GB** (**1.0–1.2 GB less** than GPU), p90 and worst-case updates were roughly half of GPU (3.88–4.67 s vs 6.29–8.25 s max), and ANE supports background execution (whereas iOS stops GPU work in the background).
+- **8-bit ANE wins on stability, memory, and tail latency**: All three shorter runs stayed at `thermal 0`, peak memory held steady at **1.63–1.64 GB** (**1.0–1.2 GB less** than GPU), and p90 / worst-case updates were roughly half of GPU (3.88–4.67 s vs 6.29–8.25 s max).
 - **120 s GPU keeps a small WER edge**: Combining a 75 s window with 8-bit compression adds 1.0–2.6 percentage points of WER vs 120 s GPU (5.2% vs 3.9%, 8.8% vs 7.8%, 4.2% vs 1.6%), though both still dramatically outperform the separate-diarizer baseline under heavy overlap (22.2% WER, 17.6% DER on the quiz show).
+
+### 7. 10-Minute Unplugged Soak: Thermal Throttling & Energy per Update
+
+![iPhone 17 Pro Max 10-minute unplugged soak power and update latency](../../../assets/LN-0014/fig5-phone-soak-en.svg)
+
+To test sustained thermals and efficiency on battery, we ran a continuous 10 min 11 s multi-speaker recording on an **unplugged iPhone 17 Pro Max** (fixed brightness, Wi-Fi, single app toggling ANE vs GPU) in the sequence `2 min idle → 10 min ANE → 3 min cooldown → 10 min GPU → 2 min idle`, recording Power Profiler alongside memory and thermal state:
+
+| 10-minute unplugged soak (iPhone 17 Pro Max) | **ANE 8-bit (75 s)** | GPU MLX (120 s) |
+|---|---:|---:|
+| Average power / battery drain | **6.32 W (33.2 %/h)** | 6.67 W (35.1 %/h) |
+| Minute 1 → 10 power (W) | **5.45 → 6.44** | 8.89 → 5.72 |
+| Thermal transitions (s) | **497 s to level 1** | 66 s to level 1 / 295 s to level 2 |
+| Update p50 (start → end, s) | **1.00 → 1.05** | 0.97 → 2.45 |
+| Update p50 / p90 / max (s) | **1.03 / 1.97 / 15.2** | 1.37 / 4.53 / 19.2 |
+| Completed updates / updates >5 s | **428 / 5** | 282 / 25 |
+| Net energy per update (idle subtracted, J) | **8.2** | 13.8 |
+| Peak memory (GB) | **1.65** | 2.69 |
+
+This 10-minute soak highlights a classic mobile trap hidden by average watts alone:
+- **Average power looks only 5% apart (6.32 vs 6.67 W) because the GPU thermally throttled after 5 minutes**: GPU power opened at **8.89 W**, hit thermal level 1 at 66 s and serious level 2 at 295 s, then fell to **5.72 W** as the phone throttled—slowing 2-minute median updates ~2.5× (0.97 → **2.45 s**) and completing only 282 updates.
+- **ANE stays flat and cuts net energy per update by 41%**: ANE remained at `thermal 0` for over 8 minutes (level 1 at 497 s), held 2-minute median latency at **1.00 → 1.05 → 0.99 → 0.98 → 1.05 s**, completed **428 updates** (+52%), and used **8.2 J** net per update vs 13.8 J on GPU (**−41%** after subtracting ~0.6 W idle).
+- **Window-cut stall tail exposed**: While ANE had 5× fewer >5 s stalls than GPU (5 vs 25), its worst stall hit **15.2 s** (394 decoder calls, 1,633 tokens) right at a 75 s window cut when draft alignment missed and fell back to near token-by-token regeneration (GPU saw window-cut stalls up to 19.2 s as well).
 
 ## Method
 
@@ -163,13 +186,14 @@ The trade-off on iPhone is now crisp:
 
 ## Reproduce
 
-Conversion scripts and the iOS prototype are being cleaned up for release; all upstream models, benchmarks, and Swift Core AI / MLX runtime references are public:
+All export and quantization scripts, short-window distillation code, benchmark and phone-power parsers, and the standalone Swift package (`MossKit` + `mossbench`) are open-sourced in [luokelabs/moss-transcribe-diarize-ane](https://github.com/luokelabs/moss-transcribe-diarize-ane) (without converted weights or audio clips):
 
-1. **Upstream models & references**:
-   - Model weights: [OpenMOSS-Team/MOSS-Transcribe-Diarize](https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize)
+1. **Open-source code & upstream dependencies**:
+   - Export scripts & Swift runtime: [luokelabs/moss-transcribe-diarize-ane](https://github.com/luokelabs/moss-transcribe-diarize-ane) (includes full `docs/results.md` and `docs/engineering_notes.md`)
+   - Upstream model weights: [OpenMOSS-Team/MOSS-Transcribe-Diarize](https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize)
    - Speaker embedding model: [WeSpeaker ResNet34-LM](https://github.com/wenet-e2e/wespeaker)
    - Voice benchmark: [luokelabs/luoke-bench](https://github.com/luokelabs/luoke-bench)
-   - Swift Core AI / MLX reference runtime: [luokelabs/roundtable-demo](https://github.com/luokelabs/roundtable-demo), [Anemll/anemll-forge](https://github.com/Anemll/anemll-forge)
+   - Roundtable app & Core AI bridge references: [luokelabs/roundtable-demo](https://github.com/luokelabs/roundtable-demo), [Anemll/anemll-forge](https://github.com/Anemll/anemll-forge)
 2. **Encoder export (Core ML)**:
    - Export the 24-layer Whisper-medium encoder + 4× time merge + `VQAdaptor` as one module, replacing every GELU with `x * sigmoid(1.5957691216057308 * (x + 0.044715 * x^3))`.
    - Apply SmoothQuant (α=0.5 folded into LayerNorm and `v_proj`) and W8A8 activation quantization (`calibration_op_group_size=64`) to `q/k/v/o/fc1` on the 30 s encoder while keeping `fc2` and adaptor in fp16.
@@ -181,12 +205,12 @@ Conversion scripts and the iOS prototype are being cleaned up for release; all u
 
 ## Limitations
 
-1. **Small WER and cold-compile trade-offs on the 8-bit ANE roundtable build**: Combining a 75 s sliding window (CAP 2048) with 8-bit compression raises WER by 1.0–2.6 percentage points compared with 120 s GPU; cold first-launch compilation of all pre-warmed encoders and decoder takes ~71–140 s (subsequent launches take 1–2 s).
-2. **ANE lock-screen/background roundtable & unplugged long-meeting power not yet measured**: While ANE supports iOS background execution (unlike GPU), live roundtable measurements so far were foreground-only; lock-screen soak and unplugged meeting power remain to be recorded.
-3. **iPhone benchmark sample size and power estimation error**: Sections 1 and 5 use a 16-item subset with precomputed audio features excluded from latency; Power Profiler watt conversion from %/h carries ~10%–20% absolute uncertainty (relative comparisons on the same phone remain reliable).
-4. **Python driver overhead on M6 ANE**: On M6, the ANE run drew 8.65 W on the CPU rail (vs 4.65 W on GPU) due to Python orchestration, mel extraction, and host KV copies; porting the M6 driver to Swift should further reduce total power.
-5. **4-bit decoder and long live-meeting mic validation pending**: 4-bit accuracy on the 0.6B decoder has not yet been measured; synthetic macOS Japanese and Korean voices in the 8-language clip remain too acoustically similar and still merge into one speaker (7/8); and low free disk space (≤12 GB) triggers macOS cache eviction of Core ML / Core AI caches.
+1. **Occasional 5–15 s window-cut stalls remain open**: During the 10-minute soak, ANE hit a worst-case 15.2 s stall (394 calls, 1,633 tokens) on a 75 s window cut when draft alignment missed and nearly regenerated token-by-token; GPU also saw window-cut stalls up to 19.2 s. Fixing window-cut draft alignment is currently underway.
+2. **10-minute unplugged soak caveats**: Each backend ran once, and GPU ran second with mild residual warmth (briefly thermal level 1 at t=0, dropping to 0 at 12 s before climbing); the two shipping builds also use different window lengths (75 s vs 120 s). A reversed-order (GPU-first) re-run is pending.
+3. **Small WER / cold-compile trade-offs and untested mobile scenarios**: Combining a 75 s window with 8-bit compression adds 1.0–2.6 percentage points of WER vs 120 s GPU, and first-launch compilation takes ~71–140 s (1–2 s thereafter). ANE background/lock-screen execution, live iPhone microphone capture, 30–60 minute meetings, and speaker audio playback checks have not yet been tested.
+4. **iPhone short-clip sample size and power estimation error**: Sections 1 and 5 use a 16-item subset with precomputed audio features excluded from latency; Power Profiler watt conversion from %/h carries ~10%–20% absolute uncertainty (relative comparisons on the same phone remain reliable).
+5. **M6 driver overhead, cold repo build, and edge cases**: On M6, the Python ANE driver drew 8.65 W on the CPU rail (vs 4.65 W on GPU); porting to Swift should lower total power. While the public Swift package compiles independently and matches app output segment-for-segment, a full cold build from an empty directory (including ~3 h short-window distillation) has not yet been run end-to-end. 4-bit accuracy on the 0.6B decoder is unmeasured; synthetic macOS Japanese and Korean voices in the 8-language clip still merge into one speaker (7/8); and low free disk space (≤12 GB) triggers macOS Core ML / Core AI cache eviction.
 
 ## Changelog
 
-- 2026-12-23: First version covering matched M6 (32 GB) and iPhone 17 Pro Max (A19 Pro 12 GB) ANE vs GPU benchmarks for MOSS-Transcribe-Diarize, one-encoder-at-a-time memory optimization, architectural comparison against Qwen3-ASR-1.7B, and multi-speaker roundtable demo integration.
+- 2026-12-23: First version covering matched M6 (32 GB) and iPhone 17 Pro Max (A19 Pro 12 GB) ANE vs GPU benchmarks for MOSS-Transcribe-Diarize, one-encoder-at-a-time memory optimization, architectural comparison against Qwen3-ASR-1.7B, multi-speaker roundtable integration, 10-minute unplugged iPhone thermal/power soak, and the public release of [luokelabs/moss-transcribe-diarize-ane](https://github.com/luokelabs/moss-transcribe-diarize-ane).
