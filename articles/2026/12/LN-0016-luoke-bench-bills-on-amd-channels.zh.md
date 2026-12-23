@@ -65,7 +65,7 @@ Vulkan 与 ROCm 用时相差 15 秒；CPU 用时为 GPU 的 2.6 到 2.7 倍，NP
 
 招商银行账单摘要难度较高，9 张中仅读对 3 或 4 张，错误集中在还款日与最低还款额；招商银行交易提醒正确率最高，10 张中读对 9 或 10 张。交通银行信用卡账单共 11 张，表中只计实际运行的 7 张，其余 4 张即超长未跑的账单；`bills-by-kind.csv` 的张数列含这 4 张。完整数据见 [bills.csv](../../../data/LN-0016/bills.csv) 与 [bills-by-kind.csv](../../../data/LN-0016/bills-by-kind.csv)。
 
-<video controls preload="none" poster="https://raw.githubusercontent.com/luokelabs/luoke-research/main/assets/LN-0016/video-bills.jpg" src="https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-vulkan.mp4" style="max-width:100%"></video>
+<video autoplay muted loop playsinline controls poster="https://raw.githubusercontent.com/luokelabs/luoke-research/main/assets/LN-0016/video-bills.jpg" src="https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-vulkan.mp4" style="max-width:100%"></video>
 
 录像：[Vulkan 读完 55 张账单的整轮](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-vulkan.mp4)，约 1 分钟：等待已压缩，整体再加速约 1.4 倍，每张的实际用时显示在画面里。另外三条通道：[ROCm](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-rocm.mp4) · [CPU](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-cpu.mp4) · [NPU](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-npu.mp4)。
 
@@ -106,7 +106,7 @@ Vulkan 与 ROCm 用时相差 15 秒；CPU 用时为 GPU 的 2.6 到 2.7 倍，NP
 
 NPU 的每分钟 2.1 条不能与 GPU 直接对比：处理同一批 48 条请求时，NPU 输出了 19,183 个 token，为 GPU 的 2.8 到 2.9 倍，导致单条中位耗时达 29.34 秒。多出的输出内容是什么，这次没有核实，重放记录仅保存了结果哈希。NPU 运行期间 GPU 占用率为 0%。完整数值见 [replay.csv](../../../data/LN-0016/replay.csv)。
 
-<video controls preload="none" poster="https://raw.githubusercontent.com/luokelabs/luoke-research/main/assets/LN-0016/video-replay.jpg" src="https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-gpu.mp4" style="max-width:100%"></video>
+<video autoplay muted loop playsinline controls poster="https://raw.githubusercontent.com/luokelabs/luoke-research/main/assets/LN-0016/video-replay.jpg" src="https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-gpu.mp4" style="max-width:100%"></video>
 
 录像：[ROCm 和 Vulkan 重放时的终端面板](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-gpu.mp4)，约 15 倍速，1 分钟。NPU 那一轮另有一段：[约 28 倍速，1 分钟](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-npu.mp4)。
 
