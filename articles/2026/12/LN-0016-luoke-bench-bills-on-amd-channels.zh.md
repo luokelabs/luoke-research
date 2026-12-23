@@ -67,7 +67,7 @@ Vulkan 与 ROCm 用时相差 15 秒；CPU 用时为 GPU 的 2.6 到 2.7 倍，NP
 
 <video controls preload="none" poster="https://raw.githubusercontent.com/luokelabs/luoke-research/main/assets/LN-0016/video-bills.jpg" src="https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-vulkan.mp4" style="max-width:100%"></video>
 
-录像：[Vulkan 读完 55 张账单的整轮](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-vulkan.mp4)，1 分 18 秒，等待已压缩，每张的实际用时显示在画面里。另外三条通道：[ROCm](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-rocm.mp4) · [CPU](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-cpu.mp4) · [NPU](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-npu.mp4)。
+录像：[Vulkan 读完 55 张账单的整轮](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-vulkan.mp4)，约 1 分钟：等待已压缩，整体再加速约 1.4 倍，每张的实际用时显示在画面里。另外三条通道：[ROCm](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-rocm.mp4) · [CPU](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-cpu.mp4) · [NPU](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-npu.mp4)。
 
 ### 二、逐张对照：8 张随通道变
 
@@ -108,7 +108,7 @@ NPU 的每分钟 2.1 条不能与 GPU 直接对比：处理同一批 48 条请�
 
 <video controls preload="none" poster="https://raw.githubusercontent.com/luokelabs/luoke-research/main/assets/LN-0016/video-replay.jpg" src="https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-gpu.mp4" style="max-width:100%"></video>
 
-录像：[ROCm 和 Vulkan 重放时的终端面板](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-gpu.mp4)，3 倍速，4 分 47 秒。NPU 那一轮另有一段：[6 倍速，4 分 30 秒](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-npu.mp4)。
+录像：[ROCm 和 Vulkan 重放时的终端面板](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-gpu.mp4)，约 15 倍速，1 分钟。NPU 那一轮另有一段：[约 28 倍速，1 分钟](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-npu.mp4)。
 
 ### 四、展望：NPU 的潜力在哪
 
@@ -128,7 +128,7 @@ NPU 的每分钟 2.1 条不能与 GPU 直接对比：处理同一批 48 条请�
 - **重放**　取邮件助手运行分拣评测时发往引擎的请求（邮件内容为虚构）前 48 条，通过 [amd-ai-bench](https://github.com/Keith-CY/amd-ai-bench/tree/v0.3.1) 0.3.1 的 `--replay` 原样重发，单条提示词约 1,060 个 token。首字耗时与单条耗时取 48 条中位数；每分钟条数与合计 token/秒按整轮总耗时计算。结果仅保留体积、耗时与回复哈希。
 - **CPU 那一组的来历**　该组最初是 ROCm 后端的首次尝试：手动启动 ROCm 版引擎时未传入运行库路径，引擎未检测到 GPU 且未报错，整模型回落至 CPU 执行。因耗时约为 Vulkan 的 2.7 倍而被察觉。该次结果按实际运行情况标记为 CPU 保留，随后补齐运行库重跑 ROCm，日志显示设备为 ROCm0。
 - **次数和顺序**　账单评测每条通道各跑了 1 遍，同一时刻仅启动一个引擎。GPU 重放各跑了 2 遍，表中为第 2 遍数据；两遍之间并发 1 的每分钟条数相同，并发 4 与并发 8 的差异在 6% 以内。NPU 重放跑了 1 遍，仅测试并发 1。
-- **录像**　每一组都录了终端。账单的四段把间隔等待压缩到最多 1.5 秒，颜色是按判定加在录下来的输出上的；重放的两段分别以 3 倍速和 6 倍速播放，画面里的本地路径换成了占位名称。
+- **录像**　每一组都录了终端。每段剪到约 1 分钟：账单的四段把间隔等待压缩到最多 1.5 秒，再整体加速约 1.4 倍，颜色是按判定加在录下来的输出上的；重放的两段分别约以 15 倍速和 28 倍速播放，画面里的本地路径换成了占位名称。
 
 ## 怎么复现
 

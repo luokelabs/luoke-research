@@ -67,7 +67,7 @@ CMB card summaries were the hardest, with only 3 or 4 of 9 read right and errors
 
 <video controls preload="none" poster="https://raw.githubusercontent.com/luokelabs/luoke-research/main/assets/LN-0016/video-bills.jpg" src="https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-vulkan.mp4" style="max-width:100%"></video>
 
-Recording: [the whole Vulkan pass over the 55 bills](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-vulkan.mp4), 1 min 18 s with idle waits cut; the real time of each bill is on screen. The other three channels: [ROCm](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-rocm.mp4) · [CPU](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-cpu.mp4) · [NPU](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-npu.mp4).
+Recording: [the whole Vulkan pass over the 55 bills](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-vulkan.mp4), about 1 minute: idle waits are cut and the whole is sped up about 1.4x; the real time of each bill is on screen. The other three channels: [ROCm](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-rocm.mp4) · [CPU](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-cpu.mp4) · [NPU](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-npu.mp4).
 
 ### 2. Bill by bill: 8 depend on the channel
 
@@ -108,7 +108,7 @@ The NPU's 2.1 requests per minute cannot be directly compared with GPU throughpu
 
 <video controls preload="none" poster="https://raw.githubusercontent.com/luokelabs/luoke-research/main/assets/LN-0016/video-replay.jpg" src="https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-gpu.mp4" style="max-width:100%"></video>
 
-Recording: [the terminal panel during the ROCm and Vulkan replay](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-gpu.mp4), at 3x, 4 min 47 s. The NPU pass has its own: [6x, 4 min 30 s](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-npu.mp4).
+Recording: [the terminal panel during the ROCm and Vulkan replay](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-gpu.mp4), at about 15x, 1 minute. The NPU pass has its own: [about 28x, 1 minute](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-npu.mp4).
 
 ### 4. Outlook: where the NPU's potential lies
 
@@ -128,7 +128,7 @@ These four are what we will measure next. Until then, the NPU's potential here m
 - **Replay**　The first 48 requests sent by the mail assistant during triage evaluation (using synthetic emails), replayed unchanged via `--replay` in [amd-ai-bench](https://github.com/Keith-CY/amd-ai-bench/tree/v0.3.1) 0.3.1. Each prompt is roughly 1,060 tokens. First-token and per-request times are medians across the 48 requests; requests per minute and aggregate tokens/s are computed over total pass duration. Logged results store sizes, timings and response hashes only.
 - **Where the CPU row comes from**　It started as an initial ROCm attempt: starting the ROCm server manually without the runtime library path meant the engine saw no GPU, raised no error, and executed the full model on the CPU. We spotted it because runtime was 2.7 times that of Vulkan. That run is kept and labelled as CPU, after which ROCm was rerun with the runtime path set, logging device ROCm0.
 - **Runs and order**　Bills ran once per channel with one server active at a time. GPU replay ran twice, with the second pass reported in the table; across passes, sequential requests per minute matched and concurrencies 4 and 8 were within 6%. NPU replay ran once, at concurrency 1 only.
-- **Recordings**　The terminal was recorded for every group. In the four bill recordings idle waits are capped at 1.5 seconds and the colours were added over the recorded output by verdict; the two replay recordings play at 3x and 6x, with local paths replaced by placeholders.
+- **Recordings**　The terminal was recorded for every group. Each is cut to about 1 minute. In the four bill recordings idle waits are capped at 1.5 seconds and the whole is then sped up about 1.4x, and the colours were added over the recorded output by verdict; the two replay recordings play at about 15x and 28x, with local paths replaced by placeholders.
 
 ## Reproduce
 
