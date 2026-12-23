@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 526" width="1120" height="526" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
+  <rect width="1120" height="526" rx="20" fill="#FDF4E4"/>
+  <text x="40" y="44" font-size="21" font-weight="700" fill="#3A1F14">26 秒多人对话终稿分阶段耗时拆解（p50，ms）</text>
+  <text x="40" y="68" font-size="13" fill="#7A5E52">为什么手机与 M6 结论相反：iPhone GPU 解码掉速至 339 ms，而 M6 GPU 在编码、预填、解码三步全面领先</text>
+  <rect x="40" y="84" width="13" height="13" rx="3" fill="#F09C54"/>
+  <text x="59" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">音频编码（30 s 窗口）</text>
+  <rect x="265" y="84" width="13" height="13" rx="3" fill="#627DDD"/>
+  <text x="284" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">提示预填（约 420 行）</text>
+  <rect x="490" y="84" width="13" height="13" rx="3" fill="#E8556B"/>
+  <text x="509" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">草稿解码（约 135 token，64 宽）</text>
+  <rect x="36" y="114" width="1048" height="264" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <line x1="216.0" y1="136" x2="216.0" y2="342" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="216.0" y="362" text-anchor="middle" font-size="11.5" fill="#7A5E52">0 ms</text>
+  <line x1="313.1" y1="136" x2="313.1" y2="342" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="313.1" y="362" text-anchor="middle" font-size="11.5" fill="#7A5E52">100 ms</text>
+  <line x1="410.3" y1="136" x2="410.3" y2="342" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="410.3" y="362" text-anchor="middle" font-size="11.5" fill="#7A5E52">200 ms</text>
+  <line x1="507.4" y1="136" x2="507.4" y2="342" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="507.4" y="362" text-anchor="middle" font-size="11.5" fill="#7A5E52">300 ms</text>
+  <line x1="604.6" y1="136" x2="604.6" y2="342" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="604.6" y="362" text-anchor="middle" font-size="11.5" fill="#7A5E52">400 ms</text>
+  <line x1="701.7" y1="136" x2="701.7" y2="342" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="701.7" y="362" text-anchor="middle" font-size="11.5" fill="#7A5E52">500 ms</text>
+  <line x1="798.9" y1="136" x2="798.9" y2="342" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="798.9" y="362" text-anchor="middle" font-size="11.5" fill="#7A5E52">600 ms</text>
+  <line x1="896.0" y1="136" x2="896.0" y2="342" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="896.0" y="362" text-anchor="middle" font-size="11.5" fill="#7A5E52">700 ms</text>
+  <line x1="56" y1="240" x2="1064" y2="240" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="202" y="170" text-anchor="end" font-size="13" font-weight="700" fill="#3A1F14">iPhone · ANE</text>
+  <rect x="216.0" y="152" width="252.6" height="28" rx="5" fill="#F09C54"/>
+  <rect x="470.6" y="152" width="137.9" height="28" rx="4" fill="#627DDD"/>
+  <rect x="610.5" y="152" width="196.2" height="28" rx="5" fill="#E8556B"/>
+  <text x="342.3" y="170.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">260</text>
+  <text x="538.5" y="170.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">144</text>
+  <text x="707.5" y="170.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">204</text>
+  <text x="818.6" y="165" font-size="12.5" font-weight="700" fill="#3A1F14">p50 619 ms</text>
+  <text x="818.6" y="179" font-size="11" fill="#7A5E52">解码快 40%</text>
+  <text x="202" y="218" text-anchor="end" font-size="13" font-weight="700" fill="#3A1F14">iPhone · GPU</text>
+  <rect x="216.0" y="200" width="181.7" height="28" rx="5" fill="#F09C54"/>
+  <rect x="399.7" y="200" width="107.8" height="28" rx="4" fill="#627DDD"/>
+  <rect x="509.4" y="200" width="327.3" height="28" rx="5" fill="#E8556B"/>
+  <text x="306.8" y="218.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">187</text>
+  <text x="452.5" y="218.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">113</text>
+  <text x="672.1" y="218.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">339</text>
+  <text x="848.7" y="213" font-size="12.5" font-weight="700" fill="#3A1F14">p50 644 ms</text>
+  <text x="848.7" y="227" font-size="11" fill="#7A5E52">p90 达 1,853 ms</text>
+  <text x="202" y="274" text-anchor="end" font-size="13" font-weight="700" fill="#3A1F14">M6 · ANE</text>
+  <rect x="216.0" y="256" width="137.9" height="28" rx="5" fill="#F09C54"/>
+  <rect x="355.9" y="256" width="72.8" height="28" rx="4" fill="#627DDD"/>
+  <rect x="430.7" y="256" width="122.3" height="28" rx="5" fill="#E8556B"/>
+  <text x="285.0" y="274.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">142</text>
+  <text x="391.3" y="274.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">77</text>
+  <text x="490.9" y="274.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">128</text>
+  <text x="565.1" y="269" font-size="12.5" font-weight="700" fill="#3A1F14">p50 347 ms</text>
+  <text x="565.1" y="283" font-size="11" fill="#7A5E52">30s 编码无法复用</text>
+  <text x="202" y="322" text-anchor="end" font-size="13" font-weight="700" fill="#3A1F14">M6 · GPU</text>
+  <rect x="216.0" y="304" width="77.7" height="28" rx="5" fill="#F09C54"/>
+  <rect x="295.7" y="304" width="37.8" height="28" rx="4" fill="#627DDD"/>
+  <rect x="335.5" y="304" width="91.3" height="28" rx="5" fill="#E8556B"/>
+  <text x="254.9" y="322.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">80</text>
+  <text x="313.6" y="322.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">41</text>
+  <text x="380.2" y="322.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">96</text>
+  <text x="438.8" y="317" font-size="12.5" font-weight="700" fill="#3A1F14">p50 226 ms</text>
+  <text x="438.8" y="331" font-size="11" fill="#7A5E52">三步全最快</text>
+  <rect x="36" y="394" width="1048" height="100" rx="12" fill="#F4E7D1" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="56" y="422" font-size="13" font-weight="700" fill="#3A1F14">为什么 M6 ANE 在 Qwen3-ASR-1.7B（LN-0008）快 1.8 倍，在 MOSS 0.9B 上却跑不赢 GPU：</text>
+  <text x="56" y="448" font-size="12" fill="#7A5E52">① 0.6B 解码器偏小：M6 GPU 单字仅 5.9 ms，ANE 受固定调度与 KV 读写开销影响落到 7.9 ms（1.7B 时两者 13.3 vs 13.5 ms 打平）。</text>
+  <text x="56" y="472" font-size="12" fill="#7A5E52">② Whisper 30 s 全局注意力每多 1 秒前序帧全变，超 90% 音频 KV 无法复用（对比 Qwen3-ASR 原生 8 s 满窗复用编码仅 19 ms）。</text>
+</svg>

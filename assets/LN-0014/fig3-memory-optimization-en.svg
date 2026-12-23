@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 540" width="1120" height="540" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
+  <rect width="1120" height="540" rx="20" fill="#FDF4E4"/>
+  <text x="40" y="44" font-size="20.5" font-weight="700" fill="#3A1F14">Optimization Path: Latency Cuts on M6 &amp; ~1 GB Peak Memory Saved on Both Devices</text>
+  <text x="40" y="68" font-size="13" fill="#7A5E52">Left: M6 ANE latency ablations (p50 ms) · Right: holding only the active encoder cuts peak memory without hurting accuracy or battery</text>
+  <rect x="36" y="92" width="540" height="398" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="56" y="122" font-size="15" font-weight="700" fill="#3A1F14">M6 ANE Latency Progression (p50 ms)</text>
+  <rect x="54" y="140" width="504" height="174" rx="12" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="72" y="166" font-size="13.5" font-weight="700" fill="#3A1F14">Short Utterance (300 clips): -53%</text>
+  <text x="186" y="197" text-anchor="end" font-size="12" font-weight="600" fill="#3A1F14">Initial fp16 30s</text>
+  <rect x="196.0" y="184" width="245.6" height="17" rx="4" fill="#B8A696"/>
+  <text x="449.6" y="197" font-size="12" font-weight="600" fill="#7A5E52">241 ms</text>
+  <text x="186" y="227" text-anchor="end" font-size="12" font-weight="600" fill="#3A1F14">+ W8A8 30s</text>
+  <rect x="196.0" y="214" width="242.6" height="17" rx="4" fill="#F09C54"/>
+  <text x="446.6" y="227" font-size="12" font-weight="600" fill="#7A5E52">238 ms</text>
+  <text x="186" y="257" text-anchor="end" font-size="12" font-weight="600" fill="#3A1F14">+ 8+20s windows</text>
+  <rect x="196.0" y="244" width="133.5" height="17" rx="4" fill="#627DDD"/>
+  <text x="337.5" y="257" font-size="12" font-weight="600" fill="#7A5E52">131 ms</text>
+  <text x="186" y="287" text-anchor="end" font-size="12" font-weight="600" fill="#3A1F14">+ Re-align draft</text>
+  <rect x="196.0" y="274" width="116.2" height="17" rx="4" fill="#E8556B"/>
+  <text x="320.2" y="287" font-size="12" font-weight="700" fill="#E8556B">114 ms</text>
+  <rect x="54" y="330" width="504" height="142" rx="12" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="72" y="356" font-size="13.5" font-weight="700" fill="#3A1F14">26 s Dialog Final: -73% (73.5 -&gt; 20.8 forwards)</text>
+  <text x="186" y="393" text-anchor="end" font-size="12" font-weight="600" fill="#3A1F14">Offline (no draft)</text>
+  <rect x="196.0" y="378" width="247.3" height="21" rx="5" fill="#B8A696"/>
+  <text x="451.3" y="393" font-size="12.5" font-weight="700" fill="#7A5E52">1,260 ms</text>
+  <text x="186" y="433" text-anchor="end" font-size="12" font-weight="600" fill="#3A1F14">Stream + Re-align</text>
+  <rect x="196.0" y="418" width="67.9" height="21" rx="5" fill="#E8556B"/>
+  <text x="271.9" y="433" font-size="12.5" font-weight="700" fill="#E8556B">346 ms</text>
+  <rect x="596" y="92" width="488" height="398" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="616" y="122" font-size="15" font-weight="700" fill="#3A1F14">Peak Memory: One Encoder at a Time (GB)</text>
+  <rect x="614" y="140" width="452" height="156" rx="12" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="632" y="166" font-size="13.5" font-weight="700" fill="#3A1F14">iPhone 17 Pro Max (App phys_footprint)</text>
+  <rect x="954" y="150" width="96" height="24" rx="12" fill="#7AD293" opacity="0.32"/>
+  <text x="1002" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#4DA86A">-0.99 GB</text>
+  <text x="736" y="193" text-anchor="end" font-size="11.5" font-weight="600" fill="#3A1F14">ANE All-Held</text>
+  <rect x="746.0" y="180" width="197.5" height="16" rx="4" fill="#B8A696"/>
+  <text x="951.5" y="192.5" font-size="11.5" font-weight="600" fill="#7A5E52">2.69 GB</text>
+  <text x="736" y="220" text-anchor="end" font-size="11.5" font-weight="600" fill="#3A1F14">ANE One-Enc</text>
+  <rect x="746.0" y="207" width="124.8" height="16" rx="4" fill="#F09C54"/>
+  <text x="878.8" y="219.5" font-size="11.5" font-weight="600" fill="#7A5E52">1.70 GB</text>
+  <text x="736" y="247" text-anchor="end" font-size="11.5" font-weight="600" fill="#3A1F14">ANE 8b RT</text>
+  <rect x="746.0" y="234" width="120.4" height="16" rx="4" fill="#E8556B"/>
+  <text x="874.4" y="246.5" font-size="11.5" font-weight="700" fill="#E8556B">1.64 GB</text>
+  <text x="736" y="274" text-anchor="end" font-size="11.5" font-weight="600" fill="#3A1F14">GPU RT (120s)</text>
+  <rect x="746.0" y="261" width="209.3" height="16" rx="4" fill="#627DDD"/>
+  <text x="963.3" y="273.5" font-size="11.5" font-weight="600" fill="#7A5E52">2.85 GB</text>
+  <rect x="614" y="312" width="452" height="160" rx="12" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="632" y="338" font-size="13.5" font-weight="700" fill="#3A1F14">Mac mini M6 (Wired Memory Peak Delta)</text>
+  <rect x="954" y="322" width="96" height="24" rx="12" fill="#7AD293" opacity="0.32"/>
+  <text x="1002" y="338" text-anchor="middle" font-size="12" font-weight="700" fill="#4DA86A">-1.02 GB</text>
+  <text x="736" y="367" text-anchor="end" font-size="11.5" font-weight="600" fill="#3A1F14">ANE 3-Sep Dec</text>
+  <rect x="746.0" y="354" width="227.7" height="16" rx="4" fill="#B8A696"/>
+  <text x="981.7" y="366.5" font-size="11.5" font-weight="600" fill="#7A5E52">+3.10 GB</text>
+  <text x="736" y="394" text-anchor="end" font-size="11.5" font-weight="600" fill="#3A1F14">ANE All-Held</text>
+  <rect x="746.0" y="381" width="204.9" height="16" rx="4" fill="#F09C54"/>
+  <text x="958.9" y="393.5" font-size="11.5" font-weight="600" fill="#7A5E52">+2.79 GB</text>
+  <text x="736" y="421" text-anchor="end" font-size="11.5" font-weight="600" fill="#3A1F14">ANE One-Enc</text>
+  <rect x="746.0" y="408" width="130.0" height="16" rx="4" fill="#E8556B"/>
+  <text x="884.0" y="420.5" font-size="11.5" font-weight="700" fill="#E8556B">+1.77 GB</text>
+  <text x="736" y="448" text-anchor="end" font-size="11.5" font-weight="600" fill="#3A1F14">GPU MLX</text>
+  <rect x="746.0" y="435" width="205.6" height="16" rx="4" fill="#627DDD"/>
+  <text x="959.6" y="447.5" font-size="11.5" font-weight="600" fill="#7A5E52">+2.80 GB</text>
+  <text x="40" y="518" font-size="11.8" fill="#7A5E52">Full 8-bit ANE shrinks bundle 1.87 → 1.40 GB and cuts iPhone roundtable peak to 1.64 GB (&gt;1.2 GB below GPU 2.85 GB); swaps add &lt;2% energy.</text>
+</svg>

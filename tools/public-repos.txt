@@ -26,3 +26,5 @@ Qwen3.5-0.8B-Base-CoreAI-ANE
 qwen3.5-0.8b-ane
 glimmer1.5-30b-ane
 Muse-Glimmer-1.5-30B-CoreAI-ANE
+moss-transcribe-diarize-ane
+MOSS-Transcribe-Diarize-CoreAI-ANE
