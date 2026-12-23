@@ -25,3 +25,4 @@ Qwen3-ASR-1.7B-CoreAI-ANE
 Qwen3.5-0.8B-Base-CoreAI-ANE
 qwen3.5-0.8b-ane
 moss-transcribe-diarize-ane
+MOSS-Transcribe-Diarize-CoreAI-ANE

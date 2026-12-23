@@ -12,6 +12,7 @@ models: [MOSS-Transcribe-Diarize, WeSpeaker-ResNet34-LM]
 hardware: M6 32 GB
 sources:
   - https://github.com/luokelabs/moss-transcribe-diarize-ane
+  - https://huggingface.co/luokelabs/MOSS-Transcribe-Diarize-CoreAI-ANE
   - https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize
   - https://github.com/luokelabs/roundtable-demo
   - https://github.com/luokelabs/luoke-bench
@@ -25,10 +26,10 @@ supersedes: []
 datasets: [luoke-bench-voice-300]
 cover: ../../../assets/LN-0014/cover.svg
 lang: zh
-summary: "我们将端到端语音转写与说话人分离模型 MOSS-Transcribe-Diarize（0.9B）全链路迁至 Mac（M6 32 GB）与 iPhone 17 Pro Max（A19 Pro 12 GB）的 Apple 神经引擎（ANE），并与同口径 MLX GPU 做了端到端对比。结果显示结论按设备分化：iPhone 上 ANE 短句快 31%（177 对 253 ms）、流式净省电 31%（2.88 对 4.18 J/秒音频）；M6 上 GPU 全阶段算力更快（长对话 226 对 347 ms），ANE 的价值集中在扣待机省电 39% 与释放 GPU。进一步将 ANE 压至全 8 位（包体 1.40 GB）、扩展至 75 秒滑动窗口并叠加 13 MB 声纹模型后，在 iPhone 拔线 10 分钟连续多人转写中，ANE 全程不降速（1.00 → 1.05 秒）、单次更新净省电 41%（8.2 对 13.8 J）、峰值内存仅 1.65 GB；而 GPU 在第 5 分钟触发严重发热降频，更新拉长约 2.5 倍（0.97 → 2.45 秒）。代码与 Swift 运行时已开源。"
+summary: "我们将端到端语音转写与说话人分离模型 MOSS-Transcribe-Diarize（0.9B）全链路迁至 Mac（M6 32 GB）与 iPhone 17 Pro Max（A19 Pro 12 GB）的 Apple 神经引擎（ANE），并与同口径 MLX GPU 做了端到端对比。结果显示结论按设备分化：iPhone 上 ANE 短句快 31%（177 对 253 ms）、流式净省电 31%（2.88 对 4.18 J/秒音频）；M6 上 GPU 全阶段算力更快（长对话 226 对 347 ms），ANE 的价值集中在扣待机省电 39% 与释放 GPU。进一步将 ANE 压至全 8 位（包体 1.40 GB）、扩展至 75 秒滑动窗口并叠加 13 MB 声纹模型后，在 iPhone 拔线 10 分钟连续多人转写中，ANE 全程不降速（1.00 → 1.05 秒）、单次更新净省电 41%（8.2 对 13.8 J）、峰值内存仅 1.65 GB；而 GPU 在第 5 分钟触发严重发热降频，更新拉长约 2.5 倍（0.97 → 2.45 秒）。代码、Swift 运行时与预转换模型权重均已公开。"
 ---
 
-> 这是螺壳实验室的研究性发布：系统评估将端到端语音转写与说话人分离模型 [OpenMOSS-Team/MOSS-Transcribe-Diarize](https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize)（0.9B，Apache-2.0）搬上 Mac 与 iPhone Apple 神经引擎（ANE）的速度、能耗、发热与内存边界，以及在多人会议原型中的工程落地经验。导出脚本、评测工具与独立 Swift 运行时已开源在 [luokelabs/moss-transcribe-diarize-ane](https://github.com/luokelabs/moss-transcribe-diarize-ane)；此前关于纯转写模型 Qwen3-ASR-1.7B 上 ANE 的实测见 [在 Mac 和 iPhone 的 ANE 上运行 Qwen3-ASR-1.7B](https://luoke.ai/zh/blog/qwen3-asr-ane-mac-iphone)。
+> 这是螺壳实验室的研究性发布：系统评估将端到端语音转写与说话人分离模型 [OpenMOSS-Team/MOSS-Transcribe-Diarize](https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize)（0.9B，Apache-2.0）搬上 Mac 与 iPhone Apple 神经引擎（ANE）的速度、能耗、发热与内存边界，以及在多人会议原型中的工程落地经验。导出脚本、评测工具与独立 Swift 运行时已开源在 [luokelabs/moss-transcribe-diarize-ane](https://github.com/luokelabs/moss-transcribe-diarize-ane)，预转换好的 ANE / GPU 模型权重已发布至 [Hugging Face](https://huggingface.co/luokelabs/MOSS-Transcribe-Diarize-CoreAI-ANE)；此前关于纯转写模型 Qwen3-ASR-1.7B 上 ANE 的实测见 [在 Mac 和 iPhone 的 ANE 上运行 Qwen3-ASR-1.7B](https://luoke.ai/zh/blog/qwen3-asr-ane-mac-iphone)。
 
 ## 结论
 
@@ -170,7 +171,17 @@ summary: "我们将端到端语音转写与说话人分离模型 MOSS-Transcribe
 这组 10 分钟长跑揭示了一个容易被单看平均功率掩盖的现象：
 - **平均功率只差 5%（6.32 对 6.67 W），是因为 GPU 在第 5 分钟严重过热降频了**：GPU 开跑第 1 分钟功率飙到 **8.89 W**，仅 66 s 即升至 1 级发热、295 s 进入 2 级（严重发热），随后功率被迫一路压回 **5.72 W**，每 2 分钟中位更新耗时从 0.97 s 拉长至 **2.45 s**（慢了约 2.5 倍），全程只完成 282 次更新。
 - **ANE 全程稳态不掉速，单次更新净省电 41%**：ANE 前 8 分钟保持 `thermal 0`（497 s 才轻微升温至 1 级），每 2 分钟中位耗时稳定在 **1.00 → 1.05 → 0.99 → 0.98 → 1.05 s**，10 分钟完成 **428 次更新**（比 GPU 多 52%），扣除约 0.6 W 静置基线后，单次更新净耗电仅 **8.2 J**（GPU 为 13.8 J，ANE 省 **41%**）。
-- **暴露出切窗卡顿长尾**：尽管 ANE 超过 5 s 的更新远少于 GPU（5 次对 25 次），但最慢一次仍出现 **15.2 s** 卡顿（394 次解码调用、1,633 token），定位发生在 75 s 切窗口瞬间草稿失配、几乎退化为逐字重解码（GPU 切窗同样出现最高 19.2 s 卡顿）。
+- **暴露出切窗卡顿长尾并定位修复**：尽管 ANE 超过 5 s 的更新远少于 GPU（5 次对 25 次），但最慢一次仍出现 **15.2 s** 卡顿（394 次解码调用、1,633 token），定位发生在 75 s 切窗口瞬间草稿失配（GPU 切窗同样出现最高 19.2 s 卡顿）。进一步排查日志找到四处根因：① 词表把 `.[` 合并为单 token，旧代码只认独立 `[`，导致切窗时结束时间与说话人编号漏换算；② 两条短草稿并成一句后未按已写词跳转续对齐；③ 时间戳末位微漂移（如 `4.12` → `4.11`）未沿用偏移预测；④ 模型偶发陷入重复生成（极端写出 4,110 token）。修复后在 Mac 上复跑同一段 10 分钟录音（GPU 版，75 s 窗）：
+
+| 切窗卡顿修复（Mac GPU，75 s 窗，10 分钟录音） | 修复前 | 修复后 |
+|---|---:|---:|
+| 最慢一次更新（s） | 69.6 | **5.3** |
+| 更新耗时 p50 / p90（s） | 0.76 / 1.70 | **0.61 / 1.29** |
+| 超过 2 s 的更新次数 | 41 | **12** |
+| 解码总调用次数 | 17,210 | **12,732** |
+| 8 段录音认人与错词率 | 基准 | 完全一致 |
+
+注：69.6 s 为极端重复循环触发；补加句内重复拦截后，可复现样例的最慢更新进一步从 40.4 s 降至 **3.7 s**。我们还测试过「切窗不整窗重写」，但多语言录音 WER 从 4.9% 飙升至 18.8%，因此保留定稿前整窗核对。该修复的 iPhone 实机验证正在进行中，验证通过后将推送至 GitHub。
 
 ## 怎么测的
 
@@ -186,10 +197,18 @@ summary: "我们将端到端语音转写与说话人分离模型 MOSS-Transcribe
 
 ## 怎么复现
 
-完整的导出与量化脚本、短窗口蒸馏代码、基准评测与手机耗电解析脚本，以及独立可编译的 Swift 运行时（`MossKit` + `mossbench`）均已公开在 [luokelabs/moss-transcribe-diarize-ane](https://github.com/luokelabs/moss-transcribe-diarize-ane)（不含预转换权重与测试录音）：
+完整的导出与量化脚本、短窗口蒸馏代码、评测与耗电解析脚本，以及独立可编译的 Swift 运行时（`MossKit` + `mossbench`）均已公开在 [luokelabs/moss-transcribe-diarize-ane](https://github.com/luokelabs/moss-transcribe-diarize-ane)；预转换好的全 8 位 ANE 版（`ane/`，1.40 GB）与 GPU 版（`gpu/`，1.32 GB）权重已上传至 [Hugging Face](https://huggingface.co/luokelabs/MOSS-Transcribe-Diarize-CoreAI-ANE)，可直接下载运行而无需从头蒸馏：
 
-1. **开源代码仓库与上游依赖**：
+```bash
+git clone https://github.com/luokelabs/moss-transcribe-diarize-ane && cd moss-transcribe-diarize-ane
+hf download luokelabs/MOSS-Transcribe-Diarize-CoreAI-ANE --local-dir models/hf
+cd swift && xcodebuild -scheme mossbench -destination platform=macOS -configuration Release -derivedDataPath .build/dd build
+.build/dd/Build/Products/Release/mossbench ../models/hf/ane meeting.wav out.json 1 75 25 ane
+```
+
+1. **开源代码仓库、预转换权重与上游依赖**：
    - 完整导出脚本与 Swift 运行时：[luokelabs/moss-transcribe-diarize-ane](https://github.com/luokelabs/moss-transcribe-diarize-ane)（含完整数据 `docs/results.md` 与工程笔记 `docs/engineering_notes.md`）
+   - 预转换 ANE / GPU 模型权重：[luokelabs/MOSS-Transcribe-Diarize-CoreAI-ANE](https://huggingface.co/luokelabs/MOSS-Transcribe-Diarize-CoreAI-ANE)（44 个文件，共 2.72 GB）
    - 原始模型权重：[OpenMOSS-Team/MOSS-Transcribe-Diarize](https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize)
    - 声纹模型：[WeSpeaker ResNet34-LM](https://github.com/wenet-e2e/wespeaker)
    - 语音评测集：[luokelabs/luoke-bench](https://github.com/luokelabs/luoke-bench)
@@ -205,12 +224,12 @@ summary: "我们将端到端语音转写与说话人分离模型 MOSS-Transcribe
 
 ## 局限
 
-1. **切窗口偶发 5–15 s 卡顿尚未修复**：在 10 分钟连续转写中，ANE 75 s 切窗口时偶发草稿未对齐（最慢 15.2 s，退化为 394 次调用近似逐字重解码），GPU 120 s 切窗同样存在最高 19.2 s 卡顿，正在针对切窗草稿对齐做专项修复。
+1. **切窗口卡顿修复尚未完成手机实机验收**：针对 10 分钟拔线测试暴露的 5–15 s 切窗卡顿（ANE 最慢 15.2 s，GPU 19.2 s），四项修复已在 Mac 10 分钟录音上将最慢更新从 69.6 s 压至 5.3 s（含句内重复拦截的样例 40.4 → 3.7 s），但 iPhone 实机复测仍在进行中，修复代码也尚未推送至 GitHub 仓库。
 2. **10 分钟拔线测试的口径限制**：每边仅测 1 轮，且 GPU 排在 ANE 之后开跑时手机尚有轻微余温（`t=0` 短暂 1 级，12 s 后回落至 0 级再升温）；两边窗口长度不同（75 s 对 120 s），对比的是两个可交付配置而非纯芯片同窗算力；反序（GPU 先跑）复测待补。
 3. **ANE 8 位圆桌版的 WER、首次编译与尚未覆盖的手机场景**：受限于 75 s 滑动窗口与 8 位压缩，ANE 版在三段圆桌录音上的错词率比 GPU 120 s 版高 1.0–2.6 个百分点，首次装机编译需约 71–140 s（二次打开 1–2 s）；另外，ANE 切后台/锁屏保活、手机真人麦克风、30–60 分钟超长会议与外放声音检查均尚未实测。
 4. **手机短句基准样本量与耗电估算误差**：第 1、5 节的 iPhone 延迟与耗电基于 16 条均衡子集（非全量 324 条），音频特征预计算未计入延迟；Power Profiler 经电池放电百分比折算为瓦数存在约 10%–20% 绝对值误差（同机横向对比比例可靠）。
-5. **M6 驱动开销、开源仓库冷构建与边缘情况**：M6 实测中 ANE 侧 CPU 供电轨占 8.65 W（GPU 侧 4.65 W），迁移至 Swift 后整机功耗有望进一步下降；公开仓库的 Swift 包已验证独立编译且与 App 输出逐段一致，但尚未从空目录全链路冷跑一遍完整构建（短窗口蒸馏需约 3 小时）；0.6B 解码器 4 位量化边界未测；8 语种合成录音中日韩声线过于接近仍合并为 1 人（7/8）；低磁盘余量（≤12 GB）下 macOS 会静默清理 Core ML / Core AI 缓存。
+5. **M6 驱动开销、开源仓库从零冷构建与边缘情况**：M6 实测中 ANE 侧 CPU 供电轨占 8.65 W（GPU 侧 4.65 W），迁移至 Swift 后整机功耗有望进一步下降；用户现可直接从 Hugging Face 下载预转换权重快速运行，但若从空目录从零复现整套转换流程（含约 3 小时短窗口蒸馏），尚未做过端到端冷跑验证；0.6B 解码器 4 位量化边界未测；8 语种合成录音中日韩声线过于接近仍合并为 1 人（7/8）；低磁盘余量（≤12 GB）下 macOS 会静默清理 Core ML / Core AI 缓存。
 
 ## 变更记录
 
-- 2026-12-23：首发，整合 M6（32 GB）与 iPhone 17 Pro Max（A19 Pro 12 GB）上 MOSS-Transcribe-Diarize 的 ANE / GPU 同口径对比、单编码器内存优化、与 Qwen3-ASR-1.7B 的架构复盘、多人圆桌集成实测、iPhone 拔线 10 分钟连续转写发热与能耗对比，并同步开源代码仓库 [luokelabs/moss-transcribe-diarize-ane](https://github.com/luokelabs/moss-transcribe-diarize-ane)。
+- 2026-12-23：首发，整合 M6（32 GB）与 iPhone 17 Pro Max（A19 Pro 12 GB）上 MOSS-Transcribe-Diarize 的 ANE / GPU 同口径对比、单编码器内存优化、与 Qwen3-ASR-1.7B 的架构复盘、多人圆桌集成实测、iPhone 拔线 10 分钟连续转写发热与能耗对比、切窗卡顿根因排查与 Mac 端修复，并同步开源代码仓库 [luokelabs/moss-transcribe-diarize-ane](https://github.com/luokelabs/moss-transcribe-diarize-ane) 与预转换权重 [luokelabs/MOSS-Transcribe-Diarize-CoreAI-ANE](https://huggingface.co/luokelabs/MOSS-Transcribe-Diarize-CoreAI-ANE)。
