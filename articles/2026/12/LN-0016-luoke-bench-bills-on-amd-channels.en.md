@@ -65,9 +65,9 @@ Counts read right by bill category are shown below:
 
 CMB card summaries were the hardest, with only 3 or 4 of 9 read right and errors concentrated in due dates and minimum payments. CMB card notices were the easiest, with 9 or 10 of 10 read right. There are 11 BOCOM card statements; the table counts the 7 that ran, and the other 4 are the bills too long to run, which the bills column of `bills-by-kind.csv` includes. Full figures are in [bills.csv](../../../data/LN-0016/bills.csv) and [bills-by-kind.csv](../../../data/LN-0016/bills-by-kind.csv).
 
-<video autoplay muted loop playsinline controls poster="https://raw.githubusercontent.com/luokelabs/luoke-research/main/assets/LN-0016/video-bills.jpg" src="https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-vulkan.mp4" style="max-width:100%"></video>
+![Terminal recording of the Vulkan pass over the 55 bills](../../../assets/LN-0016/bills-vulkan.webp)
 
-Recording: [the whole Vulkan pass over the 55 bills](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-vulkan.mp4), about 1 minute: idle waits are cut and the whole is sped up about 1.4x; the real time of each bill is on screen. The other three channels: [ROCm](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-rocm.mp4) · [CPU](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-cpu.mp4) · [NPU](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-npu.mp4).
+Recording: the whole Vulkan pass over the 55 bills in about 1 minute, with idle waits cut and the whole sped up about 1.4x; the real time of each bill is on screen. Full-resolution videos: [Vulkan](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-vulkan.mp4) · [ROCm](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-rocm.mp4) · [CPU](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-cpu.mp4) · [NPU](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-npu.mp4).
 
 ### 2. Bill by bill: 8 depend on the channel
 
@@ -106,9 +106,9 @@ Concurrency alters exact outputs: at concurrency 4 or 8, only 2 to 6 of the 48 r
 
 The NPU's 2.1 requests per minute cannot be directly compared with GPU throughput. On the same 48 requests, the NPU generated 19,183 output tokens, 2.8 to 2.9 times as many as the GPU, resulting in a 29.34 s median per request. We did not verify what accounts for the extra output, as replay logs retain only answer hashes. GPU utilization was 0% during the NPU run. Full metrics are in [replay.csv](../../../data/LN-0016/replay.csv).
 
-<video autoplay muted loop playsinline controls poster="https://raw.githubusercontent.com/luokelabs/luoke-research/main/assets/LN-0016/video-replay.jpg" src="https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-gpu.mp4" style="max-width:100%"></video>
+![The terminal panel during the ROCm and Vulkan replay](../../../assets/LN-0016/replay-gpu.webp)
 
-Recording: [the terminal panel during the ROCm and Vulkan replay](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-gpu.mp4), at about 15x, 1 minute. The NPU pass has its own: [about 28x, 1 minute](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-npu.mp4).
+Recording: the terminal panel during the ROCm and Vulkan replay, at about 15x, 1 minute. Full-resolution videos: [ROCm and Vulkan](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-gpu.mp4) · [NPU (about 28x)](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-npu.mp4).
 
 ### 4. Outlook: where the NPU's potential lies
 
