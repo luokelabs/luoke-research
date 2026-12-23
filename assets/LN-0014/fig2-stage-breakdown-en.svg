@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 526" width="1120" height="526" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
+  <rect width="1120" height="526" rx="20" fill="#FDF4E4"/>
+  <text x="40" y="44" font-size="21" font-weight="700" fill="#3A1F14">Per-Stage Latency Breakdown (26 s Dialog Final, p50 ms)</text>
+  <text x="40" y="68" font-size="13" fill="#7A5E52">Why iPhone and M6 diverge: mobile GPU stalls on decoding (339 ms), whereas M6 GPU leads all 3 stages</text>
+  <rect x="40" y="84" width="13" height="13" rx="3" fill="#F09C54"/>
+  <text x="59" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">Audio Encoder (30 s)</text>
+  <rect x="300" y="84" width="13" height="13" rx="3" fill="#627DDD"/>
+  <text x="319" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">Prompt Prefill (~420 rows)</text>
+  <rect x="560" y="84" width="13" height="13" rx="3" fill="#E8556B"/>
+  <text x="579" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">Draft Decode (~135 tok, width 64)</text>
+  <rect x="36" y="114" width="1048" height="264" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <line x1="216.0" y1="136" x2="216.0" y2="342" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="216.0" y="362" text-anchor="middle" font-size="11.5" fill="#7A5E52">0 ms</text>
+  <line x1="313.1" y1="136" x2="313.1" y2="342" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="313.1" y="362" text-anchor="middle" font-size="11.5" fill="#7A5E52">100 ms</text>
+  <line x1="410.3" y1="136" x2="410.3" y2="342" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="410.3" y="362" text-anchor="middle" font-size="11.5" fill="#7A5E52">200 ms</text>
+  <line x1="507.4" y1="136" x2="507.4" y2="342" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="507.4" y="362" text-anchor="middle" font-size="11.5" fill="#7A5E52">300 ms</text>
+  <line x1="604.6" y1="136" x2="604.6" y2="342" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="604.6" y="362" text-anchor="middle" font-size="11.5" fill="#7A5E52">400 ms</text>
+  <line x1="701.7" y1="136" x2="701.7" y2="342" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="701.7" y="362" text-anchor="middle" font-size="11.5" fill="#7A5E52">500 ms</text>
+  <line x1="798.9" y1="136" x2="798.9" y2="342" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="798.9" y="362" text-anchor="middle" font-size="11.5" fill="#7A5E52">600 ms</text>
+  <line x1="896.0" y1="136" x2="896.0" y2="342" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="896.0" y="362" text-anchor="middle" font-size="11.5" fill="#7A5E52">700 ms</text>
+  <line x1="56" y1="240" x2="1064" y2="240" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="202" y="170" text-anchor="end" font-size="13" font-weight="700" fill="#3A1F14">iPhone · ANE</text>
+  <rect x="216.0" y="152" width="252.6" height="28" rx="5" fill="#F09C54"/>
+  <rect x="470.6" y="152" width="137.9" height="28" rx="4" fill="#627DDD"/>
+  <rect x="610.5" y="152" width="196.2" height="28" rx="5" fill="#E8556B"/>
+  <text x="342.3" y="170.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">260</text>
+  <text x="538.5" y="170.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">144</text>
+  <text x="707.5" y="170.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">204</text>
+  <text x="818.6" y="165" font-size="12.5" font-weight="700" fill="#3A1F14">p50 619 ms</text>
+  <text x="818.6" y="179" font-size="11" fill="#7A5E52">ANE decode -40%</text>
+  <text x="202" y="218" text-anchor="end" font-size="13" font-weight="700" fill="#3A1F14">iPhone · GPU</text>
+  <rect x="216.0" y="200" width="181.7" height="28" rx="5" fill="#F09C54"/>
+  <rect x="399.7" y="200" width="107.8" height="28" rx="4" fill="#627DDD"/>
+  <rect x="509.4" y="200" width="327.3" height="28" rx="5" fill="#E8556B"/>
+  <text x="306.8" y="218.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">187</text>
+  <text x="452.5" y="218.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">113</text>
+  <text x="672.1" y="218.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">339</text>
+  <text x="848.7" y="213" font-size="12.5" font-weight="700" fill="#3A1F14">p50 644 ms</text>
+  <text x="848.7" y="227" font-size="11" fill="#7A5E52">p90: 1,853 ms</text>
+  <text x="202" y="274" text-anchor="end" font-size="13" font-weight="700" fill="#3A1F14">M6 · ANE</text>
+  <rect x="216.0" y="256" width="137.9" height="28" rx="5" fill="#F09C54"/>
+  <rect x="355.9" y="256" width="72.8" height="28" rx="4" fill="#627DDD"/>
+  <rect x="430.7" y="256" width="122.3" height="28" rx="5" fill="#E8556B"/>
+  <text x="285.0" y="274.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">142</text>
+  <text x="391.3" y="274.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">77</text>
+  <text x="490.9" y="274.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">128</text>
+  <text x="565.1" y="269" font-size="12.5" font-weight="700" fill="#3A1F14">p50 347 ms</text>
+  <text x="565.1" y="283" font-size="11" fill="#7A5E52">No 30s KV reuse</text>
+  <text x="202" y="322" text-anchor="end" font-size="13" font-weight="700" fill="#3A1F14">M6 · GPU</text>
+  <rect x="216.0" y="304" width="77.7" height="28" rx="5" fill="#F09C54"/>
+  <rect x="295.7" y="304" width="37.8" height="28" rx="4" fill="#627DDD"/>
+  <rect x="335.5" y="304" width="91.3" height="28" rx="5" fill="#E8556B"/>
+  <text x="254.9" y="322.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">80</text>
+  <text x="313.6" y="322.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">41</text>
+  <text x="380.2" y="322.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">96</text>
+  <text x="438.8" y="317" font-size="12.5" font-weight="700" fill="#3A1F14">p50 226 ms</text>
+  <text x="438.8" y="331" font-size="11" fill="#7A5E52">All 3 stages faster</text>
+  <rect x="36" y="394" width="1048" height="100" rx="12" fill="#F4E7D1" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="56" y="422" font-size="13" font-weight="700" fill="#3A1F14">Why M6 ANE beat GPU by 1.8× on Qwen3-ASR-1.7B (LN-0008) but trails on MOSS 0.9B:</text>
+  <text x="56" y="448" font-size="12" fill="#7A5E52">1) 0.6B decoder is small: M6 GPU decodes at 5.9 ms/tok vs 7.9 ms on ANE due to fixed dispatch overhead (1.7B was tied at 13.3 vs 13.5 ms).</text>
+  <text x="56" y="472" font-size="12" fill="#7A5E52">2) Whisper 30 s global attention shifts all prior frames every second: &gt;90% audio KV cannot be reused (vs 19 ms chunked reuse on Qwen3-ASR).</text>
+</svg>

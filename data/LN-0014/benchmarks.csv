@@ -1,0 +1,25 @@
+platform,device,backend,config,mode,dataset,items,accuracy_pct,cer_pct,cpcer_pct,final_p50_ms,final_p90_ms,enc_p50_ms,pre_p50_ms,dec_p50_ms,power_w,energy_net,energy_unit,mem_p50_gb,mem_peak_gb
+macOS,M6 32 GB,ANE,8+20+30 one-enc INT8-shared,stream,luoke-bench-voice-300,300,93.61,,,114,230,33.6,31.5,46.2,23.3,23.4,J/item,1.60,1.77
+macOS,M6 32 GB,ANE,8+20+30 one-enc INT8-shared,stream,synth-dialog-24,24,,2.15,6.22,347,591,142.8,77.0,130.9,23.3,23.4,J/item,1.60,1.77
+macOS,M6 32 GB,ANE,8+20+30 all-enc INT8-shared,stream,luoke-bench-voice-300,300,93.61,,,114,176,33.6,31.5,46.2,22.9,22.3,J/item,2.33,2.79
+macOS,M6 32 GB,ANE,8+20+30 all-enc INT8-shared,stream,synth-dialog-24,24,,2.15,6.22,350,837,142.8,77.0,130.9,22.9,22.3,J/item,2.33,2.79
+macOS,M6 32 GB,GPU,MLX 8-bit 8+20+30 v64,stream,luoke-bench-voice-300,300,93.74,,,104,164,,,,37.2,38.6,J/item,1.81,2.80
+macOS,M6 32 GB,GPU,MLX 8-bit 8+20+30 v64,stream,synth-dialog-24,24,,2.15,6.22,226,652,80.0,41.0,96.0,37.2,38.6,J/item,1.81,2.80
+macOS,M6 32 GB,ANE,30s-W8A8 INT8-shared,offline,synth-dialog-24,24,,2.15,6.22,1256,1350,142.0,77.0,,23.6,28.3,J/item,,
+macOS,M6 32 GB,GPU,MLX 8-bit 30s,offline,synth-dialog-24,24,,2.15,6.22,924,993,80.0,41.0,,35.8,34.7,J/item,,
+iOS,iPhone 17 Pro Max A19 Pro 12 GB,ANE,8+20+30 one-enc INT8-shared,stream,voice-subset-12,12,93.1,,,177,258,49.0,44.0,70.0,7.48,2.88,J/s-audio,1.67,1.70
+iOS,iPhone 17 Pro Max A19 Pro 12 GB,ANE,8+20+30 one-enc INT8-shared,stream,dialog-subset-4,4,,,,619,1121,260.0,144.0,204.0,7.48,2.88,J/s-audio,1.67,1.70
+iOS,iPhone 17 Pro Max A19 Pro 12 GB,ANE,8+20+30 all-enc INT8-shared,stream,voice-subset-12,12,93.1,,,179,259,49.0,44.0,70.0,7.62,2.90,J/s-audio,2.67,2.69
+iOS,iPhone 17 Pro Max A19 Pro 12 GB,ANE,12+30 one-enc INT8-shared,stream,voice-subset-12,12,93.1,,,197,265,81.0,,,,,,1.43,1.71
+iOS,iPhone 17 Pro Max A19 Pro 12 GB,GPU,MLX Swift 8-bit 8+20+30 v64,stream,voice-subset-12,12,93.1,,,253,347,66.0,85.0,104.0,8.09,4.18,J/s-audio,1.19,1.40
+iOS,iPhone 17 Pro Max A19 Pro 12 GB,GPU,MLX Swift 8-bit 8+20+30 v64,stream,dialog-subset-4,4,,,,644,1853,187.0,113.0,339.0,8.09,4.18,J/s-audio,1.19,1.40
+iOS,iPhone 17 Pro Max A19 Pro 12 GB,ANE,8+20+30 one-enc INT8-shared,offline,voice-subset-12,12,93.1,,,374,,,,,7.33,0.58,J/s-audio,1.67,1.70
+iOS,iPhone 17 Pro Max A19 Pro 12 GB,ANE,8+20+30 one-enc INT8-shared,offline,dialog-subset-4,4,,,,2270,,,,,7.33,0.58,J/s-audio,1.67,1.70
+iOS,iPhone 17 Pro Max A19 Pro 12 GB,GPU,MLX Swift 8-bit 8+20+30 v64,offline,voice-subset-12,12,93.1,,,467,,,,,8.60,0.72,J/s-audio,1.19,1.40
+iOS,iPhone 17 Pro Max A19 Pro 12 GB,GPU,MLX Swift 8-bit 8+20+30 v64,offline,dialog-subset-4,4,,,,2145,,,,,8.60,0.72,J/s-audio,1.19,1.40
+iOS,iPhone 17 Pro Max A19 Pro 12 GB,ANE,full-8bit 75s CAP2048 roundtable,stream,roundtable-berlin-8spk,107,,,,1049,1733,,,,,,1.64,1.64
+iOS,iPhone 17 Pro Max A19 Pro 12 GB,ANE,full-8bit 75s CAP2048 roundtable,stream,roundtable-gameshow-8spk,130,,,,926,1529,,,,,,1.64,1.64
+iOS,iPhone 17 Pro Max A19 Pro 12 GB,ANE,full-8bit 75s CAP2048 roundtable,stream,roundtable-8lang-8spk,63,,,,846,1829,,,,,,1.63,1.63
+iOS,iPhone 17 Pro Max A19 Pro 12 GB,GPU,MLX-8bit 120s roundtable,stream,roundtable-berlin-8spk,104,,,,1004,1863,,,,,,2.10,2.85
+iOS,iPhone 17 Pro Max A19 Pro 12 GB,GPU,MLX-8bit 120s roundtable,stream,roundtable-gameshow-8spk,113,,,,1118,2119,,,,,,2.10,2.66
+iOS,iPhone 17 Pro Max A19 Pro 12 GB,GPU,MLX-8bit 120s roundtable,stream,roundtable-8lang-8spk,46,,,,1015,3957,,,,,,2.10,2.64

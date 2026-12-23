@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" width="1120" height="500" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
+  <rect width="1120" height="500" rx="20" fill="#FDF4E4"/>
+  <text x="40" y="44" font-size="21" font-weight="700" fill="#3A1F14">End-to-End MOSS-Transcribe-Diarize ANE &amp; Multi-Speaker Roundtable Pipeline</text>
+  <text x="40" y="68" font-size="13" fill="#7A5E52">Adaptive 8 / 20 / 30 s single-active encoder + 3-CAP shared Core AI decoder + re-aligned drafts + 13 MB voiceprint merger</text>
+  <rect x="36" y="108" width="194" height="184" rx="14" fill="#F4E7D1" stroke="#3A1F14" stroke-width="2"/>
+  <text x="50" y="138" font-size="13.5" font-weight="700" fill="#7A5E52">1. Audio Frontend</text>
+  <text x="218" y="137" text-anchor="end" font-size="11" font-weight="600" fill="#7A5E52">CPU</text>
+  <line x1="50" y1="150" x2="216" y2="150" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="50" y="178" font-size="11.8" fill="#3A1F14">16 kHz PCM → 80-bin Mel</text>
+  <text x="50" y="206" font-size="11.8" fill="#3A1F14">Pick smallest 8 / 20 / 30 s</text>
+  <rect x="48" y="238" width="170" height="38" rx="8" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="133.0" y="261" text-anchor="middle" font-size="11.3" font-weight="700" fill="#7A5E52">12.5 audio tok/s · 5 s mark</text>
+  <line x1="233" y1="200" x2="245" y2="200" stroke="#3A1F14" stroke-width="2.5"/>
+  <polygon points="250,200 243,194 243,206" fill="#3A1F14"/>
+  <rect x="250" y="108" width="194" height="184" rx="14" fill="#FDECEF" stroke="#E8556B" stroke-width="2"/>
+  <text x="264" y="138" font-size="13.5" font-weight="700" fill="#E8556B">2. Active Encoder</text>
+  <text x="432" y="137" text-anchor="end" font-size="11" font-weight="600" fill="#7A5E52">Core ML</text>
+  <line x1="264" y1="150" x2="430" y2="150" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="264" y="178" font-size="11.8" fill="#3A1F14">Whisper-med + VQAdaptor</text>
+  <text x="264" y="206" font-size="11.8" fill="#3A1F14">8/20s INT8 · 30s W8A8</text>
+  <rect x="262" y="238" width="170" height="38" rx="8" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="347.0" y="261" text-anchor="middle" font-size="11.3" font-weight="700" fill="#E8556B">Hold 1 window (314 MB)</text>
+  <line x1="447" y1="200" x2="459" y2="200" stroke="#3A1F14" stroke-width="2.5"/>
+  <polygon points="464,200 457,194 457,206" fill="#3A1F14"/>
+  <rect x="464" y="108" width="194" height="184" rx="14" fill="#FDECEF" stroke="#E8556B" stroke-width="2"/>
+  <text x="478" y="138" font-size="13.5" font-weight="700" fill="#E8556B">3. Shared Decoder</text>
+  <text x="646" y="137" text-anchor="end" font-size="11" font-weight="600" fill="#7A5E52">Core AI</text>
+  <line x1="478" y1="150" x2="644" y2="150" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="478" y="178" font-size="11.8" fill="#3A1F14">Qwen3-0.6B (4×7 chunks)</text>
+  <text x="478" y="206" font-size="11.8" fill="#3A1F14">CAP 1024 / 2048 shared</text>
+  <rect x="476" y="238" width="170" height="38" rx="8" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="561.0" y="261" text-anchor="middle" font-size="11.3" font-weight="700" fill="#E8556B">INT8 · 8-bit mmap embed</text>
+  <line x1="661" y1="200" x2="673" y2="200" stroke="#3A1F14" stroke-width="2.5"/>
+  <polygon points="678,200 671,194 671,206" fill="#3A1F14"/>
+  <rect x="678" y="108" width="194" height="184" rx="14" fill="#EEF2FC" stroke="#627DDD" stroke-width="2"/>
+  <text x="692" y="138" font-size="13.5" font-weight="700" fill="#627DDD">4. Re-aligned Draft</text>
+  <text x="860" y="137" text-anchor="end" font-size="11" font-weight="600" fill="#7A5E52">Host</text>
+  <line x1="692" y1="150" x2="858" y2="150" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="692" y="178" font-size="11.8" fill="#3A1F14">Token-id draft (width 64)</text>
+  <text x="692" y="206" font-size="11.8" fill="#3A1F14">Local [j-6, j+8] resync</text>
+  <rect x="690" y="238" width="170" height="38" rx="8" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="775.0" y="261" text-anchor="middle" font-size="11.3" font-weight="700" fill="#627DDD">Dialog: 1260 → 346 ms</text>
+  <line x1="875" y1="200" x2="887" y2="200" stroke="#3A1F14" stroke-width="2.5"/>
+  <polygon points="892,200 885,194 885,206" fill="#3A1F14"/>
+  <rect x="892" y="108" width="194" height="184" rx="14" fill="#EAF7EE" stroke="#4DA86A" stroke-width="2"/>
+  <text x="906" y="138" font-size="13.5" font-weight="700" fill="#4DA86A">5. Voiceprint &amp; Fix</text>
+  <text x="1074" y="137" text-anchor="end" font-size="11" font-weight="600" fill="#7A5E52">CPU</text>
+  <line x1="906" y1="150" x2="1072" y2="150" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="906" y="178" font-size="11.8" fill="#3A1F14">WeSpeaker ResNet34 (13 MB)</text>
+  <text x="906" y="206" font-size="11.8" fill="#3A1F14">2.2 s threshold · sticky seat</text>
+  <rect x="904" y="238" width="170" height="38" rx="8" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="989.0" y="261" text-anchor="middle" font-size="11.3" font-weight="700" fill="#4DA86A">8/8 spk · 8-lang WER 1.6%</text>
+  <rect x="36" y="330" width="510" height="114" rx="14" fill="#FFF8EE" stroke="#627DDD" stroke-width="2"/>
+  <text x="56" y="360" font-size="13.5" font-weight="700" fill="#627DDD">Host-Owned KV &amp; Single-Encoder Lifecycle (IOSurface)</text>
+  <text x="56" y="390" font-size="12" fill="#3A1F14">• Prefill on p64@1024, copy KV rows to smallest fitting CAP (256/512/1024)</text>
+  <text x="56" y="418" font-size="12" fill="#3A1F14">• Drop old encoder before loading new window: iPhone peak 2.69 → 1.70 GB</text>
+  <rect x="574" y="330" width="510" height="114" rx="14" fill="#FFF8EE" stroke="#4DA86A" stroke-width="2"/>
+  <text x="594" y="360" font-size="13.5" font-weight="700" fill="#4DA86A">iPhone Roundtable Live on Full 8-Bit ANE (1.40 GB Bundle)</text>
+  <text x="594" y="390" font-size="12" fill="#3A1F14">• 75 s window + 25 s incremental rewrite: p50 0.85–1.05 s, max 3.9–4.7 s (half GPU)</text>
+  <text x="594" y="418" font-size="12" fill="#3A1F14">• Peak 1.64 GB vs GPU 2.85 GB (thermal 0); speaker tracking matches GPU (8/8, 7/8, 7/8)</text>
+  <line x1="347" y1="294" x2="347" y2="328" stroke="#627DDD" stroke-width="2" stroke-dasharray="5,4"/>
+  <line x1="504" y1="294" x2="504" y2="328" stroke="#627DDD" stroke-width="2" stroke-dasharray="5,4"/>
+  <line x1="775" y1="294" x2="775" y2="328" stroke="#4DA86A" stroke-width="2" stroke-dasharray="5,4"/>
+  <line x1="989" y1="294" x2="989" y2="328" stroke="#4DA86A" stroke-width="2" stroke-dasharray="5,4"/>
+  <text x="40" y="476" font-size="11.8" fill="#7A5E52">All three encoder windows pre-compile at launch (1–2 s subsequent opens); empty-voiceprint fix restores quiz-show ANE first-turn accuracy from 4/8 to 7/8.</text>
+</svg>

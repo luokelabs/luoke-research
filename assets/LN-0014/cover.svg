@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="coral-card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8556B" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#D9455C" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="flow-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7AD293" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#E8556B" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#F09C54" stop-opacity="0.90"/>
+    </linearGradient>
+    <linearGradient id="halo-wash" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7AD293" stop-opacity="0.14"/>
+      <stop offset="50%" stop-color="#E8556B" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#627DDD" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Warm cream canvas (auto-recolored by site/scripts/research-assets.mjs for light & dark mode) -->
+  <rect width="1600" height="900" fill="#FDF4E4"/>
+
+  <!-- Soft architectural halos -->
+  <circle cx="310" cy="450" r="270" fill="#F4E7D1" opacity="0.65"/>
+  <circle cx="800" cy="450" r="250" fill="#F4E7D1" opacity="0.55"/>
+  <circle cx="1285" cy="450" r="260" fill="#F4E7D1" opacity="0.60"/>
+
+  <!-- Subtle architectural grid & window brackets (8s / 20s / 30s visual cadence) -->
+  <line x1="120" y1="150" x2="120" y2="750" stroke="#E7D5BC" stroke-width="2" stroke-dasharray="6 10"/>
+  <line x1="280" y1="150" x2="280" y2="750" stroke="#E7D5BC" stroke-width="2" stroke-dasharray="6 10"/>
+  <line x1="460" y1="150" x2="460" y2="750" stroke="#E7D5BC" stroke-width="2" stroke-dasharray="6 10"/>
+  <line x1="610" y1="150" x2="610" y2="750" stroke="#E7D5BC" stroke-width="2" stroke-dasharray="6 10"/>
+  <line x1="990" y1="150" x2="990" y2="750" stroke="#E7D5BC" stroke-width="2" stroke-dasharray="6 10"/>
+  <line x1="100" y1="450" x2="1500" y2="450" stroke="#E7D5BC" stroke-width="2" opacity="0.7"/>
+
+  <!-- Left: Multi-speaker overlapping speech waveforms (3 speakers: sage, coral, amber) -->
+  <rect x="112" y="295" width="470" height="310" rx="28" fill="url(#halo-wash)"/>
+  <!-- Adaptive short-window indicator frames -->
+  <rect x="130" y="260" width="140" height="14" rx="7" fill="#7AD293" opacity="0.55"/>
+  <rect x="130" y="236" width="290" height="14" rx="7" fill="#E8556B" opacity="0.40"/>
+  <rect x="130" y="212" width="435" height="14" rx="7" fill="#F09C54" opacity="0.32"/>
+
+  <!-- Speaker 1 (Sage) -->
+  <rect x="140" y="422" width="12" height="56" rx="6" fill="#4DA86A"/>
+  <rect x="162" y="392" width="12" height="116" rx="6" fill="#7AD293"/>
+  <rect x="184" y="366" width="12" height="168" rx="6" fill="#4DA86A"/>
+  <rect x="206" y="388" width="12" height="124" rx="6" fill="#7AD293"/>
+  <rect x="228" y="348" width="12" height="204" rx="6" fill="#4DA86A"/>
+  <rect x="250" y="402" width="12" height="96" rx="6" fill="#7AD293"/>
+
+  <!-- Speaker 2 (Coral) -->
+  <rect x="286" y="410" width="12" height="80" rx="6" fill="#E8556B"/>
+  <rect x="308" y="360" width="12" height="180" rx="6" fill="#F39AA6"/>
+  <rect x="330" y="330" width="12" height="240" rx="6" fill="#E8556B"/>
+  <rect x="352" y="376" width="12" height="148" rx="6" fill="#F39AA6"/>
+  <rect x="374" y="346" width="12" height="208" rx="6" fill="#E8556B"/>
+  <rect x="396" y="396" width="12" height="108" rx="6" fill="#F39AA6"/>
+
+  <!-- Speaker 3 (Amber) + overlap return (Sage/Coral) -->
+  <rect x="432" y="406" width="12" height="88" rx="6" fill="#F09C54"/>
+  <rect x="454" y="368" width="12" height="164" rx="6" fill="#F5BC82"/>
+  <rect x="476" y="344" width="12" height="212" rx="6" fill="#F09C54"/>
+  <rect x="498" y="384" width="12" height="132" rx="6" fill="#4DA86A"/>
+  <rect x="520" y="358" width="12" height="184" rx="6" fill="#E8556B"/>
+  <rect x="542" y="414" width="12" height="72" rx="6" fill="#F09C54"/>
+
+  <!-- Flow connectors Left -> Center -->
+  <path d="M 588 450 C 625 450, 635 450, 670 450" fill="none" stroke="url(#flow-grad)" stroke-width="6" stroke-linecap="round"/>
+  <polygon points="676,450 660,441 660,459" fill="#E8556B"/>
+
+  <!-- Center: Core AI / ANE Unified Routing Tile (One-encoder-at-a-time + Shared 3-CAP Decoder) -->
+  <rect x="688" y="275" width="224" height="350" rx="34" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="3"/>
+  <!-- Top active window slot (highlighted coral) -->
+  <rect x="716" y="305" width="168" height="76" rx="20" fill="url(#coral-card)"/>
+  <circle cx="752" cy="343" r="14" fill="#FFF8EE" opacity="0.95"/>
+  <rect x="780" y="331" width="82" height="10" rx="5" fill="#FFF8EE" opacity="0.92"/>
+  <rect x="780" y="349" width="54" height="8" rx="4" fill="#FFF8EE" opacity="0.65"/>
+
+  <!-- Middle 3-CAP shared KV bars -->
+  <rect x="716" y="405" width="168" height="114" rx="20" fill="#F5E9D6"/>
+  <rect x="734" y="424" width="56" height="16" rx="8" fill="#4DA86A"/>
+  <rect x="734" y="454" width="102" height="16" rx="8" fill="#E8556B"/>
+  <rect x="734" y="484" width="132" height="16" rx="8" fill="#627DDD"/>
+
+  <!-- Bottom voiceprint ring block -->
+  <rect x="716" y="542" width="168" height="56" rx="18" fill="#3A1F14"/>
+  <circle cx="754" cy="570" r="13" fill="none" stroke="#7AD293" stroke-width="3.5"/>
+  <circle cx="800" cy="570" r="13" fill="none" stroke="#E8556B" stroke-width="3.5"/>
+  <circle cx="846" cy="570" r="13" fill="none" stroke="#F09C54" stroke-width="3.5"/>
+
+  <!-- Flow connectors Center -> Right -->
+  <path d="M 918 450 C 955 450, 965 450, 1002 450" fill="none" stroke="url(#flow-grad)" stroke-width="6" stroke-linecap="round"/>
+  <polygon points="1008,450 992,441 992,459" fill="#F09C54"/>
+
+  <!-- Right: Clean Diarized Transcript Timeline Cards (no title text, pure geometric pills) -->
+  <rect x="1024" y="230" width="456" height="440" rx="34" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="3"/>
+
+  <!-- Utterance Row 1: Speaker 1 -->
+  <rect x="1058" y="272" width="388" height="72" rx="18" fill="#F5E9D6"/>
+  <circle cx="1096" cy="308" r="17" fill="#4DA86A"/>
+  <rect x="1130" y="294" width="210" height="12" rx="6" fill="#3A1F14" opacity="0.82"/>
+  <rect x="1130" y="314" width="140" height="10" rx="5" fill="#6B4A3D" opacity="0.50"/>
+  <rect x="1376" y="299" width="48" height="18" rx="9" fill="#7AD293" opacity="0.45"/>
+
+  <!-- Utterance Row 2: Speaker 2 -->
+  <rect x="1058" y="362" width="388" height="72" rx="18" fill="#F5E9D6"/>
+  <circle cx="1096" cy="398" r="17" fill="#E8556B"/>
+  <rect x="1130" y="384" width="236" height="12" rx="6" fill="#3A1F14" opacity="0.82"/>
+  <rect x="1130" y="404" width="175" height="10" rx="5" fill="#6B4A3D" opacity="0.50"/>
+  <rect x="1376" y="389" width="48" height="18" rx="9" fill="#E8556B" opacity="0.35"/>
+
+  <!-- Utterance Row 3: Speaker 3 -->
+  <rect x="1058" y="452" width="388" height="72" rx="18" fill="#F5E9D6"/>
+  <circle cx="1096" cy="488" r="17" fill="#F09C54"/>
+  <rect x="1130" y="474" width="190" height="12" rx="6" fill="#3A1F14" opacity="0.82"/>
+  <rect x="1130" y="494" width="120" height="10" rx="5" fill="#6B4A3D" opacity="0.50"/>
+  <rect x="1376" y="479" width="48" height="18" rx="9" fill="#F09C54" opacity="0.40"/>
+
+  <!-- Utterance Row 4: Speaker 1 returning (matched color!) -->
+  <rect x="1058" y="542" width="388" height="72" rx="18" fill="#F5E9D6"/>
+  <circle cx="1096" cy="578" r="17" fill="#4DA86A"/>
+  <rect x="1130" y="564" width="224" height="12" rx="6" fill="#3A1F14" opacity="0.82"/>
+  <rect x="1130" y="584" width="158" height="10" rx="5" fill="#6B4A3D" opacity="0.50"/>
+  <rect x="1376" y="569" width="48" height="18" rx="9" fill="#7AD293" opacity="0.45"/>
+
+  <!-- Returning speaker identity arc linking Row 1 and Row 4 -->
+  <path d="M 1058 308 C 1034 308, 1034 578, 1058 578" fill="none" stroke="#4DA86A" stroke-width="4" stroke-dasharray="6 6" opacity="0.85"/>
+</svg>
