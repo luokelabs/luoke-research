@@ -1,7 +1,7 @@
 ---
 id: LN-0016
-title: "Qwen4-35B-A3B reads 55 bills across four channels, 36 or 37 right"
-subtitle: "Ryzen AI Max 390 128 GB on Vulkan, ROCm, CPU and NPU: 36 or 37 bills right in 8:13 to 28:31, with 8 bills shifting across channels"
+title: "Is local AI on Ryzen AI viable? We tested four channels on one APU"
+subtitle: "The same bills score almost alike on all four, and the NPU and CPU, which need no GPU, show a different kind of potential."
 date: 2026-12-23
 updated: 2026-12-23
 type: 对比评测
@@ -26,7 +26,7 @@ summary: "Across 55 anonymized bills, each of four channels read 36 or 37 right 
 
 We maintain a bill-extraction benchmark for the Luoke mail assistant: 55 anonymized real bills from which a local model extracts amounts, dates and line items for programmatic verification. Previously run only on Macs, the suite was moved unchanged to a Ryzen AI Max 390 128 GB system and run once per channel across llama.cpp on Vulkan, ROCm and CPU, plus FastFlowLM on NPU.
 
-The evaluation script was unchanged. The four channels read 37, 36, 37 and 36 bills right, though bill-by-bill inspection shows more variation than the totals imply.
+The evaluation script was unchanged. The four channels read 37, 36, 37 and 36 bills right, though bill-by-bill inspection shows more variation than the totals imply. On this set the answer is yes: the GPU reads the 55 bills in about 8.5 minutes, and the NPU and CPU, without the GPU, read as many right in 22 to 29 minutes.
 
 ## Conclusions
 
@@ -65,6 +65,10 @@ Counts read right by bill category are shown below:
 
 CMB card summaries were the hardest, with only 3 or 4 of 9 read right and errors concentrated in due dates and minimum payments. CMB card notices were the easiest, with 9 or 10 of 10 read right. There are 11 BOCOM card statements; the table counts the 7 that ran, and the other 4 are the bills too long to run, which the bills column of `bills-by-kind.csv` includes. Full figures are in [bills.csv](../../../data/LN-0016/bills.csv) and [bills-by-kind.csv](../../../data/LN-0016/bills-by-kind.csv).
 
+<video controls preload="none" poster="https://raw.githubusercontent.com/luokelabs/luoke-research/main/assets/LN-0016/video-bills.jpg" src="https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-vulkan.mp4" style="max-width:100%"></video>
+
+Recording: [the whole Vulkan pass over the 55 bills](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-vulkan.mp4), 1 min 18 s with idle waits cut; the real time of each bill is on screen. The other three channels: [ROCm](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-rocm.mp4) · [CPU](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-cpu.mp4) · [NPU](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-npu.mp4).
+
 ### 2. Bill by bill: 8 depend on the channel
 
 ![The verdict of every bill on the four channels](../../../assets/LN-0016/fig2-per-bill-en.svg)
@@ -102,26 +106,9 @@ Concurrency alters exact outputs: at concurrency 4 or 8, only 2 to 6 of the 48 r
 
 The NPU's 2.1 requests per minute cannot be directly compared with GPU throughput. On the same 48 requests, the NPU generated 19,183 output tokens, 2.8 to 2.9 times as many as the GPU, resulting in a 29.34 s median per request. We did not verify what accounts for the extra output, as replay logs retain only answer hashes. GPU utilization was 0% during the NPU run. Full metrics are in [replay.csv](../../../data/LN-0016/replay.csv).
 
-### 4. Recordings
+<video controls preload="none" poster="https://raw.githubusercontent.com/luokelabs/luoke-research/main/assets/LN-0016/video-replay.jpg" src="https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-gpu.mp4" style="max-width:100%"></video>
 
-Terminal sessions were recorded for every run group.
-
-[![The last screen of the bills run on Vulkan](../../../assets/LN-0016/video-bills.jpg)](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-vulkan.mp4)
-
-[![The terminal panel during the replay, ROCm and Vulkan](../../../assets/LN-0016/video-replay.jpg)](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-gpu.mp4)
-
-[![The terminal panel during the replay, NPU](../../../assets/LN-0016/video-replay-npu.jpg)](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-npu.mp4)
-
-| Recording | Length (min:sec) | File |
-|---|---|---|
-| Bills, Vulkan | 1:18 | [ln-0016-bills-vulkan.mp4](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-vulkan.mp4) |
-| Bills, ROCm | 1:18 | [ln-0016-bills-rocm.mp4](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-rocm.mp4) |
-| Bills, CPU | 1:20 | [ln-0016-bills-cpu.mp4](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-cpu.mp4) |
-| Bills, NPU | 1:20 | [ln-0016-bills-npu.mp4](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-bills-npu.mp4) |
-| Replay, ROCm + Vulkan | 4:47 | [ln-0016-replay-gpu.mp4](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-gpu.mp4) |
-| Replay, NPU | 4:30 | [ln-0016-replay-npu.mp4](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-npu.mp4) |
-
-In the four bill recordings, idle waits are capped at 1.5 seconds while each bill's actual elapsed time is shown on screen, with verdict colours overlaid on the captured output. The two replay recordings play at 3x and 6x speed, with local directory paths replaced by placeholders.
+Recording: [the terminal panel during the ROCm and Vulkan replay](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-gpu.mp4), at 3x, 4 min 47 s. The NPU pass has its own: [6x, 4 min 30 s](https://github.com/luokelabs/luoke-research/releases/download/ln-0016-media/ln-0016-replay-npu.mp4).
 
 ## Method
 
@@ -131,6 +118,7 @@ In the four bill recordings, idle waits are capped at 1.5 seconds while each bil
 - **Replay**　The first 48 requests sent by the mail assistant during triage evaluation (using synthetic emails), replayed unchanged via `--replay` in [amd-ai-bench](https://github.com/Keith-CY/amd-ai-bench/tree/v0.3.1) 0.3.1. Each prompt is roughly 1,060 tokens. First-token and per-request times are medians across the 48 requests; requests per minute and aggregate tokens/s are computed over total pass duration. Logged results store sizes, timings and response hashes only.
 - **Where the CPU row comes from**　It started as an initial ROCm attempt: starting the ROCm server manually without the runtime library path meant the engine saw no GPU, raised no error, and executed the full model on the CPU. We spotted it because runtime was 2.7 times that of Vulkan. That run is kept and labelled as CPU, after which ROCm was rerun with the runtime path set, logging device ROCm0.
 - **Runs and order**　Bills ran once per channel with one server active at a time. GPU replay ran twice, with the second pass reported in the table; across passes, sequential requests per minute matched and concurrencies 4 and 8 were within 6%. NPU replay ran once, at concurrency 1 only.
+- **Recordings**　The terminal was recorded for every group. In the four bill recordings idle waits are capped at 1.5 seconds and the colours were added over the recorded output by verdict; the two replay recordings play at 3x and 6x, with local paths replaced by placeholders.
 
 ## Reproduce
 
