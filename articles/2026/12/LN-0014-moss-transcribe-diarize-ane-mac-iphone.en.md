@@ -171,17 +171,20 @@ To test sustained thermals and efficiency on battery, we ran a continuous 10 min
 This 10-minute soak highlights a classic mobile trap hidden by average watts alone:
 - **Average power looks only 5% apart (6.32 vs 6.67 W) because the GPU thermally throttled after 5 minutes**: GPU power opened at **8.89 W**, hit thermal level 1 at 66 s and serious level 2 at 295 s, then fell to **5.72 W** as the phone throttled—slowing 2-minute median updates ~2.5× (0.97 → **2.45 s**) and completing only 282 updates.
 - **ANE stays flat and cuts net energy per update by 41%**: ANE remained at `thermal 0` for over 8 minutes (level 1 at 497 s), held 2-minute median latency at **1.00 → 1.05 → 0.99 → 0.98 → 1.05 s**, completed **428 updates** (+52%), and used **8.2 J** net per update vs 13.8 J on GPU (**−41%** after subtracting ~0.6 W idle).
-- **Window-cut stall tail diagnosed and fixed on Mac**: While ANE had 5× fewer >5 s stalls than GPU (5 vs 25), its worst stall hit **15.2 s** (394 decoder calls, 1,633 tokens) at a 75 s window cut (GPU also saw window-cut stalls up to 19.2 s). Trace analysis surfaced four causes: (1) a tokenizer bug where merged `.[` tokens were missed by code checking only standalone `[`, leaving end timestamps unshifted and speaker IDs unmapped across window cuts; (2) sentence-merge misalignment when two draft turns combined into one; (3) uncompensated last-digit timestamp shifts (`4.12` → `4.11`); and (4) occasional model repetition loops (generating up to 4,110 tokens). Fixing all four on the same 10-minute clip on Mac (GPU, 75 s window):
+- **Window-cut stall tail diagnosed and tested on both Mac and iPhone**: While ANE had 5× fewer >5 s stalls than GPU (5 vs 25), its worst stall hit **15.2 s** (394 decoder calls, 1,633 tokens) at a 75 s window cut (GPU also saw stalls up to 19.2 s). Trace analysis surfaced four causes: (1) a tokenizer bug where merged `.[` tokens were missed by code checking only standalone `[`, leaving end timestamps unshifted and speaker IDs unmapped across window cuts; (2) sentence-merge misalignment when two draft turns combined into one; (3) uncompensated last-digit timestamp shifts (`4.12` → `4.11`); and (4) occasional model repetition loops (generating up to 4,110 tokens). Testing both "align + loop guard" and "split rewrite" (capped at 80 calls per cut pass without blocking live output) on the same 10-minute clip (75 s window):
 
-| Window-cut stall fix (Mac GPU, 75 s window, 10-min clip) | Before | After |
-|---|---:|---:|
-| Worst update (s) | 69.6 | **5.3** |
-| Update latency p50 / p90 (s) | 0.76 / 1.70 | **0.61 / 1.29** |
-| Updates >2 s | 41 | **12** |
-| Total decoder calls | 17,210 | **12,732** |
-| 8-clip diarization & WER | Baseline | Identical |
+| 10-min clip stall fix (75 s window) | Before | Align + loop guard | Split rewrite |
+|---|---:|---:|---:|
+| iPhone ANE worst update (s) | 15.2 | 13.9 | **3.9** |
+| iPhone ANE update p50 / p90 (s) | 1.03 / 1.97 | 1.01 / 1.97 | 1.07 / 2.04 |
+| iPhone ANE updates >5 s | 5 | 3 | **0** |
+| iPhone ANE total WER (1,628 words, %) | 12.5 | **11.5** | 16.1 |
+| Mac GPU worst update (s) | 69.6 | **5.3** | — |
+| Mac GPU updates >2 s / total calls | 41 / 17,210 | **12 / 12,732** | — |
 
-Note: the 69.6 s outlier was an extreme repetition loop; adding an intra-sentence repetition guard further cut a reproducing trace's worst stall from 40.4 s to **3.7 s**. Skipping the full-window rewrite on cut degraded multilingual WER from 4.9% to 18.8%, so the full check is kept. On-device iPhone verification of this fix is currently running before pushing to GitHub.
+Notes:
+- **Align + loop guard** cut Mac worst-case latency from 69.6 s (an extreme repetition loop) to **5.3 s** (p50 0.76 → 0.61 s, p90 1.70 → 1.29 s; an intra-sentence repetition guard further cut a reproducing trace from 40.4 to **3.7 s**, with 8-clip scores unchanged), and improved 10-minute iPhone WER from 12.5% to **11.5%** (with quiz show / 8-language max updates down to 3.0 / 3.2 s). However, because ANE text shifts more at cuts than Mac GPU, one 13.9 s stall remained on the 10-minute iPhone clip.
+- **Split rewrite** eliminated all >5 s stalls on iPhone, capping the 10-minute worst update at **3.9 s** (quiz show 2.9 s, 8-language 3.1 s), but letting audio advance during split rewrites raised 10-minute spliced WER to 16.1% (Mac saw 10.6% → 12.7%; skipping the cut rewrite entirely degraded multilingual WER to 18.8%). We are now validating a "freeze-snapshot then split-rewrite" variant to keep both <4 s tail latency and low WER; all of these changes are pure Swift scheduling logic and **do not affect the 2.72 GB pre-converted Hugging Face weights**.
 
 ## Method
 
@@ -224,7 +227,7 @@ cd swift && xcodebuild -scheme mossbench -destination platform=macOS -configurat
 
 ## Limitations
 
-1. **Window-cut stall fix still under iPhone validation**: Our four fixes for the 5–15 s window-cut stalls (15.2 s ANE / 19.2 s GPU max in the 10-minute soak) reduced Mac worst-case updates from 69.6 s to 5.3 s (and 40.4 → 3.7 s with the intra-sentence repetition guard), but on-device iPhone verification is still underway and the fix is not yet pushed to GitHub.
+1. **Balancing window-cut tail latency and WER is still being finalized**: "Align + loop guard" reduced Mac worst-case latency to 5.3 s and improved 10-minute iPhone WER from 12.5% to 11.5%, yet left one 13.9 s iPhone ANE cut stall; adding "split rewrite" cut iPhone worst-case latency to **3.9 s** with zero >5 s stalls, but raised 10-minute WER to 16.1%. A snapshot-then-split-rewrite variant is under validation before pushing the Swift update (none of these runtime changes affect the published Hugging Face weights).
 2. **10-minute unplugged soak caveats**: Each backend ran once, and GPU ran second with mild residual warmth (briefly thermal level 1 at t=0, dropping to 0 at 12 s before climbing); the two shipping builds also use different window lengths (75 s vs 120 s). A reversed-order (GPU-first) re-run is pending.
 3. **Small WER / cold-compile trade-offs and untested mobile scenarios**: Combining a 75 s window with 8-bit compression adds 1.0–2.6 percentage points of WER vs 120 s GPU, and first-launch compilation takes ~71–140 s (1–2 s thereafter). ANE background/lock-screen execution, live iPhone microphone capture, 30–60 minute meetings, and speaker audio playback checks have not yet been tested.
 4. **iPhone short-clip sample size and power estimation error**: Sections 1 and 5 use a 16-item subset with precomputed audio features excluded from latency; Power Profiler watt conversion from %/h carries ~10%–20% absolute uncertainty (relative comparisons on the same phone remain reliable).
