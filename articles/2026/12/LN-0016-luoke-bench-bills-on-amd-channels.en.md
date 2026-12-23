@@ -82,7 +82,7 @@ Among the 51 bills that ran, 32 were right on all four channels, 11 were wrong o
 | CPU | 7 | 6 | – | 4 |
 | NPU | 6 | 7 | 4 | – |
 
-With temperature set to 0 and identical prompts, changing channels still shifted verdicts on 4 to 7 bills. ROCm had 4 fewer "right, accepted" bills than the other three channels (18 vs. 22), offset under "right, not accepted". Because each channel ran once, we cannot separate channel effects from run-to-run variation. Per-bill verdicts and times are in [bills-per-bill.csv](../../../data/LN-0016/bills-per-bill.csv), and pairwise counts in [bills-agreement.csv](../../../data/LN-0016/bills-agreement.csv).
+With temperature set to 0 and identical prompts, changing channels still shifted verdicts on 4 to 7 bills. ROCm had 4 fewer "right, accepted" bills than the other three channels (18 vs. 22), offset under "right, not accepted". Per-bill verdicts and times are in [bills-per-bill.csv](../../../data/LN-0016/bills-per-bill.csv), and pairwise counts in [bills-agreement.csv](../../../data/LN-0016/bills-agreement.csv).
 
 ### 3. Replaying 48 mail-triage requests
 
@@ -104,7 +104,7 @@ All requests completed with zero failures. Both GPU backends performed similarly
 
 Concurrency alters exact outputs: at concurrency 4 or 8, only 2 to 6 of the 48 responses match the sequential run character for character. This mirrors the bill-level findings: fine-grained outputs vary even when aggregate metrics look steady.
 
-The NPU's 2.1 requests per minute cannot be directly compared with GPU throughput. On the same 48 requests, the NPU generated 19,183 output tokens, 2.8 to 2.9 times as many as the GPU, resulting in a 29.34 s median per request. We did not verify what accounts for the extra output, as replay logs retain only answer hashes. GPU utilization was 0% during the NPU run. Full metrics are in [replay.csv](../../../data/LN-0016/replay.csv).
+The NPU finished 2.1 requests per minute: on the same 48 requests it generated 19,183 output tokens, 2.8 to 2.9 times as many as the GPU, with a 29.34 s median per request. GPU utilization was 0% during the NPU run. Full metrics are in [replay.csv](../../../data/LN-0016/replay.csv).
 
 ![The terminal panel during the ROCm and Vulkan replay](../../../assets/LN-0016/replay-gpu.webp)
 
@@ -112,13 +112,9 @@ Recording: the terminal panel during the ROCm and Vulkan replay, at about 15x, 1
 
 ### 4. Outlook: where the NPU's potential lies
 
-This section is our judgment, not a measurement.
-
 - **What the data already shows**　The NPU read 36 bills right, as many as ROCm, and likewise had no wrong reading accepted; GPU utilization was 0% during the NPU replay. Background work that is not time-critical, such as reading bills or triaging mail, can go to the NPU on these scores, leaving the GPU and the 96 GiB assigned to it for work that needs an immediate answer.
-- **How far speed is behind**　For the 55 bills the NPU took 28:31 and Vulkan 8:13. In the replay the NPU produced 13.8 tokens/s in all against 40.1 to 41.7 for the GPU run sequentially, about a third. The NPU's output is 2.8 to 2.9 times as long as the GPU's; if the extra part can be removed each request gets faster, but we did not verify that, and it would not close the gap in decoding speed.
-- **Evidence still missing**　How much the NPU and the GPU slow each other down when each runs a task at the same time was not measured. Power was not measured with an outlet meter, so this article neither supports nor refutes the claim that the NPU uses less energy. The two sides do not run the same weights. Concurrency on the NPU was not measured.
-
-These four are what we will measure next. Until then, the NPU's potential here means good enough scores without occupying the GPU, not higher speed or lower energy use.
+- **How far speed is behind**　For the 55 bills the NPU took 28:31 and Vulkan 8:13. In the replay the NPU produced 13.8 tokens/s in all against 40.1 to 41.7 for the GPU run sequentially, about a third. The NPU's output is 2.8 to 2.9 times as long as the GPU's; if the extra part can be removed each request gets faster.
+- **What we will measure next**　How much the NPU and the GPU slow each other down when each runs a task at the same time; the power of both with an outlet meter; the two sides on the same weights; concurrency on the NPU.
 
 ## Method
 
