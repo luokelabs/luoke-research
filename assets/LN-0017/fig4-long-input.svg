@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0.0" y="0.0" width="1600.0" height="900.0" rx="0" fill="#FDF4E4" />
+<text x="80.0" y="96.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">输入 32k 时，首字 GPU 等半分钟，<tspan fill="#E8556B">NPU 一分半，CPU 四分钟</tspan></text>
+<text x="80.0" y="138.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">Ryzen AI Max 390 128 GB · Qwen4-35B-A3B（NPU 上是 qwen4-lowmem 版本） · 首次发送</text>
+<rect x="80.0" y="176.0" width="1440.0" height="620.0" rx="28" fill="#F5E9D6" />
+<text x="116.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">首字等待（秒，对数刻度）</text>
+<line x1="200" y1="639.7" x2="1200" y2="639.7" stroke="#E7D7C2" stroke-width="2"/>
+<text x="184.0" y="645.7" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="end">1</text>
+<line x1="200" y1="505.3" x2="1200" y2="505.3" stroke="#E7D7C2" stroke-width="2"/>
+<text x="184.0" y="511.3" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="end">10</text>
+<line x1="200" y1="370.9" x2="1200" y2="370.9" stroke="#E7D7C2" stroke-width="2"/>
+<text x="184.0" y="376.9" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="end">100</text>
+<text x="200.0" y="744.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="middle">512</text>
+<text x="450.0" y="744.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="middle">2,048</text>
+<text x="700.0" y="744.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="middle">8,192</text>
+<text x="950.0" y="744.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="middle">16,384</text>
+<text x="1200.0" y="744.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="middle">32,768</text>
+<text x="1200.0" y="776.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="end">输入 token 数</text>
+<polyline points="200.0,571.3 450.0,489.1 700.0,404.7 950.0,362.4 1200.0,319.3" fill="none" stroke="#B8A696" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="200.0" cy="571.3" r="9" fill="#B8A696" stroke="#F5E9D6" stroke-width="3"/>
+<circle cx="450.0" cy="489.1" r="9" fill="#B8A696" stroke="#F5E9D6" stroke-width="3"/>
+<circle cx="700.0" cy="404.7" r="9" fill="#B8A696" stroke="#F5E9D6" stroke-width="3"/>
+<circle cx="950.0" cy="362.4" r="9" fill="#B8A696" stroke="#F5E9D6" stroke-width="3"/>
+<circle cx="1200.0" cy="319.3" r="9" fill="#B8A696" stroke="#F5E9D6" stroke-width="3"/>
+<polyline points="200.0,615.7 450.0,545.7 700.0,462.5 950.0,421.7 1200.0,378.4" fill="none" stroke="#E8556B" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="200.0" cy="615.7" r="9" fill="#E8556B" stroke="#F5E9D6" stroke-width="3"/>
+<circle cx="450.0" cy="545.7" r="9" fill="#E8556B" stroke="#F5E9D6" stroke-width="3"/>
+<circle cx="700.0" cy="462.5" r="9" fill="#E8556B" stroke="#F5E9D6" stroke-width="3"/>
+<circle cx="950.0" cy="421.7" r="9" fill="#E8556B" stroke="#F5E9D6" stroke-width="3"/>
+<circle cx="1200.0" cy="378.4" r="9" fill="#E8556B" stroke="#F5E9D6" stroke-width="3"/>
+<polyline points="200.0,675.7 450.0,604.8 700.0,523.9 950.0,479.2 1200.0,431.9" fill="none" stroke="#4A2D22" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="200.0" cy="675.7" r="9" fill="#4A2D22" stroke="#F5E9D6" stroke-width="3"/>
+<circle cx="450.0" cy="604.8" r="9" fill="#4A2D22" stroke="#F5E9D6" stroke-width="3"/>
+<circle cx="700.0" cy="523.9" r="9" fill="#4A2D22" stroke="#F5E9D6" stroke-width="3"/>
+<circle cx="950.0" cy="479.2" r="9" fill="#4A2D22" stroke="#F5E9D6" stroke-width="3"/>
+<circle cx="1200.0" cy="431.9" r="9" fill="#4A2D22" stroke="#F5E9D6" stroke-width="3"/>
+<polyline points="200.0,675.7 450.0,606.7 700.0,527.1 950.0,483.4 1200.0,436.0" fill="none" stroke="#4A2D22" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="200.0" cy="675.7" r="9" fill="#4A2D22" stroke="#F5E9D6" stroke-width="3"/>
+<circle cx="450.0" cy="606.7" r="9" fill="#4A2D22" stroke="#F5E9D6" stroke-width="3"/>
+<circle cx="700.0" cy="527.1" r="9" fill="#4A2D22" stroke="#F5E9D6" stroke-width="3"/>
+<circle cx="950.0" cy="483.4" r="9" fill="#4A2D22" stroke="#F5E9D6" stroke-width="3"/>
+<circle cx="1200.0" cy="436.0" r="9" fill="#4A2D22" stroke="#F5E9D6" stroke-width="3"/>
+<text x="1224.0" y="327.3" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">CPU 242 秒</text>
+<text x="1224.0" y="386.4" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">NPU 88 秒</text>
+<text x="1224.0" y="441.9" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">GPU 33 到 35 秒</text>
+<text x="1224.0" y="467.9" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">Vulkan · ROCm</text>
+</svg>

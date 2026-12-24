@@ -1,0 +1,5 @@
+channel,read_power_w,write_power_w,joules_per_1000_input_tokens,joules_per_output_token_while_writing
+llama.cpp Vulkan,120.7,100.2,104,2.11
+llama.cpp ROCm,115.9,85.4,103,1.92
+llama.cpp CPU,86.9,78.8,561,3.35
+FastFlowLM NPU,95.3,57.8,233,4.13

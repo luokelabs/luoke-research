@@ -13,27 +13,27 @@
 <text x="1179.6" y="345.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">121 W</text>
 <rect x="330.0" y="362.0" width="693.7" height="38.0" rx="10" fill="#E8556B" />
 <text x="1037.7" y="389.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">100 W</text>
-<text x="1484.0" y="345.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="end">0.43 tokens/s per W</text>
+<text x="1484.0" y="345.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="end">2.1 J per token written</text>
 <text x="1484.0" y="389.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="end">CPU peak 77°C</text>
 <text x="116.0" y="488.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">llama.cpp ROCm</text>
 <rect x="330.0" y="436.0" width="802.4" height="38.0" rx="10" fill="#4A2D22" />
 <text x="1146.4" y="463.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">116 W</text>
 <rect x="330.0" y="480.0" width="591.2" height="38.0" rx="10" fill="#E8556B" />
 <text x="935.2" y="507.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">85 W</text>
-<text x="1484.0" y="463.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="end">0.45 tokens/s per W</text>
+<text x="1484.0" y="463.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="end">1.9 J per token written</text>
 <text x="1484.0" y="507.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="end">CPU peak 70°C</text>
 <text x="116.0" y="606.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">llama.cpp CPU</text>
 <rect x="330.0" y="554.0" width="601.6" height="38.0" rx="10" fill="#4A2D22" />
 <text x="945.6" y="581.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">87 W</text>
 <rect x="330.0" y="598.0" width="545.5" height="38.0" rx="10" fill="#E8556B" />
 <text x="889.5" y="625.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">79 W</text>
-<text x="1484.0" y="581.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="end">0.28 tokens/s per W</text>
+<text x="1484.0" y="581.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="end">3.4 J per token written</text>
 <text x="1484.0" y="625.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="end">CPU peak 96°C</text>
 <text x="116.0" y="724.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">FastFlowLM NPU</text>
 <rect x="330.0" y="672.0" width="659.8" height="38.0" rx="10" fill="#4A2D22" />
 <text x="1003.8" y="699.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">95 W</text>
 <rect x="330.0" y="716.0" width="400.2" height="38.0" rx="10" fill="#E8556B" />
 <text x="744.2" y="743.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">58 W</text>
-<text x="1484.0" y="699.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="end">0.19 tokens/s per W</text>
+<text x="1484.0" y="699.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="end">4.1 J per token written</text>
 <text x="1484.0" y="743.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="end">CPU peak 97°C</text>
 </svg>
