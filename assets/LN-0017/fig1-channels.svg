@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
 <rect x="0.0" y="0.0" width="1600.0" height="900.0" rx="0" fill="#FDF4E4" />
-<text x="80.0" y="96.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">写回复 GPU 最快；读提示词，<tspan fill="#E8556B">NPU 比 CPU 快 2.6 倍</tspan></text>
+<text x="80.0" y="96.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">写回复 GPU 最快；读提示词，<tspan fill="#E8556B">NPU 是 CPU 的 2.6 倍</tspan></text>
 <text x="80.0" y="138.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">Ryzen AI Max 390 128 GB · Qwen4-35B-A3B（NPU 上是 qwen4-lowmem 版本） · 输入 2,048 个 token、输出 256 个 · 3 次取中位数</text>
 <rect x="80.0" y="176.0" width="700.0" height="620.0" rx="28" fill="#F5E9D6" />
 <text x="116.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">写回复的速度</text>
