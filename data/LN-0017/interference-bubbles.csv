@@ -1,0 +1,23 @@
+condition,engine,load_kind,load_processes,prompt_tokens_per_second,reply_tokens_per_second,requests,load_copy_gb_per_second,package_power_w,gpu_busy_percent,cpu_mhz
+bubble alone k=1,,mem,1,,,,52.5,21.5,,
+bubble alone k=2,,mem,2,,,,67.4,33.2,,
+bubble alone k=4,,mem,4,,,,75.3,31.3,,
+bubble alone k=8,,mem,8,,,,139.2,39.1,,
+gpu alone,gpu,,0,1188.3,44.8,3,,104.4,88.9,2068.0
+gpu + mem k=1,gpu,mem,1,1148.5,41.8,3,30.3,112.7,90.8,2133.0
+gpu + mem k=2,gpu,mem,2,1099.8,39.1,3,43.5,118.9,90.2,2307.0
+gpu + mem k=4,gpu,mem,4,1075.9,37.6,3,50.0,114.3,89.7,2348.0
+gpu + mem k=8,gpu,mem,8,1014.1,38.4,3,76.0,115.1,88.9,2628.0
+gpu + cpu k=8,gpu,cpu,8,1102.0,45.1,3,,119.8,89.2,2451.0
+gpu alone again,gpu,,0,1179.2,44.4,3,,112.9,93.5,2039.0
+npu alone,npu,,0,250.4,12.9,2,,62.4,5.6,3722.0
+npu + mem k=1,npu,mem,1,236.0,12.0,2,44.2,69.8,0.0,4072.0
+npu + mem k=2,npu,mem,2,217.3,11.4,2,63.6,74.1,0.0,3982.0
+npu + mem k=4,npu,mem,4,194.0,10.9,2,78.7,73.9,0.0,4173.0
+npu + mem k=8,npu,mem,8,146.6,8.0,2,127.7,75.0,0.0,4182.0
+npu + cpu k=8,npu,cpu,8,191.6,12.0,2,,82.5,0.0,3717.0
+npu alone again,npu,,0,253.5,12.9,2,,62.3,0.0,3691.0
+gpu + npu together,gpu,,0,1073.0,42.0,3,,120.3,91.0,3118.0
+gpu + npu together,npu,,0,191.5,9.3,2,,120.3,91.0,3118.0
+gpu + npu together 2,gpu,,0,1078.7,42.1,3,,120.0,94.5,2990.0
+gpu + npu together 2,npu,,0,175.5,9.1,2,,120.0,94.5,2990.0

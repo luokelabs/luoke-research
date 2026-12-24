@@ -1,0 +1,7 @@
+case,terms,predicted_kept_percent,measured_kept_percent
+"GPU reading, NPU beside it",memory x processor,92,91.0
+"GPU writing, NPU beside it",memory x processor,100,94.0
+"NPU writing, GPU beside it",memory x processor,96,72.0
+"NPU writing, GPU beside it",power x memory,72,72.0
+"NPU writing, GPU reading half the time",power,92,90
+"NPU writing, GPU reading all the time",power,75,69
