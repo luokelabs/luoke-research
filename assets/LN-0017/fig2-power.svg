@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
 <rect x="0.0" y="0.0" width="1600.0" height="900.0" rx="0" fill="#FDF4E4" />
-<text x="80.0" y="96.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">NPU 写回复时整机 58 W，四条通道里最低；<tspan fill="#E8556B">读提示词时 95 W</tspan></text>
+<text x="80.0" y="96.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">NPU 写回复时整包 58 W，四条通道里最低；<tspan fill="#E8556B">读提示词时 95 W</tspan></text>
 <text x="80.0" y="138.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">Ryzen AI Max 390 128 GB · Qwen4-35B-A3B（NPU 上是 qwen4-lowmem 版本） · 芯片自报的整包功耗</text>
 <rect x="80.0" y="176.0" width="1440.0" height="620.0" rx="28" fill="#F5E9D6" />
 <text x="116.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">每个阶段的平均整包功耗（W）</text>
@@ -28,7 +28,7 @@
 <rect x="330.0" y="598.0" width="545.5" height="38.0" rx="10" fill="#E8556B" />
 <text x="889.5" y="625.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">79 W</text>
 <text x="1484.0" y="581.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="end">写 1 个 token 3.4 焦耳</text>
-<text x="1484.0" y="625.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="end">CPU 最高 96°C</text>
+<text x="1484.0" y="625.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="end">CPU 最高 97°C</text>
 <text x="116.0" y="724.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">NPU</text>
 <rect x="330.0" y="672.0" width="659.8" height="38.0" rx="10" fill="#4A2D22" />
 <text x="1003.8" y="699.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">95 W</text>

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
 <rect x="0.0" y="0.0" width="1600.0" height="900.0" rx="0" fill="#FDF4E4" />
 <text x="80.0" y="96.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">The busier the GPU, the slower the NPU, <tspan fill="#E8556B">but only past about 85 W</tspan></text>
-<text x="80.0" y="138.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">Ryzen AI Max 390 128 GB · Qwen4-35B-A3B (the qwen4-lowmem build on the NPU) · the NPU is watched while the GPU works part of the time · 3 requests a point</text>
+<text x="80.0" y="138.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">Ryzen AI Max 390 128 GB · Qwen4-35B-A3B (the qwen4-lowmem build on the NPU) · NPU measured, GPU on a duty cycle · 3 requests a point</text>
 <rect x="80.0" y="176.0" width="1440.0" height="620.0" rx="28" fill="#F5E9D6" />
 <text x="116.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">NPU reply speed kept</text>
 <circle cx="128.0" cy="264.0" r="9" fill="#E8556B" stroke="#F5E9D6" stroke-width="3"/>
@@ -39,7 +39,7 @@
 <circle cx="1135.4" cy="564.0" r="9" fill="#E8556B" stroke="#F5E9D6" stroke-width="3"/>
 <text x="1117.4" y="598.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="end" font-weight="700">100% of the time · 74%</text>
 <circle cx="749.2" cy="426.6" r="9" fill="#F5E9D6" stroke="#4A2D22" stroke-width="3"/>
-<text x="769.2" y="424.6" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">reading 50% · 90%</text>
+<text x="769.2" y="402.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">reading 50% · 90%</text>
 <circle cx="1127.7" cy="612.1" r="9" fill="#F5E9D6" stroke="#4A2D22" stroke-width="3"/>
 <text x="1147.7" y="610.1" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">reading 100% · 69%</text>
 </svg>

@@ -39,7 +39,7 @@
 <circle cx="1135.4" cy="564.0" r="9" fill="#E8556B" stroke="#F5E9D6" stroke-width="3"/>
 <text x="1117.4" y="598.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="end" font-weight="700">占 100% · 74%</text>
 <circle cx="749.2" cy="426.6" r="9" fill="#F5E9D6" stroke="#4A2D22" stroke-width="3"/>
-<text x="769.2" y="424.6" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">读 50% · 90%</text>
+<text x="769.2" y="402.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">读 50% · 90%</text>
 <circle cx="1127.7" cy="612.1" r="9" fill="#F5E9D6" stroke="#4A2D22" stroke-width="3"/>
 <text x="1147.7" y="610.1" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">读 100% · 69%</text>
 </svg>
