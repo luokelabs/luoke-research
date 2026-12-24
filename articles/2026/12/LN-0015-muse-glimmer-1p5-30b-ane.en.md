@@ -1,9 +1,9 @@
 ---
 id: LN-0015
 title: "Running Muse Glimmer 1.5 30B on the Apple ANE"
-subtitle: "M6 32 GB Mac mini: tree drafting and 12-layer GPU prefill deliver 57–67% faster decode, half the energy per token, and matched 380-item accuracy"
+subtitle: "M6 32 GB Mac mini: tree drafting & GPU prefill give 57–86% faster decode at half the energy, 4K+32K tiers with zero short-chat loss, matched 380-item accuracy"
 date: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 type: 对比评测
 category: model-engineering
 confidence: 初步
@@ -26,16 +26,16 @@ supersedes: []
 datasets: [gsm8k-100, cmmlu-134, humaneval-plus-82, ifeval-64]
 cover: ../../../assets/LN-0015/cover.svg
 lang: en
-summary: "We ported our Apple Neural Engine (ANE) pipeline from Gemma 4 31B to Meta Muse Glimmer 1.5 30B and added 16-node tree speculative verification plus GPU+ANE pipelined prefill. On a 32 GB M6 Mac mini, our best setup decodes 57–67% faster than pure GPU (MLX INT4 + default DFlash-2 chain), cuts decode energy by 49–55%, cuts long-prompt TTFT by 26%, and matches GPU accuracy on 380 paired items (89.2% vs. 89.5%), at the cost of 2–3 GB more peak memory and ~0.1 s slower short-prompt TTFT."
+summary: "We ported our Apple Neural Engine (ANE) pipeline from Gemma 4 31B to Meta Muse Glimmer 1.5 30B, adding 16-node tree speculative verification, GPU+ANE pipelined prefill, and shared-weight 4K+32K context tiers (~12.7 GB). On a 32 GB M6 Mac mini, decode runs 57–67% faster than pure GPU on short-to-3.4K prompts at 49–55% less energy with matched 380-item accuracy (89.2% vs. 89.5%); at 8K–30K prompts, decode is 73–86% faster (22.8–24.5 vs. 13.2 tok/s) at under 40% GPU energy (1.20–1.28 vs. 3.06 J/tok) with zero short-chat regression and 9/9 passcodes retrieved."
 ---
 
-> Research release from Luoke Labs: an experiment in running a dense 30B model on the Apple Neural Engine (ANE) with tree drafting and hybrid GPU+ANE prefill, not a model used in Luoke products. Code is at [luokelabs/glimmer1.5-30b-ane](https://github.com/luokelabs/glimmer1.5-30b-ane) and 4K ANE weights are on [Hugging Face](https://huggingface.co/luokelabs/Muse-Glimmer-1.5-30B-CoreAI-ANE). Building on [Running Gemma 4 31B on the Apple ANE](../../2026/11/LN-0002-gemma4-31b-ane.en.md), we ported the same Core AI toolchain to Meta's **Muse Glimmer 1.5 30B** (52-layer text backbone) and report head-to-head results against pure GPU, the ablations that worked, and the dead ends we ruled out.
+> Research release from Luoke Labs: an experiment in running a dense 30B model on the Apple Neural Engine (ANE) with tree drafting, hybrid GPU+ANE prefill, and dual 4K+32K context tiers, not a model used in Luoke products. Code is at [luokelabs/glimmer1.5-30b-ane](https://github.com/luokelabs/glimmer1.5-30b-ane) and ANE weights are on [Hugging Face](https://huggingface.co/luokelabs/Muse-Glimmer-1.5-30B-CoreAI-ANE) (the initial 4K-only build is preserved under the `4k-only` tag). Building on [Running Gemma 4 31B on the Apple ANE](../../2026/11/LN-0002-gemma4-31b-ane.en.md), we ported the same Core AI toolchain to Meta's **Muse Glimmer 1.5 30B** (52-layer text backbone) and report head-to-head results against pure GPU, the ablations that worked, and the dead ends we ruled out.
 
 ## Conclusions
 
-- **57–67% faster decode at roughly half the energy per token**: On a 32 GB M6 Mac mini, our best ANE setup (ANE target + 16-node tree drafting + 12-layer GPU pipelined prefill) reaches **28.6, 28.8, and 28.9 tok/s** on short, medium, and long prompts versus **18.2, 17.7, and 17.2 tok/s** on pure GPU (MLX INT4 + default `mlx-vlm` DFlash-2 chain), cutting whole-machine decode energy by **49–55%** (**1.01–1.06 J** vs. 2.09–2.24 J per token). The GPU baseline uses chain drafting; with chain drafting on both sides, ANE is still ~**32%** faster and uses ~**41%** less energy.
-- **Tree drafting adds +18% with identical output, and 12-layer GPU pipelining beats GPU prefill by 36% on long prompts**: Verifying 16 tokens on the ANE costs nearly the same as verifying 1. Replacing a 16-token chain with a 16-node tree lifts decode speed by **+18%** (**+27%** on Chinese) with 16/16 token-identical outputs. Pipelining the first 12 layers on GPU during 64-token chunked prefill lifts long-prompt (2.2K–3.4K tok) prefill from 223 to **277 tok/s** (**+36%** over pure GPU's 203 tok/s), cutting mean TTFT from 13.6 s to **10.0 s** while still saving **41%** prefill energy per token.
-- **No distillation needed and matched 380-item accuracy, trading 2–3 GB extra memory**: Because the upstream weights are already QAT INT4, directly refitting 128-channel grouped 4-bit lookup tables (64-channel for the output head) achieves **0.0655** KL against GPU INT4 without GPTQ or multi-day distillation. On 380 paired benchmark items (GSM8K 100, CMMLU 134, HumanEval+ 82, IFEval 64), the best ANE setup scores **339/380 (89.2%)** versus **340/380 (89.5%)** on GPU (`p = 1.00`). The trade-offs are **2–3 GB** higher peak used memory (28.0–28.8 vs. 24.8–26.5 GB) and ~0.11 s slower TTFT on ~170-token short prompts.
+- **57–86% faster decode across 170–30K tokens at half or less the energy**: On a 32 GB M6 Mac mini, our best ANE setup (ANE target + 16-node tree drafting + 12-layer GPU pipelined prefill) reaches **28.6, 28.8, and 28.9 tok/s** on short, medium, and 3.4K prompts versus **18.2, 17.7, and 17.2 tok/s** on pure GPU (MLX INT4 + default `mlx-vlm` DFlash-2 chain), cutting whole-machine decode energy by **49–55%** (**1.01–1.06 J** vs. 2.09–2.24 J/tok); with chain drafting on both sides, ANE is still ~**32%** faster and ~**41%** lower energy. Extended to 8K–30K prompts, ANE holds **22.8–24.5 tok/s** vs. **13.2 tok/s** on GPU (**+73–86%**) at **1.20–1.28 J/tok** vs. **3.06 J/tok** (**−58–61%** energy).
+- **Tree drafting adds +18% with identical output, and 4K+32K shared tiers avoid short-chat slowdown, while 30K prefill trails GPU**: Replacing a 16-token chain with a 16-node tree lifts decode by **+18%** (**+27%** on Chinese) with 16/16 identical outputs. Using 2048-block streaming global attention and capping 32K prefill at `T=32` (preventing `T=64@32K` working-memory reservation from stalling 4K decode) fits both 4K and 32K in the same 12.7 GB weights with zero short-chat regression (**29.0–29.1 tok/s**). While 12-layer GPU pipelining beats GPU prefill by **36%** at 2.2K–3.4K (277 vs. 203 tok/s), GPU prefill leads at 8K–30K (284 vs. 224 / 188 tok/s; 30K TTFT 107 vs. 138 / 162 s), so at 30K ANE wins total wall time once generation exceeds **~770 tokens**.
+- **No distillation needed and matched accuracy through 30K**: Because upstream weights are already QAT INT4, direct 128-channel grouped 4-bit LUT refitting (64-channel output head) matches pure GPU on 380 paired items (**339/380 = 89.2%** vs. **340/380 = 89.5%**, McNemar `p = 1.00`), retrieves **9/9** passcodes across 8K–30K, and achieves **93.4% (538/576)** top-1 logit agreement at 8K–30K. Adding 12 GPU prefill layers costs ~2–3 GB extra peak RAM (reaching 30.5 GB at 30K; ANE-only prefill stays at **27.6 GB**, below pure GPU's 29.7 GB).
 
 ## Data
 
@@ -165,6 +165,49 @@ We tested and discarded four additional ideas:
 3. **Short-vocabulary drafter head**: Pruning DFlash-2's 202,048-token LM head to 47K (top 32K + all CJK + special tokens) or 31K shaved 8–9 ms off drafting (29.0 → 20.7 / 19.8 ms), but missed 8–13% of long-tail English tokens in test outputs, dropping accepted drafts from 2.74 to 2.21 / 1.94 and slowing total decode by 9–17% (24.2 → **22.0 / 20.2 tok/s**).
 4. **Ungrouping LUTs on selected chunks for prefill**: Switching 2 chunks (8 layers) to per-tensor ungrouped LUTs sped up `T=64` by 35% per chunk (20.8 → 13.5 ms) and full prefill by +7.5% (218 → 234 tok/s), but cost 0.85 GB resident memory per chunk and barely moved speculative decode (+1%). Per GB of added memory, GPU hybrid prefill delivers ~+8%/GB versus ~+4%/GB for ungrouped LUTs, making GPU pipelining the better trade on 32 GB machines.
 
+### 8. Dual-tier 4K + 32K context and 8K–30K prompts
+
+Muse Glimmer 1.5 natively supports 1M context, with only 13 of its 52 layers attending globally (the other 39 stay inside a 2048 sliding window) and just 2 KV heads (~0.4 GB KV state at 32K). To extend context to 32K without slowing short chats, we probed single-chunk 32K attention designs and built a shared-weight 4K + 32K dual-tier model (~12.7 GB, same size as the 4K-only build; short requests stay on the 4K tier and switch automatically to 32K as context grows).
+
+**Single-chunk (4-layer random weights) probes** uncovered the first constraint: scaling global attention naively to 32K fails Core AI compilation for the ANE and falls back to GPU (>20× slower, ~5 GB resident). Switching to pre-transposed K with 2048-block streaming global attention (`KT_ATTN=1`, `KT_STREAM=1`) keeps every chunk on ANE for just ~0.13 GB extra resident memory (cosine ≥ 0.999998 vs. 4K):
+
+| Single 4-layer chunk | T=1 (ms) | T=16 verify (ms) | T=64 prefill (ms) | Resident (GB) | Fully on ANE |
+|---|---:|---:|---:|---:|---|
+| 4K baseline | 8.5 | 9.5 | 24.3 | 1.00 | Yes |
+| 16K blocked attention | 8.7 | 11.0 | 27.2 | 1.06 | Yes |
+| **32K blocked attention** | **8.4** | **12.3** | **32.4** | **1.13** | **Yes** |
+| 32K naive scaling | 234 | 235 | 247 | 5.00 | No (GPU fallback) |
+
+**The second constraint appeared in the full build**: our first 4K + 32K build included `T=64` on the 32K tier. Because the ANE reserves working memory for each chunk's largest entry even when unused, `T=64@32K` added ~0.1 GB/chunk during 4K short chats, pushing free RAM below 4 GB and triggering repeated memory-guard pauses (decode collapsed to ~8 tok/s). Capping the 32K tier at `T=32` (`TS=1,16,32,16c4096,64c4096`, `HEAD_TS=1,8,16,64`) eliminated the slowdown with nearly identical per-token prefill speed: 16 short prompts re-benchmarked at **29.0 / 29.1 tok/s** (vs. 28.5–28.7 on the 4K build), 16/16 token-identical outputs, and 28.3–28.6 GB peak RAM (+0.3–0.6 GB).
+
+![Dual-tier 4K and 32K ANE model decode speed, energy, 30K TTFT, and peak memory on 8K to 30K prompts](../../../assets/LN-0015/fig4-32k-context-en.svg)
+
+Across 9 long prompts (English, Chinese, and code × 8K, 16K, and 30K tokens; planted passcode and 128 output tokens each, 1 run per group; pure GPU aborted under memory guard with default prefill batch size and required `PFSTEP=512` to finish cleanly):
+
+| Metric (8K–30K, 9 prompts) | ANE (first 12 GPU prefill layers) | ANE (ANE-only prefill) | Pure GPU + DFlash-2 (`PFSTEP=512`) |
+|---|---:|---:|---:|
+| Decode speed (tok/s) | 22.8 | **24.5** | 13.2 |
+| Prefill speed (tok/s) | 224 | 188 | **284** |
+| 8K TTFT (s) | 32 | 40 | **27** |
+| 16K TTFT (s) | 70 | 85 | **56** |
+| 30K TTFT (s) | 138 | 162 | **107** |
+| Decode energy (whole machine, J/token) | 1.28 | **1.20** | 3.06 |
+| Prefill energy (whole machine, mJ/token) | 176 | **156** | 164 |
+| Peak whole-machine used memory (GB) | 30.5 | **27.6** | 29.7 |
+| Planted passcodes retrieved (out of 9) | 9 | 9 | 9 |
+
+- **30K breakeven and memory choice**: At 8K–30K, ANE decodes **73–86%** faster at under 40% of GPU decode energy, but prefills slower than GPU; for a 30K prompt, ANE (12 GPU prefill layers) overtakes pure GPU in total wall time once the answer exceeds **~770 tokens**. Relative to short chats, both ANE modes add only **~2 GB** at 30K (28.4→30.5 GB and 25.6→27.6 GB), versus **~5 GB** on pure GPU (24.8→29.7 GB). Because 30.5 GB is tight on a 32 GB Mac, **ANE-only prefill** (27.6 GB peak, ~3 GB leaner, +24 s on 30K TTFT) is preferable when multitasking.
+- **Per-position logit agreement and tier switch** (vs. GPU INT4 logits on identical tokens):
+
+| Scenario and setup | Mean KL | Median KL | Top-1 agreement |
+|---|---:|---:|---|
+| Short prompts (256 positions), ANE-only | 0.0669 | 0.0042 | 222 / 256 |
+| Short prompts (256 positions), first 12 GPU prefill layers | 0.0656 | 0.0041 | 223 / 256 |
+| 8K–30K (576 positions), first 12 GPU prefill layers | 0.0355 | 0.0003 | 538 / 576 |
+| 8K–30K (576 positions), ANE-only (initial 32K build) | 0.0388 | 0.0003 | 541 / 576 |
+
+Switching automatically from the 4K tier to the 32K tier matches running 32K from the start on all 16 greedy tokens with negligible switching overhead.
+
 ## Method
 
 - **Hardware and OS**: One Apple M6 32 GB Mac mini running macOS 27.0.1 (26A434).
@@ -183,20 +226,20 @@ We tested and discarded four additional ideas:
 
 Requirements: a 32 GB Apple Silicon Mac, macOS 27 (with Core AI), Xcode Command Line Tools (`swiftc`), Python 3.12 (or [uv](https://docs.astral.sh/uv/) to provision it automatically), and at least 55 GB of free disk space (13 GB ANE model + 17.4 GB MLX INT4 weights + 1.9 GB DFlash-2 drafter, plus 20+ GB headroom for the Core AI compile cache).
 
-Set up the environment and download all required weights (the 4K ANE weights live at [luokelabs/Muse-Glimmer-1.5-30B-CoreAI-ANE](https://huggingface.co/luokelabs/Muse-Glimmer-1.5-30B-CoreAI-ANE); `scripts/download.sh` fetches the ANE weights together with the MLX INT4 weights and DFlash-2 drafter and verifies SHA-256 checksums):
+Set up the environment and download all required weights (the latest 4K + 32K dual-tier weights live at [luokelabs/Muse-Glimmer-1.5-30B-CoreAI-ANE](https://huggingface.co/luokelabs/Muse-Glimmer-1.5-30B-CoreAI-ANE), while the original 4K-only build is preserved under the `4k-only` tag in both repos; `scripts/download.sh` fetches the ANE weights together with the MLX INT4 weights and DFlash-2 drafter and verifies SHA-256 checksums):
 
 ```bash
 git clone https://github.com/luokelabs/glimmer1.5-30b-ane && cd glimmer1.5-30b-ane
 scripts/setup.sh                 # create Python 3.12 runtime venv, clone pinned ANEMLL Forge, build Swift bridge
-scripts/download.sh              # download 4K ANE model (13.3 GB), MLX INT4 (17.4 GB), and DFlash-2 (1.9 GB)
+scripts/download.sh              # download 4K+32K ANE model (~13 GB), MLX INT4 (17.4 GB), and DFlash-2 (1.9 GB)
 ```
 
 The first load triggers Core AI compilation (several minutes, once per macOS version); subsequent loads take a few seconds. If a download stalls, re-running `scripts/download.sh` resumes cleanly.
 
-Run prompts directly with the best setup (tree drafting + 12-layer GPU hybrid prefill):
+Run prompts directly with the best setup (tree drafting + first 12 layers GPU hybrid prefill; set `GPU_LAYERS=0` for ~3 GB lower peak RAM at 32K):
 
 ```bash
-GPU_LAYERS=12 TREE=1 .venv/bin/python ane_spec.py models/glimmer15-ane-4k eval/prompts/spec_prompts.json --max 128 --out out.json
+GPU_LAYERS=12 TREE=1 .venv/bin/python ane_spec.py models/glimmer15-ane-32k eval/prompts/spec_prompts.json --max 128 --out out.json
 ```
 
 Reproduce the head-to-head pure GPU vs. best ANE setup (tree drafting + 12-layer GPU prefill) benchmarks from Table 1 (install `mactop` via `brew install mactop` for power sampling):
@@ -211,12 +254,12 @@ scripts/bench.sh gpu_e2e gpu eval/prompts/e2e_prompts.json 512
 scripts/bench.sh ane_e2e 12  eval/prompts/e2e_prompts.json 512
 ```
 
-To rebuild the 4K ANE model from the MLX INT4 weights yourself (requires an extra Python 3.13 export venv; ~75 minutes on M6):
+To rebuild the 4K + 32K ANE model from the MLX INT4 weights yourself (requires an extra Python 3.13 export venv; ~85 minutes on M6):
 
 ```bash
 EXPORT=1 scripts/setup.sh
 SKIP_ANE=1 scripts/download.sh
-scripts/build.sh                 # exports 13 chunks (LUT_GROUP=128) + head (LUT_GROUP=64) with TREE_T=16
+scripts/build.sh                 # exports 13 chunks (TS=1,16,32,16c4096,64c4096, KT_ATTN=1, LUT_GROUP=128) + head (LUT_GROUP=64)
 ```
 
 The 380-item paired accuracy evaluation can be reproduced via `eval/acc_items.py` and `scripts/accuracy.sh`. All summary numbers are archived in [`data/LN-0015/benchmarks.csv`](../../../data/LN-0015/benchmarks.csv).
@@ -225,10 +268,11 @@ The 380-item paired accuracy evaluation can be reproduced via `eval/acc_items.py
 
 - **Single machine and OS version**: All results come from one M6 32 GB Mac mini on macOS 27.0.1. ANE-to-GPU compute and bandwidth ratios vary significantly across Apple Silicon generations, so numbers do not transfer directly to other M-series chips or 24 GB Macs.
 - **No tree drafting on the GPU baseline**: Table 1 compares our tree-drafting ANE runtime against `mlx-vlm`'s built-in single-chain DFlash-2. Chain-vs-chain numbers are reported separately in Section 2 (24.4 vs. 18.4 tok/s, ~32% faster, ~41% lower energy).
-- **Long-context task accuracy is untested**: None of the 380 benchmark items exceeded 2048 tokens, so task accuracy beyond the sliding window remains unmeasured beyond the 6-prompt KL and passcode check. Accuracy is also compared against GPU INT4 rather than unquantized FP16.
-- **4K context build and no 25-minute thermal soak**: Only the 4K context build was completed (single-chunk 16K probes showed nearly unchanged decode and ~36% slower `T=64` prefill). Sustained thermal behavior over 25+ minutes was not measured.
+- **Long-context task accuracy is untested**: None of the 380 benchmark items exceeded 2048 tokens; quality beyond the sliding window is currently verified via 2.2K–3.4K (6 passcodes + 384-position KL 0.0299) and 8K–30K (9 passcodes + 576-position KL 0.0355), but full long-context task benchmarks remain to be run. Accuracy is also compared against GPU INT4 rather than unquantized FP16.
+- **Single-run 8K–30K timing, tier-switch logit spread, and no 25-minute thermal soak**: Each 8K–30K group in Section 8 ran once, and differing wording across modes changes draft acceptance, so the 22.8 vs. 24.5 tok/s gap between the two ANE modes is not statistically significant. 30K prefill remains slower than GPU, making GPU faster end-to-end on short answers. Switching 4K→32K matched all 16 greedy tokens, though one logit position dipped to 0.99696 cosine (vs. ≥0.99981 within a tier); root cause was not investigated, and real long-text KL showed no degradation. Sustained 25-minute thermal behavior was not measured.
 - **Minor background activity during tree ablation and compile-cache sensitivity**: The 8 tree runs in Section 3 overlapped with short background jobs, though run-to-run spread was ~1% and aligns with the clean Table 1 runs (28.6 vs. 28.1 tok/s). Also, when free disk space drops below ~15–20 GB, macOS can silently evict Core AI compile cache contents (`nilError`); after one output-head recompile, 5 of 28 prompts diverged at near-tie tokens despite identical KL (0.0671). Within a single compile cache, repeated prefill and decode runs are bit-/token-reproducible.
 
 ## Changelog
 
 - 2026-12-23: first version, covering Muse Glimmer 1.5 30B grouped 4-bit ANE conversion, 16-node tree drafting, 12-layer GPU+ANE pipelined prefill, and 380-item paired accuracy on M6 32 GB.
+- 2026-12-24: added 4K + 32K shared-weight dual-tier results (Section 8 and Fig. 4), documenting 32K blocked streaming global attention, the `T=64@32K` working-memory pitfall and `T=32` fix, 8K–30K speed/energy/memory/KL benchmarks, and updated reproduction commands (`glimmer15-ane-32k`, with the initial 4K build tagged `4k-only`).

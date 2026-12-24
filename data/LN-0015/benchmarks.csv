@@ -46,3 +46,8 @@ accuracy_380,ifeval_64,ane_best_tree_gpu12,,,,,,,,,,55_of_64
 accuracy_380,total_380,gpu_mlx_int4_dflash,,,,,,,,,,340_of_380
 accuracy_380,total_380,ane_chain_16,,,,,,,,,,339_of_380
 accuracy_380,total_380,ane_best_tree_gpu12,,,,,,,,,,339_of_380
+tier32k_short,short_170tok_16p,ane_4k32k_tree_gpu12_run1,29.0,,1.11,215,,,,,28.3,16of16_identical_to_4k_0_pauses
+tier32k_short,short_170tok_16p,ane_4k32k_tree_gpu12_run2,29.1,,1.03,227,,,,,28.6,16of16_identical_to_4k_0_pauses
+tier32k_long,long_8k_30k_9p,ane_4k32k_gpu12_prefill,22.8,,1.28,224,138,176,,,30.5,ttft_8k32_16k70_30k138_passcode_9of9_KL_0.0355
+tier32k_long,long_8k_30k_9p,ane_4k32k_ane_only_prefill,24.5,,1.20,188,162,156,,,27.6,ttft_8k40_16k85_30k162_passcode_9of9_KL_0.0388
+tier32k_long,long_8k_30k_9p,gpu_mlx_int4_dflash_pfstep512,13.2,,3.06,284,107,164,,,29.7,ttft_8k27_16k56_30k107_passcode_9of9
