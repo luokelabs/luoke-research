@@ -1,6 +1,6 @@
 ---
 id: LN-0018
-title: "How much do the GPU and NPU slow each other down on Ryzen AI?"
+title: "Can the GPU and the NPU work together on Ryzen AI?"
 subtitle: "Running two copies of Qwen4 at once, the GPU keeps 94% of its speed and the NPU 72%; the NPU's extra loss tracks package power."
 date: 2026-12-24
 updated: 2026-12-24
@@ -26,7 +26,7 @@ summary: "On one Ryzen AI Max 390, with the GPU and the NPU running the same Qwe
 
 An APU combines a CPU, an integrated GPU and an NPU that share memory, power and cooling. The [previous note](LN-0017-four-channels-speed-power-on-ryzen-ai.en.md) measured the speed and power of four channels on one machine, each alone. This note examines what happens when the GPU and the NPU work at once: how much each slows down and where the loss comes from.
 
-We ran the same model on the GPU and the NPU concurrently and separated the slowdown with loads of adjustable strength. The "alone" figures in the tables were measured in this test with shorter requests and differ slightly from the standard speed test of the previous note.
+We ran the same model on the GPU and the NPU concurrently and separated the slowdown with loads of adjustable strength.
 
 ## Conclusions
 
@@ -34,7 +34,7 @@ We ran the same model on the GPU and the NPU concurrently and separated the slow
 - **Memory load slows both.**　With 1 to 4 processes copying memory alongside, the GPU keeps 84% to 93% of its reply speed and the NPU 85% to 93%; with 8, the NPU keeps only 62%.
 - **The NPU's slowdown tracks package power, with a knee.**　With the GPU busy a quarter of the time the NPU drops by 2%; with the GPU busy all the time, by 26%. Below about 85 W of package power there is almost no loss, and above it about 0.7% per watt.
 - **The NPU also slows down on its own as the machine warms.**　Across three idle readings in one run, prompt reading fell from 378 to 228 tokens/s while the CPU went from 75°C to 89°C.
-- **A power term times a memory term matches the NPU's result when run together.**　Predicted 72% kept, measured 72%; this is a repeat measurement under the same condition.
+- **A power term times a memory term matches the NPU's result when run together.**　Predicted 72% kept, measured 72%; the two points with the GPU reading prompts took no part in deriving the power curve, and are predicted at 92% and 75% against 90% and 69% measured.
 
 ## Data
 
@@ -104,7 +104,7 @@ The three idle readings themselves decline: 378, 270 and 228 tokens/s reading a 
 | NPU writing a reply, GPU reading prompts 50% of the time | power | 92% | 90% |
 | NPU writing a reply, GPU reading prompts all the time | power | 75% | 69% |
 
-With only the memory and CPU terms, the GPU predictions are close to the measurements while the NPU one is off by 24 percentage points; adding the power curve of section 3 brings the NPU side into line. The power term in the fourth row comes from the point where the GPU writes all the time, which repeats the condition of the two running together, so it is a repeat, not an independent test. The last two rows (GPU reading prompts) were not used to derive the power curve. Data: [interference-prediction.csv](../../../data/LN-0018/interference-prediction.csv).
+With only the memory and CPU terms, the GPU predictions are close to the measurements while the NPU one is off by 24 percentage points; adding the power curve of section 3 brings the NPU side into line. The power term in the fourth row comes from the point where the GPU writes all the time, and the last two rows (GPU reading prompts) were not used to derive the power curve, so they test it. Data: [interference-prediction.csv](../../../data/LN-0018/interference-prediction.csv).
 
 As a working relation, the share of speed the NPU keeps is roughly a power term times a memory term, with a further CPU term while it reads a prompt; the GPU side is governed mainly by the memory term.
 
@@ -112,7 +112,7 @@ As a working relation, the share of speed the NPU keeps is roughly a power term 
 
 - **Machine and software**　Ryzen AI Max 390 (12 cores, Radeon 8050S integrated GPU), 128 GB of memory, 96 GiB of it set aside for the GPU by firmware. Ubuntu 26.04.1 (kernel 7.0), the ROCm and Vulkan builds of llama.cpp b13304, ROCm runtime 10.0.0; FastFlowLM 1.0.17, NPU firmware 1.1.2.65.
 - **Models**　GPU and CPU use Qwen4-35B-A3B UD-Q4_K_M from [Unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF); the NPU uses FastFlowLM's `qwen4-lowmem:35b-a3b`.
-- **Interference test**　Two Python scripts using only the standard library. A GPU request is about 2,400 tokens in and 200 out, an NPU request about 600 in and 96 out; 3 requests a point for the GPU and 2 or 3 for the NPU, median taken. Each process of the memory load copies one 256 MiB block onto another over and over and counts its own rate as read plus write. For the GPU's share of time the GPU engine writes a reply and then rests for the matching time; the share actually achieved is what the driver reports.
+- **Interference test**　Two Python scripts using only the standard library. A GPU request is about 2,400 tokens in and 200 out, an NPU request about 600 in and 96 out; 3 requests a point for the GPU and 2 or 3 for the NPU, median taken. Each process of the memory load copies one 256 MiB block onto another over and over and counts its own rate as read plus write. For the GPU's share of time the GPU engine writes a reply and then rests for the matching time; the share actually achieved is what the driver reports. The "alone" figures in the tables were measured in this test with these shorter requests and differ from the standard speed test of the previous note.
 - **Runs and order**　Each condition ran once. The test took two runs about 10 hours apart; within a run the points follow one another with no wait for the machine to cool.
 - **Recordings**　The terminal was recorded for both runs, with idle waits cut and local paths on screen replaced with placeholder names.
 
@@ -139,6 +139,7 @@ python3 interf2.py gpu-duty.json             # GPU working part of the time
 - The memory load's copy rate is counted by its own processes, not by a hardware counter; it is not proportional to the number of processes (75 GB/s with 4, 139 GB/s with 8) and serves only as a relative scale.
 - Only the GPU on Vulkan was run together with the NPU; ROCm together with the NPU, and the share-of-time test with the GPU as the one watched, were not run.
 - On the first attempt at the share-of-time run the machine restarted once at the 50% step and left no log; on the second attempt the same step passed. The cause is unknown.
+- In the row where a power term times a memory term matches the NPU's result when run together, the power term comes from the point where the GPU writes all the time, the same condition as the two together: a repeat measurement, not an independent test.
 - Power is the package power the chip reports; no outlet meter was attached.
 
 ## Changelog

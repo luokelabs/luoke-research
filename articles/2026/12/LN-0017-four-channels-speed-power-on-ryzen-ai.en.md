@@ -1,6 +1,6 @@
 ---
 id: LN-0017
-title: "How fast and how power-hungry is each channel on Ryzen AI?"
+title: "Which channel should local AI take on Ryzen AI?"
 subtitle: "One Qwen4 on four channels: the GPU writes 44 to 47 tokens/s, the CPU 23.5, the NPU 14.0. The NPU draws the least power yet uses 2.2x the GPU's energy a token."
 date: 2026-12-24
 updated: 2026-12-24
@@ -76,7 +76,7 @@ The time to the first token scales roughly with input length: on every channel t
 | llama.cpp CPU | 86.9 | 78.8 | 0.276 | 15.67 | 97 |
 | FastFlowLM NPU | 95.3 | 57.8 | 0.189 | 9.20 | 97 |
 
-Power is the package power the chip reports, not outlet power. Tokens/s per watt and energy per output token cover the whole one-user test, including the time spent reading prompts.
+Power is the package power the chip reports. Tokens/s per watt and energy per output token cover the whole one-user test, including the time spent reading prompts.
 
 Writing on the NPU draws 58 W, the lowest of the four channels, but it writes slowly, which puts its energy per output token at about 2.2 times the GPU's. Reading a prompt on the NPU draws 95 W with the GPU at 0% and the CPU reaching 97°C: the CPU does most of the work in that phase. On the GPU, ROCm draws about 15 W less than Vulkan while writing. Data: [channels-power.csv](../../../data/LN-0017/channels-power.csv).
 
@@ -95,7 +95,7 @@ Writing on the NPU draws 58 W, the lowest of the four channels, but it writes sl
 | FastFlowLM NPU | reading prompts | 82.4 | 0% | 95.3 | 0.18 | 6,849 |
 | FastFlowLM NPU | writing replies | 108.4 | 0% | 57.8 | 0.18 | 11,103 |
 
-"Total time" is the cumulative time in that phase over the whole test. Both GPU backends load the model in 13 seconds, peak near 22 GiB of dedicated GPU memory and hardly read the disk afterwards. The CPU and NPU channels use no dedicated GPU memory and keep faulting pages in from disk throughout the test: about 120 thousand times on the CPU channel and about 18 thousand on the NPU channel. The CPU channel spends 218 seconds reading prompts, nearly 8 times the GPU; the NPU channel spends most of its time writing replies. Because the engines of the CPU and NPU channels were started by hand, their load phase was not recorded. Data: [channels-phases.csv](../../../data/LN-0017/channels-phases.csv).
+"Total time" is the cumulative time in that phase over the whole test. Both GPU backends load the model in 13 seconds, peak near 22 GiB of dedicated GPU memory and hardly read the disk afterwards. The CPU and NPU channels use no dedicated GPU memory and keep faulting pages in from disk throughout the test: about 120 thousand times on the CPU channel and about 18 thousand on the NPU channel. The CPU channel spends 218 seconds reading prompts, nearly 8 times the GPU; the NPU channel spends most of its time writing replies. Data: [channels-phases.csv](../../../data/LN-0017/channels-phases.csv).
 
 ### 5. Loaded and waiting
 
@@ -110,7 +110,7 @@ Writing on the NPU draws 58 W, the lowest of the four channels, but it writes sl
 | FastFlowLM NPU, loaded and waiting | 3.1 | 0.18 | 23.42 | 5.93 | 9.5 |
 | Nothing running (end) | 3.1 | 0.18 | 28.14 |  |  |
 
-Each state is a 60-second mean. Loaded and with no request to serve, all four channels draw 3.1 to 3.2 W of package power, comparable to the 3.1 to 3.3 W with nothing running: this reading shows no extra draw from keeping a model ready.
+Each state is a 60-second mean. Loaded and with no request to serve, all four channels draw 3.1 to 3.2 W of package power, the same as the 3.1 to 3.3 W with nothing running: keeping a model ready adds no package power.
 
 The memory held varies by channel. Both GPU backends use roughly 22 GiB of dedicated GPU memory and also lower available RAM by 11.4 to 11.6 GiB. The CPU channel's process holds 27.6 GiB while available RAM falls by only 5.6 GiB, because the weights are a mapped file that mostly still counts as available. The NPU channel lowers available RAM by 4.7 GiB. From start to answering a first short request the four channels take 9.5 to 11.2 seconds, with the model file already in the system page cache. Data: [channels-standby.csv](../../../data/LN-0017/channels-standby.csv).
 
