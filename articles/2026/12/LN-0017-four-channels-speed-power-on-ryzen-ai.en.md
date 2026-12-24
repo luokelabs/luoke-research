@@ -24,7 +24,7 @@ lang: en
 summary: "The same speed test on one Ryzen AI Max 390: Vulkan writes 47.4 tokens/s, ROCm 44.5, the CPU 23.5 and the NPU 14.0; the NPU reads prompts 2.6 times as fast as the CPU. Writing on the NPU draws 58 W, the lowest of the four, but its energy per output token is 2.2 times the GPU's, and the CPU channel's is 3.7 times. Loaded and waiting, every channel draws about 3 W, the same as with nothing running."
 ---
 
-In the [previous note](LN-0016-luoke-bench-bills-on-amd-channels.en.md) the same bills ran on four channels to compare how correctly they were read. This note runs the same standard speed test on each channel in isolation to compare speed and package power, dividing each request into reading the prompt and writing the reply. The GPU and the NPU working at once are covered in the [next note](LN-0018-gpu-npu-together-on-ryzen-ai.en.md).
+In the [previous note](LN-0016-luoke-bench-bills-on-amd-channels.en.md) the same bills ran on four channels to compare how correctly they were read. This note runs the same speed test on each channel in isolation to compare speed and package power, dividing each request into reading the prompt and writing the reply. The GPU and the NPU working at once are covered in the [next note](LN-0018-gpu-npu-together-on-ryzen-ai.en.md).
 
 ## Conclusions
 
@@ -50,7 +50,7 @@ In the [previous note](LN-0016-luoke-bench-bills-on-amd-channels.en.md) the same
 
 Both columns are medians of 3 requests with 2,048 tokens in and 256 out; prompt speed is input tokens divided by the time to the first token. The NPU is the slowest at writing replies but much faster than the CPU at reading prompts.
 
-![Terminal panel of the standard speed test on the NPU channel](../../../assets/LN-0017/speed-npu.webp)
+![Terminal panel of the speed test on the NPU channel](../../../assets/LN-0017/speed-npu.webp)
 
 Recording: the full speed test on the NPU channel in about 1 minute, at about 3.5x. Full-resolution videos: [GPU (ROCm and Vulkan)](https://github.com/luokelabs/luoke-research/releases/download/ln-0017-media/ln-0017-speed-gpu.mp4) · [CPU](https://github.com/luokelabs/luoke-research/releases/download/ln-0017-media/ln-0017-speed-cpu.mp4) · [NPU](https://github.com/luokelabs/luoke-research/releases/download/ln-0017-media/ln-0017-speed-npu.mp4)
 
@@ -123,7 +123,7 @@ Recording: the terminal output of this run at about 3x, with waits cut. Full-res
 
 - **Machine and software**　Ryzen AI Max 390 (12 cores, Radeon 8050S integrated GPU), 128 GB of memory, 96 GiB of it set aside for the GPU by firmware. Ubuntu 26.04.1 (kernel 7.0), the ROCm and Vulkan builds of llama.cpp b13304, ROCm runtime 10.0.0; FastFlowLM 1.0.17, NPU firmware 1.1.2.65.
 - **Models**　GPU and CPU use Qwen4-35B-A3B UD-Q4_K_M from [Unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF); the NPU uses FastFlowLM's `qwen4-lowmem:35b-a3b`.
-- **Speed test**　The standard speed test of [amd-ai-bench](https://github.com/Keith-CY/amd-ai-bench): three request sizes (512, 2,048 and 8,192 tokens in), 3 times each, one at a time, temperature 0, thinking off. The tool reads the chip's counters 4 times a second and cuts time into reading the prompt and writing the reply at each request's first token. For the two GPU backends the tool starts the engine itself; for the CPU and the NPU the engine was started by hand and the tool measured it.
+- **Speed test**　The speed test of [amd-ai-bench](https://github.com/Keith-CY/amd-ai-bench), quick preset: three request sizes (512, 2,048 and 8,192 tokens in), 3 times each, one at a time, temperature 0, thinking off. The tool reads the chip's counters 4 times a second and cuts time into reading the prompt and writing the reply at each request's first token. For the two GPU backends the tool starts the engine itself; for the CPU and the NPU the engine was started by hand and the tool measured it.
 - **The CPU channel**　The engine is the ROCm build of llama.cpp started without the ROCm runtime, with every layer left on the CPU; its log lists no GPU device. Thread count and other settings are the defaults.
 - **Standby power**　The four engines are started in turn; each answers one short request to confirm it has loaded, and after 45 seconds package power, GPU memory and RAM are read once a second for 60 seconds. A reading with nothing running is taken at the start and at the end.
 - **Runs and order**　Each channel ran once. The two GPU backends were measured one after the other in the same run; the CPU and the NPU were measured separately the next day.

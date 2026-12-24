@@ -24,7 +24,7 @@ lang: zh
 summary: "同一台 Ryzen AI Max 390 上跑同一套速度测试：写回复 Vulkan 47.4、ROCm 44.5、CPU 23.5、NPU 14.0 token/秒；读提示词 NPU 是 CPU 的 2.6 倍。NPU 写回复时整包功耗 58 W，为四条通道最低，但每个输出 token 的能耗是 GPU 的 2.2 倍，CPU 通道是 3.7 倍；模型加载后空等时整包功耗约 3 W，和什么都不跑时一样。"
 ---
 
-[上一篇](LN-0016-luoke-bench-bills-on-amd-channels.zh.md)在四条通道上跑同一批账单，比的是读得对不对。本文用同一套标准速度测试，对比四条通道单独运行时的速度与功耗，并把每条请求拆成读提示词和写回复两段。GPU 和 NPU 同时跑的情况见[下一篇](LN-0018-gpu-npu-together-on-ryzen-ai.zh.md)。
+[上一篇](LN-0016-luoke-bench-bills-on-amd-channels.zh.md)在四条通道上跑同一批账单，比的是读得对不对。本文用同一套速度测试，对比四条通道单独运行时的速度与功耗，并把每条请求拆成读提示词和写回复两段。GPU 和 NPU 同时跑的情况见[下一篇](LN-0018-gpu-npu-together-on-ryzen-ai.zh.md)。
 
 ## 结论
 
@@ -50,7 +50,7 @@ summary: "同一台 Ryzen AI Max 390 上跑同一套速度测试：写回复 Vul
 
 两列来自输入 2,048、输出 256 个 token 的请求（3 次取中位数）；读提示词的速度是输入 token 数除以首字等待时间。NPU 写回复最慢，但读提示词明显快于 CPU。
 
-![NPU 通道跑标准速度测试的终端面板](../../../assets/LN-0017/speed-npu.webp)
+![NPU 通道跑速度测试的终端面板](../../../assets/LN-0017/speed-npu.webp)
 
 录像：NPU 通道的整轮速度测试，约 1 分钟，约 3.5 倍速。高清视频：[GPU（ROCm 和 Vulkan）](https://github.com/luokelabs/luoke-research/releases/download/ln-0017-media/ln-0017-speed-gpu.mp4) · [CPU](https://github.com/luokelabs/luoke-research/releases/download/ln-0017-media/ln-0017-speed-cpu.mp4) · [NPU](https://github.com/luokelabs/luoke-research/releases/download/ln-0017-media/ln-0017-speed-npu.mp4)
 
@@ -123,7 +123,7 @@ NPU 写回复时整包功耗 58 W，在四条通道中最低；但它写得慢�
 
 - **机器和软件**　Ryzen AI Max 390（12 核，Radeon 8050S 集显），128 GB 内存，其中 96 GiB 由固件划给显卡专用。Ubuntu 26.04.1（内核 7.0），llama.cpp b13304 的 ROCm 与 Vulkan 构建，ROCm 运行库 10.0.0；FastFlowLM 1.0.17，NPU 固件 1.1.2.65。
 - **模型**　GPU 与 CPU 使用 [Unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) 的 Qwen4-35B-A3B UD-Q4_K_M；NPU 使用 FastFlowLM 提供的 `qwen4-lowmem:35b-a3b`。
-- **速度测试**　[amd-ai-bench](https://github.com/Keith-CY/amd-ai-bench) 的标准速度测试：三种请求（输入 512、2,048、8,192 个 token）各 3 次，一次一条，采样温度 0，关闭思考。工具每秒读 4 次芯片的计数器，按每条请求的首字时刻把时间切成读提示词和写回复两段。GPU 两个后端由工具自己启动引擎；CPU 和 NPU 是先手动启动引擎再让工具去测。
+- **速度测试**　[amd-ai-bench](https://github.com/Keith-CY/amd-ai-bench) 的速度测试（quick 档）：三种请求（输入 512、2,048、8,192 个 token）各 3 次，一次一条，采样温度 0，关闭思考。工具每秒读 4 次芯片的计数器，按每条请求的首字时刻把时间切成读提示词和写回复两段。GPU 两个后端由工具自己启动引擎；CPU 和 NPU 是先手动启动引擎再让工具去测。
 - **CPU 这一组**　引擎是 llama.cpp 的 ROCm 构建在不加载 ROCm 运行库时的行为，全部层留在 CPU 上，日志里没有显卡设备。线程数等设置是默认值。
 - **待机功耗**　依次启动四个引擎，各答一条短请求确认加载完成，等 45 秒后取 60 秒的整包功耗、显存和内存读数，每秒读一次；开头和结尾各取一次什么都不跑时的读数。
 - **次数和顺序**　每条通道跑了 1 轮。GPU 两个后端在同一轮里先后测，CPU 和 NPU 在第二天分别测。
