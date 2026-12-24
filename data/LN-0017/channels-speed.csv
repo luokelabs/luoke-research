@@ -1,0 +1,13 @@
+channel,input_tokens,output_tokens,reply_tokens_per_second,first_token_seconds,prompt_tokens_per_second,requests
+llama.cpp ROCm,512,128,44.9,0.54,955.0,3
+llama.cpp ROCm,2048,256,44.5,1.82,1123.0,3
+llama.cpp ROCm,8192,128,42.5,7.28,1125.0,3
+llama.cpp Vulkan,512,128,47.9,0.54,948.0,3
+llama.cpp Vulkan,2048,256,47.4,1.76,1166.0,3
+llama.cpp Vulkan,8192,128,46.5,6.88,1190.0,3
+llama.cpp CPU,512,128,24.8,3.23,158.0,3
+llama.cpp CPU,2048,256,23.5,13.2,155.0,3
+llama.cpp CPU,8192,128,23.0,56.09,146.0,3
+FastFlowLM NPU,512,128,14.5,1.51,339.0,3
+FastFlowLM NPU,2048,256,14.0,5.01,409.0,3
+FastFlowLM NPU,8192,128,13.9,20.83,393.0,3

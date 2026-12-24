@@ -1,0 +1,11 @@
+channel,phase,seconds,gpu_busy_percent,package_power_w,vram_peak_gib,free_ram_min_gib,faults_read_from_disk
+llama.cpp ROCm,load,13.0,11.2,21.3,22.18,16.53,639
+llama.cpp ROCm,read_prompt,28.9,98.9,115.9,22.28,16.19,108
+llama.cpp ROCm,write_reply,34.7,98.5,85.4,22.28,16.15,1
+llama.cpp Vulkan,load,13.0,14.4,24.1,21.93,16.76,254
+llama.cpp Vulkan,read_prompt,27.5,97.6,120.7,21.96,16.48,1
+llama.cpp Vulkan,write_reply,32.3,95.1,100.2,21.96,16.42,0
+llama.cpp CPU,read_prompt,218.0,0.0,86.9,0.18,18.55,69273
+llama.cpp CPU,write_reply,65.2,0.0,78.8,0.18,18.47,52148
+FastFlowLM NPU,read_prompt,82.4,0.0,95.3,0.18,17.47,6849
+FastFlowLM NPU,write_reply,108.4,0.0,57.8,0.18,17.56,11103

@@ -1,0 +1,5 @@
+channel,mean_package_power_w,tokens_per_second_per_watt,joules_per_output_token,peak_package_power_w,cpu_temp_peak_c,gpu_temp_peak_c
+llama.cpp ROCm,99.6,0.446,4.13,132.1,69.75,72.0
+llama.cpp Vulkan,109.5,0.433,4.27,135.3,77.125,78.0
+llama.cpp CPU,85.0,0.276,15.67,94.7,96.5,51.0
+FastFlowLM NPU,74.0,0.189,9.2,104.3,97.375,47.0

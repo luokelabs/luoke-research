@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0.0" y="0.0" width="1600.0" height="900.0" rx="0" fill="#FDF4E4" />
+<text x="80.0" y="96.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">GPU 越忙 NPU 越慢，<tspan fill="#E8556B">整包功耗过 85 W 后才明显</tspan></text>
+<text x="80.0" y="138.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">Ryzen AI Max 390 128 GB · Qwen4-35B-A3B（NPU 上是 qwen4-lowmem 版本） · NPU 为被测方，GPU 按占空比间歇工作 · 每个点 3 次请求</text>
+<rect x="80.0" y="176.0" width="1440.0" height="620.0" rx="28" fill="#F5E9D6" />
+<text x="116.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">NPU 写回复的速度还剩多少</text>
+<circle cx="128.0" cy="264.0" r="9" fill="#E8556B" stroke="#F5E9D6" stroke-width="3"/>
+<text x="148.0" y="270.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#3A1F14" text-anchor="start">GPU 在写回复</text>
+<circle cx="330.0" cy="264.0" r="9" fill="#F5E9D6" stroke="#4A2D22" stroke-width="3"/>
+<text x="350.0" y="270.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#3A1F14" text-anchor="start">GPU 在读提示词</text>
+<line x1="200" x2="1200" y1="690.0" y2="690.0" stroke="#E7D7C2" stroke-width="2"/>
+<text x="184.0" y="697.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="end">60</text>
+<line x1="200" x2="1200" y1="602.5" y2="602.5" stroke="#E7D7C2" stroke-width="2"/>
+<text x="184.0" y="609.5" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="end">70</text>
+<line x1="200" x2="1200" y1="515.0" y2="515.0" stroke="#E7D7C2" stroke-width="2"/>
+<text x="184.0" y="522.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="end">80</text>
+<line x1="200" x2="1200" y1="427.5" y2="427.5" stroke="#E7D7C2" stroke-width="2"/>
+<text x="184.0" y="434.5" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="end">90</text>
+<line x1="200" x2="1200" y1="340.0" y2="340.0" stroke="#E7D7C2" stroke-width="2"/>
+<text x="184.0" y="347.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="end">100</text>
+<text x="200.0" y="724.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="middle">60</text>
+<text x="353.8" y="724.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="middle">70</text>
+<text x="507.7" y="724.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="middle">80</text>
+<text x="661.5" y="724.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="middle">90</text>
+<text x="815.4" y="724.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="middle">100</text>
+<text x="969.2" y="724.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="middle">110</text>
+<text x="1123.1" y="724.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="middle">120</text>
+<text x="1200.0" y="762.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="end">整包功耗（W）</text>
+<text x="144.0" y="314.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="start">%</text>
+<polyline fill="none" stroke="#E8556B" stroke-width="4" stroke-linejoin="round" points="315.4,340.0 536.9,355.8 710.8,403.9 983.1,487.9 1135.4,564.0"/>
+<circle cx="315.4" cy="340.0" r="9" fill="#E8556B" stroke="#F5E9D6" stroke-width="3"/>
+<text x="315.4" y="318.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="middle" font-weight="700">GPU 空闲</text>
+<circle cx="536.9" cy="355.8" r="9" fill="#E8556B" stroke="#F5E9D6" stroke-width="3"/>
+<text x="518.9" y="389.8" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="end" font-weight="700">占 25% · 98%</text>
+<circle cx="710.8" cy="403.9" r="9" fill="#E8556B" stroke="#F5E9D6" stroke-width="3"/>
+<text x="692.8" y="437.9" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="end" font-weight="700">占 50% · 93%</text>
+<circle cx="983.1" cy="487.9" r="9" fill="#E8556B" stroke="#F5E9D6" stroke-width="3"/>
+<text x="965.1" y="521.9" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="end" font-weight="700">占 75% · 83%</text>
+<circle cx="1135.4" cy="564.0" r="9" fill="#E8556B" stroke="#F5E9D6" stroke-width="3"/>
+<text x="1117.4" y="598.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="end" font-weight="700">占 100% · 74%</text>
+<circle cx="749.2" cy="426.6" r="9" fill="#F5E9D6" stroke="#4A2D22" stroke-width="3"/>
+<text x="769.2" y="424.6" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">读 50% · 90%</text>
+<circle cx="1127.7" cy="612.1" r="9" fill="#F5E9D6" stroke="#4A2D22" stroke-width="3"/>
+<text x="1147.7" y="610.1" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">读 100% · 69%</text>
+</svg>

@@ -1,0 +1,17 @@
+channel,input_tokens,output_tokens,reply_tokens_per_second,first_token_seconds,prompt_tokens_per_second,requests,tool
+llama.cpp ROCm,512,128,44.9,0.54,953,5,amd-ai-bench 0.2.0
+llama.cpp ROCm,2048,256,44.4,1.83,1120,5,amd-ai-bench 0.2.0
+llama.cpp ROCm,2048,1024,44.3,1.84,1116,5,amd-ai-bench 0.2.0
+llama.cpp ROCm,16384,128,40.7,15.64,1047,5,amd-ai-bench 0.2.0
+llama.cpp Vulkan,512,128,48.2,0.54,943,5,amd-ai-bench 0.2.0
+llama.cpp Vulkan,2048,256,47.3,1.76,1163,5,amd-ai-bench 0.2.0
+llama.cpp Vulkan,2048,1024,47.4,1.76,1163,5,amd-ai-bench 0.2.0
+llama.cpp Vulkan,16384,128,44.9,14.56,1125,5,amd-ai-bench 0.2.0
+llama.cpp CPU,512,128,24.5,3.48,147,5,amd-ai-bench 0.3.1
+llama.cpp CPU,2048,256,23.2,13.43,153,5,amd-ai-bench 0.3.1
+llama.cpp CPU,2048,1024,23.3,13.31,154,5,amd-ai-bench 0.3.1
+llama.cpp CPU,16384,128,22.6,115.77,142,5,amd-ai-bench 0.3.1
+FastFlowLM NPU,512,128,14.3,1.5,342,5,amd-ai-bench 0.3.1
+FastFlowLM NPU,2048,256,14.0,5.1,402,5,amd-ai-bench 0.3.1
+FastFlowLM NPU,2048,1024,14.0,5.07,404,5,amd-ai-bench 0.3.1
+FastFlowLM NPU,16384,128,13.9,41.87,391,5,amd-ai-bench 0.3.1

@@ -1,0 +1,5 @@
+engine,task,alone_tokens_per_second,together_tokens_per_second,kept_percent
+GPU,reading a prompt,1188.3,1075.8,90.5
+GPU,writing a reply,44.8,42.0,93.8
+NPU,reading a prompt,250.4,183.5,73.3
+NPU,writing a reply,12.9,9.2,71.7

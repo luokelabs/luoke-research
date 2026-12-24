@@ -1,0 +1,10 @@
+condition,gpu_task,gpu_share_asked_percent,gpu_busy_percent,package_power_w,cpu_temp_c,cpu_mhz,npu_prompt_tokens_per_second,npu_reply_tokens_per_second,npu_reply_kept_percent,requests
+npu alone,,0,0.0,67.5,75.0,3877.0,378.3,13.8,,3
+gpu writes 25%,write,25,22.3,81.9,77.2,4105.0,371.3,13.6,98.2,3
+gpu writes 50%,write,50,44.0,93.2,80.0,3998.0,327.4,12.8,92.7,3
+gpu writes 75%,write,75,68.7,110.9,84.0,3982.0,315.2,11.5,83.1,3
+gpu writes 100%,write,100,93.1,120.8,84.2,3430.0,231.9,10.3,74.4,3
+npu alone again,,0,2.8,65.0,87.2,3920.0,270.2,13.4,,3
+gpu reads 50%,read,50,46.2,95.7,86.6,3735.0,232.4,11.6,90.1,3
+gpu reads 100%,read,100,94.8,120.3,79.4,2293.0,175.4,8.9,68.9,3
+npu alone third,,0,1.6,61.5,89.1,3858.0,228.1,12.4,,3

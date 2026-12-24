@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0.0" y="0.0" width="1600.0" height="900.0" rx="0" fill="#FDF4E4" />
+<text x="80.0" y="96.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">Both slow down beside heavy memory copying; <tspan fill="#E8556B">the NPU loses more</tspan></text>
+<text x="80.0" y="138.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">Ryzen AI Max 390 128 GB · Qwen4-35B-A3B (the qwen4-lowmem build on the NPU) · GPU on Vulkan · 2 or 3 requests a point</text>
+<rect x="80.0" y="176.0" width="1440.0" height="620.0" rx="28" fill="#F5E9D6" />
+<text x="116.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">Reply speed kept (alone = 100%)</text>
+<line x1="200" x2="1200" y1="690.0" y2="690.0" stroke="#E7D7C2" stroke-width="2"/>
+<text x="184.0" y="697.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="end">50</text>
+<line x1="200" x2="1200" y1="610.0" y2="610.0" stroke="#E7D7C2" stroke-width="2"/>
+<text x="184.0" y="617.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="end">60</text>
+<line x1="200" x2="1200" y1="530.0" y2="530.0" stroke="#E7D7C2" stroke-width="2"/>
+<text x="184.0" y="537.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="end">70</text>
+<line x1="200" x2="1200" y1="450.0" y2="450.0" stroke="#E7D7C2" stroke-width="2"/>
+<text x="184.0" y="457.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="end">80</text>
+<line x1="200" x2="1200" y1="370.0" y2="370.0" stroke="#E7D7C2" stroke-width="2"/>
+<text x="184.0" y="377.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="end">90</text>
+<line x1="200" x2="1200" y1="290.0" y2="290.0" stroke="#E7D7C2" stroke-width="2"/>
+<text x="184.0" y="297.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="end">100</text>
+<text x="200.0" y="724.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="middle">0</text>
+<text x="450.0" y="724.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="middle">1</text>
+<text x="700.0" y="724.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="middle">2</text>
+<text x="950.0" y="724.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="middle">4</text>
+<text x="1200.0" y="724.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="middle">8</text>
+<text x="1200.0" y="762.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="end">processes copying memory beside it</text>
+<text x="144.0" y="264.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" fill="#7A6356" text-anchor="start">%</text>
+<polyline fill="none" stroke="#4A2D22" stroke-width="4" stroke-linejoin="round" points="200.0,290.0 450.0,343.6 700.0,391.8 950.0,418.6 1200.0,404.3"/>
+<circle cx="200.0" cy="290.0" r="9" fill="#4A2D22" stroke="#F5E9D6" stroke-width="3"/>
+<circle cx="450.0" cy="343.6" r="9" fill="#4A2D22" stroke="#F5E9D6" stroke-width="3"/>
+<circle cx="700.0" cy="391.8" r="9" fill="#4A2D22" stroke="#F5E9D6" stroke-width="3"/>
+<circle cx="950.0" cy="418.6" r="9" fill="#4A2D22" stroke="#F5E9D6" stroke-width="3"/>
+<circle cx="1200.0" cy="404.3" r="9" fill="#4A2D22" stroke="#F5E9D6" stroke-width="3"/>
+<text x="1224.0" y="412.3" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">GPU 86%</text>
+<text x="1224.0" y="442.3" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">llama.cpp Vulkan</text>
+<polyline fill="none" stroke="#E8556B" stroke-width="4" stroke-linejoin="round" points="200.0,290.0 450.0,345.8 700.0,383.0 950.0,414.0 1200.0,593.9"/>
+<circle cx="200.0" cy="290.0" r="9" fill="#E8556B" stroke="#F5E9D6" stroke-width="3"/>
+<circle cx="450.0" cy="345.8" r="9" fill="#E8556B" stroke="#F5E9D6" stroke-width="3"/>
+<circle cx="700.0" cy="383.0" r="9" fill="#E8556B" stroke="#F5E9D6" stroke-width="3"/>
+<circle cx="950.0" cy="414.0" r="9" fill="#E8556B" stroke="#F5E9D6" stroke-width="3"/>
+<circle cx="1200.0" cy="593.9" r="9" fill="#E8556B" stroke="#F5E9D6" stroke-width="3"/>
+<text x="1224.0" y="601.9" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">NPU 62%</text>
+<text x="1224.0" y="631.9" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">FastFlowLM</text>
+</svg>

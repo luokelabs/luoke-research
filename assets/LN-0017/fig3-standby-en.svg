@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0.0" y="0.0" width="1600.0" height="900.0" rx="0" fill="#FDF4E4" />
+<text x="80.0" y="96.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">Loaded and waiting: 3 W, same as idle; <tspan fill="#E8556B">a GPU channel also holds 11 GiB of RAM</tspan></text>
+<text x="80.0" y="138.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">Ryzen AI Max 390 128 GB · Qwen4-35B-A3B (the qwen4-lowmem build on the NPU) · 60 s per state</text>
+<rect x="80.0" y="176.0" width="700.0" height="620.0" rx="28" fill="#F5E9D6" />
+<text x="116.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">Package power (W)</text>
+<rect x="116.0" y="256.0" width="34.0" height="12.0" rx="6" fill="#B8A696" />
+<text x="158.0" y="268.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">loaded, waiting</text>
+<rect x="330.0" y="256.0" width="34.0" height="12.0" rx="6" fill="#E8556B" />
+<text x="372.0" y="268.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">writing replies</text>
+<text x="116.0" y="312.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">llama.cpp Vulkan</text>
+<rect x="116.0" y="322.0" width="11.0" height="24.0" rx="8" fill="#B8A696" />
+<text x="139.0" y="341.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">3.1 W</text>
+<rect x="116.0" y="352.0" width="356.1" height="24.0" rx="8" fill="#E8556B" />
+<text x="484.1" y="371.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">100 W</text>
+<text x="116.0" y="424.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">llama.cpp ROCm</text>
+<rect x="116.0" y="434.0" width="11.0" height="24.0" rx="8" fill="#B8A696" />
+<text x="139.0" y="453.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">3.1 W</text>
+<rect x="116.0" y="464.0" width="303.5" height="24.0" rx="8" fill="#E8556B" />
+<text x="431.5" y="483.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">85 W</text>
+<text x="116.0" y="536.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">llama.cpp CPU</text>
+<rect x="116.0" y="546.0" width="11.4" height="24.0" rx="8" fill="#B8A696" />
+<text x="139.4" y="565.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">3.2 W</text>
+<rect x="116.0" y="576.0" width="280.0" height="24.0" rx="8" fill="#E8556B" />
+<text x="408.0" y="595.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">79 W</text>
+<text x="116.0" y="648.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">FastFlowLM NPU</text>
+<rect x="116.0" y="658.0" width="11.0" height="24.0" rx="8" fill="#B8A696" />
+<text x="139.0" y="677.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">3.1 W</text>
+<rect x="116.0" y="688.0" width="205.4" height="24.0" rx="8" fill="#E8556B" />
+<text x="333.4" y="707.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">58 W</text>
+<text x="116.0" y="770.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">With nothing running: 3.1 to 3.3 W</text>
+<rect x="820.0" y="176.0" width="700.0" height="620.0" rx="28" fill="#F5E9D6" />
+<text x="856.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">Memory held once loaded (GiB)</text>
+<rect x="856.0" y="256.0" width="34.0" height="12.0" rx="6" fill="#4A2D22" />
+<text x="898.0" y="268.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">dedicated GPU memory</text>
+<rect x="1130.0" y="256.0" width="34.0" height="12.0" rx="6" fill="#E8556B" />
+<text x="1172.0" y="268.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">drop in available RAM</text>
+<text x="856.0" y="312.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">llama.cpp Vulkan</text>
+<rect x="856.0" y="322.0" width="434.2" height="24.0" rx="8" fill="#4A2D22" />
+<text x="1302.2" y="341.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">21.7</text>
+<rect x="856.0" y="352.0" width="228.0" height="24.0" rx="8" fill="#E8556B" />
+<text x="1096.0" y="371.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">11.4</text>
+<text x="856.0" y="424.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">llama.cpp ROCm</text>
+<rect x="856.0" y="434.0" width="440.6" height="24.0" rx="8" fill="#4A2D22" />
+<text x="1308.6" y="453.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">22.0</text>
+<rect x="856.0" y="464.0" width="232.2" height="24.0" rx="8" fill="#E8556B" />
+<text x="1100.2" y="483.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">11.6</text>
+<text x="856.0" y="536.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">llama.cpp CPU</text>
+<rect x="856.0" y="546.0" width="0.0" height="24.0" rx="8" fill="#4A2D22" />
+<text x="868.0" y="565.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">0</text>
+<rect x="856.0" y="576.0" width="112.8" height="24.0" rx="8" fill="#E8556B" />
+<text x="980.8" y="595.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">5.6</text>
+<text x="856.0" y="648.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">FastFlowLM NPU</text>
+<rect x="856.0" y="658.0" width="0.0" height="24.0" rx="8" fill="#4A2D22" />
+<text x="868.0" y="677.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">0</text>
+<rect x="856.0" y="688.0" width="93.2" height="24.0" rx="8" fill="#E8556B" />
+<text x="961.2" y="707.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">4.7</text>
+</svg>
