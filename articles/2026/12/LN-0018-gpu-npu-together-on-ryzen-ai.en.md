@@ -12,7 +12,6 @@ models: [Qwen4-35B-A3B-UD-Q4_K_M, qwen4-lowmem-35b-a3b]
 hardware: Ryzen AI Max 390 128 GB
 sources:
   - https://github.com/luokelabs/amd-ai-bench/tree/lab-data
-  - https://ezcook.de/amd-ai-bench/interference/
   - https://github.com/ggml-org/llama.cpp
   - https://github.com/ROCm/FastFlowLM
   - https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
