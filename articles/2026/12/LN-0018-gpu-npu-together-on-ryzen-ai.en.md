@@ -3,7 +3,7 @@ id: LN-0018
 title: "Can the GPU and the NPU work together on Ryzen AI?"
 subtitle: "Running two copies of Qwen4 at once, the GPU keeps 94% of its speed and the NPU 72%; the NPU's extra loss tracks package power."
 date: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-25
 type: 对比评测
 category: model-testing
 confidence: 初步
@@ -137,10 +137,11 @@ python3 interf2.py gpu-duty.json             # GPU working part of the time
 - The machine warmed through every run and the NPU's idle speed fell with it, so the power term may include an effect of temperature.
 - The memory load's copy rate is counted by its own processes, not by a hardware counter; it is not proportional to the number of processes (75 GB/s with 4, 139 GB/s with 8) and serves only as a relative scale.
 - Only the GPU on Vulkan was run together with the NPU; ROCm together with the NPU, and the share-of-time test with the GPU as the one watched, were not run.
-- On the first attempt at the share-of-time run the machine restarted once at the 50% step and left no log; on the second attempt the same step passed. The cause is unknown.
+- With the GPU engine (Vulkan) and the NPU engine both loaded, this machine restarted by itself 3 times in 24 hours: once at the 50% step of the share-of-time run (the same step passed on the second attempt), and twice in later re-measurements, one of them with no memory load at all, the GPU engine idle and the NPU engine just starting to read a prompt. The kernel recorded the same cause all 3 times: the hardware reported an uncorrected error (data fabric sync flood). It has not happened with either engine running alone. Whether the fault lies in the hardware, the firmware or a driver is not known.
 - In the row where a power term times a memory term matches the NPU's result when run together, the power term comes from the point where the GPU writes all the time, the same condition as the two together: a repeat measurement, not an independent test.
 - Power is the package power the chip reports; no outlet meter was attached.
 
 ## Changelog
 
 - 2026-12-24: first published.
+- 2026-12-25: the limitation about the machine restarting is updated from 1 time to 3 times, with the cause the kernel recorded.
