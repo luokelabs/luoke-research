@@ -12,6 +12,7 @@ models: [Qwen4-35B-A3B-UD-Q4_K_M, qwen4-lowmem-35b-a3b]
 hardware: Ryzen AI Max 390 128 GB
 sources:
   - https://github.com/Keith-CY/amd-ai-bench
+  - https://github.com/Keith-CY/amd-ai-bench/tree/lab-data
   - https://github.com/ggml-org/llama.cpp
   - https://github.com/ROCm/FastFlowLM
   - https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
@@ -20,18 +21,19 @@ supersedes: []
 datasets: []
 cover: ../../../assets/LN-0017/cover.svg
 lang: en
-summary: "The same speed test on one Ryzen AI Max 390: Vulkan writes 47.4 tokens/s, ROCm 44.5, the CPU 23.5 and the NPU 14.0; the NPU reads prompts 2.6 times as fast as the CPU. Writing on the NPU draws 58 W, the lowest of the four, but its energy per output token is 2.2 times the GPU's, and the CPU channel's is 3.7 times."
+summary: "The same speed test on one Ryzen AI Max 390: Vulkan writes 47.4 tokens/s, ROCm 44.5, the CPU 23.5 and the NPU 14.0; the NPU reads prompts 2.6 times as fast as the CPU. Writing on the NPU draws 58 W, the lowest of the four, but its energy per output token is 2.2 times the GPU's, and the CPU channel's is 3.7 times. Loaded and waiting, every channel draws about 3 W, the same as with nothing running."
 ---
 
-In the [previous note](LN-0016-luoke-bench-bills-on-amd-channels.en.md) the same bills ran on four channels to compare how correctly they were read. This note runs the same standard speed test on the four channels, each alone, to compare speed and power, and splits each request into reading the prompt and writing the reply. The GPU and the NPU working at once are covered in the [next note](LN-0018-gpu-npu-together-on-ryzen-ai.en.md).
+In the [previous note](LN-0016-luoke-bench-bills-on-amd-channels.en.md) the same bills ran on four channels to compare how correctly they were read. This note runs the same standard speed test on each channel in isolation to compare speed and package power, dividing each request into reading the prompt and writing the reply. The GPU and the NPU working at once are covered in the [next note](LN-0018-gpu-npu-together-on-ryzen-ai.en.md).
 
 ## Conclusions
 
 - **The GPU writes fastest; the NPU ranks second at reading prompts.**　Vulkan and ROCm write at 47.4 and 44.5 tokens/s, the CPU at 23.5 and the NPU at 14.0; the NPU reads prompts at 409 tokens/s, 2.6 times the CPU.
-- **The longer the input, the longer the wait for the first token and the wider the gap between channels.**　With 8,192 tokens in, the GPU takes about 7 seconds to the first token, the NPU 21 and the CPU 56.
-- **The NPU draws the least power while writing but is not frugal per token.**　Writing draws 58 W on the NPU and 85 to 100 W on the GPU; energy per output token is 2.2 times the GPU's on the NPU and 3.7 times on the CPU channel.
+- **Longer inputs mean a longer wait for the first token and wider gaps between channels.**　With 8,192 tokens in, the first token takes about 7 seconds on the GPU, 21 on the NPU and 56 on the CPU.
+- **The NPU draws the least power while writing, but its energy per token is higher.**　Writing draws 58 W on the NPU against 85 to 100 W on the GPU; energy per output token is 2.2 times the GPU's on the NPU and 3.7 times on the CPU channel.
 - **While the NPU reads a prompt, the CPU does most of the work.**　That phase draws 95 W with the GPU at 0% and the CPU reaching 97°C.
-- **Each GPU backend has its strength.**　Vulkan writes about 7% faster than ROCm; ROCm draws about 15 W less while writing and gets slightly more speed per watt.
+- **Each GPU backend has its own trade-off.**　Vulkan writes about 7% faster than ROCm, whereas ROCm draws about 15 W less while writing and gets slightly more speed per watt.
+- **Keeping a model loaded adds no package power.**　Loaded and waiting, all four channels draw 3.1 to 3.2 W, matching the 3.1 to 3.3 W with nothing running; a GPU channel holds about 11 GiB of system RAM on top of roughly 22 GiB of dedicated GPU memory.
 
 ## Data
 
@@ -46,7 +48,7 @@ In the [previous note](LN-0016-luoke-bench-bills-on-amd-channels.en.md) the same
 | llama.cpp CPU | 23.5 | 155 |
 | FastFlowLM NPU | 14.0 | 409 |
 
-Both columns come from requests of 2,048 tokens in and 256 out, median of 3; prompt speed is input tokens divided by the time to the first token. The NPU is the slowest at writing replies but much faster than the CPU at reading prompts.
+Both columns are medians of 3 requests with 2,048 tokens in and 256 out; prompt speed is input tokens divided by the time to the first token. The NPU is the slowest at writing replies but much faster than the CPU at reading prompts.
 
 ![Terminal panel of the standard speed test on the NPU channel](../../../assets/LN-0017/speed-npu.webp)
 
@@ -61,7 +63,7 @@ Recording: the full speed test on the NPU channel in about 1 minute, at about 3.
 | llama.cpp CPU | 3.23 | 13.20 | 56.09 | 158 | 155 | 146 | 24.8 | 23.0 |
 | FastFlowLM NPU | 1.51 | 5.01 | 20.83 | 339 | 409 | 393 | 14.5 | 13.9 |
 
-The wait for the first token grows roughly in proportion to the input: on every channel the prompt speed at 2,048 and at 8,192 tokens differs by less than 6%. With 512 tokens in, the GPU and the NPU read the prompt more slowly; the CPU does not show this. Going from 512 to 8,192 tokens in, reply speed drops by 3% to 7%. Full data: [channels-speed.csv](../../../data/LN-0017/channels-speed.csv).
+The time to the first token scales roughly with input length: on every channel the prompt speed at 2,048 and at 8,192 tokens differs by less than 6%. With 512 tokens in, the GPU and the NPU read the prompt more slowly, whereas the CPU does not. From 512 to 8,192 tokens in, reply speed drops by 3% to 7%. Full data: [channels-speed.csv](../../../data/LN-0017/channels-speed.csv).
 
 ### 3. What the machine does while reading and while writing
 
@@ -93,7 +95,29 @@ Writing on the NPU draws 58 W, the lowest of the four channels, but it writes sl
 | FastFlowLM NPU | reading prompts | 82.4 | 0% | 95.3 | 0.18 | 6,849 |
 | FastFlowLM NPU | writing replies | 108.4 | 0% | 57.8 | 0.18 | 11,103 |
 
-"Total time" is the time spent in that phase over the whole test. The two GPU backends load the model in 13 seconds, take about 22 GiB of dedicated GPU memory and then hardly read the disk again. The CPU and NPU channels use no dedicated GPU memory and keep faulting pages in from disk throughout the test: about 120 thousand times on the CPU channel and about 18 thousand on the NPU channel. The CPU channel spends 218 seconds reading prompts, nearly 8 times the GPU; the NPU channel spends most of its time writing replies. The engines of the CPU and NPU channels were started by hand, so their load phase was not recorded. Data: [channels-phases.csv](../../../data/LN-0017/channels-phases.csv).
+"Total time" is the cumulative time in that phase over the whole test. Both GPU backends load the model in 13 seconds, peak near 22 GiB of dedicated GPU memory and hardly read the disk afterwards. The CPU and NPU channels use no dedicated GPU memory and keep faulting pages in from disk throughout the test: about 120 thousand times on the CPU channel and about 18 thousand on the NPU channel. The CPU channel spends 218 seconds reading prompts, nearly 8 times the GPU; the NPU channel spends most of its time writing replies. Because the engines of the CPU and NPU channels were started by hand, their load phase was not recorded. Data: [channels-phases.csv](../../../data/LN-0017/channels-phases.csv).
+
+### 5. Loaded and waiting
+
+![Power and memory held on the four channels once loaded and waiting](../../../assets/LN-0017/fig3-standby-en.svg)
+
+| State | Package power (W) | Dedicated GPU memory (GiB) | Available RAM (GiB) | Engine process (GiB) | Start to ready (s) |
+|---|---:|---:|---:|---:|---:|
+| Nothing running (start) | 3.3 | 0.18 | 28.08 |  |  |
+| llama.cpp Vulkan, loaded and waiting | 3.1 | 21.89 | 16.68 | 11.10 | 9.5 |
+| llama.cpp ROCm, loaded and waiting | 3.1 | 22.21 | 16.47 | 11.85 | 10.5 |
+| llama.cpp CPU, loaded and waiting | 3.2 | 0.18 | 22.44 | 27.58 | 11.2 |
+| FastFlowLM NPU, loaded and waiting | 3.1 | 0.18 | 23.42 | 5.93 | 9.5 |
+| Nothing running (end) | 3.1 | 0.18 | 28.14 |  |  |
+
+Each state is a 60-second mean. Loaded and with no request to serve, all four channels draw 3.1 to 3.2 W of package power, comparable to the 3.1 to 3.3 W with nothing running: this reading shows no extra draw from keeping a model ready.
+
+The memory held varies by channel. Both GPU backends use roughly 22 GiB of dedicated GPU memory and also lower available RAM by 11.4 to 11.6 GiB. The CPU channel's process holds 27.6 GiB while available RAM falls by only 5.6 GiB, because the weights are a mapped file that mostly still counts as available. The NPU channel lowers available RAM by 4.7 GiB. From start to answering a first short request the four channels take 9.5 to 11.2 seconds, with the model file already in the system page cache. Data: [channels-standby.csv](../../../data/LN-0017/channels-standby.csv).
+
+![Terminal output of the standby power run](../../../assets/LN-0017/standby.webp)
+
+Recording: the terminal output of this run at about 3x, with waits cut. Full-resolution video: [standby power](https://github.com/luokelabs/luoke-research/releases/download/ln-0017-media/ln-0017-standby.mp4)
+
 
 ## Method
 
@@ -101,12 +125,13 @@ Writing on the NPU draws 58 W, the lowest of the four channels, but it writes sl
 - **Models**　GPU and CPU use Qwen4-35B-A3B UD-Q4_K_M from [Unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF); the NPU uses FastFlowLM's `qwen4-lowmem:35b-a3b`.
 - **Speed test**　The standard speed test of [amd-ai-bench](https://github.com/Keith-CY/amd-ai-bench): three request sizes (512, 2,048 and 8,192 tokens in), 3 times each, one at a time, temperature 0, thinking off. The tool reads the chip's counters 4 times a second and cuts time into reading the prompt and writing the reply at each request's first token. For the two GPU backends the tool starts the engine itself; for the CPU and the NPU the engine was started by hand and the tool measured it.
 - **The CPU channel**　The engine is the ROCm build of llama.cpp started without the ROCm runtime, with every layer left on the CPU; its log lists no GPU device. Thread count and other settings are the defaults.
+- **Standby power**　The four engines are started in turn; each answers one short request to confirm it has loaded, and after 45 seconds package power, GPU memory and RAM are read once a second for 60 seconds. A reading with nothing running is taken at the start and at the end.
 - **Runs and order**　Each channel ran once. The two GPU backends were measured one after the other in the same run; the CPU and the NPU were measured separately the next day.
 - **Recordings**　The terminal was recorded for every run; the three recordings are sped up to about 1 minute each and local paths on screen are replaced with placeholder names.
 
 ## Reproduce
 
-You need the same machine, the ROCm and Vulkan builds of llama.cpp b13304, FastFlowLM and the models above.
+You need the same machine, the ROCm and Vulkan builds of llama.cpp b13304, FastFlowLM and the models above. The standby power script and its result are on the [lab-data branch](https://github.com/Keith-CY/amd-ai-bench/tree/lab-data/standby/2026-12-24) of amd-ai-bench.
 
 ```bash
 HOST=127.0.0.1
@@ -123,6 +148,9 @@ llama-server -m Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf \
   -ngl 0 -c 16384 -np 1 --alias qwen4-35b-a3b-q4 --port 18080
 aab run --endpoint "http://$HOST:18080/v1" --endpoint-channel cpu \
   --endpoint-model qwen4-35b-a3b-q4 --no-concurrency
+
+# Standby power: the script starts the four engines in turn (set the paths at its top first)
+python3 standby.py standby.json
 ```
 
 ## Limitations
@@ -133,6 +161,7 @@ aab run --endpoint "http://$HOST:18080/v1" --endpoint-channel cpu \
 - The CPU and NPU channels reached 96 to 97°C during the test, so their speed may be affected by temperature; that effect was not measured separately.
 - The load phase of the CPU and NPU channels was not recorded.
 - Only one request at a time was measured; concurrency was not.
+- Standby power was read for 60 seconds per state, once; it is the package power the chip reports and leaves out the board, memory, disk and power-supply losses, so standby power at the outlet will be higher.
 - Power is the package power the chip reports; no outlet meter was attached.
 
 ## Changelog

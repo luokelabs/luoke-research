@@ -26,15 +26,15 @@ summary: "On one Ryzen AI Max 390, with the GPU and the NPU running the same Qwe
 
 An APU combines a CPU, an integrated GPU and an NPU that share memory, power and cooling. The [previous note](LN-0017-four-channels-speed-power-on-ryzen-ai.en.md) measured the speed and power of four channels on one machine, each alone. This note examines what happens when the GPU and the NPU work at once: how much each slows down and where the loss comes from.
 
-We ran the same model on the GPU and the NPU at once and broke the slowdown down with loads of adjustable strength. The "alone" figures in the tables here were measured in this test with shorter requests and differ slightly from the standard speed test of the previous note.
+We ran the same model on the GPU and the NPU concurrently and separated the slowdown with loads of adjustable strength. The "alone" figures in the tables were measured in this test with shorter requests and differ slightly from the standard speed test of the previous note.
 
 ## Conclusions
 
 - **Running together slows the two unevenly.**　The GPU keeps 94% of its reply speed and the NPU 72%; together they write about 51 tokens/s, about 14% above the GPU's 44.8 alone.
-- **Memory load slows both.**　Beside 1 to 4 processes copying memory, the GPU and the NPU each keep 84% to 93% of their reply speed; beside 8, the NPU keeps only 62%.
+- **Memory load slows both.**　With 1 to 4 processes copying memory alongside, the GPU keeps 84% to 93% of its reply speed and the NPU 85% to 93%; with 8, the NPU keeps only 62%.
 - **The NPU's slowdown tracks package power, with a knee.**　With the GPU busy a quarter of the time the NPU drops by 2%; with the GPU busy all the time, by 26%. Below about 85 W of package power there is almost no loss, and above it about 0.7% per watt.
 - **The NPU also slows down on its own as the machine warms.**　Across three idle readings in one run, prompt reading fell from 378 to 228 tokens/s while the CPU went from 75°C to 89°C.
-- **A power term times a memory term matches the NPU's result when run together.**　Predicted 72% kept, measured 72%; this is the same condition measured again, a repeat.
+- **A power term times a memory term matches the NPU's result when run together.**　Predicted 72% kept, measured 72%; this is a repeat measurement under the same condition.
 
 ## Data
 
@@ -65,9 +65,9 @@ Recording: the whole run for this section and the next at about 3x, with idle wa
 | 8 processes copying memory | 86% | 62% | 76.0 | 127.7 | 139.2 |
 | 8 processes using only the CPU | 101% | 93% | | | |
 
-The load is a set of processes, adjustable in number, that keep copying 256 MiB blocks of memory and report their own copy rate. Both engines slow down under memory load: with 1 to 4 processes they keep similar shares, and with 8 the NPU keeps only 62%. Seen from the load's side, its copy rate drops by 34% to 45% beside the GPU engine and by at most 16% beside the NPU engine: the GPU engine itself puts heavy traffic on memory and the NPU engine little.
+The load is a set of processes, adjustable in number, that keep copying 256 MiB blocks of memory and report their own copy rate. Both engines slow down under memory load: with 1 to 4 processes they keep similar shares, and with 8 the NPU keeps only 62%. Seen from the load's side, its copy rate drops by 34% to 45% beside the GPU engine and by at most 16% beside the NPU engine (with 4 processes it is slightly faster): the GPU engine itself puts heavy traffic on memory and the NPU engine little.
 
-Eight CPU-only processes that copy no memory affect reply speed little and prompt speed more: the GPU keeps 93% of its prompt speed and the NPU 76%. Data: [interference-bubbles.csv](../../../data/LN-0018/interference-bubbles.csv).
+Eight CPU-only processes that copy no memory affect reply speed little and prompt speed more: the GPU keeps 93% of its prompt speed and the NPU 77%. Data: [interference-bubbles.csv](../../../data/LN-0018/interference-bubbles.csv).
 
 ### 3. Second part of the loss: how busy the GPU is
 
