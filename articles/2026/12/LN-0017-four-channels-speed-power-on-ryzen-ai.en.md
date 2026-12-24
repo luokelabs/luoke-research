@@ -3,7 +3,7 @@ id: LN-0017
 title: "Which channel should local AI take on Ryzen AI?"
 subtitle: "Qwen4 on four channels: the GPU writes 44 to 47 tokens/s, the NPU 14.0. The NPU draws the least power yet needs about twice the GPU's energy to write a token."
 date: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-25
 type: 对比评测
 category: model-testing
 confidence: 初步
@@ -32,7 +32,7 @@ One Ryzen AI chip offers four channels for running a local model: Vulkan and ROC
 - **Longer inputs mean a longer wait for the first token and wider gaps between channels.**　With 32,768 tokens in, the first token takes 33 to 35 seconds on the GPU, 88 on the NPU and 242 on the CPU.
 - **The NPU draws the least power while writing, but its energy per token is higher.**　Writing draws 58 W on the NPU against 85 to 100 W on the GPU; writing one token costs about 2 times the GPU's energy on the NPU and about 1.6 to 1.7 times on the CPU channel. Reading 1,000 tokens costs 2.3 times the GPU's energy on the NPU and 5.4 times on the CPU channel.
 - **While the NPU reads a prompt, the CPU carries most of the compute.**　That phase draws 95 W with the GPU at 0% and the CPU reaching 97°C.
-- **Sent again, the same long prompt is re-read in full on the NPU channel.**　On the second send of a 32k prompt, the GPU and CPU channels produce the first token in under 0.2 seconds; the NPU channel still takes 87 seconds.
+- **Sent again word for word, a long prompt is re-read in full on the NPU channel; a follow-up question is not.**　On the second send of an unchanged 32k prompt, the GPU and CPU channels produce the first token in under 0.2 seconds; the NPU channel still takes 87 seconds. A follow-up question after that context gets its first token in 0.32 seconds on the NPU channel.
 - **Longer replies do not change the speed; several users at once do.**　From 256 to 1,024 tokens out, speed is unchanged on all four channels; on the GPU, 4 requests at once total about 61 tokens/s, 26 tokens/s each.
 - **Each GPU backend has its own trade-off.**　Vulkan writes about 7% faster than ROCm, whereas ROCm draws about 15 W less while writing and needs about 9% less energy to write a token.
 - **Keeping a model loaded adds no package power.**　Loaded and waiting, all four channels draw 3.1 to 3.2 W, matching the 3.1 to 3.3 W with nothing running; a GPU channel holds about 11 GiB of system RAM on top of roughly 22 GiB of dedicated GPU memory.
@@ -87,7 +87,7 @@ The time to the first token scales roughly with input length. With 32,768 tokens
 
 Going from 256 to 1,024 tokens out, reply speed does not change on any of the four channels.
 
-When the same 32k prompt is sent a second time, both GPU channels and the CPU channel return the first token in under 0.2 seconds by reusing what the engine read the first time, whereas the NPU channel still takes 87 seconds, close to the first send. Follow-up questions and multi-turn chats, which carry the same long context every time, are re-read in full on the NPU channel at every turn.
+When the same 32k prompt is sent a second time unchanged, both GPU channels and the CPU channel return the first token in under 0.2 seconds by reusing what the engine read the first time, whereas the NPU channel still takes 87 seconds, close to the first send. FastFlowLM keeps the prompts it has read but reuses one only when the new prompt is longer than the kept one. Follow-up questions and multi-turn chats are therefore not affected: one more question after a 32k context gets its first token in 0.32 seconds on the NPU channel and 0.22 seconds on the Vulkan channel. What is affected is retrying the same request unchanged. Data: [channels-follow-up.csv](../../../data/LN-0017/channels-follow-up.csv).
 
 ![Terminal output of the 32k input on the NPU channel](../../../assets/LN-0017/long-npu.webp)
 
@@ -167,7 +167,7 @@ Recording: the terminal output of this run at about 3x, with waits cut. Full-res
 - **Machine and software**　Ryzen AI Max 390 (12 cores, Radeon 8050S integrated GPU), 128 GB of memory, 96 GiB of it set aside for the GPU by firmware. Ubuntu 26.04.1 (kernel 7.0), the ROCm and Vulkan builds of llama.cpp b13304, ROCm runtime 10.0.0; FastFlowLM 1.0.17, NPU firmware 1.1.2.65.
 - **Models**　GPU and CPU use Qwen4-35B-A3B UD-Q4_K_M from [Unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF); the NPU uses FastFlowLM's `qwen4-lowmem:35b-a3b`.
 - **Speed test**　The speed test of [amd-ai-bench](https://github.com/luokelabs/amd-ai-bench), one request at a time, temperature 0, thinking off. The quick preset is three request sizes (512, 2,048 and 8,192 tokens in), 3 times each; the standard preset is four (512 in and 128 out, 2,048 in and 256 out, 2,048 in and 1,024 out, 16,384 in and 128 out), 5 times each. The tool reads the chip's counters 4 times a second and cuts time into reading the prompt and writing the reply at each request's first token. For the two GPU backends the tool starts the engine itself; for the CPU and the NPU the engine was started by hand and the tool measured it.
-- **32k input and concurrency**　The two GPU backends use the tool's long-input test (first send and second send, 2 times each per size) and its concurrency test (1 to 32 at once, 180 seconds a level). The 32k input on the CPU and the NPU uses a script: two different prompts, each sent twice, about 32,300 tokens in and at most 128 out; both engines run with default settings.
+- **32k input and concurrency**　The two GPU backends use the tool's long-input test (first send and second send, 2 times each per size) and its concurrency test (1 to 32 at once, 180 seconds a level). The 32k input on the CPU and the NPU uses a script: two different prompts, each sent twice, about 32,300 tokens in and at most 128 out; both engines run with default settings. The follow-up was measured on 25 December with a long-input test newly added to the tool (Vulkan and NPU channels): each prompt is sent once, sent again unchanged, then followed by one more question after its reply, 2 prompts per size.
 - **The CPU channel**　The engine is the ROCm build of llama.cpp started without the ROCm runtime, with every layer left on the CPU; its log lists no GPU device. Thread count and other settings are the defaults.
 - **Standby power**　The four engines are started in turn; each answers one short request to confirm it has loaded, and after 45 seconds package power, GPU memory and RAM are read once a second for 60 seconds. A reading with nothing running is taken at the start and at the end.
 - **Runs and order**　Each channel ran each preset once. The GPU's standard preset, long inputs and concurrency are from a run on 21 December (tool 0.2.0); the GPU's quick preset is from 23 December; the quick preset, standard preset and 32k input on the CPU and the NPU, and standby power on all four channels, are from 24 December. On the three sizes the two GPU runs share, results differ by less than 1%.
@@ -212,7 +212,7 @@ python3 standby.py standby.json
 - The load phase of the CPU and NPU channels was not recorded.
 - Concurrency was measured only on the two GPU backends, not on the CPU and the NPU.
 - The GPU's standard preset, long-input and concurrency data are three days older than the rest and come from version 0.2.0 of the tool; that run has no power or per-phase record.
-- The NPU channel not reusing a prompt sent again is FastFlowLM with default settings; its other settings were not tried.
+- The follow-up was measured only on the Vulkan and NPU channels, 2 prompts per size; on the NPU channel the previous reply carried back with the follow-up was empty, so the follow-up is only 23 tokens longer than the prompt.
 - The two replies to the 32k input on the NPU channel ended after 77 and 60 tokens, and reply speed is over that many tokens.
 - The energy to read 1,000 tokens and to write one token is the mean power of a phase divided by the speed of that phase, from the quick-preset run only.
 - Standby power was read for 60 seconds per state, once; it is the package power the chip reports and leaves out the board, memory, disk and power-supply losses, so standby power at the outlet will be higher.
@@ -221,3 +221,4 @@ python3 standby.py standby.json
 ## Changelog
 
 - 2026-12-24: first published.
+- 2026-12-25: correction. The note said that follow-up questions and multi-turn chats are re-read in full on the NPU channel at every turn; that was inferred from sending a prompt again unchanged, and follow-ups had not been measured. Measured since, a follow-up gets its first token in 0.32 seconds on the NPU channel; only a word-for-word resend is re-read in full. The conclusion and section 3 are corrected and a data table is added.
