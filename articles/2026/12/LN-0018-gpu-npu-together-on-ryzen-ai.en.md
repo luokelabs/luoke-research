@@ -11,7 +11,7 @@ topics: [Engine performance, Concurrency, Evaluation method]
 models: [Qwen4-35B-A3B-UD-Q4_K_M, qwen4-lowmem-35b-a3b]
 hardware: Ryzen AI Max 390 128 GB
 sources:
-  - https://github.com/Keith-CY/amd-ai-bench/tree/lab-data
+  - https://github.com/luokelabs/amd-ai-bench/tree/lab-data
   - https://ezcook.de/amd-ai-bench/interference/
   - https://github.com/ggml-org/llama.cpp
   - https://github.com/ROCm/FastFlowLM
@@ -24,7 +24,7 @@ lang: en
 summary: "On one Ryzen AI Max 390, with the GPU and the NPU running the same Qwen4 at once, the GPU keeps 94% of its reply speed and the NPU 72%. Memory load slows both; the NPU has a further loss that tracks package power: almost none below about 85 W and about 0.7% per watt above it."
 ---
 
-An APU combines a CPU, an integrated GPU and an NPU that share memory, power and cooling. The [previous note](LN-0017-four-channels-speed-power-on-ryzen-ai.en.md) measured the speed and power of four channels on one machine, each alone. This note examines what happens when the GPU and the NPU work at once: how much each slows down and where the loss comes from.
+An APU combines a CPU, an integrated GPU and an NPU that share memory, power and cooling. This note examines what happens when the GPU and the NPU work at once: how much each slows down and where the loss comes from.
 
 We ran the same model on the GPU and the NPU concurrently and separated the slowdown with loads of adjustable strength.
 
@@ -112,13 +112,13 @@ As a working relation, the share of speed the NPU keeps is roughly a power term 
 
 - **Machine and software**　Ryzen AI Max 390 (12 cores, Radeon 8050S integrated GPU), 128 GB of memory, 96 GiB of it set aside for the GPU by firmware. Ubuntu 26.04.1 (kernel 7.0), the ROCm and Vulkan builds of llama.cpp b13304, ROCm runtime 10.0.0; FastFlowLM 1.0.17, NPU firmware 1.1.2.65.
 - **Models**　GPU and CPU use Qwen4-35B-A3B UD-Q4_K_M from [Unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF); the NPU uses FastFlowLM's `qwen4-lowmem:35b-a3b`.
-- **Interference test**　Two Python scripts using only the standard library. A GPU request is about 2,400 tokens in and 200 out, an NPU request about 600 in and 96 out; 3 requests a point for the GPU and 2 or 3 for the NPU, median taken. Each process of the memory load copies one 256 MiB block onto another over and over and counts its own rate as read plus write. For the GPU's share of time the GPU engine writes a reply and then rests for the matching time; the share actually achieved is what the driver reports. The "alone" figures in the tables were measured in this test with these shorter requests and differ from the speed test of the previous note.
+- **Interference test**　Two Python scripts using only the standard library. A GPU request is about 2,400 tokens in and 200 out, an NPU request about 600 in and 96 out; 3 requests a point for the GPU and 2 or 3 for the NPU, median taken. Each process of the memory load copies one 256 MiB block onto another over and over and counts its own rate as read plus write. For the GPU's share of time the GPU engine writes a reply and then rests for the matching time; the share actually achieved is what the driver reports. The "alone" figures in the tables were measured in this test with these shorter requests.
 - **Runs and order**　Each condition ran once. The test took two runs about 10 hours apart; within a run the points follow one another with no wait for the machine to cool.
 - **Recordings**　The terminal was recorded for both runs, with idle waits cut and local paths on screen replaced with placeholder names.
 
 ## Reproduce
 
-You need the same machine, the Vulkan build of llama.cpp b13304, FastFlowLM and the models above. The two scripts and all raw data are on the [lab-data branch](https://github.com/Keith-CY/amd-ai-bench/tree/lab-data) of amd-ai-bench.
+You need the same machine, the Vulkan build of llama.cpp b13304, FastFlowLM and the models above. The two scripts and all raw data are on the [lab-data branch](https://github.com/luokelabs/amd-ai-bench/tree/lab-data) of amd-ai-bench.
 
 ```bash
 # Both engines running

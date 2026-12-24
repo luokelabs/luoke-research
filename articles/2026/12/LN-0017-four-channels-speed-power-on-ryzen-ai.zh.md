@@ -11,8 +11,8 @@ topics: [Engine performance, Evaluation method]
 models: [Qwen4-35B-A3B-UD-Q4_K_M, qwen4-lowmem-35b-a3b]
 hardware: Ryzen AI Max 390 128 GB
 sources:
-  - https://github.com/Keith-CY/amd-ai-bench
-  - https://github.com/Keith-CY/amd-ai-bench/tree/lab-data
+  - https://github.com/luokelabs/amd-ai-bench
+  - https://github.com/luokelabs/amd-ai-bench/tree/lab-data
   - https://github.com/ggml-org/llama.cpp
   - https://github.com/ROCm/FastFlowLM
   - https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
@@ -24,7 +24,7 @@ lang: zh
 summary: "同一台 Ryzen AI Max 390 上跑同一套速度测试：写回复 Vulkan 47.4、ROCm 44.5、CPU 23.5、NPU 14.0 token/秒；输入 32k 时首字 GPU 约半分钟、NPU 88 秒、CPU 242 秒。NPU 写回复时整包功耗 58 W，为四条通道最低，但写一个 token 的能耗约为 GPU 的 2 倍；模型加载后空等时整包功耗约 3 W，和什么都不跑时一样。"
 ---
 
-[上一篇](LN-0016-luoke-bench-bills-on-amd-channels.zh.md)在四条通道上跑同一批账单，比的是读得对不对。本文用同一套速度测试，对比四条通道单独运行时的速度与功耗，并把每条请求拆成读提示词和写回复两段。GPU 和 NPU 同时跑的情况见[下一篇](LN-0018-gpu-npu-together-on-ryzen-ai.zh.md)。
+一颗 Ryzen AI 芯片上有四条通道可以跑本地模型：GPU 的 Vulkan 和 ROCm、CPU、NPU。本文用同一套速度测试，对比它们单独运行同一个模型时的速度与功耗，并把每条请求拆成读提示词和写回复两段。
 
 ## 结论
 
@@ -166,7 +166,7 @@ NPU 写回复时整包功耗 58 W，在四条通道中最低；但它写得慢�
 
 - **机器和软件**　Ryzen AI Max 390（12 核，Radeon 8050S 集显），128 GB 内存，其中 96 GiB 由固件划给显卡专用。Ubuntu 26.04.1（内核 7.0），llama.cpp b13304 的 ROCm 与 Vulkan 构建，ROCm 运行库 10.0.0；FastFlowLM 1.0.17，NPU 固件 1.1.2.65。
 - **模型**　GPU 与 CPU 使用 [Unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) 的 Qwen4-35B-A3B UD-Q4_K_M；NPU 使用 FastFlowLM 提供的 `qwen4-lowmem:35b-a3b`。
-- **速度测试**　[amd-ai-bench](https://github.com/Keith-CY/amd-ai-bench) 的速度测试，一次一条请求，采样温度 0，关闭思考。quick 档是三种请求（输入 512、2,048、8,192 个 token）各 3 次；standard 档是四种请求（512 进 128 出、2,048 进 256 出、2,048 进 1,024 出、16,384 进 128 出）各 5 次。工具每秒读 4 次芯片的计数器，按每条请求的首字时刻把时间切成读提示词和写回复两段。GPU 两个后端由工具自己启动引擎；CPU 和 NPU 是先手动启动引擎再让工具去测。
+- **速度测试**　[amd-ai-bench](https://github.com/luokelabs/amd-ai-bench) 的速度测试，一次一条请求，采样温度 0，关闭思考。quick 档是三种请求（输入 512、2,048、8,192 个 token）各 3 次；standard 档是四种请求（512 进 128 出、2,048 进 256 出、2,048 进 1,024 出、16,384 进 128 出）各 5 次。工具每秒读 4 次芯片的计数器，按每条请求的首字时刻把时间切成读提示词和写回复两段。GPU 两个后端由工具自己启动引擎；CPU 和 NPU 是先手动启动引擎再让工具去测。
 - **32k 输入和并发**　GPU 两个后端用工具的长输入测试（每档首次发送和再发一次各 2 次）和并发测试（1 到 32 路，每档 180 秒）。CPU 和 NPU 的 32k 输入用一个脚本测：两段不同的提示词各发两次，实际输入约 32,300 个 token，输出上限 128 个；两个引擎都是默认设置。
 - **CPU 这一组**　引擎是 llama.cpp 的 ROCm 构建在不加载 ROCm 运行库时的行为，全部层留在 CPU 上，日志里没有显卡设备。线程数等设置是默认值。
 - **待机功耗**　依次启动四个引擎，各答一条短请求确认加载完成，等 45 秒后取 60 秒的整包功耗、显存和内存读数，每秒读一次；开头和结尾各取一次什么都不跑时的读数。
@@ -175,13 +175,13 @@ NPU 写回复时整包功耗 58 W，在四条通道中最低；但它写得慢�
 
 ## 怎么复现
 
-需要同配置的机器、llama.cpp b13304 的 ROCm 与 Vulkan 构建、FastFlowLM 和上述模型。待机功耗和 32k 输入的脚本与结果在 amd-ai-bench 的 [lab-data 分支](https://github.com/Keith-CY/amd-ai-bench/tree/lab-data)。
+需要同配置的机器、llama.cpp b13304 的 ROCm 与 Vulkan 构建、FastFlowLM 和上述模型。待机功耗和 32k 输入的脚本与结果在 amd-ai-bench 的 [lab-data 分支](https://github.com/luokelabs/amd-ai-bench/tree/lab-data)。
 
 ```bash
 HOST=127.0.0.1
 
 # GPU 两个后端由工具启动引擎
-cargo install --git https://github.com/Keith-CY/amd-ai-bench
+cargo install --git https://github.com/luokelabs/amd-ai-bench
 aab run --models qwen4-35b-a3b-q4 --backends rocm,vulkan --no-concurrency
 aab run --models qwen4-35b-a3b-q4 --backends rocm,vulkan --preset standard
 

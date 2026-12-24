@@ -11,7 +11,7 @@ topics: [Engine performance, Concurrency, Evaluation method]
 models: [Qwen4-35B-A3B-UD-Q4_K_M, qwen4-lowmem-35b-a3b]
 hardware: Ryzen AI Max 390 128 GB
 sources:
-  - https://github.com/Keith-CY/amd-ai-bench/tree/lab-data
+  - https://github.com/luokelabs/amd-ai-bench/tree/lab-data
   - https://ezcook.de/amd-ai-bench/interference/
   - https://github.com/ggml-org/llama.cpp
   - https://github.com/ROCm/FastFlowLM
@@ -24,7 +24,7 @@ lang: zh
 summary: "同一台 Ryzen AI Max 390 上，GPU 和 NPU 同时跑同一个 Qwen4 时，GPU 写回复留下 94% 的速度，NPU 留下 72%。内存负载让两边都变慢；NPU 另有一部分损失跟着整包功耗走：约 85 W 以下几乎没有，之后每多 1 W 约掉 0.7%。"
 ---
 
-APU 里集成了 CPU、集显和 NPU，三者共用内存、供电和散热。[上一篇](LN-0017-four-channels-speed-power-on-ryzen-ai.zh.md)测了同一台机器上四条通道各自单独跑的速度和功耗。本文看另一种情况：GPU 和 NPU 同时工作时，各自慢多少，损失来自哪里。
+APU 里集成了 CPU、集显和 NPU，三者共用内存、供电和散热。本文看 GPU 和 NPU 同时工作时，各自慢多少，损失来自哪里。
 
 我们在 GPU 和 NPU 上同时运行同一个模型，再用强度可调的干扰负载把损失拆开。
 
@@ -112,13 +112,13 @@ GPU 侧使用 llama.cpp 的 Vulkan 后端，NPU 侧使用 FastFlowLM，两边连
 
 - **机器和软件**　Ryzen AI Max 390（12 核，Radeon 8050S 集显），128 GB 内存，其中 96 GiB 由固件划给显卡专用。Ubuntu 26.04.1（内核 7.0），llama.cpp b13304 的 ROCm 与 Vulkan 构建，ROCm 运行库 10.0.0；FastFlowLM 1.0.17，NPU 固件 1.1.2.65。
 - **模型**　GPU 与 CPU 使用 [Unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) 的 Qwen4-35B-A3B UD-Q4_K_M；NPU 使用 FastFlowLM 提供的 `qwen4-lowmem:35b-a3b`。
-- **干扰试验**　两个 Python 脚本，只用标准库。GPU 侧每条请求约 2,400 个 token 输入、200 个输出，NPU 侧约 600 个输入、96 个输出；GPU 每个点 3 条，NPU 2 到 3 条，取中位数。内存干扰源每个进程反复把一块 256 MiB 的内存拷到另一块，拷贝速度由进程自己按读加写计数。GPU 占空比是让 GPU 引擎写一段回复后停相应的时间，实际占用以驱动报告的为准。各表里「单独」的数值是这次试验里用上述较短的请求另测的，和上一篇速度测试的数值不同。
+- **干扰试验**　两个 Python 脚本，只用标准库。GPU 侧每条请求约 2,400 个 token 输入、200 个输出，NPU 侧约 600 个输入、96 个输出；GPU 每个点 3 条，NPU 2 到 3 条，取中位数。内存干扰源每个进程反复把一块 256 MiB 的内存拷到另一块，拷贝速度由进程自己按读加写计数。GPU 占空比是让 GPU 引擎写一段回复后停相应的时间，实际占用以驱动报告的为准。各表里「单独」的数值是这次试验里用上述较短的请求测的。
 - **次数和顺序**　每种条件跑了 1 轮。试验分两轮，相隔约 10 小时；同一轮内各点连续进行，点与点之间没有等机器降温。
 - **录像**　两轮都录了终端，压缩了空闲等待，画面里的本地路径换成了占位名称。
 
 ## 怎么复现
 
-需要同配置的机器、llama.cpp b13304 的 Vulkan 构建、FastFlowLM 和上述模型。两个脚本和全部原始数据在 amd-ai-bench 的 [lab-data 分支](https://github.com/Keith-CY/amd-ai-bench/tree/lab-data)。
+需要同配置的机器、llama.cpp b13304 的 Vulkan 构建、FastFlowLM 和上述模型。两个脚本和全部原始数据在 amd-ai-bench 的 [lab-data 分支](https://github.com/luokelabs/amd-ai-bench/tree/lab-data)。
 
 ```bash
 # 两个引擎都开着

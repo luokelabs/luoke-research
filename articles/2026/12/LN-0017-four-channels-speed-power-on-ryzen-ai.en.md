@@ -11,8 +11,8 @@ topics: [Engine performance, Evaluation method]
 models: [Qwen4-35B-A3B-UD-Q4_K_M, qwen4-lowmem-35b-a3b]
 hardware: Ryzen AI Max 390 128 GB
 sources:
-  - https://github.com/Keith-CY/amd-ai-bench
-  - https://github.com/Keith-CY/amd-ai-bench/tree/lab-data
+  - https://github.com/luokelabs/amd-ai-bench
+  - https://github.com/luokelabs/amd-ai-bench/tree/lab-data
   - https://github.com/ggml-org/llama.cpp
   - https://github.com/ROCm/FastFlowLM
   - https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
@@ -24,7 +24,7 @@ lang: en
 summary: "The same speed test on one Ryzen AI Max 390: Vulkan writes 47.4 tokens/s, ROCm 44.5, the CPU 23.5 and the NPU 14.0; with 32k tokens in, the first token takes about half a minute on the GPU, 88 seconds on the NPU and 242 on the CPU. Writing on the NPU draws 58 W, the lowest of the four, but writing a token costs about twice the GPU's energy. Loaded and waiting, every channel draws about 3 W, the same as with nothing running."
 ---
 
-In the [previous note](LN-0016-luoke-bench-bills-on-amd-channels.en.md) the same bills ran on four channels to compare how correctly they were read. This note runs the same speed test on each channel in isolation to compare speed and package power, dividing each request into reading the prompt and writing the reply. The GPU and the NPU working at once are covered in the [next note](LN-0018-gpu-npu-together-on-ryzen-ai.en.md).
+One Ryzen AI chip offers four channels for running a local model: Vulkan and ROCm on the GPU, the CPU, and the NPU. This note runs the same speed test on each channel in isolation to compare speed and package power, dividing each request into reading the prompt and writing the reply.
 
 ## Conclusions
 
@@ -166,7 +166,7 @@ Recording: the terminal output of this run at about 3x, with waits cut. Full-res
 
 - **Machine and software**　Ryzen AI Max 390 (12 cores, Radeon 8050S integrated GPU), 128 GB of memory, 96 GiB of it set aside for the GPU by firmware. Ubuntu 26.04.1 (kernel 7.0), the ROCm and Vulkan builds of llama.cpp b13304, ROCm runtime 10.0.0; FastFlowLM 1.0.17, NPU firmware 1.1.2.65.
 - **Models**　GPU and CPU use Qwen4-35B-A3B UD-Q4_K_M from [Unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF); the NPU uses FastFlowLM's `qwen4-lowmem:35b-a3b`.
-- **Speed test**　The speed test of [amd-ai-bench](https://github.com/Keith-CY/amd-ai-bench), one request at a time, temperature 0, thinking off. The quick preset is three request sizes (512, 2,048 and 8,192 tokens in), 3 times each; the standard preset is four (512 in and 128 out, 2,048 in and 256 out, 2,048 in and 1,024 out, 16,384 in and 128 out), 5 times each. The tool reads the chip's counters 4 times a second and cuts time into reading the prompt and writing the reply at each request's first token. For the two GPU backends the tool starts the engine itself; for the CPU and the NPU the engine was started by hand and the tool measured it.
+- **Speed test**　The speed test of [amd-ai-bench](https://github.com/luokelabs/amd-ai-bench), one request at a time, temperature 0, thinking off. The quick preset is three request sizes (512, 2,048 and 8,192 tokens in), 3 times each; the standard preset is four (512 in and 128 out, 2,048 in and 256 out, 2,048 in and 1,024 out, 16,384 in and 128 out), 5 times each. The tool reads the chip's counters 4 times a second and cuts time into reading the prompt and writing the reply at each request's first token. For the two GPU backends the tool starts the engine itself; for the CPU and the NPU the engine was started by hand and the tool measured it.
 - **32k input and concurrency**　The two GPU backends use the tool's long-input test (first send and second send, 2 times each per size) and its concurrency test (1 to 32 at once, 180 seconds a level). The 32k input on the CPU and the NPU uses a script: two different prompts, each sent twice, about 32,300 tokens in and at most 128 out; both engines run with default settings.
 - **The CPU channel**　The engine is the ROCm build of llama.cpp started without the ROCm runtime, with every layer left on the CPU; its log lists no GPU device. Thread count and other settings are the defaults.
 - **Standby power**　The four engines are started in turn; each answers one short request to confirm it has loaded, and after 45 seconds package power, GPU memory and RAM are read once a second for 60 seconds. A reading with nothing running is taken at the start and at the end.
@@ -175,13 +175,13 @@ Recording: the terminal output of this run at about 3x, with waits cut. Full-res
 
 ## Reproduce
 
-You need the same machine, the ROCm and Vulkan builds of llama.cpp b13304, FastFlowLM and the models above. The standby power and 32k input scripts and their results are on the [lab-data branch](https://github.com/Keith-CY/amd-ai-bench/tree/lab-data) of amd-ai-bench.
+You need the same machine, the ROCm and Vulkan builds of llama.cpp b13304, FastFlowLM and the models above. The standby power and 32k input scripts and their results are on the [lab-data branch](https://github.com/luokelabs/amd-ai-bench/tree/lab-data) of amd-ai-bench.
 
 ```bash
 HOST=127.0.0.1
 
 # The tool starts the engine for the two GPU backends
-cargo install --git https://github.com/Keith-CY/amd-ai-bench
+cargo install --git https://github.com/luokelabs/amd-ai-bench
 aab run --models qwen4-35b-a3b-q4 --backends rocm,vulkan --no-concurrency
 aab run --models qwen4-35b-a3b-q4 --backends rocm,vulkan --preset standard
 
