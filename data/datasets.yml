@@ -125,7 +125,7 @@ datasets:
     class: public
   radeon-bench-stress-90:
     name: radeon-bench 自编压力题 90 道（SQL、Python 执行追踪、推理、结构化输出各 20 题，检索 10 题）
-    source: https://github.com/Keith-CY/radeon-bench
+    source: https://github.com/luokelabs/amd-ai-bench
     licence: 仓库未声明许可（仅公开分数）
     class: internal-eval-only
   luoke-voice-tidy-4:

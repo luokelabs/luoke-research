@@ -3,7 +3,7 @@ id: LN-0010
 title: "How long do you wait for Qwen4-35B-A3B on a GEEKOM mini PC?"
 subtitle: "Radeon 8050S, 128 GB of memory. We tested Q4, Q8 and multi-token prediction at up to 256K tokens, and checked published NVIDIA DGX Spark results."
 date: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-25
 type: 对比评测
 category: model-testing
 confidence: 初步
@@ -11,7 +11,7 @@ topics: [Engine performance, Quantization, Decoding, Memory and caching, Model e
 models: [Qwen4-35B-A3B-UD-Q4_K_M, Qwen4-35B-A3B-Q8_0]
 hardware: Ryzen AI Max 390 128 GB
 sources:
-  - https://github.com/Keith-CY/radeon-bench/tree/94e9186cf6061a63d915eba37da493755d0e0284
+  - https://github.com/luokelabs/amd-ai-bench/tree/94e9186cf6061a63d915eba37da493755d0e0284
   - https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
   - https://github.com/ggml-org/llama.cpp
   - https://github.com/salesforce/WikiSQL
@@ -234,16 +234,16 @@ For generating code after a short prompt, the 8050S can reach rates seen in some
 
 ## Reproduce
 
-The scripts and measurements are in [Keith-CY/radeon-bench](https://github.com/Keith-CY/radeon-bench/tree/94e9186cf6061a63d915eba37da493755d0e0284). These four commands check the published results without downloading model weights.
+The scripts and measurements are in [luokelabs/amd-ai-bench](https://github.com/luokelabs/amd-ai-bench/tree/94e9186cf6061a63d915eba37da493755d0e0284). These four commands check the published results without downloading model weights.
 
 ```bash
-git clone https://github.com/Keith-CY/radeon-bench
-cd radeon-bench
+git clone https://github.com/luokelabs/amd-ai-bench
+cd amd-ai-bench
 git checkout 94e9186cf6061a63d915eba37da493755d0e0284
 python3 -I tools/verify_data.py
 ```
 
-To rerun inference on a matching Ubuntu machine, follow the [setup instructions](https://github.com/Keith-CY/radeon-bench/tree/94e9186cf6061a63d915eba37da493755d0e0284/linux) and use Python 3.12 or later. The initial setup downloads the weights and runtime. Use `2-All.cmd` for the Windows side of the comparison.
+To rerun inference on a matching Ubuntu machine, follow the [setup instructions](https://github.com/luokelabs/amd-ai-bench/tree/94e9186cf6061a63d915eba37da493755d0e0284/linux) and use Python 3.12 or later. The initial setup downloads the weights and runtime. Use `2-All.cmd` for the Windows side of the comparison.
 
 ```bash
 # First-time setup and verification
@@ -262,7 +262,7 @@ python3 -I -u linux/quality/evaluate.py stress
 python3 -I -u linux/scenarios.py
 ```
 
-See the [measurement notes and metadata](https://github.com/Keith-CY/radeon-bench/tree/94e9186cf6061a63d915eba37da493755d0e0284/data) for weight revisions, file hashes, engine versions and prompt hashes. The six accompanying CSV files contain our local results with a few column names changed. The original Spark reports are linked in section 5.
+See the [measurement notes and metadata](https://github.com/luokelabs/amd-ai-bench/tree/94e9186cf6061a63d915eba37da493755d0e0284/data) for weight revisions, file hashes, engine versions and prompt hashes. The six accompanying CSV files contain our local results with a few column names changed. The original Spark reports are linked in section 5.
 
 ## Limitations
 
@@ -274,3 +274,4 @@ See the [measurement notes and metadata](https://github.com/Keith-CY/radeon-benc
 ## Changelog
 
 - 2026-12-17: First published.
+- 2026-12-25: The script repository Keith-CY/radeon-bench was renamed amd-ai-bench; links and reproduce commands now point to the team repository luokelabs/amd-ai-bench at the same commit.
