@@ -1,0 +1,36 @@
+section,device,backend,config,metric,value,unit,notes
+ane_vs_gpu,M6 32 GB,Core AI int8 ANE,10x_realtime_19.5_steps_s,energy_per_step,148,mJ,4 rounds x 40s SMC PSTR (<5% variance)
+ane_vs_gpu,M6 32 GB,Core AI int8 GPU,10x_realtime_19.5_steps_s,energy_per_step,294,mJ,4 rounds x 40s SMC PSTR (<5% variance)
+ane_vs_gpu,M6 32 GB,Core AI int8 ANE,10x_realtime_19.5_steps_s,extra_power_pstr,2.88,W,PP1b GPU=0.00 W; PP0b CPU=+1.33 W
+ane_vs_gpu,M6 32 GB,Core AI int8 GPU,10x_realtime_19.5_steps_s,extra_power_pstr,5.73,W,PP1b GPU=+1.39 W; PP0b CPU=+0.24 W
+ane_vs_gpu,M6 32 GB,Core AI int8 ANE,10x_realtime_19.5_steps_s,latency_p50,12.2,ms,p90=12.4 ms; 99.83% agree with GPU
+ane_vs_gpu,M6 32 GB,Core AI int8 GPU,10x_realtime_19.5_steps_s,latency_p50,12.6,ms,p90=13.6 ms
+ane_vs_gpu,M6 32 GB,Core AI int8 ANE,1x_realtime_1.93_steps_s,latency_p50,12.4,ms,p90=12.7 ms; max=13.7 ms; 99.992% agree with GPU
+ane_vs_gpu,M6 32 GB,Core AI int8 GPU,1x_realtime_1.93_steps_s,latency_p50,20.6,ms,p90=20.9 ms; max=25.1 ms
+ane_vs_gpu,iPhone 17 Pro Max,Core AI int8 ANE,10x_realtime_19.5_steps_s,energy_per_step,57,mJ,2 rounds x 90s unplugged Power Profiler (19 Wh); thermal 1
+ane_vs_gpu,iPhone 17 Pro Max,Core AI int8 GPU,10x_realtime_19.5_steps_s,energy_per_step,240,mJ,2 rounds x 90s unplugged Power Profiler (19 Wh); thermal 1
+ane_vs_gpu,iPhone 17 Pro Max,Core AI int8 ANE,10x_realtime_19.5_steps_s,extra_power,1.13,W,rounds 0.98 / 1.27 W over 0.92 W idle
+ane_vs_gpu,iPhone 17 Pro Max,Core AI int8 GPU,10x_realtime_19.5_steps_s,extra_power,4.70,W,rounds 4.71 / 4.68 W over 0.92 W idle
+ane_vs_gpu,iPhone 17 Pro Max,Core AI int8 ANE,10x_realtime_19.5_steps_s,latency_p50,27.9,ms,p90=31.4 ms; 99.91% agree with GPU
+ane_vs_gpu,iPhone 17 Pro Max,Core AI int8 GPU,10x_realtime_19.5_steps_s,latency_p50,27.2,ms,p90=30.9 ms
+ane_vs_gpu,iPhone 17 Pro Max,Core AI int8 ANE,1x_realtime_1.93_steps_s,latency_p50,30.1,ms,p90=34.2 ms; max=45.0 ms; extra power ~0.00 W
+ane_vs_gpu,iPhone 17 Pro Max,Core AI int8 GPU,1x_realtime_1.93_steps_s,latency_p50,37.7,ms,p90=38.1 ms; max=53.7 ms; extra power +0.25 W
+ane_vs_gpu,M3 Pro 36 GB,Core ML W8A8 ANE,cpuAndNeuralEngine,latency_p50,14.7,ms,1649/1649 ops ANE; neural_nofp=98 MB
+ane_vs_gpu,M3 Pro 36 GB,Core ML W8A8 GPU,cpuAndGPU,latency_p50,25.7,ms,neural_nofp=0 MB
+ane_vs_gpu,M3 Pro 36 GB,Core ML W8A8 CPU,cpuOnly,latency_p50,102.0,ms,neural_nofp=0 MB
+ami_quality,M3 Pro 36 GB,Core ML fp16 GPU,ami_test_4_92min,weighted_der,30.6,%,27.0 / 26.1 / 35.5 / 31.1%; IS1009a quiet speaker slot 31 s
+ami_quality,M3 Pro 36 GB,Core ML fp16 ANE,ami_test_4_92min,weighted_der,30.7,%,27.0 / 27.2 / 35.5 / 31.0%; IS1009a quiet speaker slot 20 s
+ami_quality,M3 Pro 36 GB,Core AI int8 GPU,ami_test_4_92min,weighted_der,30.9,%,27.1 / 26.9 / 35.8 / 31.3%; IS1009a quiet speaker slot 24 s
+ami_quality,M3 Pro 36 GB,Core AI int8 ANE,ami_test_4_92min,weighted_der,31.1,%,27.5 / 28.1 / 35.6 / 31.4%; IS1009a quiet speaker slot 6 s
+synth_quality,M3 Pro 36 GB,Core ML fp16 GPU,5lang_gameshow_8lang,der_5lang,7.8,%,gameshow=17.6%; 8lang=37.7%
+synth_quality,M3 Pro 36 GB,Core AI int8 ANE,5lang_gameshow_8lang,der_5lang,8.0,%,99.9% agree; gameshow=18.8% (99.7% agree); 8lang=35.6% (98.6% agree)
+backend_compare,M3 Pro 36 GB,Core ML W8A8,t340,first_compile,45.5,s,range 41-54 s; step 14.0-14.7 ms; ANE RAM 98 MB
+backend_compare,M3 Pro 36 GB,Core AI int8,t340,first_compile,12.9,s,range 10-14 s; step 14.8-15.1 ms; ANE RAM 95 MB
+backend_compare,M6 32 GB,Core ML W8A8,t340,first_compile,93,s,step 8.7-9.1 ms; ANE RAM 134 MB
+backend_compare,M6 32 GB,Core AI int8,t340,first_compile,20,s,step 11.7-12.3 ms; ANE RAM 97 MB
+backend_compare,iPhone 17 Pro Max,Core AI int8,t340,first_compile,8.7,s,8.4 / 9.0 / 8.5 s; step 21.9-26.2 ms next to ASR
+iphone_standalone_mem,iPhone 17 Pro Max,Core AI int8 ANE,run1_cold_compile,steady_10min_footprint,114.7,MB,start 8.7 MB; peak 141.1 MB (8.5 s compile); ANE 97.7 MB; released 16.4 MB
+iphone_standalone_mem,iPhone 17 Pro Max,Core AI int8 ANE,run2_cached_load,steady_10min_footprint,114.0,MB,load 0.1 s (110.5 MB); peak 115.3 MB; net ~105 MB; released 15.6 MB
+contention_asr,M3 Pro 36 GB,Core ML W8A8 ANE,diarizer_640ms_preview,asr_1p7b_p50,115.5,ms,baseline 135/108 ms; continuous 2225/1577 ms
+contention_asr,M6 32 GB,Core ML W8A8 ANE,diarizer_320ms,asr_1p7b_p50,77.0,ms,baseline 74-79 ms; continuous 585-611 ms
+iphone_roundtable,iPhone 17 Pro Max,Core AI int8 ANE,preview_on_merged_v2_asr,seat_light_p50,1.18,s,max 1.63 s; 0 flickers; peak app RAM 1.63 GB (down from 2.01 GB)
