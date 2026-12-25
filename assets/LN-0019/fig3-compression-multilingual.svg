@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
+  <rect width="1160" height="560" rx="20" fill="#FDF4E4"/>
+<text x="40" y="44" text-anchor="start" font-size="21" font-weight="700" fill="#3A1F14">把 0.6B 压到 643 MB 的关键：多语种校准与 k_proj 保留 8 位</text>
+<text x="40" y="68" text-anchor="start" font-size="13" font-weight="400" fill="#6B4A3D">早期仅中文校准的 4 位版在 7 种外语上暴跌 5.35 点并出现 3 条死循环；改用 646 条多语种校准 + k_proj 8 位后全部拉回</text>
+  <rect x="40" y="84" width="13" height="13" rx="3" fill="#279FFC"/>
+<text x="59" y="95" text-anchor="start" font-size="12.5" font-weight="600" fill="#3A1F14">INT8 参考（92.76%）</text>
+  <rect x="235" y="84" width="13" height="13" rx="3" fill="#F09C54"/>
+<text x="254" y="95" text-anchor="start" font-size="12.5" font-weight="600" fill="#3A1F14">早期 4 位·仅中文校准（87.41%，3 死循环）</text>
+  <rect x="575" y="84" width="13" height="13" rx="3" fill="#E8556B"/>
+<text x="594" y="95" text-anchor="start" font-size="12.5" font-weight="600" fill="#3A1F14">643 MB 发布版（92.19%，0 死循环）</text>
+  <rect x="36" y="114" width="648" height="404" rx="14" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1.2"/>
+<text x="56" y="144" text-anchor="start" font-size="14.5" font-weight="700" fill="#3A1F14">FLEURS 7 种外语分语种准确率（525 条，横轴 75%–100%）</text>
+  <line x1="152.0" y1="162" x2="152.0" y2="480" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="152.0" y="498" text-anchor="middle" font-size="11" font-weight="400" fill="#6B4A3D">75%</text>
+  <line x1="247.2" y1="162" x2="247.2" y2="480" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="247.2" y="498" text-anchor="middle" font-size="11" font-weight="400" fill="#6B4A3D">80%</text>
+  <line x1="342.4" y1="162" x2="342.4" y2="480" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="342.4" y="498" text-anchor="middle" font-size="11" font-weight="400" fill="#6B4A3D">85%</text>
+  <line x1="437.6" y1="162" x2="437.6" y2="480" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="437.6" y="498" text-anchor="middle" font-size="11" font-weight="400" fill="#6B4A3D">90%</text>
+  <line x1="532.8" y1="162" x2="532.8" y2="480" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="532.8" y="498" text-anchor="middle" font-size="11" font-weight="400" fill="#6B4A3D">95%</text>
+  <line x1="628.0" y1="162" x2="628.0" y2="480" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="628.0" y="498" text-anchor="middle" font-size="11" font-weight="400" fill="#6B4A3D">100%</text>
+<text x="142" y="193" text-anchor="end" font-size="12" font-weight="700" fill="#E8556B">意大利语 IT</text>
+  <rect x="152" y="172" width="375.1" height="8.5" rx="3" fill="#279FFC" opacity="0.75"/>
+  <rect x="152" y="182" width="108.5" height="8.5" rx="3" fill="#F09C54" opacity="0.95"/>
+  <rect x="152" y="192" width="358.0" height="8.5" rx="3" fill="#E8556B" opacity="0.95"/>
+<text x="638" y="190" text-anchor="start" font-size="11" font-weight="700" fill="#E8556B">93.8%</text>
+<text x="142" y="237" text-anchor="end" font-size="12" font-weight="700" fill="#E8556B">德语 DE</text>
+  <rect x="152" y="216" width="325.6" height="8.5" rx="3" fill="#279FFC" opacity="0.75"/>
+  <rect x="152" y="226" width="116.1" height="8.5" rx="3" fill="#F09C54" opacity="0.95"/>
+  <rect x="152" y="236" width="312.3" height="8.5" rx="3" fill="#E8556B" opacity="0.95"/>
+<text x="638" y="234" text-anchor="start" font-size="11" font-weight="700" fill="#E8556B">91.4%</text>
+<text x="142" y="281" text-anchor="end" font-size="12" font-weight="700" fill="#E8556B">日语 JA</text>
+  <rect x="152" y="260" width="295.1" height="8.5" rx="3" fill="#279FFC" opacity="0.75"/>
+  <rect x="152" y="270" width="154.2" height="8.5" rx="3" fill="#F09C54" opacity="0.95"/>
+  <rect x="152" y="280" width="278.0" height="8.5" rx="3" fill="#E8556B" opacity="0.95"/>
+<text x="638" y="278" text-anchor="start" font-size="11" font-weight="700" fill="#E8556B">89.6%</text>
+<text x="142" y="325" text-anchor="end" font-size="12" font-weight="600" fill="#3A1F14">法语 FR</text>
+  <rect x="152" y="304" width="297.0" height="8.5" rx="3" fill="#279FFC" opacity="0.75"/>
+  <rect x="152" y="314" width="251.3" height="8.5" rx="3" fill="#F09C54" opacity="0.95"/>
+  <rect x="152" y="324" width="289.4" height="8.5" rx="3" fill="#E8556B" opacity="0.95"/>
+<text x="638" y="322" text-anchor="start" font-size="11" font-weight="600" fill="#6B4A3D">90.2%</text>
+<text x="142" y="369" text-anchor="end" font-size="12" font-weight="600" fill="#3A1F14">韩语 KO</text>
+  <rect x="152" y="348" width="356.0" height="8.5" rx="3" fill="#279FFC" opacity="0.75"/>
+  <rect x="152" y="358" width="316.1" height="8.5" rx="3" fill="#F09C54" opacity="0.95"/>
+  <rect x="152" y="368" width="348.4" height="8.5" rx="3" fill="#E8556B" opacity="0.95"/>
+<text x="638" y="366" text-anchor="start" font-size="11" font-weight="600" fill="#6B4A3D">93.3%</text>
+<text x="142" y="413" text-anchor="end" font-size="12" font-weight="600" fill="#3A1F14">西班牙语 ES</text>
+  <rect x="152" y="392" width="373.2" height="8.5" rx="3" fill="#279FFC" opacity="0.75"/>
+  <rect x="152" y="402" width="348.4" height="8.5" rx="3" fill="#F09C54" opacity="0.95"/>
+  <rect x="152" y="412" width="373.2" height="8.5" rx="3" fill="#E8556B" opacity="0.95"/>
+<text x="638" y="410" text-anchor="start" font-size="11" font-weight="600" fill="#6B4A3D">94.6%</text>
+<text x="142" y="457" text-anchor="end" font-size="12" font-weight="600" fill="#3A1F14">英语 EN</text>
+  <rect x="152" y="436" width="377.0" height="8.5" rx="3" fill="#279FFC" opacity="0.75"/>
+  <rect x="152" y="446" width="348.4" height="8.5" rx="3" fill="#F09C54" opacity="0.95"/>
+  <rect x="152" y="456" width="369.4" height="8.5" rx="3" fill="#E8556B" opacity="0.95"/>
+<text x="638" y="454" text-anchor="start" font-size="11" font-weight="600" fill="#6B4A3D">94.4%</text>
+  <rect x="702" y="114" width="422" height="232" rx="14" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1.2"/>
+<text x="722" y="144" text-anchor="start" font-size="14" font-weight="700" fill="#3A1F14">解码器消融：k_proj 留 8 位使 KL 误差减半</text>
+<text x="722" y="163" text-anchor="start" font-size="11.5" font-weight="400" fill="#6B4A3D">相对 8 位源模型的模拟 KL 偏离 · 越低越好</text>
+<text x="910" y="192" text-anchor="end" font-size="11" font-weight="600" fill="#3A1F14">3 位 gate/up（Core AI 不支持）</text>
+  <rect x="918" y="181" width="146.9" height="14" rx="4" fill="#6B4A3D"/>
+<text x="1069.9" y="192" text-anchor="start" font-size="11" font-weight="600" fill="#6B4A3D">0.124</text>
+<text x="910" y="218" text-anchor="end" font-size="11" font-weight="600" fill="#3A1F14">全 4 位（down_proj 4 位）</text>
+  <rect x="918" y="207" width="106.6" height="14" rx="4" fill="#F09C54"/>
+<text x="1029.6" y="218" text-anchor="start" font-size="11" font-weight="600" fill="#6B4A3D">0.090</text>
+<text x="910" y="244" text-anchor="end" font-size="11" font-weight="600" fill="#3A1F14">down_proj 6 位，k_proj 4 位</text>
+  <rect x="918" y="233" width="96.0" height="14" rx="4" fill="#F09C54"/>
+<text x="1019.0" y="244" text-anchor="start" font-size="11" font-weight="600" fill="#6B4A3D">0.081</text>
+<text x="910" y="270" text-anchor="end" font-size="11" font-weight="600" fill="#3A1F14">早期默认（合成中文校准）</text>
+  <rect x="918" y="259" width="75.8" height="14" rx="4" fill="#AE85F0"/>
+<text x="998.8" y="270" text-anchor="start" font-size="11" font-weight="600" fill="#6B4A3D">0.064</text>
+<text x="910" y="296" text-anchor="end" font-size="11" font-weight="600" fill="#3A1F14">k_proj 8 位 + down_proj 4 位</text>
+  <rect x="918" y="285" width="56.9" height="14" rx="4" fill="#279FFC"/>
+<text x="979.9" y="296" text-anchor="start" font-size="11" font-weight="600" fill="#6B4A3D">0.048</text>
+<text x="910" y="322" text-anchor="end" font-size="11" font-weight="700" fill="#E8556B">k_proj 8 位 + down_proj 6 位 ★</text>
+  <rect x="918" y="311" width="45.0" height="14" rx="4" fill="#E8556B"/>
+<text x="968.0" y="322" text-anchor="start" font-size="11" font-weight="700" fill="#E8556B">0.038</text>
+  <rect x="702" y="362" width="422" height="156" rx="14" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1.2"/>
+<text x="722" y="390" text-anchor="start" font-size="14" font-weight="700" fill="#3A1F14">体积与手机峰值演进（1,287 → 643 MB）</text>
+  <circle cx="730" cy="408" r="4.5" fill="#279FFC"/>
+<text x="742" y="412" text-anchor="start" font-size="11.5" font-weight="600" fill="#3A1F14">原版 INT8 + fp16 编码</text>
+<text x="1015" y="412" text-anchor="end" font-size="11.5" font-weight="400" fill="#3A1F14">1,287 MB</text>
+<text x="1108" y="412" text-anchor="end" font-size="11.5" font-weight="600" fill="#6B4A3D">1,256 MiB</text>
+  <circle cx="730" cy="434" r="4.5" fill="#F09C54"/>
+<text x="742" y="438" text-anchor="start" font-size="11.5" font-weight="600" fill="#3A1F14">早期 4+8 位（仅中文）</text>
+<text x="1015" y="438" text-anchor="end" font-size="11.5" font-weight="400" fill="#3A1F14">852 MB</text>
+<text x="1108" y="438" text-anchor="end" font-size="11.5" font-weight="600" fill="#6B4A3D">736 MiB</text>
+  <circle cx="730" cy="460" r="4.5" fill="#AE85F0"/>
+<text x="742" y="464" text-anchor="start" font-size="11.5" font-weight="600" fill="#3A1F14">方案 A（Core ML 编码）</text>
+<text x="1015" y="464" text-anchor="end" font-size="11.5" font-weight="400" fill="#3A1F14">643 MB</text>
+<text x="1108" y="464" text-anchor="end" font-size="11.5" font-weight="600" fill="#6B4A3D">675 MiB</text>
+  <circle cx="730" cy="486" r="4.5" fill="#E8556B"/>
+<text x="742" y="490" text-anchor="start" font-size="11.5" font-weight="700" fill="#E8556B">发布版（全 Core AI）★</text>
+<text x="1015" y="490" text-anchor="end" font-size="11.5" font-weight="700" fill="#3A1F14">643 MB</text>
+<text x="1108" y="490" text-anchor="end" font-size="11.5" font-weight="700" fill="#E8556B">609 MiB</text>
+<text x="40" y="542" text-anchor="start" font-size="11.5" font-weight="400" fill="#6B4A3D">注：方案 A 与最终全 Core AI 发布版共享同一套 4/6/8 位权重（7 语种 92.22% 对 92.19%，1,164 对 1,169 错词）；中文 1,500 条同为 92.51%（INT8 92.60%）。</text>
+</svg>

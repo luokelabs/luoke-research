@@ -29,3 +29,5 @@ Muse-Glimmer-1.5-30B-CoreAI-ANE
 moss-transcribe-diarize-ane
 MOSS-Transcribe-Diarize-CoreAI-ANE
 amd-ai-bench
+qwen3-asr-0.6b-ane
+Qwen3-ASR-0.6B-CoreAI-ANE

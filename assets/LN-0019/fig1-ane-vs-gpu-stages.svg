@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 580" width="1160" height="580" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
+  <rect width="1160" height="580" rx="20" fill="#FDF4E4"/>
+<text x="40" y="44" text-anchor="start" font-size="21" font-weight="700" fill="#3A1F14">分阶段解剖：0.6B 在 ANE 与 GPU（MLX Swift）上的速度分水岭</text>
+<text x="40" y="68" text-anchor="start" font-size="13" font-weight="400" fill="#6B4A3D">同一套 Swift 测试程序 · ANE 赢在编码、短提示 Prefill 与草稿核对；GPU 赢在长 Prefill（≥384 行）与逐字解码</text>
+  <rect x="40" y="84" width="13" height="13" rx="3" fill="#E8556B"/>
+<text x="59" y="95" text-anchor="start" font-size="12.5" font-weight="600" fill="#3A1F14">ANE 发布版（Core AI 643 MB）</text>
+  <rect x="310" y="84" width="13" height="13" rx="3" fill="#627DDD"/>
+<text x="329" y="95" text-anchor="start" font-size="12.5" font-weight="600" fill="#3A1F14">GPU 8 位（MLX 约 1 GB）</text>
+  <rect x="545" y="84" width="13" height="13" rx="3" fill="#279FFC"/>
+<text x="564" y="95" text-anchor="start" font-size="12.5" font-weight="600" fill="#3A1F14">GPU 混合位数（MLX 686 MB，无 GPTQ）</text>
+  <rect x="36" y="114" width="538" height="422" rx="14" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1.2"/>
+<text x="56" y="144" text-anchor="start" font-size="14.5" font-weight="700" fill="#3A1F14">iPhone 17 Pro Max（A19 Pro）单项耗时（ms，中位数）</text>
+  <line x1="186.0" y1="160" x2="186.0" y2="498" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="186.0" y="518" text-anchor="middle" font-size="11" font-weight="400" fill="#6B4A3D">0</text>
+  <line x1="256.5" y1="160" x2="256.5" y2="498" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="256.5" y="518" text-anchor="middle" font-size="11" font-weight="400" fill="#6B4A3D">25</text>
+  <line x1="326.9" y1="160" x2="326.9" y2="498" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="326.9" y="518" text-anchor="middle" font-size="11" font-weight="400" fill="#6B4A3D">50</text>
+  <line x1="397.4" y1="160" x2="397.4" y2="498" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="397.4" y="518" text-anchor="middle" font-size="11" font-weight="400" fill="#6B4A3D">75</text>
+  <line x1="467.8" y1="160" x2="467.8" y2="498" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="467.8" y="518" text-anchor="middle" font-size="11" font-weight="400" fill="#6B4A3D">100</text>
+<text x="176" y="190" text-anchor="end" font-size="11.5" font-weight="700" fill="#E8556B">编码 8 秒音频</text>
+  <rect x="186" y="168" width="28.5" height="9" rx="3" fill="#E8556B" opacity="0.95"/>
+  <rect x="186" y="179" width="104.8" height="9" rx="3" fill="#627DDD" opacity="0.84"/>
+  <rect x="186" y="190" width="135.3" height="9" rx="3" fill="#279FFC" opacity="0.84"/>
+<text x="504" y="179" text-anchor="start" font-size="10.5" font-weight="700" fill="#E8556B">10.1</text>
+<text x="504" y="191" text-anchor="start" font-size="10.5" font-weight="600" fill="#627DDD">37.2</text>
+<text x="504" y="203" text-anchor="start" font-size="10.5" font-weight="600" fill="#279FFC">48.0</text>
+<text x="176" y="237" text-anchor="end" font-size="11.5" font-weight="700" fill="#E8556B">Prefill 64 行</text>
+  <rect x="186" y="215" width="42.0" height="9" rx="3" fill="#E8556B" opacity="0.95"/>
+  <rect x="186" y="226" width="118.1" height="9" rx="3" fill="#627DDD" opacity="0.84"/>
+  <rect x="186" y="237" width="113.9" height="9" rx="3" fill="#279FFC" opacity="0.84"/>
+<text x="504" y="226" text-anchor="start" font-size="10.5" font-weight="700" fill="#E8556B">14.9</text>
+<text x="504" y="238" text-anchor="start" font-size="10.5" font-weight="600" fill="#627DDD">41.9</text>
+<text x="504" y="250" text-anchor="start" font-size="10.5" font-weight="600" fill="#279FFC">40.4</text>
+<text x="176" y="284" text-anchor="end" font-size="11.5" font-weight="700" fill="#E8556B">Prefill 128 行</text>
+  <rect x="186" y="262" width="80.0" height="9" rx="3" fill="#E8556B" opacity="0.95"/>
+  <rect x="186" y="273" width="159.5" height="9" rx="3" fill="#627DDD" opacity="0.84"/>
+  <rect x="186" y="284" width="152.2" height="9" rx="3" fill="#279FFC" opacity="0.84"/>
+<text x="504" y="273" text-anchor="start" font-size="10.5" font-weight="700" fill="#E8556B">28.4</text>
+<text x="504" y="285" text-anchor="start" font-size="10.5" font-weight="600" fill="#627DDD">56.6</text>
+<text x="504" y="297" text-anchor="start" font-size="10.5" font-weight="600" fill="#279FFC">54.0</text>
+<text x="176" y="331" text-anchor="end" font-size="11.5" font-weight="700" fill="#E8556B">Prefill 256 行*</text>
+  <rect x="186" y="309" width="156.4" height="9" rx="3" fill="#E8556B" opacity="0.95"/>
+  <rect x="186" y="320" width="268.9" height="9" rx="3" fill="#627DDD" opacity="0.84"/>
+  <rect x="186" y="331" width="264.6" height="9" rx="3" fill="#279FFC" opacity="0.84"/>
+<text x="504" y="320" text-anchor="start" font-size="10.5" font-weight="700" fill="#E8556B">55.5</text>
+<text x="504" y="332" text-anchor="start" font-size="10.5" font-weight="600" fill="#627DDD">95.4</text>
+<text x="504" y="344" text-anchor="start" font-size="10.5" font-weight="600" fill="#279FFC">93.9</text>
+<text x="176" y="378" text-anchor="end" font-size="11.5" font-weight="600" fill="#3A1F14">Prefill 447 行</text>
+  <rect x="186" y="356" width="273.4" height="9" rx="3" fill="#E8556B" opacity="0.95"/>
+  <rect x="186" y="367" width="248.6" height="9" rx="3" fill="#627DDD" opacity="0.84"/>
+  <rect x="186" y="378" width="243.8" height="9" rx="3" fill="#279FFC" opacity="0.84"/>
+<text x="504" y="367" text-anchor="start" font-size="10.5" font-weight="700" fill="#E8556B">97.0</text>
+<text x="504" y="379" text-anchor="start" font-size="10.5" font-weight="600" fill="#627DDD">88.2</text>
+<text x="504" y="391" text-anchor="start" font-size="10.5" font-weight="600" fill="#279FFC">86.5</text>
+<text x="176" y="425" text-anchor="end" font-size="11.5" font-weight="700" fill="#E8556B">核对 64 字草稿</text>
+  <rect x="186" y="403" width="51.9" height="9" rx="3" fill="#E8556B" opacity="0.95"/>
+  <rect x="186" y="414" width="124.0" height="9" rx="3" fill="#627DDD" opacity="0.84"/>
+  <rect x="186" y="425" width="121.5" height="9" rx="3" fill="#279FFC" opacity="0.84"/>
+<text x="504" y="414" text-anchor="start" font-size="10.5" font-weight="700" fill="#E8556B">18.4</text>
+<text x="504" y="426" text-anchor="start" font-size="10.5" font-weight="600" fill="#627DDD">44.0</text>
+<text x="504" y="438" text-anchor="start" font-size="10.5" font-weight="600" fill="#279FFC">43.1</text>
+<text x="176" y="472" text-anchor="end" font-size="11.5" font-weight="600" fill="#3A1F14">逐字解码（×5 字）</text>
+  <rect x="186" y="450" width="208.5" height="9" rx="3" fill="#E8556B" opacity="0.95"/>
+  <rect x="186" y="461" width="143.7" height="9" rx="3" fill="#627DDD" opacity="0.84"/>
+  <rect x="186" y="472" width="87.4" height="9" rx="3" fill="#279FFC" opacity="0.84"/>
+<text x="504" y="461" text-anchor="start" font-size="10.5" font-weight="700" fill="#E8556B">14.8/t</text>
+<text x="504" y="473" text-anchor="start" font-size="10.5" font-weight="600" fill="#627DDD">10.2/t</text>
+<text x="504" y="485" text-anchor="start" font-size="10.5" font-weight="700" fill="#279FFC">6.2/t</text>
+  <rect x="590" y="114" width="534" height="422" rx="14" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1.2"/>
+<text x="610" y="144" text-anchor="start" font-size="14.5" font-weight="700" fill="#3A1F14">Mac mini（M6 32 GB）单项耗时（ms，中位数）</text>
+  <line x1="740.0" y1="160" x2="740.0" y2="498" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="740.0" y="518" text-anchor="middle" font-size="11" font-weight="400" fill="#6B4A3D">0</text>
+  <line x1="828.6" y1="160" x2="828.6" y2="498" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="828.6" y="518" text-anchor="middle" font-size="11" font-weight="400" fill="#6B4A3D">20</text>
+  <line x1="917.1" y1="160" x2="917.1" y2="498" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="917.1" y="518" text-anchor="middle" font-size="11" font-weight="400" fill="#6B4A3D">40</text>
+  <line x1="1005.7" y1="160" x2="1005.7" y2="498" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="1005.7" y="518" text-anchor="middle" font-size="11" font-weight="400" fill="#6B4A3D">60</text>
+<text x="730" y="190" text-anchor="end" font-size="11.5" font-weight="700" fill="#E8556B">编码 8 秒音频</text>
+  <rect x="740" y="168" width="29.7" height="9" rx="3" fill="#E8556B" opacity="0.95"/>
+  <rect x="740" y="179" width="79.7" height="9" rx="3" fill="#627DDD" opacity="0.84"/>
+  <rect x="740" y="190" width="99.2" height="9" rx="3" fill="#279FFC" opacity="0.84"/>
+<text x="1058" y="179" text-anchor="start" font-size="10.5" font-weight="700" fill="#E8556B">6.7</text>
+<text x="1058" y="191" text-anchor="start" font-size="10.5" font-weight="600" fill="#627DDD">18.0</text>
+<text x="1058" y="203" text-anchor="start" font-size="10.5" font-weight="600" fill="#279FFC">22.4</text>
+<text x="730" y="237" text-anchor="end" font-size="11.5" font-weight="700" fill="#E8556B">Prefill 64 行</text>
+  <rect x="740" y="215" width="44.7" height="9" rx="3" fill="#E8556B" opacity="0.95"/>
+  <rect x="740" y="226" width="79.3" height="9" rx="3" fill="#627DDD" opacity="0.84"/>
+  <rect x="740" y="237" width="77.5" height="9" rx="3" fill="#279FFC" opacity="0.84"/>
+<text x="1058" y="226" text-anchor="start" font-size="10.5" font-weight="700" fill="#E8556B">10.1</text>
+<text x="1058" y="238" text-anchor="start" font-size="10.5" font-weight="600" fill="#627DDD">17.9</text>
+<text x="1058" y="250" text-anchor="start" font-size="10.5" font-weight="600" fill="#279FFC">17.5</text>
+<text x="730" y="284" text-anchor="end" font-size="11.5" font-weight="700" fill="#E8556B">Prefill 128 行</text>
+  <rect x="740" y="262" width="85.5" height="9" rx="3" fill="#E8556B" opacity="0.95"/>
+  <rect x="740" y="273" width="109.4" height="9" rx="3" fill="#627DDD" opacity="0.84"/>
+  <rect x="740" y="284" width="105.4" height="9" rx="3" fill="#279FFC" opacity="0.84"/>
+<text x="1058" y="273" text-anchor="start" font-size="10.5" font-weight="700" fill="#E8556B">19.3</text>
+<text x="1058" y="285" text-anchor="start" font-size="10.5" font-weight="600" fill="#627DDD">24.7</text>
+<text x="1058" y="297" text-anchor="start" font-size="10.5" font-weight="600" fill="#279FFC">23.8</text>
+<text x="730" y="331" text-anchor="end" font-size="11.5" font-weight="700" fill="#E8556B">Prefill 256 行*</text>
+  <rect x="740" y="309" width="164.7" height="9" rx="3" fill="#E8556B" opacity="0.95"/>
+  <rect x="740" y="320" width="177.6" height="9" rx="3" fill="#627DDD" opacity="0.84"/>
+  <rect x="740" y="331" width="174.0" height="9" rx="3" fill="#279FFC" opacity="0.84"/>
+<text x="1058" y="320" text-anchor="start" font-size="10.5" font-weight="700" fill="#E8556B">37.2</text>
+<text x="1058" y="332" text-anchor="start" font-size="10.5" font-weight="600" fill="#627DDD">40.1</text>
+<text x="1058" y="344" text-anchor="start" font-size="10.5" font-weight="600" fill="#279FFC">39.3</text>
+<text x="730" y="378" text-anchor="end" font-size="11.5" font-weight="600" fill="#3A1F14">Prefill 447 行</text>
+  <rect x="740" y="356" width="285.6" height="9" rx="3" fill="#E8556B" opacity="0.95"/>
+  <rect x="740" y="367" width="159.4" height="9" rx="3" fill="#627DDD" opacity="0.84"/>
+  <rect x="740" y="378" width="157.2" height="9" rx="3" fill="#279FFC" opacity="0.84"/>
+<text x="1058" y="367" text-anchor="start" font-size="10.5" font-weight="700" fill="#E8556B">64.5</text>
+<text x="1058" y="379" text-anchor="start" font-size="10.5" font-weight="600" fill="#627DDD">36.0</text>
+<text x="1058" y="391" text-anchor="start" font-size="10.5" font-weight="600" fill="#279FFC">35.5</text>
+<text x="730" y="425" text-anchor="end" font-size="11.5" font-weight="700" fill="#E8556B">核对 64 字草稿</text>
+  <rect x="740" y="403" width="57.6" height="9" rx="3" fill="#E8556B" opacity="0.95"/>
+  <rect x="740" y="414" width="84.6" height="9" rx="3" fill="#627DDD" opacity="0.84"/>
+  <rect x="740" y="425" width="81.9" height="9" rx="3" fill="#279FFC" opacity="0.84"/>
+<text x="1058" y="414" text-anchor="start" font-size="10.5" font-weight="700" fill="#E8556B">13.0</text>
+<text x="1058" y="426" text-anchor="start" font-size="10.5" font-weight="600" fill="#627DDD">19.1</text>
+<text x="1058" y="438" text-anchor="start" font-size="10.5" font-weight="600" fill="#279FFC">18.5</text>
+<text x="730" y="472" text-anchor="end" font-size="11.5" font-weight="600" fill="#3A1F14">逐字解码（×5 字）</text>
+  <rect x="740" y="450" width="219.2" height="9" rx="3" fill="#E8556B" opacity="0.95"/>
+  <rect x="740" y="461" width="115.1" height="9" rx="3" fill="#627DDD" opacity="0.84"/>
+  <rect x="740" y="472" width="75.3" height="9" rx="3" fill="#279FFC" opacity="0.84"/>
+<text x="1058" y="461" text-anchor="start" font-size="10.5" font-weight="700" fill="#E8556B">9.9/t</text>
+<text x="1058" y="473" text-anchor="start" font-size="10.5" font-weight="600" fill="#627DDD">5.2/t</text>
+<text x="1058" y="485" text-anchor="start" font-size="10.5" font-weight="700" fill="#279FFC">3.4/t</text>
+<text x="40" y="560" text-anchor="start" font-size="11.5" font-weight="400" fill="#6B4A3D">注：逐字解码行按 5 字总耗时画条，右侧标单字 ms/t（单 p64 入口 ANE 每字须算满 64 行）；* 两端 GPU 的 Prefill 256 行均慢于 384 行，原因未查。</text>
+</svg>

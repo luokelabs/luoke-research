@@ -158,3 +158,13 @@ datasets:
     source: https://github.com/luokelabs/luoke-bench
     licence: Apache-2.0（这份请求文件不在公开仓库里，只公开速度）
     class: internal-eval-only
+  common-voice-17-zh-1500:
+    name: Common Voice 17.0 中文验证集抽样 1,500 条（总长 2 小时 18 分，最多 536 名说话人，与校准集和考题无重复句及说话人重叠）
+    source: https://huggingface.co/datasets/fsicoli/common_voice_17_0
+    licence: CC0-1.0（仅公开分数）
+    class: public
+  fleurs-7lang-525:
+    name: FLEURS 7 种外语评测子集 525 条（日/韩/英/法/德/西/意各 75 条，与 302 条外语校准集无句子交集）
+    source: https://huggingface.co/datasets/google/fleurs
+    licence: CC-BY-4.0（仅公开分数）
+    class: public

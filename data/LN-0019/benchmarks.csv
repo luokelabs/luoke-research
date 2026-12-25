@@ -1,0 +1,14 @@
+group,device,backend,files_mb,peak_mem_gb,cpu_cores,enc_8s_ms,pf64_ms,pf128_ms,pf256_ms,pf384_ms,pf447_ms,dec_ms_tok,verify64_ms,ttft_ms,live_final_ms,whole_24_ms,whole_300_ms,e_enc_j,e_pf256_j,e_dec100_j,e_whole_j,e_live_j,zh300_simp_pct,zh1500_simp_pct,foreign7_pct,loops
+ane_vs_gpu,iPhone 17 Pro Max,ANE_released_643MB,643,0.60,0.06,10.1,14.9,28.4,55.5,82.6,97.0,14.8,18.4,41,59,258,213,0.080,0.35,10.5,2.0,4.7,94.63,92.51,92.19,0
+ane_vs_gpu,iPhone 17 Pro Max,GPU_MLX_8bit,1000,1.29,0.43,37.2,41.9,56.6,95.4,75.2,88.2,10.2,44.0,85,115,234,234,0.360,0.70,8.9,2.1,8.1,94.93,,,0
+ane_vs_gpu,iPhone 17 Pro Max,GPU_MLX_mixed_noGPTQ,686,0.99,0.42,48.0,40.4,54.0,93.9,72.6,86.5,6.2,43.1,104,141,208,202,0.440,0.68,5.3,1.9,6.9,88.08,,,1
+ane_vs_gpu,Mac mini M6,ANE_released_643MB,643,0.70,0.08,6.7,10.1,19.3,37.2,55.5,64.5,9.9,13.0,27,38,168,136,0.125,0.54,14.5,3.2,6.9,94.63,92.51,92.19,0
+ane_vs_gpu,Mac mini M6,GPU_MLX_8bit,1000,1.50,0.40,18.0,17.9,24.7,40.1,30.1,36.0,5.2,19.1,38,52,114,94,0.460,1.22,10.0,3.0,11.3,94.93,,,0
+ane_vs_gpu,Mac mini M6,GPU_MLX_mixed_noGPTQ,686,1.19,0.50,22.4,17.5,23.8,39.3,28.9,35.5,3.4,18.5,39,53,89,75,0.570,1.16,7.9,2.8,10.8,88.08,,,1
+compression,iPhone 17 Pro Max,0.6B_uncompressed_INT8,1287,1.26,,,,,,,,,,,76,,247,,,2.9,6.3,94.89,,,0
+compression,iPhone 17 Pro Max,0.6B_earlier_4_8bit_ZH,852,0.74,,,,,,,,,,,66,,215,,,,,94.43,92.04,87.41,3
+compression,iPhone 17 Pro Max,0.6B_variant_A_CoreML,643,0.68,,,,,,,,,,,66,,204,,,,,94.47,92.51,92.22,0
+compression,iPhone 17 Pro Max,0.6B_variant_C_smallest,593,0.63,,,,,,,,,,,,,,,,,94.56,92.22,91.65,0
+reproduction,M3 Pro 36 GB,0.6B_rebuilt_public_scripts,643,,,,,,,,,,,,,,,,,,,,94.67,92.43,92.02,0
+ref_17b,iPhone 17 Pro Max,1.7B_latest_CoreAI,1920,1.41,,,,,,,,,,,,,,,,,,,,,,93.96,0
+iphone15plus,iPhone 15 Plus,Diarizer_plus_0.6B_17min,740,0.80,,,,,,,,,,,86,,,,,,,,,,,,0
