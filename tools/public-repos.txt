@@ -31,3 +31,4 @@ MOSS-Transcribe-Diarize-CoreAI-ANE
 amd-ai-bench
 qwen3-asr-0.6b-ane
 Qwen3-ASR-0.6B-CoreAI-ANE
+Nemotron-3-Diarization-CoreAI-ANE

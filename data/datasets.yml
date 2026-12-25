@@ -168,3 +168,8 @@ datasets:
     source: https://huggingface.co/datasets/google/fleurs
     licence: CC-BY-4.0（仅公开分数）
     class: public
+  ami-test-4:
+    name: AMI 会议测试集 4 场抽样（ES2004a、IS1009a、TS3003a、EN2002a，Mix-Headset，共 92 分钟、每场 4 人）
+    source: https://groups.inf.ed.ac.uk/ami/corpus/
+    licence: CC BY 4.0（官方词级时间戳转标注，仅公开聚合 DER 分数）
+    class: public

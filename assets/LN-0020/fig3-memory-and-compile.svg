@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 530" width="1120" height="530" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
+  <rect width="1120" height="530" rx="20" fill="#FDF4E4"/>
+  <text x="40" y="44" text-anchor="start" font-size="21" font-weight="700" fill="#3A1F14">冷编译提速与 iPhone 10 分钟独立内存曲线（Core AI ANE）</text>
+  <text x="40" y="68" text-anchor="start" font-size="13" font-weight="400" fill="#6B4A3D">统一 100 MB 模型让 Mac 冷编译快 3–4 倍；iPhone 独立运行净占约 105 MB，10 分钟零增长、释放归零</text>
+  <rect x="36" y="94" width="446" height="388" rx="14" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1"/>
+  <text x="56" y="126" text-anchor="start" font-size="15" font-weight="700" fill="#3A1F14">首次冷编译耗时（s，Core ML vs Core AI）</text>
+  <rect x="56" y="142" width="12" height="12" rx="3" fill="#627DDD"/>
+  <text x="74" y="152.5" text-anchor="start" font-size="12" font-weight="600" fill="#3A1F14">Core ML W8A8</text>
+  <rect x="192" y="142" width="12" height="12" rx="3" fill="#E8556B"/>
+  <text x="210" y="152.5" text-anchor="start" font-size="12" font-weight="600" fill="#3A1F14">Core AI int8 (100 MB)</text>
+  <line x1="166.0" y1="170" x2="166.0" y2="416" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="166.0" y="434" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">0 s</text>
+  <line x1="218.5" y1="170" x2="218.5" y2="416" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="218.5" y="434" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">25 s</text>
+  <line x1="271.0" y1="170" x2="271.0" y2="416" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="271.0" y="434" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">50 s</text>
+  <line x1="323.5" y1="170" x2="323.5" y2="416" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="323.5" y="434" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">75 s</text>
+  <line x1="376.0" y1="170" x2="376.0" y2="416" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="376.0" y="434" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">100 s</text>
+  <text x="156" y="216" text-anchor="end" font-size="12" font-weight="700" fill="#3A1F14">M3 Pro 36 GB</text>
+  <rect x="166.0" y="192" width="99.8" height="19" rx="4.5" fill="#627DDD"/>
+  <text x="272.8" y="206" text-anchor="start" font-size="11.5" font-weight="600" fill="#5E4034">41–54 s</text>
+  <rect x="166.0" y="216" width="27.1" height="19" rx="4.5" fill="#E8556B"/>
+  <text x="200.1" y="230" text-anchor="start" font-size="11.5" font-weight="700" fill="#E8556B">10–14 s</text>
+  <text x="156" y="292" text-anchor="end" font-size="12" font-weight="700" fill="#3A1F14">M6 32 GB</text>
+  <rect x="166.0" y="268" width="195.3" height="19" rx="4.5" fill="#627DDD"/>
+  <text x="368.3" y="282" text-anchor="start" font-size="11.5" font-weight="600" fill="#5E4034">93 s</text>
+  <rect x="166.0" y="292" width="42.0" height="19" rx="4.5" fill="#E8556B"/>
+  <text x="215.0" y="306" text-anchor="start" font-size="11.5" font-weight="700" fill="#E8556B">20 s</text>
+  <text x="156" y="368" text-anchor="end" font-size="12" font-weight="700" fill="#3A1F14">iPhone 17 PM</text>
+  <text x="170.0" y="358" text-anchor="start" font-size="11.5" font-weight="400" fill="#6B4A3D">未单独测</text>
+  <rect x="166.0" y="368" width="18.3" height="19" rx="4.5" fill="#E8556B"/>
+  <text x="191.3" y="382" text-anchor="start" font-size="11.5" font-weight="700" fill="#E8556B">8.4–9.0 s</text>
+  <rect x="56" y="444" width="406" height="28" rx="8" fill="#F5E9D6"/>
+  <text x="259" y="462.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3A1F14">缓存再次加载：M3 Pro/M6 0.02–0.04 s · iPhone 0.1 s</text>
+  <rect x="500" y="94" width="584" height="388" rx="14" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1"/>
+  <text x="520" y="126" text-anchor="start" font-size="15" font-weight="700" fill="#3A1F14">iPhone 17 Pro Max 独立运行 phys_footprint（MB）</text>
+  <line x1="520" y1="148" x2="542" y2="148" stroke="#E8556B" stroke-width="3"/>
+  <text x="548" y="152" text-anchor="start" font-size="11.5" font-weight="600" fill="#3A1F14">首次冷加载 (8.5 s)</text>
+  <line x1="680" y1="148" x2="702" y2="148" stroke="#627DDD" stroke-width="3"/>
+  <text x="708" y="152" text-anchor="start" font-size="11.5" font-weight="600" fill="#3A1F14">缓存加载 (0.1 s)</text>
+  <line x1="836" y1="148" x2="858" y2="148" stroke="#4DA86A" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <text x="864" y="152" text-anchor="start" font-size="11.5" font-weight="600" fill="#3A1F14">ANE 计入内存</text>
+  <line x1="556.0" y1="412.0" x2="1050.0" y2="412.0" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="548.0" y="416.0" text-anchor="end" font-size="10.5" font-weight="400" fill="#6B4A3D">0</text>
+  <line x1="556.0" y1="353.0" x2="1050.0" y2="353.0" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="548.0" y="357.0" text-anchor="end" font-size="10.5" font-weight="400" fill="#6B4A3D">40</text>
+  <line x1="556.0" y1="294.0" x2="1050.0" y2="294.0" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="548.0" y="298.0" text-anchor="end" font-size="10.5" font-weight="400" fill="#6B4A3D">80</text>
+  <line x1="556.0" y1="235.0" x2="1050.0" y2="235.0" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="548.0" y="239.0" text-anchor="end" font-size="10.5" font-weight="400" fill="#6B4A3D">120</text>
+  <line x1="556.0" y1="176.0" x2="1050.0" y2="176.0" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="548.0" y="180.0" text-anchor="end" font-size="10.5" font-weight="400" fill="#6B4A3D">160</text>
+  <text x="556.0" y="432.0" text-anchor="middle" font-size="11" font-weight="600" fill="#5E4034">空应用</text>
+  <text x="638.3" y="432.0" text-anchor="middle" font-size="11" font-weight="600" fill="#5E4034">编译峰</text>
+  <text x="720.7" y="432.0" text-anchor="middle" font-size="11" font-weight="600" fill="#5E4034">加载完</text>
+  <text x="803.0" y="432.0" text-anchor="middle" font-size="11" font-weight="600" fill="#5E4034">10 s</text>
+  <text x="885.3" y="432.0" text-anchor="middle" font-size="11" font-weight="600" fill="#5E4034">300 s</text>
+  <text x="967.7" y="432.0" text-anchor="middle" font-size="11" font-weight="600" fill="#5E4034">600 s</text>
+  <text x="1050.0" y="432.0" text-anchor="middle" font-size="11" font-weight="600" fill="#5E4034">释放后</text>
+  <polygon points="556.0,412.0 556.0,412.0 638.3,271.6 720.7,271.6 803.0,267.9 885.3,267.9 967.7,267.9 1050.0,412.0 1050.0,412.0" fill="#7AD293" opacity="0.22"/>
+  <polyline points="556.0,412.0 638.3,271.6 720.7,271.6 803.0,267.9 885.3,267.9 967.7,267.9 1050.0,412.0" fill="none" stroke="#4DA86A" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <polyline points="556.0,399.2 638.3,249.0 720.7,249.0 803.0,245.2 885.3,243.8 967.7,243.8 1050.0,389.0" fill="none" stroke="#627DDD" stroke-width="3"/>
+  <polyline points="556.0,399.2 638.3,203.9 720.7,236.0 803.0,243.0 885.3,243.0 967.7,242.8 1050.0,387.8" fill="none" stroke="#E8556B" stroke-width="3"/>
+  <circle cx="556.0" cy="399.2" r="4.5" fill="#E8556B"/>
+  <circle cx="638.3" cy="203.9" r="4.5" fill="#E8556B"/>
+  <circle cx="720.7" cy="236.0" r="4.5" fill="#E8556B"/>
+  <circle cx="803.0" cy="243.0" r="4.5" fill="#E8556B"/>
+  <circle cx="885.3" cy="243.0" r="4.5" fill="#E8556B"/>
+  <circle cx="967.7" cy="242.8" r="4.5" fill="#E8556B"/>
+  <circle cx="1050.0" cy="387.8" r="4.5" fill="#E8556B"/>
+  <circle cx="556.0" cy="399.2" r="4" fill="#627DDD"/>
+  <circle cx="638.3" cy="249.0" r="4" fill="#627DDD"/>
+  <circle cx="720.7" cy="249.0" r="4" fill="#627DDD"/>
+  <circle cx="803.0" cy="245.2" r="4" fill="#627DDD"/>
+  <circle cx="885.3" cy="243.8" r="4" fill="#627DDD"/>
+  <circle cx="967.7" cy="243.8" r="4" fill="#627DDD"/>
+  <circle cx="1050.0" cy="389.0" r="4" fill="#627DDD"/>
+  <text x="646.3" y="197.9" text-anchor="start" font-size="11.5" font-weight="700" fill="#E8556B">141.1 MB</text>
+  <text x="885.3" y="230.8" text-anchor="middle" font-size="11" font-weight="700" fill="#3A1F14">114.7 / 114.0 MB (净 ~105 MB)</text>
+  <text x="885.3" y="285.9" text-anchor="middle" font-size="11" font-weight="700" fill="#4DA86A">ANE 97.7 MB</text>
+  <text x="1044.0" y="377.8" text-anchor="end" font-size="10.5" font-weight="600" fill="#5E4034">16.4 / 15.6 MB</text>
+  <text x="40" y="508" text-anchor="start" font-size="11.5" font-weight="400" fill="#6B4A3D">独立测试仅加载 Core AI 说话人模型与预览（4× 循环 10 分钟，234 正式 + 937 预览，全程 thermal 0）；ANE 内存 97.7 MB 全部计入 phys_footprint。</text>
+</svg>
