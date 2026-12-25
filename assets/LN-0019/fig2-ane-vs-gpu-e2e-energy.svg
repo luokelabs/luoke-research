@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 580" width="1160" height="580" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
+  <rect width="1160" height="580" rx="20" fill="#FDF4E4"/>
+<text x="40" y="44" text-anchor="start" font-size="21" font-weight="700" fill="#3A1F14">端到端决胜：流式转写 ANE 全面胜出，整条转写 M6 上 GPU 更快</text>
+<text x="40" y="68" text-anchor="start" font-size="13" font-weight="400" fill="#6B4A3D">iPhone 17 Pro Max 与 Mac mini M6 实测 · 流式 ANE 快 27%–58%、省电 32%–42%、内存约一半、CPU 仅 1/6</text>
+  <rect x="40" y="84" width="13" height="13" rx="3" fill="#E8556B"/>
+<text x="59" y="95" text-anchor="start" font-size="12.5" font-weight="600" fill="#3A1F14">ANE 发布版（643 MB）</text>
+  <rect x="250" y="84" width="13" height="13" rx="3" fill="#627DDD"/>
+<text x="269" y="95" text-anchor="start" font-size="12.5" font-weight="600" fill="#3A1F14">GPU 8 位（MLX）</text>
+  <rect x="415" y="84" width="13" height="13" rx="3" fill="#279FFC"/>
+<text x="434" y="95" text-anchor="start" font-size="12.5" font-weight="600" fill="#3A1F14">GPU 混合位数（MLX）</text>
+  <rect x="625" y="84" width="13" height="13" rx="3" fill="#4DA86A"/>
+<text x="644" y="95" text-anchor="start" font-size="12.5" font-weight="600" fill="#3A1F14">ANE 优势</text>
+  <rect x="36" y="114" width="540" height="254" rx="14" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1.2"/>
+<text x="56" y="144" text-anchor="start" font-size="14.5" font-weight="700" fill="#3A1F14">端到端延迟对比（ms，中位数）· 越低越好</text>
+  <line x1="200.0" y1="160" x2="200.0" y2="338" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="200.0" y="355" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">0</text>
+  <line x1="272.0" y1="160" x2="272.0" y2="338" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="272.0" y="355" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">65</text>
+  <line x1="344.0" y1="160" x2="344.0" y2="338" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="344.0" y="355" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">130</text>
+  <line x1="416.0" y1="160" x2="416.0" y2="338" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="416.0" y="355" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">195</text>
+  <line x1="488.0" y1="160" x2="488.0" y2="338" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="488.0" y="355" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">260</text>
+<text x="190" y="187" text-anchor="end" font-size="11.5" font-weight="700" fill="#E8556B">iPhone 流式定稿</text>
+  <rect x="200" y="166" width="65.4" height="9" rx="3" fill="#E8556B" opacity="0.96"/>
+<text x="270.4" y="174" text-anchor="start" font-size="10" font-weight="700" fill="#E8556B">59</text>
+  <rect x="200" y="177" width="127.4" height="9" rx="3" fill="#627DDD" opacity="0.84"/>
+<text x="332.4" y="185" text-anchor="start" font-size="10" font-weight="400" fill="#6B4A3D">115</text>
+  <rect x="200" y="188" width="156.2" height="9" rx="3" fill="#279FFC" opacity="0.84"/>
+<text x="361.2" y="196" text-anchor="start" font-size="10" font-weight="400" fill="#6B4A3D">141</text>
+  <rect x="514" y="173" width="50" height="20" rx="10" fill="#7AD293" opacity="0.38"/>
+<text x="539" y="187" text-anchor="middle" font-size="10" font-weight="700" fill="#4DA86A">快 2.0×</text>
+<text x="190" y="231" text-anchor="end" font-size="11.5" font-weight="700" fill="#E8556B">M6 流式定稿</text>
+  <rect x="200" y="210" width="42.1" height="9" rx="3" fill="#E8556B" opacity="0.96"/>
+<text x="247.1" y="218" text-anchor="start" font-size="10" font-weight="700" fill="#E8556B">38</text>
+  <rect x="200" y="221" width="57.6" height="9" rx="3" fill="#627DDD" opacity="0.84"/>
+<text x="262.6" y="229" text-anchor="start" font-size="10" font-weight="400" fill="#6B4A3D">52</text>
+  <rect x="200" y="232" width="58.7" height="9" rx="3" fill="#279FFC" opacity="0.84"/>
+<text x="263.7" y="240" text-anchor="start" font-size="10" font-weight="400" fill="#6B4A3D">53</text>
+  <rect x="514" y="217" width="50" height="20" rx="10" fill="#7AD293" opacity="0.38"/>
+<text x="539" y="231" text-anchor="middle" font-size="10" font-weight="700" fill="#4DA86A">快 27%</text>
+<text x="190" y="275" text-anchor="end" font-size="11.5" font-weight="600" fill="#3A1F14">iPhone 整条 300</text>
+  <rect x="200" y="254" width="235.9" height="9" rx="3" fill="#E8556B" opacity="0.96"/>
+<text x="440.9" y="262" text-anchor="start" font-size="10" font-weight="700" fill="#E8556B">213</text>
+  <rect x="200" y="265" width="259.2" height="9" rx="3" fill="#627DDD" opacity="0.84"/>
+<text x="464.2" y="273" text-anchor="start" font-size="10" font-weight="400" fill="#6B4A3D">234</text>
+  <rect x="200" y="276" width="223.8" height="9" rx="3" fill="#279FFC" opacity="0.84"/>
+<text x="428.8" y="284" text-anchor="start" font-size="10" font-weight="400" fill="#6B4A3D">202</text>
+  <rect x="514" y="261" width="50" height="20" rx="10" fill="#F4E7D1" opacity="1.0"/>
+<text x="539" y="275" text-anchor="middle" font-size="10" font-weight="700" fill="#6B4A3D">接近</text>
+<text x="190" y="319" text-anchor="end" font-size="11.5" font-weight="600" fill="#3A1F14">M6 整条 300</text>
+  <rect x="200" y="298" width="150.6" height="9" rx="3" fill="#E8556B" opacity="0.96"/>
+<text x="355.6" y="306" text-anchor="start" font-size="10" font-weight="700" fill="#E8556B">136</text>
+  <rect x="200" y="309" width="104.1" height="9" rx="3" fill="#627DDD" opacity="0.84"/>
+<text x="309.1" y="317" text-anchor="start" font-size="10" font-weight="400" fill="#6B4A3D">94</text>
+  <rect x="200" y="320" width="83.1" height="9" rx="3" fill="#279FFC" opacity="0.84"/>
+<text x="288.1" y="328" text-anchor="start" font-size="10" font-weight="400" fill="#6B4A3D">75</text>
+  <rect x="514" y="305" width="50" height="20" rx="10" fill="#F4E7D1" opacity="1.0"/>
+<text x="539" y="319" text-anchor="middle" font-size="10" font-weight="700" fill="#6B4A3D">GPU 快</text>
+  <rect x="592" y="114" width="532" height="254" rx="14" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1.2"/>
+<text x="612" y="144" text-anchor="start" font-size="14.5" font-weight="700" fill="#3A1F14">单条净耗电（J/条，6.3 s 录音，扣空闲）· 越低越好</text>
+  <line x1="748.0" y1="160" x2="748.0" y2="338" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="748.0" y="355" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">0 J</text>
+  <line x1="814.0" y1="160" x2="814.0" y2="338" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="814.0" y="355" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">3 J</text>
+  <line x1="880.0" y1="160" x2="880.0" y2="338" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="880.0" y="355" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">6 J</text>
+  <line x1="946.0" y1="160" x2="946.0" y2="338" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="946.0" y="355" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">9 J</text>
+  <line x1="1012.0" y1="160" x2="1012.0" y2="338" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="1012.0" y="355" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">12 J</text>
+<text x="738" y="187" text-anchor="end" font-size="11.5" font-weight="700" fill="#E8556B">iPhone 流式每条</text>
+  <rect x="748" y="166" width="103.4" height="9" rx="3" fill="#E8556B" opacity="0.96"/>
+<text x="856.4" y="174" text-anchor="start" font-size="10" font-weight="700" fill="#E8556B">4.7</text>
+  <rect x="748" y="177" width="178.2" height="9" rx="3" fill="#627DDD" opacity="0.84"/>
+<text x="931.2" y="185" text-anchor="start" font-size="10" font-weight="400" fill="#6B4A3D">8.1</text>
+  <rect x="748" y="188" width="151.8" height="9" rx="3" fill="#279FFC" opacity="0.84"/>
+<text x="904.8" y="196" text-anchor="start" font-size="10" font-weight="400" fill="#6B4A3D">6.9</text>
+  <rect x="1062" y="173" width="50" height="20" rx="10" fill="#7AD293" opacity="0.38"/>
+<text x="1087" y="187" text-anchor="middle" font-size="10" font-weight="700" fill="#4DA86A">省 42%</text>
+<text x="738" y="231" text-anchor="end" font-size="11.5" font-weight="700" fill="#E8556B">M6 流式每条</text>
+  <rect x="748" y="210" width="151.8" height="9" rx="3" fill="#E8556B" opacity="0.96"/>
+<text x="904.8" y="218" text-anchor="start" font-size="10" font-weight="700" fill="#E8556B">6.9</text>
+  <rect x="748" y="221" width="248.6" height="9" rx="3" fill="#627DDD" opacity="0.84"/>
+<text x="1001.6" y="229" text-anchor="start" font-size="10" font-weight="400" fill="#6B4A3D">11.3</text>
+  <rect x="748" y="232" width="237.6" height="9" rx="3" fill="#279FFC" opacity="0.84"/>
+<text x="990.6" y="240" text-anchor="start" font-size="10" font-weight="400" fill="#6B4A3D">10.8</text>
+  <rect x="1062" y="217" width="50" height="20" rx="10" fill="#7AD293" opacity="0.38"/>
+<text x="1087" y="231" text-anchor="middle" font-size="10" font-weight="700" fill="#4DA86A">省 39%</text>
+<text x="738" y="275" text-anchor="end" font-size="11.5" font-weight="600" fill="#3A1F14">iPhone 整条每条</text>
+  <rect x="748" y="254" width="44.0" height="9" rx="3" fill="#E8556B" opacity="0.96"/>
+<text x="797.0" y="262" text-anchor="start" font-size="10" font-weight="700" fill="#E8556B">2.0</text>
+  <rect x="748" y="265" width="46.2" height="9" rx="3" fill="#627DDD" opacity="0.84"/>
+<text x="799.2" y="273" text-anchor="start" font-size="10" font-weight="400" fill="#6B4A3D">2.1</text>
+  <rect x="748" y="276" width="41.8" height="9" rx="3" fill="#279FFC" opacity="0.84"/>
+<text x="794.8" y="284" text-anchor="start" font-size="10" font-weight="400" fill="#6B4A3D">1.9</text>
+  <rect x="1062" y="261" width="50" height="20" rx="10" fill="#F4E7D1" opacity="1.0"/>
+<text x="1087" y="275" text-anchor="middle" font-size="10" font-weight="700" fill="#6B4A3D">打平</text>
+<text x="738" y="319" text-anchor="end" font-size="11.5" font-weight="600" fill="#3A1F14">M6 整条每条</text>
+  <rect x="748" y="298" width="70.4" height="9" rx="3" fill="#E8556B" opacity="0.96"/>
+<text x="823.4" y="306" text-anchor="start" font-size="10" font-weight="700" fill="#E8556B">3.2</text>
+  <rect x="748" y="309" width="66.0" height="9" rx="3" fill="#627DDD" opacity="0.84"/>
+<text x="819.0" y="317" text-anchor="start" font-size="10" font-weight="400" fill="#6B4A3D">3.0</text>
+  <rect x="748" y="320" width="61.6" height="9" rx="3" fill="#279FFC" opacity="0.84"/>
+<text x="814.6" y="328" text-anchor="start" font-size="10" font-weight="400" fill="#6B4A3D">2.8</text>
+  <rect x="1062" y="305" width="50" height="20" rx="10" fill="#F4E7D1" opacity="1.0"/>
+<text x="1087" y="319" text-anchor="middle" font-size="10" font-weight="700" fill="#6B4A3D">接近</text>
+  <rect x="36" y="384" width="1088" height="154" rx="14" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1.2"/>
+<text x="56" y="412" text-anchor="start" font-size="14.5" font-weight="700" fill="#3A1F14">系统资源占用：ANE 内存省约一半、CPU 占用仅 1/6–1/7、GPU 算力完全释放</text>
+  <rect x="56" y="426" width="332" height="96" rx="11" fill="#FDF4E4" stroke="#E7D5BC" stroke-width="1.1"/>
+<text x="70" y="449" text-anchor="start" font-size="12.5" font-weight="700" fill="#3A1F14">内存峰值（GB）</text>
+  <rect x="282" y="434" width="94" height="20" rx="10" fill="#FDECEF"/>
+<text x="329" y="448" text-anchor="middle" font-size="10" font-weight="700" fill="#E8556B">省 40%–53%</text>
+<text x="70" y="478" text-anchor="start" font-size="12" font-weight="700" fill="#E8556B">iPhone: 0.60 vs 1.29 / 0.99</text>
+<text x="70" y="502" text-anchor="start" font-size="12" font-weight="600" fill="#6B4A3D">M6: ~0.70 vs 1.50 / 1.19</text>
+  <rect x="414" y="426" width="332" height="96" rx="11" fill="#FDF4E4" stroke="#E7D5BC" stroke-width="1.1"/>
+<text x="428" y="449" text-anchor="start" font-size="12.5" font-weight="700" fill="#3A1F14">CPU 占用（300 条，核）</text>
+  <rect x="640" y="434" width="94" height="20" rx="10" fill="#F4E7D1"/>
+<text x="687" y="448" text-anchor="middle" font-size="10" font-weight="700" fill="#4DA86A">仅为 GPU 的 1/6</text>
+<text x="428" y="478" text-anchor="start" font-size="12" font-weight="700" fill="#3A1F14">iPhone: 0.06 vs 0.43 / 0.42</text>
+<text x="428" y="502" text-anchor="start" font-size="12" font-weight="600" fill="#6B4A3D">M6: 0.08 vs 0.40 / 0.50</text>
+  <rect x="772" y="426" width="332" height="96" rx="11" fill="#FDF4E4" stroke="#E7D5BC" stroke-width="1.1"/>
+<text x="786" y="449" text-anchor="start" font-size="12.5" font-weight="700" fill="#3A1F14">首字 TTFT（ms）与 300 条准确率</text>
+  <rect x="998" y="434" width="94" height="20" rx="10" fill="#F4E7D1"/>
+<text x="1045" y="448" text-anchor="middle" font-size="10" font-weight="700" fill="#627DDD">精度持平（误差内）</text>
+<text x="786" y="478" text-anchor="start" font-size="12" font-weight="700" fill="#3A1F14">TTFT: iPhone 41 vs 85 · M6 27 vs 38</text>
+<text x="786" y="502" text-anchor="start" font-size="12" font-weight="600" fill="#6B4A3D">300 条: ANE 94.63% vs GPU8 94.93%</text>
+<text x="40" y="560" text-anchor="start" font-size="11.5" font-weight="400" fill="#6B4A3D">注：流式按每秒重送并带上一版草稿测算（不含等待说话的屏幕与麦克风耗电）；iPhone 功耗两轮热机偏差 ≤25%（整条视为打平），M6 两轮偏差 ≤6%。</text>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 540" width="1160" height="540" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
+  <rect width="1160" height="540" rx="20" fill="#FDF4E4"/>
+<text x="40" y="44" text-anchor="start" font-size="21" font-weight="700" fill="#3A1F14">643 MB 全 Core AI 架构与 iPhone 15 Plus（A16 6 GB）17 分钟实测</text>
+<text x="40" y="68" text-anchor="start" font-size="13" font-weight="400" fill="#6B4A3D">左：全链路 Core AI ANE 模块构成与重装提速 · 右：老机型 6 GB 内存边界（说话人 + 0.6B 稳跑 17 分钟，0.8B 整理触顶）</text>
+  <rect x="36" y="96" width="530" height="402" rx="14" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1.2"/>
+<text x="56" y="126" text-anchor="start" font-size="14.5" font-weight="700" fill="#3A1F14">643 MB 发布版：全 Core AI ANE 流水线</text>
+  <rect x="56" y="146" width="490" height="54" rx="11" fill="#F4E7D1" stroke="#4DA86A" stroke-width="1.5"/>
+<text x="70" y="169" text-anchor="start" font-size="12" font-weight="700" fill="#3A1F14">词嵌入 embed.q8 · 165 MB（无损 8 位，CPU 按需查表，几乎不占内存）</text>
+<text x="70" y="190" text-anchor="start" font-size="11" font-weight="400" fill="#6B4A3D">展开后与 fp16 逐位一致 · 体积 311 → 165 MB</text>
+  <rect x="56" y="214" width="490" height="64" rx="11" fill="#FDECEF" stroke="#E8556B" stroke-width="1.5"/>
+<text x="70" y="237" text-anchor="start" font-size="12" font-weight="700" fill="#3A1F14">音频编码器 x6.aimodel · 136 MB（Core AI ANE，8 s 窗口）</text>
+<text x="70" y="258" text-anchor="start" font-size="11" font-weight="400" fill="#6B4A3D">18 层：前 6 层 4 位 + 后 12 层 6 位 + 输出投影 8 位 · sigmoid GELU</text>
+  <rect x="56" y="292" width="490" height="74" rx="11" fill="#FDECEF" stroke="#E8556B" stroke-width="1.5"/>
+<text x="70" y="315" text-anchor="start" font-size="12" font-weight="700" fill="#3A1F14">文字解码器 cai_d6k8n · 337 MB（Core AI ANE，4 块 × 7 层 + head）</text>
+<text x="70" y="336" text-anchor="start" font-size="11" font-weight="400" fill="#6B4A3D">单 p64 入口 · 主机 KV 512 · k_proj INT8 / down_proj 6 位 / 其余 4 位</text>
+<text x="70" y="354" text-anchor="start" font-size="11" font-weight="600" fill="#627DDD">RMSNorm 改为 amax(|x|) + 1e-3 → 全部 6 个文件通过 h18p 离线预编译</text>
+  <rect x="56" y="382" width="490" height="98" rx="11" fill="#FDF4E4" stroke="#E7D5BC" stroke-width="1"/>
+<text x="72" y="406" text-anchor="start" font-size="12" font-weight="700" fill="#3A1F14">编码器从 Core ML 迁至 Core AI 的真机实测收益（iPhone 17 Pro Max）</text>
+  <rect x="72" y="418" width="144" height="48" rx="8" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1"/>
+<text x="144" y="437" text-anchor="middle" font-size="11" font-weight="600" fill="#6B4A3D">内存峰值</text>
+<text x="144" y="457" text-anchor="middle" font-size="13" font-weight="700" fill="#E8556B">675 → 609 MiB</text>
+  <rect x="234" y="418" width="144" height="48" rx="8" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1"/>
+<text x="306" y="437" text-anchor="middle" font-size="11" font-weight="600" fill="#6B4A3D">覆盖重装首开</text>
+<text x="306" y="457" text-anchor="middle" font-size="13" font-weight="700" fill="#4DA86A">5.4 s → 0.2 s</text>
+  <rect x="396" y="418" width="144" height="48" rx="8" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1"/>
+<text x="468" y="437" text-anchor="middle" font-size="11" font-weight="600" fill="#6B4A3D">平时热加载</text>
+<text x="468" y="457" text-anchor="middle" font-size="13" font-weight="700" fill="#279FFC">0.06 s</text>
+  <rect x="586" y="96" width="538" height="402" rx="14" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1.2"/>
+<text x="606" y="126" text-anchor="start" font-size="14.5" font-weight="700" fill="#3A1F14">iPhone 15 Plus（A16 6 GB）17 分钟圆桌内存实测</text>
+  <rect x="606" y="138" width="11" height="11" rx="2.5" fill="#279FFC"/>
+<text x="622" y="148" text-anchor="start" font-size="11.5" font-weight="600" fill="#3A1F14">App 内存</text>
+  <rect x="716" y="138" width="11" height="11" rx="2.5" fill="#E8556B"/>
+<text x="732" y="148" text-anchor="start" font-size="11.5" font-weight="600" fill="#3A1F14">神经引擎（nofootprint 账本）</text>
+  <rect x="928" y="138" width="11" height="11" rx="2.5" fill="#F09C54"/>
+<text x="944" y="148" text-anchor="start" font-size="11.5" font-weight="600" fill="#3A1F14">回退 GPU（闪退）</text>
+  <line x1="744.0" y1="164" x2="744.0" y2="394" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="744.0" y="412" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">0</text>
+  <line x1="841.1" y1="164" x2="841.1" y2="394" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="841.1" y="412" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">1000 MB</text>
+  <line x1="938.3" y1="164" x2="938.3" y2="394" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="938.3" y="412" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">2000 MB</text>
+  <line x1="1035.4" y1="164" x2="1035.4" y2="394" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="1035.4" y="412" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">3000 MB</text>
+  <line x1="1042.4" y1="160" x2="1042.4" y2="396" stroke="#E8556B" stroke-width="1.6" stroke-dasharray="5,4"/>
+<text x="1038.4" y="172" text-anchor="end" font-size="10.5" font-weight="700" fill="#E8556B">约 3 GB App 上限</text>
+<text x="734" y="203" text-anchor="end" font-size="11.5" font-weight="600" fill="#3A1F14">仅说话人模型</text>
+  <rect x="744" y="189" width="4.6" height="20" rx="4" fill="#279FFC"/>
+  <rect x="748.6" y="189" width="9.5" height="20" rx="4" fill="#E8556B" opacity="0.95"/>
+<text x="766.1" y="203" text-anchor="start" font-size="11.5" font-weight="600" fill="#6B4A3D">145 MB</text>
+<text x="734" y="245" text-anchor="end" font-size="11.5" font-weight="600" fill="#3A1F14">+ 0.6B 识别加载</text>
+  <rect x="744" y="231" width="16.6" height="20" rx="4" fill="#279FFC"/>
+  <rect x="760.6" y="231" width="56.1" height="20" rx="4" fill="#E8556B" opacity="0.95"/>
+<text x="824.7" y="245" text-anchor="start" font-size="11.5" font-weight="600" fill="#6B4A3D">748 MB</text>
+<text x="734" y="287" text-anchor="end" font-size="11.5" font-weight="600" fill="#3A1F14">17 分钟前 3 分钟</text>
+  <rect x="744" y="273" width="20.6" height="20" rx="4" fill="#279FFC"/>
+  <rect x="764.6" y="273" width="56.3" height="20" rx="4" fill="#E8556B" opacity="0.95"/>
+<text x="828.9" y="287" text-anchor="start" font-size="11.5" font-weight="600" fill="#6B4A3D">792 MB</text>
+<text x="734" y="329" text-anchor="end" font-size="11.5" font-weight="700" fill="#3A1F14">17 分钟末 3 分钟</text>
+  <rect x="744" y="315" width="21.6" height="20" rx="4" fill="#279FFC"/>
+  <rect x="765.6" y="315" width="56.3" height="20" rx="4" fill="#E8556B" opacity="0.95"/>
+<text x="829.9" y="329" text-anchor="start" font-size="11.5" font-weight="700" fill="#E8556B">802 MB</text>
+<text x="734" y="371" text-anchor="end" font-size="11.5" font-weight="600" fill="#F09C54">+ 0.8B 整理模型</text>
+  <rect x="744" y="357" width="273.2" height="20" rx="4" fill="#F09C54"/>
+  <rect x="1017.2" y="357" width="56.1" height="20" rx="4" fill="#E8556B" opacity="0.6"/>
+<text x="754" y="371" text-anchor="start" font-size="11" font-weight="700" fill="#FFF8EE">&gt;3.2 GB 闪退</text>
+  <rect x="606" y="424" width="498" height="56" rx="10" fill="#FDF4E4" stroke="#4DA86A" stroke-width="1.3"/>
+<text x="622" y="447" text-anchor="start" font-size="12" font-weight="700" fill="#4DA86A">17 分钟稳态表现（说话人 + 0.6B）：0 崩溃 · 0 死循环 · App 内存仅涨 10 MB</text>
+<text x="622" y="468" text-anchor="start" font-size="11.5" font-weight="400" fill="#3A1F14">278 句定稿 p50 86 ms / p90 284 ms · 首次加载 67 s，热加载 &lt;1 s · 距上限余量 &gt;2.8 GB</text>
+<text x="40" y="522" text-anchor="start" font-size="11.5" font-weight="400" fill="#6B4A3D">注：A16 芯片上 iOS 不将 ANE 权重计入 App footprint，不可与 17 Pro Max 直接比较；0.8B 整理模型在 A16 上编译失败回退 GPU，5/5 次强杀。</text>
+</svg>
