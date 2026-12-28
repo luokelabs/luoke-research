@@ -14,14 +14,14 @@
 
 # Data for LN-0022
 
-`before` is the build before the change and `after` the build with it (the scores sorted once, the rows of a step drawn in one chain). Sampled settings: `temperature` is temperature 0.7; `top-k` adds top-k 20; `top-p` adds top-p 0.8; `top-k + top-p` adds both. Speeds are tokens/s summed over the clients, 200 tokens a client.
+`before` is the build before the change and `after` the build with it (logits sorted once, sampling batched across the rows of a step). Sampled settings: `temperature` is temperature 0.7; `top-k` adds top-k 20; `top-p` adds top-p 0.8; `top-k + top-p` adds both. Speeds are tokens/s summed across clients, 200 tokens per client.
 
 | File | Contents |
 |---|---|
-| `sampling-cost-qwen4.csv` | What sampling costs (M3 Ultra 256 GB, Qwen4-35B-A3B): tokens/s for greedy, temperature only and both filters at 1, 4 and 8 clients; median of 3 |
-| `sampling-cost-qwen35.csv` | What sampling costs (M3 Ultra 256 GB, Qwen3.5-9B-4bit): milliseconds per step for five settings at 1, 4 and 8 rows; cells measured in two rounds give the low and the high value, the others repeat one value |
-| `sampling-chain-ms.csv` | The sampling part timed alone: bfloat16 scores of shape `[rows, 248,320]`, top-k 20 plus top-p 0.8, milliseconds per step, median of 200; `window` is the window variant that was not taken |
-| `before-after.csv` | Served speed before and after (M3 Ultra 256 GB, two models, five settings, 1, 4 and 8 clients): median, minimum and maximum of 6 values a cell, and the change in percent |
+| `sampling-cost-qwen4.csv` | Cost of sampling (M3 Ultra 256 GB, Qwen4-35B-A3B): tokens/s for greedy, temperature only and both filters at 1, 4 and 8 clients; median of 3 runs |
+| `sampling-cost-qwen35.csv` | Cost of sampling (M3 Ultra 256 GB, Qwen3.5-9B-4bit): milliseconds per step for five settings at 1, 4 and 8 rows; configurations measured twice give the low and the high value, the others repeat one value |
+| `sampling-chain-ms.csv` | Sampling timed in isolation: bfloat16 logits of shape `[rows, 248,320]`, top-k 20 + top-p 0.8, milliseconds per step, median of 200 runs; `window` is the windowed variant that was not adopted |
+| `before-after.csv` | Served speed before and after (M3 Ultra 256 GB, two models, five settings, 1, 4 and 8 clients): median, minimum and maximum of 6 runs per configuration, and the change in percent |
 | `both-filters-vs-greedy.csv` | Computed from `before-after.csv`: both filters on against greedy on the same build, in percent |
-| `m6.csv` | M6 32 GB, Qwen4-35B-A3B, 1 and 4 clients: greedy, both filters (before), both filters (prototype switch); median, minimum and maximum of 6 values a cell |
-| `answers.csv` | Seeded streamed text compared: identical requests out of 27 a model (before vs. after; repeated on one server) |
+| `m6.csv` | M6 32 GB, Qwen4-35B-A3B, 1 and 4 clients: greedy, both filters (before), both filters (prototype switch); median, minimum and maximum of 6 runs per configuration |
+| `answers.csv` | Seeded streamed outputs compared: identical requests out of 27 per model (before vs. after; repeated on one server) |

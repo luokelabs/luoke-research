@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
 <rect x="0" y="0" width="1600" height="900" rx="0" fill="#FDF4E4"/>
-<text x="80" y="96" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">On the M6 32 GB <tspan fill="#E8556B">the same default is the fastest or within its spread</tspan></text>
-<text x="80" y="138" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">M6 32 GB · Qwen4-35B-A3B-oQ3e-mtp · served, one request, temperature 0 · 3 server starts a setting, median [min–max]</text>
+<text x="80" y="96" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">On the M6 32 GB <tspan fill="#E8556B">the same default is fastest or within run-to-run spread</tspan></text>
+<text x="80" y="138" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">M6 32 GB · Qwen4-35B-A3B-oQ3e-mtp · server, one request at a time, temperature 0 · 3 server runs each, median [min–max]</text>
 <rect x="80" y="176" width="700" height="620" rx="28" fill="#F5E9D6"/>
 <text x="116" y="232" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">12 chat prompts</text>
-<text x="116" y="264" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">tokens/s · higher is faster</text>
-<text x="116" y="329" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">Head off</text>
+<text x="116" y="264" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">tokens/s · higher is better</text>
+<text x="116" y="329" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">MTP off</text>
 <rect x="348" y="300" width="161.62" height="42" rx="10" fill="#B8A696"/>
 <text x="523.62" y="330" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">45.2</text>
 <text x="585.62" y="328" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">[44.6–45.3]</text>
@@ -17,7 +17,7 @@
 <rect x="348" y="436" width="230.28" height="42" rx="10" fill="#B8A696"/>
 <text x="592.28" y="466" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">64.4</text>
 <text x="654.28" y="464" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">[63.4–64.5]</text>
-<text x="116" y="533" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">Default: 2, from 0.7</text>
+<text x="116" y="533" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">Default: 2, thr. 0.7</text>
 <rect x="348" y="504" width="236" height="42" rx="10" fill="#E8556B"/>
 <text x="598" y="534" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">66.0</text>
 <text x="660" y="532" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">[65.3–66.4]</text>
@@ -27,8 +27,8 @@
 <text x="629.25" y="600" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">[56.4–57.5]</text>
 <rect x="820" y="176" width="700" height="620" rx="28" fill="#F5E9D6"/>
 <text x="856" y="232" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">24 chat prompts</text>
-<text x="856" y="264" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">tokens/s · higher is faster</text>
-<text x="856" y="329" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">Head off</text>
+<text x="856" y="264" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">tokens/s · higher is better</text>
+<text x="856" y="329" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">MTP off</text>
 <rect x="1088" y="300" width="158.05" height="42" rx="10" fill="#B8A696"/>
 <text x="1260.05" y="330" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">44.2</text>
 <text x="1322.05" y="328" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">[42.9–45.5]</text>
@@ -40,19 +40,19 @@
 <rect x="1088" y="436" width="218.48" height="42" rx="10" fill="#B8A696"/>
 <text x="1320.48" y="466" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">61.1</text>
 <text x="1382.48" y="464" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">[58.0–64.0]</text>
-<text x="856" y="533" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">2, from 0.5</text>
+<text x="856" y="533" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">2, threshold 0.5</text>
 <rect x="1088" y="504" width="231.35" height="42" rx="10" fill="#B8A696"/>
 <text x="1333.35" y="534" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">64.7</text>
 <text x="1395.35" y="532" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">[63.5–65.3]</text>
-<text x="856" y="601" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">Default: 2, from 0.7</text>
+<text x="856" y="601" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">Default: 2, thr. 0.7</text>
 <rect x="1088" y="572" width="226.35" height="42" rx="10" fill="#E8556B"/>
 <text x="1328.35" y="602" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">63.3</text>
 <text x="1390.35" y="600" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">[62.5–65.5]</text>
-<text x="856" y="669" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">2, from 0.85</text>
+<text x="856" y="669" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">2, threshold 0.85</text>
 <rect x="1088" y="640" width="232.42" height="42" rx="10" fill="#B8A696"/>
 <text x="1334.42" y="670" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">65.0</text>
 <text x="1396.42" y="668" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">[63.3–65.7]</text>
-<text x="856" y="737" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">3, from 0.7</text>
+<text x="856" y="737" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">3, threshold 0.7</text>
 <rect x="1088" y="708" width="213.83" height="42" rx="10" fill="#B8A696"/>
 <text x="1315.83" y="738" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">59.8</text>
 <text x="1377.83" y="736" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">[59.6–60.5]</text>

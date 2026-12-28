@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
 <rect x="0" y="0" width="1600" height="900" rx="0" fill="#FDF4E4"/>
-<text x="80" y="96" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">Peak predicted before reading: <tspan fill="#E8556B">2.5% under to 13.8% over</tspan> in 22 cells</text>
-<text x="80" y="138" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">M3 Ultra 256 GB · Qwen4-35B-A3B, experts in files under 4 GiB · shown: the 6 cells at 20,000 tokens with snapshots · one cold request a cell</text>
+<text x="80" y="96" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">Peak predicted before prefill: <tspan fill="#E8556B">2.5% under to 13.8% over</tspan> in 22 runs</text>
+<text x="80" y="138" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">M3 Ultra 256 GB · Qwen4-35B-A3B, experts on disk, 4 GiB limit · shown: 6 configurations at 20,000 tokens with snapshots · one cold request each</text>
 <rect x="80" y="176" width="700" height="620" rx="28" fill="#F5E9D6"/>
 <text x="116" y="232" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">Neither option</text>
 <text x="116" y="264" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">GB · peak process footprint</text>
@@ -9,19 +9,19 @@
 <text x="548" y="232" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">measured</text>
 <rect x="640" y="215" width="20" height="20" rx="6" fill="#E8556B"/>
 <text x="668" y="232" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">predicted</text>
-<text x="116" y="318" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">Pieces of 512</text>
+<text x="116" y="318" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">Chunk size 512</text>
 <rect x="116" y="330" width="253.045" height="40" rx="10" fill="#B8A696"/>
 <text x="383.045" y="359" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">6.44</text>
 <rect x="116" y="376" width="272.299" height="40" rx="10" fill="#E8556B"/>
 <text x="402.299" y="405" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">6.93</text>
 <text x="744" y="405" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="end">+7.5%</text>
-<text x="116" y="468" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">Pieces of 1,024</text>
+<text x="116" y="468" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">Chunk size 1,024</text>
 <rect x="116" y="480" width="315.521" height="40" rx="10" fill="#B8A696"/>
 <text x="445.521" y="509" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">8.03</text>
 <rect x="116" y="526" width="315.128" height="40" rx="10" fill="#E8556B"/>
 <text x="445.128" y="555" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">8.02</text>
 <text x="744" y="555" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="end">-0.1%</text>
-<text x="116" y="618" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">Pieces of 2,048</text>
+<text x="116" y="618" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">Chunk size 2,048</text>
 <rect x="116" y="630" width="394.892" height="40" rx="10" fill="#B8A696"/>
 <text x="524.892" y="659" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">10.05</text>
 <rect x="116" y="676" width="400" height="40" rx="10" fill="#E8556B"/>
@@ -34,19 +34,19 @@
 <text x="1288" y="232" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">measured</text>
 <rect x="1380" y="215" width="20" height="20" rx="6" fill="#E8556B"/>
 <text x="1408" y="232" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">predicted</text>
-<text x="856" y="318" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">Pieces of 512</text>
+<text x="856" y="318" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">Chunk size 512</text>
 <rect x="856" y="330" width="222.79" height="40" rx="10" fill="#B8A696"/>
 <text x="1092.79" y="359" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">5.67</text>
 <rect x="856" y="376" width="229.47" height="40" rx="10" fill="#E8556B"/>
 <text x="1099.47" y="405" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">5.84</text>
 <text x="1484" y="405" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="end">+3.1%</text>
-<text x="856" y="468" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">Pieces of 1,024</text>
+<text x="856" y="468" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">Chunk size 1,024</text>
 <rect x="856" y="480" width="242.829" height="40" rx="10" fill="#B8A696"/>
 <text x="1112.83" y="509" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">6.18</text>
 <rect x="856" y="526" width="250.688" height="40" rx="10" fill="#E8556B"/>
 <text x="1120.69" y="555" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">6.38</text>
 <text x="1484" y="555" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="end">+3.3%</text>
-<text x="856" y="618" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">Pieces of 2,048</text>
+<text x="856" y="618" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">Chunk size 2,048</text>
 <rect x="856" y="630" width="288.016" height="40" rx="10" fill="#B8A696"/>
 <text x="1158.02" y="659" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">7.33</text>
 <rect x="856" y="676" width="293.517" height="40" rx="10" fill="#E8556B"/>

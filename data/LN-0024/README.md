@@ -15,15 +15,15 @@
 
 # Data for LN-0024
 
-Model Qwen4-35B-A3B-oQ3e-mtp on MLX RT. In the `change` column, `before` and `after` refer to the change that moved the step of two positions to one convolution kernel and made the head's second token depend on its chance. `further_from` is the chance from which the head goes on to a second token (0 means any chance); empty where it does not apply.
+Model Qwen4-35B-A3B-oQ3e-mtp on MLX RT. In the `change` column, `before` and `after` refer to the change that moved the two-position decoding step to the prefill convolution kernel and gated the MTP head's second draft token on confidence. `further_from` is the confidence threshold for drafting a second token (0 means no threshold); empty where it does not apply.
 
 | File | Contents |
 |---|---|
-| `step-by-positions.csv` | M3 Ultra 256 GB, example program: step time (ms) with 1–4 positions in a step, before and after, with and without the prediction head; median of 240 steps after a 1,024-token prompt, two runs each |
-| `step-experts-in-files.csv` | The same with the experts kept in files and the head on, 1–3 positions |
-| `served-48.csv` | M3 Ultra 256 GB, served, 48 chat prompts at temperature 0: tokens per step, step time, tokens/s of each server start, and the share of steps in which at least 1, 2 and 3 proposals held (empty where not measured) |
-| `benchmark-100.csv` | M3 Ultra 256 GB, chat benchmark of 100 requests: tokens/s one at a time and four at once |
-| `chance-vs-held.csv` | M3 Ultra 256 GB: share of first proposals that held, by the chance the head gave them (1,921 steps of 50 chat prompts) |
+| `step-by-positions.csv` | M3 Ultra 256 GB, example program: step time (ms) with 1–4 positions in a step, before and after, with and without the MTP head; median of 240 steps after a 1,024-token prompt, two runs each |
+| `step-experts-in-files.csv` | The same with the experts on disk and the MTP head on, 1–3 positions |
+| `served-48.csv` | M3 Ultra 256 GB, served, 48 chat prompts at temperature 0: tokens per step, step time, tokens/s of each server start, and the share of steps in which at least 1, 2 and 3 draft tokens were accepted (empty where not measured) |
+| `benchmark-100.csv` | M3 Ultra 256 GB, chat benchmark of 100 requests: tokens/s with one request at a time and with four concurrent requests |
+| `chance-vs-held.csv` | M3 Ultra 256 GB: share of first draft tokens accepted, by the confidence the head assigned them (1,921 steps of 50 chat prompts) |
 | `answers.csv` | M3 Ultra 256 GB: pairwise comparison of the 48 answers at temperature 0, number whose text differs |
 | `m6-served.csv` | M6 32 GB, served, sets of 12 and 24 chat prompts: median, min and max tokens/s over 3 server starts per setting |
-| `m6-per-step.csv` | M6 32 GB: ranges of tokens per step, step time (ms) and share of proposals that held, per setting |
+| `m6-per-step.csv` | M6 32 GB: ranges of tokens per step, step time (ms) and share of draft tokens accepted, per setting |

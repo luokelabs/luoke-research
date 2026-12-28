@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
 <rect x="0" y="0" width="1600" height="900" rx="0" fill="#FDF4E4"/>
-<text x="80" y="96" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">On an M6 32 GB, <tspan fill="#E8556B">16 of 18 settings peak within 6 GB</tspan></text>
-<text x="80" y="138" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">M6 32 GB · Qwen4-35B-A3B, experts mapped under 4 GiB · single-request example reading 20,000 tokens · lifetime maximum of the process footprint</text>
+<text x="80" y="96" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">On an M6 32 GB, <tspan fill="#E8556B">16 of 18 configurations peak within 6 GB</tspan></text>
+<text x="80" y="138" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">M6 32 GB · Qwen4-35B-A3B, experts memory-mapped, 4 GiB limit · single-request example, 20,000-token prefill · peak process footprint</text>
 <rect x="80" y="176" width="700" height="620" rx="28" fill="#F5E9D6"/>
 <text x="116" y="232" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">Embedding table in memory</text>
-<text x="116" y="264" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">GB · lower is better · rows: piece length, MLX cache limit</text>
+<text x="116" y="264" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">GB · lower is better · rows: chunk size, MLX cache limit</text>
 <text x="116" y="340" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">512</text>
 <text x="200" y="339" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">no limit</text>
 <rect x="312" y="316" width="206.125" height="32" rx="10" fill="#B8A696"/>
@@ -38,8 +38,8 @@
 <path d="M567 300V746" stroke="#4A2D22" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
 <text x="567" y="776" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#4A2D22" text-anchor="middle" font-weight="700">6 GB</text>
 <rect x="820" y="176" width="700" height="620" rx="28" fill="#F5E9D6"/>
-<text x="856" y="232" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">Embedding table in the files</text>
-<text x="856" y="264" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">GB · lower is better · rows: piece length, MLX cache limit</text>
+<text x="856" y="232" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">Embedding table on disk</text>
+<text x="856" y="264" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">GB · lower is better · rows: chunk size, MLX cache limit</text>
 <text x="856" y="340" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">512</text>
 <text x="940" y="339" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">no limit</text>
 <rect x="1052" y="316" width="183.175" height="32" rx="10" fill="#B8A696"/>
