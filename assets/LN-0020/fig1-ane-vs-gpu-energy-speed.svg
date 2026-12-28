@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 550" width="1120" height="550" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
   <rect width="1120" height="550" rx="20" fill="#FDF4E4"/>
-  <text x="40" y="44" text-anchor="start" font-size="21" font-weight="700" fill="#3A1F14">ANE vs GPU 核心对比：单步能耗与 1× / 10× 推理速度</text>
+  <text x="40" y="44" text-anchor="start" font-size="21" font-weight="700" fill="#3A1F14">ANE vs GPU 同文件对比：单步能耗与 1× / 10× 推理延迟</text>
   <text x="40" y="68" text-anchor="start" font-size="13" font-weight="400" fill="#6B4A3D">同一份 100 MB Core AI int8 模型与同一套 Swift 代码，仅切换计算单元 · 越低越好</text>
   <rect x="40" y="84" width="13" height="13" rx="3" fill="#E8556B"/>
   <text x="59" y="95" text-anchor="start" font-size="12.5" font-weight="600" fill="#3A1F14">ANE（Core AI int8）</text>
@@ -79,5 +79,5 @@
   <text x="951.4" y="409.5" text-anchor="start" font-size="11.5" font-weight="400" fill="#6B4A3D">37.7 ms</text>
   <rect x="568" y="460" width="496" height="30" rx="8" fill="#F5E9D6"/>
   <text x="816" y="479.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3A1F14">关键现象：正常语速下负载稀疏，GPU 降频变慢，ANE 几乎不变</text>
-  <text x="40" y="526" text-anchor="start" font-size="11.5" font-weight="400" fill="#6B4A3D">M6 10× 实测 4 轮 SMC PSTR（轮间差 &lt;5%，ANE 时 GPU 供电轨 PP1b = 0.00 W）；iPhone 拔线 2 轮 Power Profiler（19 Wh），1× 正常语速下 ANE 额外功耗测不出（GPU +0.25 W）。</text>
+  <text x="40" y="526" text-anchor="start" font-size="11.5" font-weight="400" fill="#6B4A3D">M6 10× 测 4 轮 SMC PSTR（轮间差 &lt;5%，ANE 时 GPU 轨 PP1b = 0.00 W）；iPhone 拔线 2 轮（19 Wh），1× 下 ANE 额外功耗测不出。</text>
 </svg>

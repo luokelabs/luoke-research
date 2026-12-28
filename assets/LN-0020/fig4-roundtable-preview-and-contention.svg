@@ -56,5 +56,5 @@
   <text x="962.3" y="349.5" text-anchor="end" font-size="11.5" font-weight="700" fill="#FFF8EE">1,901 ms (15.6×)</text>
   <rect x="588" y="416" width="476" height="36" rx="10" fill="#F5E9D6"/>
   <text x="826" y="438.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E8556B">M6 同样规律：正常节奏 76–78 ms，仅连续满跑拖到 585–611 ms</text>
-  <text x="40" y="498" text-anchor="start" font-size="11.5" font-weight="400" fill="#6B4A3D">141 s 录音中 SeatLights 三规则将亮灯次数从 33 降至 16，短闪与中途短灭全部归零；全圆桌合入 v2 Core AI 语音编码器后，iPhone 峰值内存从 2.01 GB 降至 1.63 GB。</text>
+  <text x="40" y="498" text-anchor="start" font-size="11.5" font-weight="400" fill="#6B4A3D">141 s 录音中 SeatLights 三规则将亮灯次数从 33 降至 16，短闪与短灭归零；合入 v2 Core AI 识别后 iPhone 峰值内存 2.01 → 1.63 GB。</text>
 </svg>

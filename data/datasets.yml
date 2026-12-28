@@ -173,3 +173,8 @@ datasets:
     source: https://groups.inf.ed.ac.uk/ami/corpus/
     licence: CC BY 4.0（官方词级时间戳转标注，仅公开聚合 DER 分数）
     class: public
+  ami-test-16:
+    name: AMI 会议测试集完整 16 场（EN2002a–d、ES2004a–d、IS1009a–d、TS3003a–d，Mix-Headset，3–4 人，NTT 强制对齐标注）
+    source: https://groups.inf.ed.ac.uk/ami/corpus/
+    licence: CC BY 4.0（参考标注来自 NTT diar-forced-alignment，仅公开聚合 DER 与人数统计）
+    class: public
