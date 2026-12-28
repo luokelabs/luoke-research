@@ -1,0 +1,7 @@
+machine,model,clients,before_vs_greedy_pct,after_vs_greedy_pct
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,1,-18.7,-4.2
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,4,-22.9,-8.7
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,8,-29.7,-13.5
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,1,-6.5,-4.0
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,4,-13.5,-5.4
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,8,-23.2,-8.8
