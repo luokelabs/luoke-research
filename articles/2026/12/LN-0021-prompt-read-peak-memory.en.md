@@ -1,7 +1,7 @@
 ---
 id: LN-0021
 title: "How low can Qwen4-35B-A3B's peak go on a 20,000-token prompt?"
-subtitle: "M6 32 GB: server peak 7.80 to 5.87 GB with MLX's cache bounded during prompt reads and the embedding table left in files; answers unchanged, peak predictable"
+subtitle: "M6 32 GB: server peak 7.80 to 5.87 GB with MLX's cache bounded during prompt reads and the embedding table in files; same answers at a fixed piece length"
 date: 2026-12-28
 updated: 2026-12-28
 type: 测量
@@ -30,9 +30,9 @@ summary: "With its experts left in files and mapped, Qwen4-35B-A3B holds only 3.
 
 ## Conclusions
 
-- **Reading a 20,000-token prompt, the server's peak on an M6 32 GB falls from 7.80 to 5.87 GB.** Two options are on together: MLX's free buffers bounded at 64 MiB during the steps that read prompts (`--prompt-mlx-cache 0.0625`), and the input embedding table left in the files and read by row (`--embedding-in-files on`). The footprint at rest falls from 4.06 to 3.52 GB, prompt reading from 888 to 764 tokens/s, and decoding is 45.6 against 45.8 tokens/s. On an M3 Ultra 256 GB the same server's four combinations give 8.02 (neither), 6.72 (cache bounded), 7.40 (table in files) and 6.18 GB (both).
+- **Reading a 20,000-token prompt, the server's peak on an M6 32 GB falls from 7.80 to 5.87 GB.** Two options are on together: MLX's free buffers bounded at 64 MiB during the steps that read prompts (`--prompt-mlx-cache 0.0625`), and the input embedding table left in the files and read by row (`--embedding-in-files on`). The footprint at rest falls from 4.06 to 3.52 GB, prompt reading from 888 to 764 tokens/s, and decoding is 45.6 against 45.8 tokens/s. On an M3 Ultra 256 GB the same server's four combinations give 8.02 (neither), 6.72 (cache bounded), 7.40 (table in files) and 6.18 GB (both). The peak is the process footprint (`phys_footprint`); mapped pages of the expert files are not counted in it.
 - **In the single-request example, 16 of 18 settings on the M6 32 GB peak within 6 GB.** Pieces of 512, 1,024 and 2,048; cache unbounded, 256 MB and 64 MB; table in memory or in the files: 18 cells. Only the two cells with pieces of 2,048 and an unbounded cache are over (7.45 and 7.99 GB). With nothing changed (pieces of 1,024, cache unbounded, table in memory) the peak is 5.82 GB.
-- **The two options save different amounts at different costs.** Bounding the cache saves more: on the M3 Ultra 6.77 → 5.32 GB in the example and 8.02 → 6.72 GB in the server. Prompt reading is 6% slower in the example (1232 → 1160 tokens/s); in the server it is 2008 against 2000 tokens/s with experts in memory and 1197 → 1089 tokens/s with experts in files. Leaving the table in the files saves exactly 0.54 GB in every cell at the same prompt speed, and a decoded token takes 0.21 ms more with the prediction head on (7.82 → 8.03 ms).
+- **The two options save different amounts at different costs.** Bounding the cache saves more: on the M3 Ultra 6.77 → 5.32 GB in the example and 8.02 → 6.72 GB in the server. Prompt reading is 6% slower in the example (1232 → 1160 tokens/s); in the server it is 2008 against 2000 tokens/s with experts in memory and 1197 → 1089 tokens/s with experts in files. Leaving the table in the files saves 0.53–0.58 GB (0.54 GB of the footprint after loading) at the same prompt speed, and a decoded token takes 0.21 ms more with the prediction head on (7.82 → 8.03 ms).
 - **At a fixed piece length, neither option changes the answers.** The server's 256 streamed pieces are identical between table in memory and table in files, and with the cache bound on and off, including on a second 20,000-token prompt and with the prediction head off. A different piece length gives different answers.
 - **The peak can be computed by part before the read and used to choose the piece length.** Over 22 validation cells the library's prediction is at most 2.5% under and at most 13.8% over the measured peak; with the server's 10% margin on the step it is 0.6–17.5% over and never under. Given a 5.5 GiB limit the server chooses pieces of 512 and peaks at 5.66 GB, 1.67 GB below the peak without a limit, reading the prompt 40% more slowly.
 - **Both options are off by default.** MLX RT's defaults are the fastest settings; saving memory is for the caller to turn on.
@@ -120,7 +120,7 @@ The same source and the same prompt, measured again on an M6 32 GB. The decoding
 
 - 16 of the 18 cells are within 6 GB, with decoding steps of 33.3–35.4 ms, 28–30 steps a second. The two cells over are pieces of 2,048 with an unbounded cache (7.45 and 7.99 GB).
 - With nothing changed (1,024, cache unbounded, table in memory) the peak is 5.82 GB, 0.18 GB under 6 GB.
-- The table in files is 0.54 GB lower in every cell (after loading, 3.129 → 2.589 GB); prompt reading is 0.7–1.5% slower and the decoding step 0.3–0.5 ms longer.
+- The table in files is 0.53–0.58 GB lower across the cells (after loading, 3.129 → 2.589 GB, 0.54 GB lower); prompt reading is 0.7–1.5% slower and the decoding step 0.3–0.5 ms longer.
 - Bounding the cache: at pieces of 1,024, the peak goes 5.82 → 5.08 → 4.85 GB with prompt reading 6% and 11% slower; at 2,048, 7.99 → 5.83 → 5.61 GB with prompt reading 5% and 10% slower.
 - The cell with pieces of 2,048, 256 MB and the table in files is 5.25 GB at 985 tokens/s: 0.57 GB lower at the peak and 6% faster at reading the prompt than with nothing changed. The same request as the first thing the process computes (no warm-up), 3 runs: 5.27 [5.23–5.35] GB, 964 [947–972] tokens/s. With the pages of the experts' files dropped from the file cache first (0 of 10,240 experts left in it; 16.2 GB read from the disk during the prompt): 5.30 [5.27–5.33] GB, 903 [897–907] tokens/s, decoding step 34.9 ms.
 - Expert limits of 2, 3 and 4 GiB and no limit, 3 runs each, 12 runs: 0 pages swapped out in every run, swap in use 749.56 MB before and after, and the process footprint does not depend on the limit.
@@ -354,3 +354,4 @@ At its start it prints the predicted peak and the piece it chose on standard err
 ## Changelog
 
 - 2026-12-28: first published.
+- 2026-12-28: the subtitle's "answers unchanged" now carries its condition, a fixed piece length; the saving from the table in files reads 0.53–0.58 GB (0.54 GB of the footprint after loading) instead of "0.54 GB in every cell"; the conclusions state that the peak is the process footprint, without the mapped pages of the expert files.

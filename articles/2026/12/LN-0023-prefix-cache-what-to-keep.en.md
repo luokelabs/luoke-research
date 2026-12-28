@@ -45,7 +45,7 @@ Some terms. Once a prompt is read, the keys and values of every 32 tokens are st
 
 By default MLX RT keeps a snapshot every 16 blocks on the way through a prompt and one more at its end. A snapshot is 66.0 MB for Qwen4 (52.7 MB for Qwen3.5), so 512 MB holds 7–8 of them. The change ([#187](https://github.com/Keith-CY/mlx-rt/pull/187)) marks the partway snapshots: once the same prompt has a later snapshot, they are the first to go when memory is needed, before any cached block and before the snapshot at the end of any prompt.
 
-The multi-turn workload: 6 conversations of 8 turns each, interleaved, one request at a time, 48 requests. 0.5 GiB in the table is 512 MB. Total time and time to first token are the median [range] of 3 runs.
+The multi-turn workload: 6 conversations of 8 turns each, interleaved, one request at a time, 48 requests. The cache limit is given in GiB; 0.5 GiB is 512 MiB, written 512 MB here. Total time and time to first token are the median [range] of 3 runs.
 
 | Model | Prefix cache | Reuse, before | Reuse, after | Total s, before | Total s, after | First token s (summed), before | First token s (summed), after |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -293,3 +293,4 @@ cargo run --release -p mlx-rt --example disk_tier_bench -- <directory> --mib 1 -
 ## Changelog
 
 - 2026-12-28: first published.
+- 2026-12-28: states that 512 MB in the text means 0.5 GiB, that is 512 MiB.

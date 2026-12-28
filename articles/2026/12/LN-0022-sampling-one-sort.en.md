@@ -29,7 +29,7 @@ summary: "Decode speed is usually benchmarked greedy, at temperature 0, while mo
 - **Sampling's share of a step grows with the number of clients.** On an M3 Ultra 256 GB, Qwen4-35B-A3B at temperature 0.7, top-k 20 and top-p 0.8 decodes 18%, 26% and 30% slower than greedy (1, 4 and 8 clients: 140.7 → 115.7, 275.7 → 203.4 and 300.2 → 211.6 tokens/s). Qwen3.5-9B-4bit spends 7.6%, 14.7% and 33% more time per step (1, 4 and 8 rows).
 - **The time goes to working row by row and sorting each row twice.** Before the change, the rows of a step that draw were computed one after another, and a row with both top-k and top-p sorted the scores of the whole vocabulary twice. Timed alone on scores of shape `[rows, 248,320]`, that part takes 0.92, 2.40 and 5.12 ms a step (1, 4 and 8 rows); argmax alone takes 0.25, 0.24 and 0.29 ms.
 - **With one sort and one chain for the rows, Qwen4 is 16.0%, 20.9% and 21.8% faster with both filters on.** The sampling part drops to 0.71, 1.15 and 1.82 ms. Under the same settings Qwen3.5-9B-4bit is 3.4%, 9.8% and 20.0% faster. Greedy speed is the same. On an M6 32 GB, measured with a prototype, 4 clients are 13.9% faster.
-- **Answers are unchanged.** Unit tests keep the previous per-row code as the reference: over 280 settings on six kinds of logits the masked scores are bit-equal and the drawn tokens are the same. Served and seeded, the streamed text before and after is identical in 27 of 27 requests on Qwen4 and on Qwen3.5.
+- **Answers are unchanged across every setting and request tested.** Unit tests keep the previous per-row code as the reference: over 280 settings on six kinds of logits the masked scores are bit-equal and the drawn tokens are the same. Served and seeded, the streamed text before and after is identical in 27 of 27 requests on Qwen4 and on Qwen3.5. The one case that keeps different tokens, a tie exactly at the top-p line, is in section 5.
 - **A faster window variant changes answers and was not taken.** Summing probabilities over a window of the highest scores only takes 1.55 ms at 8 rows, 0.27 ms less than what was merged; its cumulative sums are not bit-equal to those over the whole vocabulary, and against the previous logic it drew a different token within 220 rounds.
 
 ## Data
@@ -267,3 +267,4 @@ cargo test -p mlx-rt different_scores_of_one_probability
 ## Changelog
 
 - 2026-12-28: first published.
+- 2026-12-28: the conclusion "answers are unchanged" now reads "across every setting and request tested" and points to the one exception recorded in section 5.

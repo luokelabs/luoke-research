@@ -32,7 +32,7 @@ Two terms first. The **prediction head** is a small module that ships with the m
 - **Letting the head propose a second token only when it is confident and only for a single request takes 132 to 138 tokens/s.** The threshold is a chance of at least 0.7 for the first proposal. Tokens per step rise from 1.79 to 2.17, the step from 13.56 to 15.7 ms, and decoding reaches 137.7 and 138.0 tokens/s. On a benchmark of 100 requests sent one at a time the sequence is 125.2, 129.4, 135.4 tokens/s.
 - **An extra proposal pays only when it costs less than the tokens it brings.** Two tokens from any chance give 135.2 tokens/s, from 0.5 136.4, from 0.7 137.7 and 138.0, from 0.85 137.3; three tokens give 125.7, slower than one; with the head off it is 94.1. The head's probability tracks how often a proposal holds: 98.5% at 0.9 or more, 52% between 0.5 and 0.6.
 - **With several requests at once, no second token is proposed.** Four at once, one token gives 101.8 tokens/s and two tokens among any number of requests give 88.6; the default proposes a second token only for one request and gives 100.3 with four, the same as before the change.
-- **On an M6 32 GB the same default is the fastest setting or within the spread of the fastest.** On 12 prompts the default gives 66.0 tokens/s, always one token 64.2 and always two 64.4, with ranges that do not overlap; on 24 prompts the two-token settings sit between 61.1 and 65.0 with overlapping ranges; three tokens are slower in both sets.
+- **On an M6 32 GB the same default is the fastest setting or within the spread of the fastest.** On 12 prompts the default gives 66.0 tokens/s, always one token 64.2 and always two 64.4, and the default's range overlaps neither of the other two; on 24 prompts the two-token settings sit between 61.1 and 65.0 with overlapping ranges; three tokens are slower in both sets.
 - **With the new default, 16 of 48 answers at temperature 0 differ from those with one token.** The number of rows in a step changed and so did the rounding. Every token given out is one the model picked.
 
 ## Data
@@ -138,7 +138,7 @@ Per step:
 | Always 3 tokens | 2.40 | 41.7–42.5 | 50% |
 | Head off | — | 21.8–23.1 | — |
 
-- The 12-prompt set: the default is 2.8% faster than always one token and 1.6 tokens/s faster than always two, and the three ranges do not overlap; always three is 13% slower.
+- The 12-prompt set: the default is 2.8% faster than always one token and 1.6 tokens/s faster than always two, and the default's range overlaps neither of the other two (those two overlap each other); always three is 13% slower.
 - The 24-prompt set: the medians of the default, always one, from 0.5 and from 0.85 lie between 63.3 and 65.0 with overlapping ranges; the highest median is 65.0 from 0.85, 2.7% above the default and inside the default's range (62.5–65.5). Three tokens are 5.5% slower than the default.
 - In neither set does any setting beat the default by 3% or more. On the M3 Ultra the default is 4.5% faster than one token; on the M6 it is 2.8% faster (12 prompts) and level (24 prompts).
 - Tokens per step and the share of proposals that hold are close to the M3 Ultra's (1.77 against 1.79 with one token, 2.12–2.15 against 2.17 at the default); a step takes about twice as long. In the example on the M6, steps of 1 to 4 positions with the head take 25.57, 28.93, 33.18 and 36.83 ms, each further position adding 3.4, 4.3 and 3.7 ms.
@@ -232,3 +232,4 @@ for r in csv.DictReader(open("data/LN-0024/served-48.csv")):
 ## Changelog
 
 - 2026-12-28: first published.
+- 2026-12-28: on the M6's 12-prompt set, "the three ranges do not overlap" now reads "the default's range overlaps neither of the other two": always one and always two overlap each other.
