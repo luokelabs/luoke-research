@@ -22,7 +22,7 @@ lang: en
 summary: "Qwen4-35B-A3B carries a multi-token prediction head: each step also proposes the next token, and the following step checks it. MLX RT changed two things in how it decodes one request. First, the most common step, the one that reads two positions, now runs its convolution on the kernel used for reading prompts: the step drops from 12.45 to 11.98 ms in the example and served decoding rises from 128 to 132 tokens/s, with all 48 answers unchanged. Second, the head goes on to a second token only when it gave its first one a chance of at least 0.7 and the server holds a single request, which brings served decoding to 138 tokens/s. Two tokens from any chance give 135.2 and three give 125.7, slower than one; with four requests at once and no cap, throughput falls from 100.3 to 88.6 tokens/s. On an M6 32 GB the same default is fastest on 12 prompts (66.0 against 64.2 tokens/s) and within the spread of the other two-token settings on 24. With the new default, 16 of 48 answers at temperature 0 differ from those with one token."
 ---
 
-> A model engineering note from Luoke Labs. How many tokens should the prediction head of Qwen4-35B-A3B propose per step? This note measures two changes in MLX RT: a shorter path for the step that reads two positions, and using the head's own probability to decide whether a second token is worth proposing.
+> A model engineering note from Luoke Labs. How many tokens should the prediction head of Qwen4-35B-A3B propose per step? This note measures two changes in MLX RT: a shorter path for two-position steps, and using the head's own probability to decide whether to propose a second token.
 
 Two terms first. The **prediction head** is a small module that ships with the model: while a step computes the current token, the head also proposes the next one. The **positions in a step** are the tokens that step reads. Without the head, a step reads 1 position and gives 1 token. When the head proposes 1 token, the next step reads 2 positions, the token already settled and the proposed one; if the token the model picks at the first position matches the proposal, the result at the second position is usable and the step gives 2 tokens. With 2 proposed tokens the next step reads 3 positions and gives up to 3. Positions computed for a wrong proposal are thrown away.
 
@@ -31,7 +31,7 @@ Two terms first. The **prediction head** is a small module that ships with the m
 - **Moving the two-position step onto the prompt-reading convolution kernel takes the step from 12.45 to 11.98 ms and served decoding from 128 to 132 tokens/s.** Before, a step of two positions went through a concatenation, MLX's convolution, the activation and their copies, and its kernels waited for one another 885 times a step, against 764 for a step of three positions. After the change the served step drops from 14.00 to 13.56 ms, decoding over 48 chat prompts rises from 127.8 and 128.1 to 132.3, 131.8 and 131.6 tokens/s, and all 48 answers keep the same text.
 - **Letting the head propose a second token only when it is confident and only for a single request takes 132 to 138 tokens/s.** The threshold is a chance of at least 0.7 for the first proposal. Tokens per step rise from 1.79 to 2.17, the step from 13.56 to 15.7 ms, and decoding reaches 137.7 and 138.0 tokens/s. On a benchmark of 100 requests sent one at a time the sequence is 125.2, 129.4, 135.4 tokens/s.
 - **An extra proposal pays only when it costs less than the tokens it brings.** Two tokens from any chance give 135.2 tokens/s, from 0.5 136.4, from 0.7 137.7 and 138.0, from 0.85 137.3; three tokens give 125.7, slower than one; with the head off it is 94.1. The head's probability tracks how often a proposal holds: 98.5% at 0.9 or more, 52% between 0.5 and 0.6.
-- **With several requests at once, no second token.** Four at once, one token gives 101.8 tokens/s and two tokens among any number of requests give 88.6; the default proposes a second token only for one request and gives 100.3 with four, the same as before the change.
+- **With several requests at once, no second token is proposed.** Four at once, one token gives 101.8 tokens/s and two tokens among any number of requests give 88.6; the default proposes a second token only for one request and gives 100.3 with four, the same as before the change.
 - **On an M6 32 GB the same default is the fastest setting or within the spread of the fastest.** On 12 prompts the default gives 66.0 tokens/s, always one token 64.2 and always two 64.4, with ranges that do not overlap; on 24 prompts the two-token settings sit between 61.1 and 65.0 with overlapping ranges; three tokens are slower in both sets.
 - **With the new default, 16 of 48 answers at temperature 0 differ from those with one token.** The number of rows in a step changed and so did the rounding. Every token given out is one the model picked.
 
@@ -94,7 +94,7 @@ How often proposals hold:
 
 - The first proposal holds 84% of the time, before and after the change (2,129 of 2,540 steps, the same steps).
 - Share of all steps in which the second also holds: 47% from any chance, 44% from 0.5, 39% from 0.7, 34% from 0.85. With 3 tokens from 0.7, all three hold in 15% of steps.
-- The head's probability matches the outcome: over 1,921 steps of 50 chat prompts, a first proposal given 0.9 or more held 98.5% of the time and one given 0.5 to 0.6 held 52%. Going on from a token that does not hold wastes the head's pass and the extra row of the next step, which is why the threshold is placed on the first proposal's chance.
+- The head's probability matches the outcome: over 1,921 steps of 50 chat prompts, a first proposal given 0.9 or more held 98.5% of the time and one given 0.5 to 0.6 held 52%. Going on from a token that does not hold wastes the head's pass and the extra row of the next step, so the threshold is set on the first proposal's chance.
 
 ### 3. Several requests at once
 
@@ -109,7 +109,7 @@ A chat benchmark of 100 requests. "One at a time" is the mean of the requests' d
 | 2 tokens, from any chance, among any number of requests | 133.0 | — |
 
 - One at a time: 125.2, 129.4, 135.4 tokens/s, the two changes adding 3.4% and 4.6%, 8.1% together, in line with the 48-prompt set.
-- Four at once with a second token among any number of requests: 88.6 tokens/s, 13% below the 101.8 of one token and 12% below the 100.3 from before the change. Requests share a step, so the extra row of one request is time the others wait for too.
+- Four at once with a second token among any number of requests: 88.6 tokens/s, 13% below the 101.8 of one token and 12% below the 100.3 from before the change. Requests share a step, so an extra row for one request delays the others too.
 - The default caps the number of requests at 1: with four at once each step checks only the head's one proposal and gives 100.3 tokens/s, as before the change; one at a time it gives the same 135.4 as without the cap.
 
 ### 4. The check on an M6 32 GB
