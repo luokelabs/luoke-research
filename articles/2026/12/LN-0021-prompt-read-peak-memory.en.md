@@ -31,9 +31,9 @@ summary: "With its experts left in files and mapped, Qwen4-35B-A3B holds only 3.
 ## Conclusions
 
 - **Reading a 20,000-token prompt, the server's peak on an M6 32 GB falls from 7.80 to 5.87 GB.** Two options are on together: MLX's free buffers bounded at 64 MiB during the steps that read prompts (`--prompt-mlx-cache 0.0625`), and the input embedding table left in the files and read by row (`--embedding-in-files on`). The footprint at rest falls from 4.06 to 3.52 GB, prompt reading from 888 to 764 tokens/s, and decoding is 45.6 against 45.8 tokens/s. On an M3 Ultra 256 GB the same server's four combinations give 8.02 (neither), 6.72 (cache bounded), 7.40 (table in files) and 6.18 GB (both).
-- **In the single-request example, 16 of 18 settings on the M6 32 GB peak within 6 GB.** Pieces of 512, 1,024 and 2,048; cache unbounded, 256 MB and 64 MB; table in memory or in the files: 18 cells. Only the two cells with pieces of 2,048 and an unbounded cache are over (7.45 and 7.99 GB). With nothing changed (pieces of 1,024, unbounded, table in memory) the peak is 5.82 GB.
+- **In the single-request example, 16 of 18 settings on the M6 32 GB peak within 6 GB.** Pieces of 512, 1,024 and 2,048; cache unbounded, 256 MB and 64 MB; table in memory or in the files: 18 cells. Only the two cells with pieces of 2,048 and an unbounded cache are over (7.45 and 7.99 GB). With nothing changed (pieces of 1,024, cache unbounded, table in memory) the peak is 5.82 GB.
 - **The two options save different amounts at different costs.** Bounding the cache saves more: on the M3 Ultra 6.77 → 5.32 GB in the example and 8.02 → 6.72 GB in the server. Prompt reading is 6% slower in the example (1232 → 1160 tokens/s); in the server it is 2008 against 2000 tokens/s with experts in memory and 1197 → 1089 tokens/s with experts in files. Leaving the table in the files saves exactly 0.54 GB in every cell at the same prompt speed, and a decoded token takes 0.21 ms more with the prediction head on (7.82 → 8.03 ms).
-- **At a fixed piece length, neither option changes the answers.** The server's 256 streamed pieces are identical between table in memory and table in files, and with the cache bound on and off, on a second 20,000-token prompt and with the prediction head off as well. A different piece length gives different answers.
+- **At a fixed piece length, neither option changes the answers.** The server's 256 streamed pieces are identical between table in memory and table in files, and with the cache bound on and off, including on a second 20,000-token prompt and with the prediction head off. A different piece length gives different answers.
 - **The peak can be computed by part before the read and used to choose the piece length.** Over 22 validation cells the library's prediction is at most 2.5% under and at most 13.8% over the measured peak; with the server's 10% margin on the step it is 0.6–17.5% over and never under. Given a 5.5 GiB limit the server chooses pieces of 512 and peaks at 5.66 GB, 1.67 GB below the peak without a limit, reading the prompt 40% more slowly.
 - **Both options are off by default.** MLX RT's defaults are the fastest settings; saving memory is for the caller to turn on.
 
@@ -47,7 +47,7 @@ The peak of the process footprint while a prompt is read is the sum of the parts
 - **The request's cache.** It grows linearly with the prompt: 0.069 GB plus 23.2 kB per token (table below). The server also keeps snapshots of the state inside the prompt; its prefix cache gets a 32nd of the memory budget, 0.67 GiB in the settings here, which holds 10 snapshots of 66 MB.
 - **A constant for the process.** A process that has computed with MLX has a footprint 0.29–0.32 GB above what MLX itself counts, whatever the model's size.
 - **What a step takes while it runs.** The intermediate results of reading one piece, released when the piece is done. Fitted on 1,432 recorded pieces: 0.065 GB plus 0.98 MB per token of the piece, plus 4.1 bytes per (token of the piece × token of context). For a piece of 1,024 at 20,000 tokens of context that is 1.15 GB.
-- **MLX's free buffers.** Buffers of finished computations are not returned to the system at once; they stay in MLX's cache for reuse. With the cache given back after each piece, the buffers a step leaves behind that no later layer of the step took still count at the peak, beside those in use. With the cache never given back, the peak after 20,000 tokens is 10.2 GB, 6.0 GB of it in the cache.
+- **MLX's free buffers.** Buffers of finished computations are not returned to the system at once; they stay in MLX's cache for reuse. With the cache given back after each piece, buffers that a step leaves behind and no later layer of the step reuses still count toward the peak, alongside those in use. With the cache never given back, the peak after 20,000 tokens is 10.2 GB, 6.0 GB of it in the cache.
 
 | Prompt, tokens | The request's cache, GB |
 |---:|---:|
@@ -56,7 +56,7 @@ The peak of the process footprint while a prompt is read is the sum of the parts
 | 20,000 | 0.534 |
 | 80,000 | 1.927 |
 
-What can move is the last two parts and a small piece of the first: shorter pieces need less per step; the buffers can be bounded; and the weights include a 0.54 GB input embedding table (token id to first hidden state) of which a step uses a few rows while all of it sits in memory.
+What can move is the last two parts and a small piece of the first: shorter pieces need less per step; the buffers can be bounded; and the weights include a 0.54 GB input embedding table (token id to first hidden state) that sits in memory whole even though a step uses only a few rows.
 
 ### 2. The probe in the single-request example, M3 Ultra 256 GB
 
@@ -73,7 +73,7 @@ Table in memory and in files at four piece lengths (cache unbounded, 3 runs each
 
 - With the table in files every piece length is 0.54 GB lower; the footprint after loading falls from 3.385 to 2.844 GB. Prompt speed is within the spread of the runs.
 - The median decoding step goes from 25.9 to 26.4 ms.
-- Longer pieces read faster and peak higher: from 256 to 2,048 the speed is 2.1 times and the peak 4.38 GB more.
+- Longer pieces read faster and peak higher: from 256 to 2,048 the speed is 2.1 times as high and the peak 4.38 GB higher.
 
 The limit of MLX's cache (pieces of 1,024, table in memory, 2 runs each):
 
@@ -119,12 +119,12 @@ The same source and the same prompt, measured again on an M6 32 GB. The decoding
 | 2,048 | 64 MB | 5.61 | 5.04 | 942 | 934 | 34.8 | 35.4 |
 
 - 16 of the 18 cells are within 6 GB, with decoding steps of 33.3–35.4 ms, 28–30 steps a second. The two cells over are pieces of 2,048 with an unbounded cache (7.45 and 7.99 GB).
-- With nothing changed (1,024, unbounded, table in memory) the peak is 5.82 GB, 0.18 GB under 6 GB.
+- With nothing changed (1,024, cache unbounded, table in memory) the peak is 5.82 GB, 0.18 GB under 6 GB.
 - The table in files is 0.54 GB lower in every cell (after loading, 3.129 → 2.589 GB); prompt reading is 0.7–1.5% slower and the decoding step 0.3–0.5 ms longer.
-- Bounding the cache: at pieces of 1,024, 5.82 → 5.08 → 4.85 GB for a prompt read 6% and 11% slower; at 2,048, 7.99 → 5.83 → 5.61 GB for 5% and 10%.
-- The cell with pieces of 2,048, 256 MB and the table in files is 5.25 GB at 985 tokens/s: 0.57 GB lower and 6% faster at the prompt than with nothing changed. The same request as the first thing the process computes (no warm-up), 3 runs: 5.27 [5.23–5.35] GB, 964 [947–972] tokens/s. With the pages of the experts' files given up from the file cache first (0 of 10,240 experts left in it; 16.2 GB read from the disk during the prompt): 5.30 [5.27–5.33] GB, 903 [897–907] tokens/s, decoding step 34.9 ms.
+- Bounding the cache: at pieces of 1,024, the peak goes 5.82 → 5.08 → 4.85 GB with prompt reading 6% and 11% slower; at 2,048, 7.99 → 5.83 → 5.61 GB with prompt reading 5% and 10% slower.
+- The cell with pieces of 2,048, 256 MB and the table in files is 5.25 GB at 985 tokens/s: 0.57 GB lower at the peak and 6% faster at reading the prompt than with nothing changed. The same request as the first thing the process computes (no warm-up), 3 runs: 5.27 [5.23–5.35] GB, 964 [947–972] tokens/s. With the pages of the experts' files dropped from the file cache first (0 of 10,240 experts left in it; 16.2 GB read from the disk during the prompt): 5.30 [5.27–5.33] GB, 903 [897–907] tokens/s, decoding step 34.9 ms.
 - Expert limits of 2, 3 and 4 GiB and no limit, 3 runs each, 12 runs: 0 pages swapped out in every run, swap in use 749.56 MB before and after, and the process footprint does not depend on the limit.
-- Against the M3 Ultra (1,024, unbounded, table in memory): the peak is 0.95 GB lower (5.82 against 6.77), prompt reading 930 against 1,227 tokens/s, the decoding step 35 against 26 ms.
+- Against the M3 Ultra (1,024, cache unbounded, table in memory): the peak is 0.95 GB lower (5.82 against 6.77), prompt reading 930 against 1,227 tokens/s, the decoding step 35 against 26 ms.
 
 ### 4. Built as options and measured again in the server
 
@@ -133,7 +133,7 @@ The same source and the same prompt, measured again on an M6 32 GB. The decoding
 After the probe, three changes went into MLX RT:
 
 - [`prompt_mlx_cache`](https://github.com/Keith-CY/mlx-rt/pull/173): before a step that reads prompt tokens, MLX's cache limit is set to the given value (unless it is lower already) and put back when the step has run; steps that only decode are not affected. The server's flag is `--prompt-mlx-cache <GiB>|0|off`.
-- [`embedding_in_files`](https://github.com/Keith-CY/mlx-rt/pull/177): the input embedding table is read by row from the checkpoint's files. The model's fingerprint is unchanged, so the prefix cache resumes across the two. The server's flag is `--embedding-in-files on`. It cannot be combined with a draft model, which reads the table in memory.
+- [`embedding_in_files`](https://github.com/Keith-CY/mlx-rt/pull/177): the input embedding table is read by row from the checkpoint's files. The model's fingerprint is unchanged, so the prefix cache is usable across the two. The server's flag is `--embedding-in-files on`. It cannot be combined with a draft model, which reads the table in memory.
 - [The server can leave the experts in files](https://github.com/Keith-CY/mlx-rt/pull/175): `--experts-dir`, `--experts-limit`.
 
 Everything below is from the example server: a server started for each run, one cold request of 20,000 tokens, 256 tokens out at temperature 0; on the M3 Ultra with fixed pieces of 1,024 and `--memory-budget 21.3`. Brackets give the lowest and highest of 3 runs.
@@ -151,7 +151,7 @@ The four combinations with experts in files under 4 GiB (M3 Ultra 256 GB):
 - Median prompt speed: 9% slower with the cache bounded, 25% slower with both; the ranges of those two cells over 3 runs are 789–1103 and 863–1096 tokens/s.
 - The server peaks higher than the single-request example (8.02 against 6.77 GB with neither): it keeps snapshots in its prefix cache (10 of 66 MB), and a step with snapshots inside the piece takes more memory than one without (section 6).
 
-The same server on the M6 32 GB, with default pieces and memory budget (pieces by time, budget 25.0 GiB), the two settings run in turns:
+The same server on the M6 32 GB, with default pieces and memory budget (pieces by time, budget 25.0 GiB), alternating between the two settings:
 
 | Options | At rest GB | Peak GB | Prompt tokens/s | Decoding tokens/s |
 |---|---:|---:|---:|---:|
@@ -190,7 +190,7 @@ The table in files, with experts in memory and in files (M3 Ultra 256 GB):
 ### 5. Do the answers change
 
 - **The cache bound does not change the answers.** In the probe, the 64 tokens and the checksum of the logits after the prompt are identical under every limit at a given piece length. In the server, Qwen4's 256 streamed pieces are identical across the settings (18 runs on the first prompt, 2 with and 2 without on the second); Qwen3.5's are identical on two 8,000-token prompts.
-- **The table in files does not change the answers.** In the probe the tokens and the logits checksum equal those of the table in memory at every piece length (3 runs each on the M3 Ultra; on the M6, 6 runs at 512, 13 at 1,024 and 20 at 2,048). In the server the 256 pieces are identical in every pair, on a second 20,000-token prompt and with the prediction head off. MLX RT's tests compare the scores of the two bit for bit.
+- **The table in files does not change the answers.** In the probe the tokens and the logits checksum equal those of the table in memory at every piece length (3 runs each on the M3 Ultra; on the M6, 6 runs at 512, 13 at 1,024 and 20 at 2,048). In the server the 256 pieces are identical in every pair, including on a second 20,000-token prompt and with the prediction head off. MLX RT's tests compare the scores of the two bit for bit.
 - **The piece length changes the answers.** Runs at one piece length repeat exactly; between piece lengths the 64 output tokens differ.
 - **Experts in files and experts in memory give different answers.** The two are computed by different kernels.
 
@@ -210,15 +210,15 @@ The parts of section 1 add up to a prediction. The formula was first checked aga
 | none | 20,000 | 6.766 | 6.233 |
 | none | 80,000 | 8.444 | 8.132 |
 
-- The formula is 3.4–4.5% under in the three cells with the cache bounded and 3.7–10.6% under in the four without.
-- What a step takes varies around the fitted line by −0.26 to +0.58 GB with the content. With the worst case of 1.32 MB per token of the piece in place of 0.98 MB, the three bounded cells become −1.8% to +3.2%.
+- The formula is 3.4–4.5% under in the three cells with the cache bounded and 3.7–9.4% under in the four without.
+- What a step takes varies around the fitted line by −0.26 to +0.58 GB depending on the content. With the worst case of 1.32 MB per token of the piece in place of 0.98 MB, the three bounded cells become −1.8% to +3.2%.
 
 It was then [built as a library module](https://github.com/Keith-CY/mlx-rt/pull/186) (`mlx_rt_models::fit`). `ReadNeeds::peak` gives the peak by part:
 
 - the weights the process holds, from [the estimate made from the files' headers before loading](https://github.com/Keith-CY/mlx-rt/pull/168): what is in memory, plus the row caches of tables read by row; not the pages of experts left in files;
 - the KV pools (growing by a quarter at a time from the blocks they start with) and the snapshots of state the options keep, from the model's layers;
 - what a step takes while it runs, with the measured coefficients above (`qwen4::STEP_NEED`);
-- MLX's free buffers during the step: the `prompt_mlx_cache` bound if set, otherwise as much again as the step;
+- MLX's free buffers during the step: the `prompt_mlx_cache` bound if set, otherwise taken as equal to what the step takes;
 - a constant for the process, 0.35 GB.
 
 Validation in the server, 22 cells, each one cold request to a server started for it (experts in files under 4 GiB, prediction head on, fixed pieces, 256 tokens out; the peak of a cell repeats within 0.01 GB). "Both" is `--prompt-mlx-cache 0.0625 --embedding-in-files on`; "with the server's margin" is what the server prints at its start, with 10% added to the step.
@@ -257,7 +257,7 @@ Validation in the server, 22 cells, each one cold request to a server started fo
 
 A prediction can be turned around: given a memory limit, choose the longest piece predicted to fit. The example server's flags are `--fit-prompt-tokens <n> --fit-memory <GiB>`: at its start it chooses the piece for a prompt of `n` tokens and prints the prediction by part and the piece it chose; if not even pieces of 128 tokens fit, it does not start.
 
-20,000 tokens, pieces of at most 2,048, 3 runs each, in turns (M3 Ultra 256 GB):
+20,000 tokens, pieces of at most 2,048, 3 runs each, alternating (M3 Ultra 256 GB):
 
 | Options | `--fit-memory` | Piece chosen | Predicted GB | Peak GB | Prompt tokens/s | Decoding tokens/s |
 |---|---|---:|---:|---:|---:|---:|
@@ -282,7 +282,7 @@ Set beside the first two options: bounding the cache and leaving the table in fi
 - **Prompts**: 20,000 synthetic token ids (Chinese prose and code), sent as token ids; the second prompt was generated with another seed. The validation of the prediction also uses 5,000 and 10,000 tokens, and the probe 80,000.
 - **Peak**: the lifetime maximum of the process footprint (`phys_footprint`, `ri_lifetime_max_phys_footprint`), in decimal GB. "At rest" is the footprint after loading, before any request.
 - **Probe**: the single-request example, 64 tokens out after the prompt, MLX's cache given back after each piece. On the M3 Ultra 3 runs each, 2 each for the cache-limit set, and single runs where marked 1. On the M6, cells run 3 times give the median.
-- **Server**: the example server, a new process for each run, one cold request to `/v1/completions`, 256 tokens out at temperature 0, bound to the loopback address only. On the M3 Ultra with fixed pieces of 1,024 (`--step-tokens 1024 --alone-step-tokens 1024`) and `--memory-budget 21.3`; on the M6 with default pieces and budget. Median of 3 runs, the settings run in turns.
+- **Server**: the example server, a new process for each run, one cold request to `/v1/completions`, 256 tokens out at temperature 0, bound to the loopback address only. On the M3 Ultra with fixed pieces of 1,024 (`--step-tokens 1024 --alone-step-tokens 1024`) and `--memory-budget 21.3`; on the M6 with default pieces and budget. Median of 3 runs, the settings alternating.
 - **Validation of the prediction**: one run for each of the 22 cells; 3 runs each for the table of chosen pieces.
 - **Comparing answers**: the probe compares the 64 output tokens and the checksum of the logits after the prompt; the server compares the 256 streamed pieces, one token a piece.
 - **What a step takes**: MLX's peak less what it holds, fitted on the 1,432 pieces recorded across the probe's runs.
