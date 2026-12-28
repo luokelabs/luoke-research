@@ -1,6 +1,6 @@
 ---
 id: LN-0024
-title: "Qwen4-35B-A3B 把握大时多猜一个，出字到 138 token/秒"
+title: "Qwen4-35B-A3B 的预测头，一步猜几个 token 最快？"
 subtitle: "M3 Ultra 256 GB：两个位置的步换卷积核 128→132，概率 0.7 以上再猜第二个 132→138；M6 32 GB 复核"
 date: 2026-12-28
 updated: 2026-12-28

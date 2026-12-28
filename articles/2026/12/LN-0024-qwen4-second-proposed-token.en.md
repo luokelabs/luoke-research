@@ -1,6 +1,6 @@
 ---
 id: LN-0024
-title: "A second proposed token takes Qwen4-35B-A3B from 128 to 138 tokens/s"
+title: "How many tokens should Qwen4-35B-A3B's prediction head propose a step?"
 subtitle: "M3 Ultra 256 GB: one kernel for the two-position step gives 132, a second token from a chance of 0.7 gives 138; checked on an M6 32 GB."
 date: 2026-12-28
 updated: 2026-12-28
