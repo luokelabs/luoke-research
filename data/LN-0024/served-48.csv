@@ -1,0 +1,11 @@
+machine,change,prediction_head,num_draft_tokens,further_from,is_default,tokens_per_step,step_ms,tokens_per_s_start_1,tokens_per_s_start_2,tokens_per_s_start_3,steps_with_1_held_pct,steps_with_2_held_pct,steps_with_3_held_pct
+M3 Ultra 256 GB,before,on,1,,before,1.79,14.00,127.8,128.1,,84,,
+M3 Ultra 256 GB,after,on,1,,no,1.79,13.56,132.3,131.8,131.6,84,,
+M3 Ultra 256 GB,after,on,2,0.7,after,2.17,15.7,137.7,138.0,,84,39,
+M3 Ultra 256 GB,before,on,2,0,no,2.25,16.65,134.8,,,,,
+M3 Ultra 256 GB,after,on,2,0,no,2.25,16.61,135.2,,,84,47,
+M3 Ultra 256 GB,after,on,2,0.5,no,2.22,16.3,136.4,,,84,44,
+M3 Ultra 256 GB,after,on,2,0.85,no,2.12,15.4,137.3,,,84,34,
+M3 Ultra 256 GB,after,on,3,0.7,no,2.32,18.4,125.7,,,85,39,15
+M3 Ultra 256 GB,before,off,0,,no,0.99,10.48,94.7,,,,,
+M3 Ultra 256 GB,after,off,0,,no,0.99,10.55,94.1,,,,,

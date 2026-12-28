@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#FDF4E4"/>
+<text x="80" y="96" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">换卷积核 128 → 132，<tspan fill="#E8556B">把握大时再猜第二个到 138 token/秒</tspan></text>
+<text x="80" y="138" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">M3 Ultra 256 GB · Qwen4-35B-A3B-oQ3e-mtp · 服务，一条请求 · 48 条聊天提示词、温度 0、每条最多 256 个 token</text>
+<rect x="80" y="176" width="860" height="620" rx="28" fill="#F5E9D6"/>
+<text x="116" y="232" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">服务出字的速度</text>
+<text x="116" y="264" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">token/秒 · 越高越快 · 每次起服务的数都列出，柱长取平均</text>
+<text x="116" y="336" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">改前：预测头猜 1 个</text>
+<rect x="116" y="348" width="435.77" height="56" rx="10" fill="#B8A696"/>
+<text x="565.77" y="385" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">127.8、128.1</text>
+<text x="116" y="486" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">两个位置的步换成一个卷积核</text>
+<rect x="116" y="498" width="449.22" height="56" rx="10" fill="#6B83E0"/>
+<text x="579.22" y="535" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">132.3、131.8、131.6</text>
+<text x="116" y="636" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">再加：概率 0.7 以上才猜第二个（现在的默认）</text>
+<rect x="116" y="648" width="469.49" height="56" rx="10" fill="#E8556B"/>
+<text x="599.49" y="685" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">137.7、138.0</text>
+<rect x="980" y="176" width="540" height="620" rx="28" fill="#F5E9D6"/>
+<text x="1016" y="232" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">一步出几个 token、用多久</text>
+<text x="1016" y="264" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">同样三档，颜色对应左边</text>
+<text x="1016" y="322" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">每步出的 token 数</text>
+<rect x="1016" y="340" width="296.96" height="36" rx="10" fill="#B8A696"/>
+<text x="1326.96" y="367" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">1.79</text>
+<rect x="1016" y="390" width="296.96" height="36" rx="10" fill="#6B83E0"/>
+<text x="1326.96" y="417" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">1.79</text>
+<rect x="1016" y="440" width="360" height="36" rx="10" fill="#E8556B"/>
+<text x="1390" y="467" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">2.17</text>
+<text x="1016" y="548" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">一步的用时（毫秒）</text>
+<rect x="1016" y="566" width="321.02" height="36" rx="10" fill="#B8A696"/>
+<text x="1351.02" y="593" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">14.00</text>
+<rect x="1016" y="616" width="310.93" height="36" rx="10" fill="#6B83E0"/>
+<text x="1340.93" y="643" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">13.56</text>
+<rect x="1016" y="666" width="360" height="36" rx="10" fill="#E8556B"/>
+<text x="1390" y="693" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">15.7</text>
+<text x="1016" y="752" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">第二个 token 让一步多用 2.1 毫秒，多出 0.38 个 token</text>
+</svg>
