@@ -2,7 +2,6 @@ section,device,backend,config,metric,value,unit,notes
 coreml_vs_coreai,M3 Pro 36 GB,FluidInference Core ML int8,fast32_split_w8a8_ane,latency_p50,14.35,ms,range 14.0-14.7 ms; cold compile 41-54 s; reload 0.09-0.14 s; ANE RAM 98 MB; app +23-27 MB
 coreml_vs_coreai,M3 Pro 36 GB,Luoke Core AI int8,t340_w8a16_ane,latency_p50,14.95,ms,range 14.8-15.1 ms (13.9-14.4 ms idle); cold compile ~12 s (10-14 s); reload 0.02-0.04 s; ANE RAM 95 MB; app +5 MB
 coreml_vs_coreai,M6 32 GB,FluidInference Core ML int8,fast32_split_w8a8_ane_idle,latency_p50,8.21,ms,3 idle rounds 8.17/8.21/8.21 ms (loaded 8.7-9.1 ms); 2 ANEs; cold compile 93 s (loaded); ANE 134 MB + app 23 MB = 157 MB
-coreml_vs_coreai,M6 32 GB,Luoke same-net Core ML int8,t340_w8a16_ane_idle,latency_p50,11.13,ms,3 idle rounds; 2 ANEs; cold compile 19 s; 99.97% frame agreement with Core AI
 coreml_vs_coreai,M6 32 GB,Luoke Core AI int8,t340_w8a16_ane_idle,latency_p50,11.09,ms,3 idle rounds 11.09/11.09/11.09 ms (loaded 11.7-12.3 ms); 2 ANEs; cold compile 18-21 s; ANE 97 MB + app 5 MB = 102 MB
 coreml_vs_coreai,M6 32 GB,Luoke Core AI int8,bonded_mode_0_or_2,latency_p50,11.09,ms,2 ANEs (identical to default); confirms default auto-bonds both ANEs
 coreml_vs_coreai,M6 32 GB,Luoke Core AI int8,bonded_mode_1_single_ane,latency_p50,13.09,ms,forced 1 ANE; dual-ANE gain on this model is +18%
