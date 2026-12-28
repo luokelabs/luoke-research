@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
 <rect x="0.0" y="0.0" width="1600.0" height="900.0" rx="0" fill="#FDF4E4"/>
-<text x="80.0" y="96.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">At 8 rows the sampling chain drops <tspan fill="#E8556B">from 5.12 ms to 1.82 ms</tspan></text>
-<text x="80.0" y="138.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">M3 Ultra 256 GB · bfloat16 scores of shape [rows, 248,320] · top-k 20 plus top-p 0.8 · median of 200</text>
+<text x="80.0" y="96.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">At 8 rows, sampling time drops <tspan fill="#E8556B">from 5.12 ms to 1.82 ms</tspan></text>
+<text x="80.0" y="138.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">M3 Ultra 256 GB · bfloat16 logits of shape [rows, 248,320] · top-k 20 + top-p 0.8 · median of 200 runs</text>
 <rect x="80.0" y="176.0" width="1440.0" height="620.0" rx="28" fill="#F5E9D6"/>
-<text x="116.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">Time of the sampling chain per step, by rows in the step</text>
+<text x="116.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">Sampling time per step, by rows in the batch</text>
 <text x="116.0" y="264.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">ms · lower is better</text>
 <rect x="116.0" y="292.0" width="34.0" height="18.0" rx="9" fill="#6B4A3D"/>
 <text x="160.0" y="308.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">argmax only</text>
@@ -14,7 +14,7 @@
 <rect x="698.0" y="292.0" width="34.0" height="18.0" rx="9" fill="#E8556B"/>
 <text x="742.0" y="308.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">after</text>
 <rect x="833.0" y="293.0" width="32.0" height="16.0" rx="8" fill="none" stroke="#E8556B" stroke-width="2.5" stroke-dasharray="5 4"/>
-<text x="876.0" y="308.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">window variant (inexact, not taken)</text>
+<text x="876.0" y="308.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">windowed variant (inexact, not adopted)</text>
 <path d="M116 736H1484" stroke="#E7D7C2" stroke-width="3" stroke-linecap="round"/>
 <rect x="150.0" y="718.9" width="66.0" height="17.1" rx="10" fill="#6B4A3D"/>
 <text x="183.0" y="706.9" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="middle" font-weight="700">0.25</text>

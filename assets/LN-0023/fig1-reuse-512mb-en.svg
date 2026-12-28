@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
 <rect x="0.0" y="0.0" width="1600.0" height="900.0" rx="0" fill="#FDF4E4" />
-<text x="80.0" y="96.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">Evicting partway snapshots first: <tspan fill="#E8556B">reuse goes from 15% to 40%</tspan></text>
-<text x="80.0" y="138.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">M3 Ultra 256 GB · MLX RT example server · 6 conversations of 8 turns, 48 requests · total time is the median of 3 runs</text>
+<text x="80.0" y="96.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">Evicting mid-prompt snapshots first: <tspan fill="#E8556B">reuse goes from 15% to 40%</tspan></text>
+<text x="80.0" y="138.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">M3 Ultra 256 GB · MLX RT example server · 6 conversations × 8 turns, 48 requests · total time is the median of 3 runs</text>
 <rect x="80.0" y="176.0" width="700.0" height="620.0" rx="28" fill="#F5E9D6" />
 <text x="116.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">Qwen4-35B-A3B</text>
 <text x="116.0" y="264.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">share of prompt tokens reused · higher is better</text>
@@ -18,7 +18,7 @@
 <text x="501.7" y="699.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">88.5%</text>
 <text x="744.0" y="697.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="end">total 39.6 s</text>
 <rect x="820.0" y="176.0" width="700.0" height="620.0" rx="28" fill="#F5E9D6" />
-<text x="856.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">Qwen3.5-9B in 4 bits</text>
+<text x="856.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">Qwen3.5-9B 4-bit</text>
 <text x="856.0" y="264.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">share of prompt tokens reused · higher is better</text>
 <text x="856.0" y="330.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">512 MB, before</text>
 <rect x="856.0" y="344.0" width="88.2" height="60.0" rx="10" fill="#B8A696" />

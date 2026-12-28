@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
 <rect x="0" y="0" width="1600" height="900" rx="0" fill="#FDF4E4"/>
-<text x="80" y="96" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">读之前算出的峰值，<tspan fill="#E8556B">22 格里偏低最多 2.5%、偏高最多 13.8%</tspan></text>
-<text x="80" y="138" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">M3 Ultra 256 GB · Qwen4-35B-A3B，专家在文件、上限 4 GiB · 图上是 20,000 token、留快照的 6 格 · 每格一条冷请求</text>
+<text x="80" y="96" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">读之前算出的峰值，<tspan fill="#E8556B">22 组配置里偏低最多 2.5%、偏高最多 13.8%</tspan></text>
+<text x="80" y="138" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">M3 Ultra 256 GB · Qwen4-35B-A3B，专家在文件、上限 4 GiB · 图上是 20,000 token、留快照的 6 组配置 · 每组一条冷请求</text>
 <rect x="80" y="176" width="700" height="620" rx="28" fill="#F5E9D6"/>
 <text x="116" y="232" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">两个选项都不开</text>
 <text x="116" y="264" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">GB · 进程实占的峰值</text>

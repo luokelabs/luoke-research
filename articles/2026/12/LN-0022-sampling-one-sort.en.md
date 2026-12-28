@@ -1,7 +1,7 @@
 ---
 id: LN-0022
-title: "Why is Qwen4 up to 30% slower once top-k and top-p are on?"
-subtitle: "Each row sorted 248,320 scores twice; with one sort, both filters on is 16–22% faster on an M3 Ultra 256 GB and seeded streams are unchanged in 27 of 27."
+title: "Why does Qwen4 decode up to 30% slower with top-k and top-p on?"
+subtitle: "Each row sorted 248,320 logits twice. Sorting once and batching rows is 16–22% faster on an M3 Ultra 256 GB, and all 27 seeded outputs are unchanged."
 date: 2026-12-28
 updated: 2026-12-28
 type: 测量
@@ -19,36 +19,34 @@ supersedes: []
 datasets: []
 cover: ../../../assets/LN-0022/cover.svg
 lang: en
-summary: "Decode speed is usually benchmarked greedy, at temperature 0, while most real requests carry temperature, top-k and top-p. On an M3 Ultra 256 GB, MLX RT's example server running Qwen4-35B-A3B decodes 18%, 26% and 30% slower than greedy with both filters on (1, 4 and 8 clients). Sampling ran row by row, and each row sorted about 248 thousand scores twice: at 8 rows that part took 5.12 ms a step, against 0.29 ms for argmax alone. Sorting the scores once, letting both filters read that order, and drawing the rows of a step in one chain brings it to 1.82 ms; with both filters on Qwen4 is 16.0%, 20.9% and 21.8% faster and Qwen3.5-9B 3.4%, 9.8% and 20.0%. Answers are unchanged: unit tests over 280 settings on six kinds of logits are bit-equal, and seeded streams match in 27 of 27 on both models. A variant that sums probabilities over a window of the highest scores only is faster (1.55 ms), but its sums are not bit-equal to those over the whole vocabulary and seeded answers would change, so it was not taken."
+summary: "Decoding benchmarks usually run greedy, but real requests set top-k and top-p. On an M3 Ultra 256 GB, MLX RT's example server decodes Qwen4-35B-A3B 18–30% slower than greedy with both filters on (1, 4 and 8 concurrent requests), because sampling ran row by row and sorted each row's logits twice. Sorting once and batching the rows makes it 16.0–21.8% faster. All 27 seeded single-stream outputs per model are unchanged; to keep that, we rejected a windowed variant that is 0.27 ms per step faster."
 ---
 
-> A model engineering note from Luoke Labs. Decode speed is normally measured at temperature 0, yet requests in practice mostly come with sampling parameters. This note measures how much of a step sampling itself takes and where that time goes, then records a change that keeps answers the same, its effect on two models, and why a faster variant that changes answers was left out.
+> A model engineering note from Luoke Labs. Decoding speed is usually benchmarked at temperature 0, but most production requests set sampling parameters. This note asks how much of a decoding step sampling takes, and how much of that can be removed without changing the output.
 
 ## Conclusions
 
-- **Sampling's share of a step grows with the number of clients.** On an M3 Ultra 256 GB, Qwen4-35B-A3B at temperature 0.7, top-k 20 and top-p 0.8 decodes 18%, 26% and 30% slower than greedy (1, 4 and 8 clients: 140.7 → 115.7, 275.7 → 203.4 and 300.2 → 211.6 tokens/s). Qwen3.5-9B-4bit spends 7.6%, 14.7% and 33% more time per step (1, 4 and 8 rows).
-- **The time goes to working row by row and sorting each row twice.** Before the change, the rows of a step that draw were computed one after another, and a row with both top-k and top-p sorted the scores of the whole vocabulary twice. Timed alone on scores of shape `[rows, 248,320]`, that part takes 0.92, 2.40 and 5.12 ms a step (1, 4 and 8 rows); argmax alone takes 0.25, 0.24 and 0.29 ms.
-- **With one sort and one chain for the rows, Qwen4 is 16.0%, 20.9% and 21.8% faster with both filters on.** The sampling part drops to 0.71, 1.15 and 1.82 ms. Under the same settings Qwen3.5-9B-4bit is 3.4%, 9.8% and 20.0% faster. Greedy speed is the same. On an M6 32 GB, measured with a prototype, 4 clients are 13.9% faster.
-- **Answers are unchanged.** Unit tests keep the previous per-row code as the reference: over 280 settings on six kinds of logits the masked scores are bit-equal and the drawn tokens are the same. Served and seeded, the streamed text before and after is identical in 27 of 27 requests on Qwen4 and on Qwen3.5.
-- **A faster window variant changes answers and was not taken.** Summing probabilities over a window of the highest scores only takes 1.55 ms at 8 rows, 0.27 ms less than what was merged; its cumulative sums are not bit-equal to those over the whole vocabulary, and against the previous logic it drew a different token within 220 rounds.
+- **The cost of sampling grows with concurrency, because sampling ran row by row and sorted each row twice.** On an M3 Ultra 256 GB, Qwen4-35B-A3B at temperature 0.7, top-k 20 and top-p 0.8 decodes 18%, 26% and 30% slower than greedy at 1, 4 and 8 concurrent requests. A row with both filters sorted all 248,320 logits twice; in isolation, sampling 8 rows took 5.12 ms per step, against 0.29 ms for argmax alone.
+- **With one sort and batched sampling across rows, both filters on is 16.0%, 20.9% and 21.8% faster on Qwen4 and 3.4%, 9.8% and 20.0% faster on Qwen3.5-9B-4bit (M3 Ultra 256 GB; 1, 4 and 8 concurrent requests).** Sampling 8 rows drops from 5.12 ms to 1.82 ms per step, and greedy speed is unchanged. On an M6 32 GB, measured with a prototype, 4 concurrent requests are 13.9% faster.
+- **Outputs are unchanged across every setting and request tested, and we rejected a faster windowed variant to keep it that way.** Served single-stream with a seed, the streamed text is identical before and after in 27 of 27 requests on each model; unit tests over 280 settings on six kinds of logits give bit-identical filtered logits. The one exception, a tie exactly at the top-p cutoff, is in section 5. The windowed variant takes 1.55 ms at 8 rows, 0.27 ms less, but it changes seeded outputs.
 
 ## Data
 
-### 1. What sampling costs
+### 1. Cost of sampling
 
-![Decode speed of Qwen4-35B-A3B at 1, 4 and 8 clients, greedy and with both filters on](../../../assets/LN-0022/fig1-sampling-cost-en.svg)
+![Decoding speed of Qwen4-35B-A3B at 1, 4 and 8 concurrent requests, greedy vs. both filters on](../../../assets/LN-0022/fig1-sampling-cost-en.svg)
 
-Same server, same prompts; only the sampling parameters of the requests change. Each client gets 200 tokens, and the table sums tokens/s over the clients. Qwen4-35B-A3B runs with its prediction head, so a single stream gets 2 tokens a step.
+Same server, same prompts; only the sampling parameters in the requests change. Each client generates 200 tokens, and the table reports tokens/s summed across clients. Qwen4-35B-A3B runs with its multi-token prediction (MTP) head on, so a single stream emits 2 tokens per decoding step.
 
 | Setting (Qwen4-35B-A3B, tokens/s) | 1 client | 4 clients | 8 clients |
 |---|---|---|---|
 | Greedy (temperature 0) | 140.7 | 275.7 | 300.2 |
 | Temperature only | 130.3 | 264.3 | 287.1 |
-| top-k 20 plus top-p 0.8 | 115.7 | 203.4 | 211.6 |
+| top-k 20 + top-p 0.8 | 115.7 | 203.4 | 211.6 |
 
-With both filters on, decode speed is 18%, 26% and 30% below greedy. With temperature alone and no filter, it is 7%, 4% and 4% below.
+With both filters on, decoding is 18%, 26% and 30% slower than greedy. With temperature alone and no filter, it is 7%, 4% and 4% slower.
 
-Qwen3.5-9B-4bit produces one token per row per step, so the table gives milliseconds per step, which is milliseconds per token for each client:
+Qwen3.5-9B-4bit emits one token per row per step, so its table reports milliseconds per step, which is also milliseconds per token for each client:
 
 | Setting (Qwen3.5-9B-4bit, ms/step) | 1 row | 4 rows | 8 rows |
 |---|---|---|---|
@@ -56,46 +54,46 @@ Qwen3.5-9B-4bit produces one token per row per step, so the table gives millisec
 | Temperature only | 8.49 | 13.92 | 15.22 |
 | top-k 20 | 8.77 | 14.63 | 16.77 |
 | top-p 0.8 | 8.98 | 15.04 | 17.71 |
-| top-k 20 plus top-p 0.8 | 9.08–9.18 | 15.70–15.72 | 19.52–19.61 |
+| top-k 20 + top-p 0.8 | 9.08–9.18 | 15.70–15.72 | 19.52–19.61 |
 
-The last row holds the values of two rounds. Taking 9.08, 15.72 and 19.61, a step with both filters on takes 7.6%, 14.7% and 33% longer than a greedy one; the measured tokens/s are 118.4 → 110.1, 291.9 → 254.5 and 543.3 → 407.9. At 8 rows both filters add 4.89 ms to a greedy step; top-k alone adds 2.05 ms and top-p alone 2.99 ms.
+The last row shows the range over two runs. Taking 9.08, 15.72 and 19.61, a step with both filters on takes 7.6%, 14.7% and 33% longer than a greedy step; the measured throughput is 118.4 → 110.1, 291.9 → 254.5 and 543.3 → 407.9 tokens/s. At 8 rows, both filters add 4.89 ms to a greedy step; top-k alone adds 2.05 ms and top-p alone 2.99 ms.
 
-On both models sampling takes a larger share as clients are added: the model's forward pass batches the rows, while sampling before the change ran row by row.
+On both models, sampling takes a larger share of the step as concurrency rises: the forward pass batches the rows, while sampling, before the change, handled them one at a time.
 
-### 2. The sampling part timed alone
+### 2. Sampling in isolation
 
-![Milliseconds per step of the sampling part at 1, 4 and 8 rows, five variants](../../../assets/LN-0022/fig2-sampling-chain-ms-en.svg)
+![Sampling time per step at 1, 4 and 8 rows for five variants](../../../assets/LN-0022/fig2-sampling-chain-ms-en.svg)
 
-Sampling taken out of the server and timed on bfloat16 scores of shape `[rows, 248,320]`, with top-k 20 plus top-p 0.8.
+Here sampling runs outside the server, timed on bfloat16 logits of shape `[rows, 248,320]` with top-k 20 and top-p 0.8.
 
 | Variant (ms/step) | 1 row | 4 rows | 8 rows |
 |---|---|---|---|
 | argmax only | 0.25 | 0.24 | 0.29 |
 | Temperature only | 0.34 | 0.57 | 0.69 |
-| Before: row by row, two sorts a row | 0.92 | 2.40 | 5.12 |
-| After: one sort, one chain for the rows | 0.71 | 1.15 | 1.82 |
-| Window variant (inexact, not taken) | 0.49 | 0.80 | 1.55 |
+| Before: row by row, two sorts per row | 0.92 | 2.40 | 5.12 |
+| After: one sort, batched across rows | 0.71 | 1.15 | 1.82 |
+| Windowed variant (inexact, not adopted) | 0.49 | 0.80 | 1.55 |
 
-**Before.** The rows of a step that draw (temperature above zero) were computed one after another, each with its own softmax, sort, cumulative sum, noise and argmax, and stacked at the end. A row with both top-k and top-p sorted twice: once to find the k-th score, once to order the probabilities. Eight rows took 5.6 times as long as one.
+**Before.** Each sampled row in a step (temperature above zero) was processed on its own: softmax, sort, cumulative sum, noise, argmax. The results were stacked at the end. A row with both top-k and top-p sorted twice: once to find the k-th largest logit, once to order the probabilities. Eight rows took 5.6 times as long as one.
 
 **After.** Two changes:
 
-- The scores are sorted once and both filters read that order: the k-th score is taken from it, and the cumulative probability is summed along it. With top-k alone the scores are sorted as before; with neither filter nothing is sorted.
-- The rows of a step that draw are computed together: one chain over `[rows, vocabulary]`, with each row's temperature, top-k, top-p and min-p as a column. A row without some filter gets a value that filters nothing. Each row's noise still depends only on its seed and token index, whatever else is in the batch.
+- The logits are sorted once and both filters use that order: top-k reads the k-th largest logit from it, and top-p accumulates probability along it. With top-k alone the sort is the same as before; with neither filter there is no sort.
+- All sampled rows in a step are processed together: one graph over `[rows, vocabulary]`, with each row's temperature, top-k, top-p and min-p as a column. A row that leaves a filter unset gets a value that filters nothing. Each row's noise still depends only on its own seed and token index, not on the rest of the batch.
 
-Greedy rows are untouched; a step with only greedy rows is still a single argmax. This is the default path and has no switch.
+Greedy rows are untouched; a step with only greedy rows is still a single argmax. This is the default path, with no flag to toggle it.
 
-After the change eight rows take 2.6 times as long as one, and 36% of the time they took before (5.12 → 1.82 ms); four rows take 48% and one row 77%. The more rows, the larger the saving.
+After the change, eight rows take 2.6 times as long as one, and 36% of the time they took before (5.12 → 1.82 ms); four rows take 48% and one row 77%. The more rows, the larger the saving.
 
-**The window variant.** The prototype that preceded the final version is faster: everything after the sort runs over a window of the highest scores only, with probabilities from logsumexp. It takes 1.55 ms at 8 rows, 0.27 ms less than the merged version (0.35 less at 4 rows, 0.22 less at 1). Its cumulative probabilities are not bit-equal to those summed over the whole vocabulary. Run against the previous logic on bfloat16 scores with many ties, it drew a different token within 220 rounds. The trade-off is a few tenths of a millisecond a step against seeded answers staying the same, and the choice here was the same answers: the same seed and the same request give the same text before and after an upgrade.
+**The windowed variant.** A prototype that preceded the merged version is faster still: everything after the sort runs only on a window of the largest logits, with probabilities computed through logsumexp. It takes 1.55 ms at 8 rows, 0.27 ms less than the merged version (0.35 ms less at 4 rows, 0.22 ms less at 1). Its cumulative probabilities are not bit-identical to those accumulated over the full vocabulary. Checked against the previous logic on bfloat16 logits with many ties, it sampled a different token within 220 trials. The trade-off is a few tenths of a millisecond per step against seeded outputs staying the same, and we chose the outputs: the same seed and the same request produce the same text before and after an upgrade.
 
-### 3. Before and after, through the server
+### 3. Before and after, end to end
 
-![Decode speed before and after with both filters on, 1, 4 and 8 clients, Qwen4-35B-A3B and Qwen3.5-9B-4bit](../../../assets/LN-0022/fig3-before-after-en.svg)
+![Decoding speed before and after with both filters on at 1, 4 and 8 concurrent requests, Qwen4-35B-A3B and Qwen3.5-9B-4bit](../../../assets/LN-0022/fig3-before-after-en.svg)
 
-The servers before and after the change ran in turns, 2 servers each with 3 repeats, giving 6 values a cell, written as median [min–max] in tokens/s summed over the clients. Sampled cells: "temperature" is temperature 0.7; "top-k" adds top-k 20; "top-p" adds top-p 0.8; the last row adds both.
+The baseline and the new build alternated: 2 server launches per build, 3 runs per launch, so each configuration has 6 values, reported as median [min–max] in tokens/s summed across clients. In the sampled configurations, "temperature" is temperature 0.7, "top-k" adds top-k 20, "top-p" adds top-p 0.8, and the last row adds both.
 
-Qwen4-35B-A3B (3-bit experts, prediction head on):
+Qwen4-35B-A3B (3-bit experts, MTP head on):
 
 | Setting | Clients | Before | After | Change |
 |---|---|---|---|---|
@@ -135,7 +133,7 @@ Qwen3.5-9B-4bit:
 | top-p | 8 | 438.1 [394.0–451.7] | 485.2 [470.1–496.1] | +10.8% |
 | top-k + top-p | 8 | 403.4 [377.6–405.9] | 484.0 [470.6–492.5] | +20.0% |
 
-From these two tables, both filters on against greedy on the same build:
+From these two tables, the gap between both filters on and greedy on the same build:
 
 | Model | Clients | Before | After |
 |---|---|---|---|
@@ -148,35 +146,35 @@ From these two tables, both filters on against greedy on the same build:
 
 What the tables show:
 
-- The cells with both filters gain the most: +16.0%, +20.9% and +21.8% on Qwen4 at 1, 4 and 8 clients, and +3.4%, +9.8% and +20.0% on Qwen3.5. In the 4- and 8-client cells the lowest value after is above the highest value before.
-- Cells with one filter are faster too: at 8 clients top-k gains 6.1% and top-p 14.7% on Qwen4, and 13.4% and 10.8% on Qwen3.5. These cells sort as often as before, so the gain comes from computing the rows together.
-- The gain is small for one client and large for several: on Qwen3.5 from +3.4% at 1 client to +20.0% at 8.
-- Greedy cells lie between −1.6% and +2.1%, inside each cell's own min–max range; greedy runs the same code as before. Temperature-only cells lie between −0.8% and +4.3%. No cell is slower beyond its range.
-- After the change, both filters are 4.2–13.5% slower than greedy on Qwen4 and 4.0–8.8% slower on Qwen3.5, compared with 18.7–29.7% and 6.5–23.2% before.
+- Configurations with both filters gain the most: +16.0%, +20.9% and +21.8% on Qwen4 at 1, 4 and 8 clients, and +3.4%, +9.8% and +20.0% on Qwen3.5. At 4 and 8 clients, the minimum after the change is above the maximum before it.
+- Single-filter configurations are faster too: at 8 clients, top-k gains 6.1% and top-p 14.7% on Qwen4, and 13.4% and 10.8% on Qwen3.5. These configurations sort as often as before, so the gain comes from batching the rows.
+- The gain is small at 1 client and large at higher concurrency: on Qwen3.5 it goes from +3.4% at 1 client to +20.0% at 8.
+- Greedy configurations move between −1.6% and +2.1%, within each configuration's own min–max range; greedy runs the same code as before. Temperature-only configurations move between −0.8% and +4.3%. No configuration is slower by more than its range.
+- After the change, both filters on is 4.2–13.5% slower than greedy on Qwen4 and 4.0–8.8% slower on Qwen3.5, down from 18.7–29.7% and 6.5–23.2%.
 
 ### 4. M6 32 GB
 
-The M6 32 GB was measured with the prototype switch that preceded the final version (one sort for both filters), on Qwen4-35B-A3B with all experts in memory. Six values a cell, median [min–max], tokens/s.
+The M6 32 GB measurements use the prototype flag that preceded the merged version (one sort for both filters), on Qwen4-35B-A3B with all experts in memory. Each configuration has 6 values, reported as median [min–max] in tokens/s.
 
-| Clients | Greedy | top-k + top-p, before | top-k + top-p, prototype | Prototype against before |
+| Clients | Greedy | top-k + top-p, before | top-k + top-p, prototype | Prototype vs. before |
 |---|---|---|---|---|
 | 1 | 61.0 [55.5–63.0] | 54.3 [52.2–54.9] | 55.5 [53.9–56.7] | +2.2% |
 | 4 | 115.0 [113.3–121.6] | 97.2 [92.7–98.1] | 110.7 [105.8–115.4] | +13.9% |
 
-On the M6, both filters on was 11% below greedy with 1 client and 15.5% below with 4 before the change. With 4 clients the prototype is 13.9% faster than before, the two ranges do not overlap, and it is 4% short of greedy. With 1 client it is 2.2% faster and the ranges overlap. For one seeded request of 120 tokens, the prototype's tokens are the same as before the change, and the same on both servers.
+On the M6, both filters on was 11% slower than greedy at 1 client and 15.5% slower at 4 before the change. At 4 clients the prototype is 13.9% faster than the baseline, the two ranges do not overlap, and it is 4% short of greedy. At 1 client it is 2.2% faster and the ranges overlap. For one seeded 120-token request, the prototype emits the same tokens as the baseline, and the same tokens across both server launches.
 
-### 5. Answers
+### 5. Output equivalence
 
 The unit tests keep the previous per-row code in the test module as the reference:
 
 - 280 settings: top-k unset, 0, 1, 2, 20, V−1, V and V+7 (V is the vocabulary size); top-p unset, 1, 0.95, 0.8, 0.3, 1e-6 and 0; min-p unset, 0, 0.05, 0.5 and 1; four temperatures.
-- Six kinds of logits: bfloat16, float32, rounded to halves (ties everywhere), all equal, one peak, half at minus infinity.
-- Vocabularies of 257, 4,096 and 248,320; mixed batches of 8 rows and same-setting batches of 3.
-- Result: the masked scores are bit-equal to each row computed alone; the drawn tokens are those of each row alone, including rows with penalties and greedy rows in the same batch.
+- Six kinds of logits: bfloat16, float32, rounded to half-integers (ties everywhere), all equal, a single peak, half at negative infinity.
+- Vocabulary sizes of 257, 4,096 and 248,320; 8-row batches with mixed settings and 3-row batches with one setting.
+- Result: the filtered logits are bit-identical to each row computed alone, and the sampled tokens match each row computed alone, including rows with penalties and greedy rows in the same batch.
 
-Seeded streams compared through the server: one stream, 160 tokens a request, three prompts (English, Chinese, code) times nine settings (temperature only; top-k; top-p; both; both plus min-p at temperature 1; top-p at temperature 1.5; min-p at temperature 1.2; both plus repetition and presence penalties; temperature 0 plus a repetition penalty), 27 requests a model.
+Seeded outputs compared through the server: a single stream, 160 tokens per request, three prompts (English, Chinese, code) times nine settings (temperature only; top-k; top-p; both; both plus min-p at temperature 1; top-p at temperature 1.5; min-p at temperature 1.2; both plus repetition and presence penalties; temperature 0 plus a repetition penalty), for 27 requests per model.
 
-| Model | Comparison | Requests | Identical streams |
+| Model | Comparison | Requests | Identical outputs |
 |---|---|---|---|
 | Qwen4-35B-A3B | before vs. after | 27 | 27 |
 | Qwen3.5-9B-4bit | before vs. after | 27 | 27 |
@@ -185,27 +183,27 @@ Seeded streams compared through the server: one stream, 160 tokens a request, th
 | Qwen3.5-9B-4bit | before, repeated on one server | 27 | 27 |
 | Qwen3.5-9B-4bit | after, repeated on one server | 27 | 27 |
 
-On Qwen4, 3 requests repeated on the same server differ from their first run. They are the three temperature-only requests, before and after alike: the second run resumes from the prefix cache.
+On Qwen4, 3 requests repeated on the same server differ from their first run. They are the three temperature-only requests, on the baseline and the new build alike: the second run resumes from the prefix cache.
 
-One case keeps different tokens before and after, and has its own test: tokens whose scores differ but whose float32 probabilities are exactly equal, lying right at the top-p line. The previous code kept an arbitrary one of them; the new code keeps the higher score. The number kept is the same.
+One case does keep different tokens before and after, and a dedicated test pins it down: tokens whose logits differ but whose float32 probabilities are exactly equal, sitting right at the top-p cutoff. The previous code kept an arbitrary one of them; the new code keeps the one with the higher logit. The number of tokens kept is the same.
 
-One fix is included: a `top_k` larger than `i32::MAX` used to wrap to a negative number and index out of range; it now filters nothing, like any k at or beyond the vocabulary size.
+The change also fixes a bug: a `top_k` larger than `i32::MAX` used to wrap to a negative number and index out of bounds; it now filters nothing, like any k at or above the vocabulary size.
 
 ## Method
 
-- **Software**: `mlx-rt-serve`, the example server of [MLX RT](https://github.com/Keith-CY/mlx-rt), a Rust runtime on [MLX](https://github.com/ml-explore/mlx). The change is [Keith-CY/mlx-rt#174](https://github.com/Keith-CY/mlx-rt/pull/174), in `crates/mlx-rt/src/serve/sample.rs`. In section 3, "before" is `main` at `d04273c` and "after" is that pull request's branch; section 1 was measured on `main` at `cdf7751`.
-- **Models**: [`mlx-community/Qwen4-35B-A3B-oQ3e-mtp`](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ3e-mtp) (3-bit experts, prediction head on, the server's defaults) and `mlx-community/Qwen3.5-9B-4bit`.
-- **Machines**: M3 Ultra 256 GB; M6 32 GB (macOS 27.0.1).
-- **Speed**: one streamed request per client, 200 tokens (not stopping at the end token), tokens/s from the first token to the last, summed over the clients. 1, 4 and 8 clients send at once.
-- **Sampling settings**: sampled cells use temperature 0.7, top-k 20 and top-p 0.8; greedy is temperature 0.
-- **Repeats**: section 1 is the median of 3 runs a cell. In section 3 the two builds ran in turns, 2 servers each with 3 repeats, 6 values a cell, reported as median and min–max. Section 4 also has 6 values a cell.
-- **Timing alone**: a small program that only samples, fed bfloat16 scores of shape `[rows, 248,320]`, timing the building of the chain, its evaluation and the read-back together; median of 200.
-- **Answers**: the unit tests are described in section 5; the served comparison is one streamed request with a fixed seed, compared chunk by chunk.
-- **The two sets of numbers use different prompts**: sections 1 and 3 use different prompts and different builds, so their absolute values cannot be compared with each other; within a section the prompts are the same.
+- **Software**: `mlx-rt-serve`, the example server of [MLX RT](https://github.com/Keith-CY/mlx-rt), a Rust runtime built on [MLX](https://github.com/ml-explore/mlx). The change is [Keith-CY/mlx-rt#174](https://github.com/Keith-CY/mlx-rt/pull/174), in `crates/mlx-rt/src/serve/sample.rs`. In section 3, "before" is `main` at `d04273c` and "after" is that pull request's branch; section 1 was measured on `main` at `cdf7751`.
+- **Models**: [`mlx-community/Qwen4-35B-A3B-oQ3e-mtp`](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ3e-mtp) (3-bit experts, MTP head on, the server's defaults) and `mlx-community/Qwen3.5-9B-4bit`.
+- **Hardware**: M3 Ultra 256 GB; M6 32 GB (macOS 27.0.1).
+- **Decoding speed**: one streaming request per client, 200 tokens (ignoring the end-of-sequence token), tokens/s from the first token to the last, summed across clients. 1, 4 and 8 clients send concurrently.
+- **Sampling settings**: sampled configurations use temperature 0.7, top-k 20 and top-p 0.8; greedy is temperature 0.
+- **Repeats**: section 1 reports the median of 3 runs per configuration. In section 3 the two builds alternated, 2 server launches per build with 3 runs each, for 6 values per configuration, reported as median and min–max. Section 4 also has 6 values per configuration.
+- **Microbenchmark**: a small program that only samples, fed bfloat16 logits of shape `[rows, 248,320]`; it times graph construction, evaluation and read-back together and reports the median of 200 runs.
+- **Output comparison**: the unit tests are described in section 5; the served comparison is one streaming request with a fixed seed, compared chunk by chunk.
+- **Sections 1 and 3 use different prompts**: they also use different builds, so their absolute numbers are not comparable; within a section the prompts are the same.
 
 ## Reproduce
 
-The data is in [`data/LN-0022/`](../../../data/LN-0022/); `README.md` there lists the files. The third table of section 3 can be recomputed from `before-after.csv`:
+The data is in [`data/LN-0022/`](../../../data/LN-0022/); the `README.md` there describes the files. The third table of section 3 can be recomputed from `before-after.csv`:
 
 ```python
 import csv
@@ -220,7 +218,7 @@ for model in ("Qwen4-35B-A3B-oQ3e-mtp", "Qwen3.5-9B-4bit"):
             print(model, clients, side, round(100 * (float(both[key]) / float(greedy[key]) - 1), 1))
 ```
 
-Build the server before and after the change (Apple silicon, macOS 14 or later, Xcode with the Metal toolchain, CMake, Rust 1.85 or later; the first build compiles MLX from source):
+Build the server before and after the change (requires Apple silicon, macOS 14 or later, Xcode with the Metal toolchain, CMake and Rust 1.85 or later; the first build compiles MLX from source):
 
 ```bash
 pip install huggingface_hub
@@ -233,7 +231,7 @@ cargo run --release -p serve -- --model ../model
 # the server listens on 127.0.0.1:8080
 ```
 
-A sampled, seeded, streamed request:
+A seeded streaming request with sampling:
 
 ```bash
 HOST=127.0.0.1
@@ -244,9 +242,9 @@ curl -N "http://$HOST:8080/v1/chat/completions" -H 'Content-Type: application/js
 }'
 ```
 
-For greedy, set `temperature` to 0 and drop `top_k` and `top_p`. N clients means N such requests sent at once, each timed from its first token to its last, with the tokens/s summed. To compare answers, send both builds the same request with a `seed` and compare the streamed text chunk by chunk.
+For greedy, set `temperature` to 0 and drop `top_k` and `top_p`. For N concurrent requests, send N of these at once, time each from its first token to its last, and sum the tokens/s. To compare outputs, send both builds the same request with a `seed` and compare the streamed text chunk by chunk.
 
-The unit tests (the reference code and all the settings are in the test module of `sample.rs`):
+The unit tests (the reference implementation and all the settings are in the test module of `sample.rs`):
 
 ```bash
 git checkout a555643
@@ -257,13 +255,15 @@ cargo test -p mlx-rt different_scores_of_one_probability
 
 ## Limitations
 
-- **The M6 numbers are the prototype's.** The M6 32 GB was measured with the prototype switch that preceded the final version; the merged code was not measured again on the M6, and only Qwen4 at 1 and 4 clients was measured there.
-- **The machine had other load.** On the M3 Ultra, a compile ran beside the first "before" server, so the minima of several "before" cells are low (for example 69.6, 143.6 and 164.3); each cell reports the median of 6 values.
-- **One set of sampling settings.** All speed tables use temperature 0.7, top-k 20 and top-p 0.8 with 200 tokens a client; the gain from min-p alone is not listed separately.
-- **Two models.** The stand-alone timing used the one vocabulary size of 248,320; other vocabulary sizes were not timed.
-- **The served answer comparison is single-stream.** Seeded text with several clients at once was not compared through the server; mixed batches of several rows are covered by the unit tests.
-- **The cost of penalties is not included.** Repetition and presence penalties appear only in the answer comparison; their speed was not measured.
+- **The M6 numbers come from the prototype.** The M6 32 GB was measured with the prototype flag that preceded the merged version; the merged code was not re-measured there, and only Qwen4 at 1 and 4 clients was measured.
+- **The machine had other load.** On the M3 Ultra, a compile job ran alongside the first baseline server launch, so the minimums of several baseline configurations are low (for example 69.6, 143.6 and 164.3); each configuration reports the median of 6 values.
+- **One set of sampling settings.** All speed tables use temperature 0.7, top-k 20 and top-p 0.8 with 200 tokens per client; the gain from min-p alone is not broken out.
+- **Two models.** The microbenchmark used a single vocabulary size, 248,320; other vocabulary sizes were not timed.
+- **The served output comparison is single-stream.** Seeded text under concurrent requests was not compared through the server; mixed multi-row batches are covered by the unit tests.
+- **The cost of penalties is not measured.** Repetition and presence penalties appear only in the output comparison; their effect on speed was not measured.
 
 ## Changelog
 
 - 2026-12-28: first published.
+- 2026-12-28: the conclusion "answers are unchanged" now reads "across every setting and request tested" and points to the one exception recorded in section 5.
+- 2026-12-28: shortened the summary and conclusions; English text rewritten with standard terminology.

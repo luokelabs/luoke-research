@@ -22,12 +22,12 @@ All measured on an M3 Ultra 256 GB with the example server of MLX RT. `before` i
 | File | Contents |
 |---|---|
 | `multi-turn-reuse.csv` | Section 1: share of prompt tokens reused over 48 multi-turn requests with a 0.5 GiB and an 8 GiB prefix cache, total time and summed time to first token (s) |
-| `partway-snapshots-on-disk.csv` | Section 1: time to first token (s, range) of requests restored from files alone, with partway snapshots written to disk and not written |
+| `partway-snapshots-on-disk.csv` | Section 1: time to first token (s, range) of requests restored from files alone, with mid-prompt snapshots written to disk and not written |
 | `snapshot-compression.csv` | Section 1: size after offline compression as a share of the original, 8 snapshots per model; rows with `range_covers_both_models` = `yes` give one range for both models |
-| `half-precision-snapshots.csv` | Section 1: snapshots stored as float32 and as bf16: size, how many 512 MB holds, reuse, and resumed requests whose answers changed |
-| `shared-cold-prefix-qwen4.csv` | Section 2: Qwen4, requests sharing a cold prefix: time from the first request sent to the last answer (s) and prompt tokens the model read |
-| `shared-cold-prefix-beside-others.csv` | Section 2: Qwen4, 8 requests sharing a cold prefix beside 2 requests that share nothing |
-| `shared-cold-prefix-qwen35.csv` | Section 2: Qwen3.5-9B in 4 bits, with exact resume (2 runs each) and with the server's defaults (1 run each), s |
-| `exact-resume-block-names.csv` | Section 3: on two sets, answers that differ from those without a cache, passes per request, blocks restored from disk, tokens resumed, and times |
-| `disk-tier-bench.csv` | Section 4: write and read rates through the disk tier and plain read rate (GiB/s) |
+| `half-precision-snapshots.csv` | Section 1: snapshots stored as float32 and as bf16: size, how many 512 MB holds, reuse, and resumed requests whose output changed |
+| `shared-cold-prefix-qwen4.csv` | Section 2: Qwen4, requests sharing a cold prefix: wall time from the first request to the last response (s) and prompt tokens the model prefilled |
+| `shared-cold-prefix-beside-others.csv` | Section 2: Qwen4, 8 requests sharing a cold prefix alongside 2 unrelated requests |
+| `shared-cold-prefix-qwen35.csv` | Section 2: Qwen3.5-9B 4-bit, with exact resume (2 runs each) and with the server's defaults (1 run each), s |
+| `exact-resume-block-names.csv` | Section 3: on two workloads, outputs that differ from the no-cache run, prefill passes per request, blocks restored from disk, tokens resumed, and times |
+| `disk-tier-bench.csv` | Section 4: write and read rates through the disk tier and direct read rate (GiB/s) |
 | `restore-first-token.csv` | Section 4: time to first token (s) when a prefix is restored from files; `reads` is the number of reads counted |

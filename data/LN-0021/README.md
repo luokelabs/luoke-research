@@ -18,18 +18,18 @@
 
 # Data for LN-0021
 
-The model is `mlx-community/Qwen4-35B-A3B-oQ3e-mtp` with the prediction head on; unless noted the experts are left in files under a 4 GiB limit and the prompt has 20,000 tokens. The peak is the lifetime maximum of the process footprint, in decimal GB. Columns ending in `_min` and `_max` are the lowest and highest of 3 runs and the column of the same name is the median; an empty cell means there is no such number.
+The model is `mlx-community/Qwen4-35B-A3B-oQ3e-mtp` with the MTP head on; unless noted, the experts are memory-mapped from disk under a 4 GiB limit and the prompt is 20,000 tokens. The peak is the lifetime maximum of the process footprint, in decimal GB. Columns ending in `_min` and `_max` are the lowest and highest of 3 runs and the column of the same name is the median; an empty cell means there is no such number.
 
 | File | Contents |
 |---|---|
 | `request-cache.csv` | Size of one request's cache by prompt length (probe, M3 Ultra 256 GB) |
-| `probe-m3ultra-piece.csv` | Probe, M3 Ultra 256 GB: peak and prompt speed with the embedding table in memory and in files at four piece lengths (cache unbounded, 3 runs each) |
-| `probe-m3ultra-cache-limit.csv` | Probe, M3 Ultra 256 GB: peak, prompt speed and decoding step under each MLX cache limit; `runs` is the number of runs |
+| `probe-m3ultra-piece.csv` | Probe, M3 Ultra 256 GB: peak and prefill speed with the embedding table in memory and on disk at four chunk sizes (cache uncapped, 3 runs each) |
+| `probe-m3ultra-cache-limit.csv` | Probe, M3 Ultra 256 GB: peak, prefill speed and decoding step time under each MLX cache limit; `runs` is the number of runs |
 | `probe-m6-grid.csv` | Probe, M6 32 GB: peak, prompt speed and decoding step in the 18 cells of piece length × cache limit × table placement |
-| `serve-m3ultra-combos.csv` | Example server, M3 Ultra 256 GB: the four combinations of the two options (pieces of 1,024) |
-| `serve-m6.csv` | Example server, M6 32 GB: neither option and both (pieces by time) |
-| `serve-prompt-mlx-cache.csv` | Example server, M3 Ultra 256 GB: values of `--prompt-mlx-cache` with experts in memory; two more rows for Qwen3.5-9B reading 8,000 tokens |
-| `serve-embedding-in-files.csv` | Example server, M3 Ultra 256 GB: embedding table in memory and in files, experts in memory and in files |
-| `formula-vs-probe.csv` | The formula for the peak against the probe's measurements (pieces of 1,024) |
-| `predicted-vs-measured.csv` | The library's prediction, and the prediction with the server's margin, against the server's measured peak in 22 cells (M3 Ultra 256 GB, one run a cell) |
-| `fit-memory.csv` | The piece the server chose from a memory limit, beside runs without a limit (M3 Ultra 256 GB) |
+| `serve-m3ultra-combos.csv` | Example server, M3 Ultra 256 GB: the four combinations of the two options (chunk size 1,024) |
+| `serve-m6.csv` | Example server, M6 32 GB: neither option and both (time-based chunk sizing) |
+| `serve-prompt-mlx-cache.csv` | Example server, M3 Ultra 256 GB: values of `--prompt-mlx-cache` with experts in memory; two more rows for Qwen3.5-9B prefilling 8,000 tokens |
+| `serve-embedding-in-files.csv` | Example server, M3 Ultra 256 GB: embedding table in memory and on disk, experts in memory and on disk |
+| `formula-vs-probe.csv` | The formula for the peak against the probe's measurements (chunk size 1,024) |
+| `predicted-vs-measured.csv` | The library's prediction, and the prediction with the server's margin, against the server's measured peak in 22 configurations (M3 Ultra 256 GB, one run each) |
+| `fit-memory.csv` | The chunk size the server picked from a memory limit, next to runs with no limit (M3 Ultra 256 GB) |
