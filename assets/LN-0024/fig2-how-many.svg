@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#FDF4E4"/>
+<text x="80" y="96" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700"><tspan fill="#E8556B">从概率 0.7 起猜第二个</tspan>最快，猜 3 个比猜 1 个还慢</text>
+<text x="80" y="138" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">M3 Ultra 256 GB · Qwen4-35B-A3B-oQ3e-mtp · 服务，温度 0 · 左：48 条聊天提示词，一条一条发 · 右：100 条请求，四条一起发</text>
+<rect x="80" y="176" width="880" height="620" rx="28" fill="#F5E9D6"/>
+<text x="116" y="232" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">预测头猜几个、从多大的概率起</text>
+<text x="116" y="264" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">token/秒 · 越高越快 · 一条请求</text>
+<text x="116" y="325" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">关掉预测头</text>
+<rect x="344" y="296" width="245.48" height="42" rx="10" fill="#B8A696"/>
+<text x="603.48" y="326" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">94.1</text>
+<text x="116" y="393" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">猜 1 个</text>
+<rect x="344" y="364" width="344.09" height="42" rx="10" fill="#6B83E0"/>
+<text x="702.09" y="394" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">132.3、131.8、131.6</text>
+<text x="116" y="461" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">猜 2 个，不看概率</text>
+<rect x="344" y="432" width="352.7" height="42" rx="10" fill="#B8A696"/>
+<text x="710.7" y="462" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">135.2</text>
+<text x="116" y="529" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">猜 2 个，从 0.5 起</text>
+<rect x="344" y="500" width="355.83" height="42" rx="10" fill="#B8A696"/>
+<text x="713.83" y="530" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">136.4</text>
+<text x="116" y="597" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">猜 2 个，从 0.7 起</text>
+<rect x="344" y="568" width="359.61" height="42" rx="10" fill="#E8556B"/>
+<text x="717.61" y="598" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">137.7、138.0</text>
+<text x="116" y="665" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">猜 2 个，从 0.85 起</text>
+<rect x="344" y="636" width="358.17" height="42" rx="10" fill="#B8A696"/>
+<text x="716.17" y="666" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">137.3</text>
+<text x="116" y="733" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">猜 3 个，从 0.7 起</text>
+<rect x="344" y="704" width="327.91" height="42" rx="10" fill="#B8A696"/>
+<text x="685.91" y="734" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">125.7</text>
+<rect x="1000" y="176" width="520" height="620" rx="28" fill="#F5E9D6"/>
+<text x="1036" y="232" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">四条请求一起发</text>
+<text x="1036" y="264" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">全部输出 token ÷ 总时间 · token/秒</text>
+<text x="1036" y="318" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">改前：猜 1 个</text>
+<rect x="1036" y="330" width="354.7" height="44" rx="10" fill="#B8A696"/>
+<text x="1404.7" y="361" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">100.3</text>
+<text x="1036" y="436" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">改后：猜 1 个</text>
+<rect x="1036" y="448" width="360" height="44" rx="10" fill="#6B83E0"/>
+<text x="1410" y="479" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">101.8</text>
+<text x="1036" y="554" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">默认：只有一条请求时才猜第二个</text>
+<rect x="1036" y="566" width="354.7" height="44" rx="10" fill="#E8556B"/>
+<text x="1404.7" y="597" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">100.3</text>
+<text x="1036" y="672" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">有几条请求都猜第二个</text>
+<rect x="1036" y="684" width="313.32" height="44" rx="10" fill="#B8A696"/>
+<text x="1363.32" y="715" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">88.6</text>
+</svg>
