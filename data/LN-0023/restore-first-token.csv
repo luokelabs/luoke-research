@@ -1,0 +1,7 @@
+request,tokens_from_files,files_mb,build,reads,first_token_s_median,first_token_s_min,first_token_s_max
+prefix from files,16384,448,before,11,0.580,0.555,0.726
+prefix from files,16384,448,after,12,0.422,0.387,0.556
+another prompt,1536,102,before,9,0.363,0.361,0.735
+another prompt,1536,102,after,9,0.329,0.320,0.361
+prompt read cold,0,,before,,8.98,8.98,10.65
+prompt read cold,0,,after,,8.98,8.97,9.17

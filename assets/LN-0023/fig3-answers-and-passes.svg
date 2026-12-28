@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0.0" y="0.0" width="1600.0" height="900.0" rx="0" fill="#FDF4E4" />
+<text x="80.0" y="96.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">块名带上分片以后，<tspan fill="#E8556B">开缓存和不开缓存的答案一致</tspan></text>
+<text x="80.0" y="138.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">M3 Ultra 256 GB · Qwen4-35B-A3B · 精确接续开 · 前缀缓存 0.5 GiB 加磁盘层 · 温度 0、每条答 16 个 token</text>
+<rect x="80.0" y="176.0" width="700.0" height="620.0" rx="28" fill="#F5E9D6" />
+<text x="116.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">和不开缓存不同的答案</text>
+<text x="116.0" y="264.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">条 · 越低越好</text>
+<text x="116.0" y="318.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">题一：111 条逐轮重放的请求</text>
+<text x="116.0" y="365.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">改前</text>
+<rect x="286.0" y="336.0" width="142.5" height="44.0" rx="10" fill="#B8A696" />
+<text x="442.5" y="367.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">3</text>
+<text x="116.0" y="423.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">改后</text>
+<rect x="286.0" y="394.0" width="6.0" height="44.0" rx="3" fill="#E8556B" />
+<text x="306.0" y="425.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">0</text>
+<text x="116.0" y="552.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">题二：100 条智能体提示词</text>
+<text x="116.0" y="599.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">改前</text>
+<rect x="286.0" y="570.0" width="380.0" height="44.0" rx="10" fill="#B8A696" />
+<text x="680.0" y="601.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">8</text>
+<text x="116.0" y="657.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">改后</text>
+<rect x="286.0" y="628.0" width="6.0" height="44.0" rx="3" fill="#E8556B" />
+<text x="306.0" y="659.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">0</text>
+<rect x="820.0" y="176.0" width="700.0" height="620.0" rx="28" fill="#F5E9D6" />
+<text x="856.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">每条请求读提示词的遍数</text>
+<text x="856.0" y="264.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">遍 · 越低越好</text>
+<text x="856.0" y="318.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">题一：111 条逐轮重放的请求</text>
+<text x="856.0" y="365.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">改前</text>
+<rect x="1026.0" y="336.0" width="91.4" height="44.0" rx="10" fill="#B8A696" />
+<text x="1131.4" y="367.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">2.27</text>
+<text x="856.0" y="423.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">改后</text>
+<rect x="1026.0" y="394.0" width="91.4" height="44.0" rx="10" fill="#E8556B" />
+<text x="1131.4" y="425.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">2.27</text>
+<text x="856.0" y="481.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">改后，间距 4</text>
+<rect x="1026.0" y="452.0" width="75.7" height="44.0" rx="10" fill="#6B83E0" />
+<text x="1115.7" y="483.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">1.88</text>
+<text x="856.0" y="552.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">题二：100 条智能体提示词</text>
+<text x="856.0" y="599.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">改前</text>
+<rect x="1026.0" y="570.0" width="377.2" height="44.0" rx="10" fill="#B8A696" />
+<text x="1417.2" y="601.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">9.37</text>
+<text x="856.0" y="657.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">改后</text>
+<rect x="1026.0" y="628.0" width="380.0" height="44.0" rx="10" fill="#E8556B" />
+<text x="1420.0" y="659.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">9.44</text>
+<text x="856.0" y="715.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">改后，间距 4</text>
+<rect x="1026.0" y="686.0" width="250.4" height="44.0" rx="10" fill="#6B83E0" />
+<text x="1290.4" y="717.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">6.22</text>
+</svg>

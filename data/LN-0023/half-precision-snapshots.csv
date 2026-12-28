@@ -1,0 +1,5 @@
+model,snapshot_dtype,snapshot_mb,snapshots_held_in_512_mb,reuse_pct,resumed_requests_compared,answers_changed
+Qwen4-35B-A3B-oQ3e-mtp,float32,66.0,8,15.3,36,0
+Qwen4-35B-A3B-oQ3e-mtp,bf16,33.1,13,41.2,32,26
+Qwen3.5-9B-4bit,float32,52.7,9,21.0,43,0
+Qwen3.5-9B-4bit,bf16,26.3,14,44.8,43,28
