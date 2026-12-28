@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
+  <rect width="1120" height="560" rx="20" fill="#FDF4E4"/>
+  <text x="40" y="44" text-anchor="start" font-size="21" font-weight="700" fill="#3A1F14">Core AI vs. FluidInference Core ML: 16-Meeting AMI &amp; M6 Root Cause</text>
+  <text x="40" y="68" text-anchor="start" font-size="13" font-weight="400" fill="#6B4A3D">Statistical tie on all 16 AMI meetings (9.56% vs. 9.52%); identical speed in Core ML &amp; Core AI on M6 (both 2 ANEs)</text>
+  <rect x="36" y="94" width="530" height="416" rx="14" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1"/>
+  <text x="56" y="125" text-anchor="start" font-size="14.5" font-weight="700" fill="#3A1F14">Full 16-Meeting AMI DER Breakdown (M3 Pro ANE, Lower Better)</text>
+  <rect x="56" y="140" width="12" height="12" rx="3" fill="#E8556B"/>
+  <text x="74" y="150.5" text-anchor="start" font-size="11.5" font-weight="600" fill="#3A1F14">Missed</text>
+  <rect x="166" y="140" width="12" height="12" rx="3" fill="#F09C54"/>
+  <text x="184" y="150.5" text-anchor="start" font-size="11.5" font-weight="600" fill="#3A1F14">False alarm</text>
+  <rect x="276" y="140" width="12" height="12" rx="3" fill="#627DDD"/>
+  <text x="294" y="150.5" text-anchor="start" font-size="11.5" font-weight="600" fill="#3A1F14">Confusion</text>
+  <line x1="216.0" y1="166" x2="216.0" y2="334" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="216.0" y="350" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">0%</text>
+  <line x1="274.0" y1="166" x2="274.0" y2="334" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="274.0" y="350" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">3%</text>
+  <line x1="332.0" y1="166" x2="332.0" y2="334" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="332.0" y="350" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">6%</text>
+  <line x1="390.0" y1="166" x2="390.0" y2="334" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="390.0" y="350" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">9%</text>
+  <line x1="448.0" y1="166" x2="448.0" y2="334" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="448.0" y="350" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">12%</text>
+  <text x="206" y="197" text-anchor="end" font-size="12" font-weight="600" fill="#3A1F14">Orig fp16 (ANE)</text>
+  <rect x="216.0" y="180" width="91.6" height="24" rx="4" fill="#E8556B"/>
+  <rect x="307.6" y="180" width="72.5" height="24" rx="0" fill="#F09C54"/>
+  <rect x="380.1" y="180" width="18.6" height="24" rx="4" fill="#627DDD"/>
+  <text x="406.7" y="196.5" text-anchor="start" font-size="11.5" font-weight="600" fill="#5E4034">9.46% · 15/16</text>
+  <text x="206" y="247" text-anchor="end" font-size="12" font-weight="600" fill="#3A1F14">FluidInf. Core ML int8</text>
+  <rect x="216.0" y="230" width="99.2" height="24" rx="4" fill="#E8556B"/>
+  <rect x="315.2" y="230" width="67.3" height="24" rx="0" fill="#F09C54"/>
+  <rect x="382.5" y="230" width="17.4" height="24" rx="4" fill="#627DDD"/>
+  <text x="407.9" y="246.5" text-anchor="start" font-size="11.5" font-weight="600" fill="#5E4034">9.52% · 13/16</text>
+  <text x="206" y="297" text-anchor="end" font-size="12" font-weight="700" fill="#3A1F14">Luoke Core AI int8</text>
+  <rect x="216.0" y="280" width="97.1" height="24" rx="4" fill="#E8556B"/>
+  <rect x="313.1" y="280" width="68.2" height="24" rx="0" fill="#F09C54"/>
+  <rect x="381.3" y="280" width="19.7" height="24" rx="4" fill="#627DDD"/>
+  <text x="409.0" y="296.5" text-anchor="start" font-size="11.5" font-weight="700" fill="#E8556B">9.56% · 13/16</text>
+  <rect x="56" y="368" width="490" height="122" rx="10" fill="#F5E9D6"/>
+  <text x="74" y="392" text-anchor="start" font-size="12.5" font-weight="700" fill="#3A1F14">Per-meeting spread: 14/16 within 0.2 pp · 1 outlier each</text>
+  <text x="74" y="418" text-anchor="start" font-size="11.5" font-weight="600" fill="#E8556B">· IS1009a: Luoke 19.55% vs. FI 14.87% (64 s speaker recall 6% vs. 62%)</text>
+  <text x="74" y="442" text-anchor="start" font-size="11.5" font-weight="600" fill="#4DA86A">· ES2004c: Luoke 5.95% vs. FI 7.66% (original fp16 ANE 5.97%)</text>
+  <text x="74" y="466" text-anchor="start" font-size="11.5" font-weight="400" fill="#5E4034">· Excl. IS1009a delta −0.06 pp; speaker count tied 13/16 (all +1 extra)</text>
+  <rect x="584" y="94" width="500" height="416" rx="14" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1"/>
+  <text x="604" y="125" text-anchor="start" font-size="14.5" font-weight="700" fill="#3A1F14">Idle M6 32 GB Root-Cause Proof (3-Run Median, ms)</text>
+  <line x1="796.0" y1="146" x2="796.0" y2="394" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="796.0" y="410" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">0 ms</text>
+  <line x1="845.1" y1="146" x2="845.1" y2="394" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="845.1" y="410" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">4 ms</text>
+  <line x1="894.2" y1="146" x2="894.2" y2="394" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="894.2" y="410" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">8 ms</text>
+  <line x1="943.3" y1="146" x2="943.3" y2="394" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="943.3" y="410" text-anchor="middle" font-size="10.5" font-weight="400" fill="#6B4A3D">12 ms</text>
+  <text x="786" y="177" text-anchor="end" font-size="11.8" font-weight="600" fill="#3A1F14">FluidInf. Core ML W8A8</text>
+  <rect x="796.0" y="160" width="100.8" height="24" rx="5" fill="#627DDD"/>
+  <text x="903.8" y="176.5" text-anchor="start" font-size="11" font-weight="600" fill="#5E4034">8.21 ms · 2 ANE</text>
+  <text x="786" y="223" text-anchor="end" font-size="11.8" font-weight="700" fill="#3A1F14">Luoke net · Core ML</text>
+  <rect x="796.0" y="206" width="136.6" height="24" rx="5" fill="#AE85F0"/>
+  <text x="939.6" y="222.5" text-anchor="start" font-size="11" font-weight="700" fill="#AE85F0">11.13 ms · 2 ANE</text>
+  <text x="786" y="269" text-anchor="end" font-size="11.8" font-weight="700" fill="#3A1F14">Luoke net · Core AI</text>
+  <rect x="796.0" y="252" width="136.1" height="24" rx="5" fill="#E8556B"/>
+  <text x="939.1" y="268.5" text-anchor="start" font-size="11" font-weight="700" fill="#E8556B">11.09 ms · 2 ANE</text>
+  <text x="786" y="315" text-anchor="end" font-size="11.8" font-weight="600" fill="#3A1F14">Luoke Core AI A8 mix</text>
+  <rect x="796.0" y="298" width="129.0" height="24" rx="5" fill="#F09C54"/>
+  <text x="932.0" y="314.5" text-anchor="start" font-size="11" font-weight="600" fill="#5E4034">10.51 ms (+63 MB)</text>
+  <text x="786" y="361" text-anchor="end" font-size="11.8" font-weight="600" fill="#3A1F14">Luoke forced 1 ANE</text>
+  <rect x="796.0" y="344" width="160.7" height="24" rx="5" fill="#6B4A3D"/>
+  <text x="963.7" y="360.5" text-anchor="start" font-size="11" font-weight="600" fill="#5E4034">13.09 ms · 1 ANE</text>
+  <rect x="604" y="424" width="460" height="66" rx="10" fill="#F5E9D6"/>
+  <text x="834" y="448" text-anchor="middle" font-size="11.8" font-weight="700" fill="#3A1F14">Result: Same network ties in Core ML &amp; Core AI (~19 s load, 2 ANEs)</text>
+  <text x="834" y="472" text-anchor="middle" font-size="11.3" font-weight="600" fill="#E8556B">A8 saves 0.58 ms at +63 MB / +13 s (rejected); ~2.3 ms is graph authoring</text>
+  <text x="40" y="538" text-anchor="start" font-size="11.5" font-weight="400" fill="#6B4A3D">AMI-16 mean delta +0.24 pp (95% CI −0.26..+0.93), 14/16 within 0.2 pp; outliers: IS1009a 19.55 vs 14.87%, ES2004c 5.95 vs 7.66%.</text>
+</svg>

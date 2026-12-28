@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 550" width="1120" height="550" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
   <rect width="1120" height="550" rx="20" fill="#FDF4E4"/>
-  <text x="40" y="44" text-anchor="start" font-size="21" font-weight="700" fill="#3A1F14">ANE vs. GPU Head-to-Head: Step Energy &amp; 1x / 10x Latency</text>
-  <text x="40" y="68" text-anchor="start" font-size="13" font-weight="400" fill="#6B4A3D">Identical 100 MB Core AI int8 file and Swift harness, switching only compute unit · Lower is better</text>
+  <text x="40" y="44" text-anchor="start" font-size="21" font-weight="700" fill="#3A1F14">Same-File ANE vs. GPU: Step Energy &amp; 1x / 10x Latency</text>
+  <text x="40" y="68" text-anchor="start" font-size="13" font-weight="400" fill="#6B4A3D">Identical 100 MB Core AI int8 file &amp; Swift harness, switching only compute unit · Lower is better</text>
   <rect x="40" y="84" width="13" height="13" rx="3" fill="#E8556B"/>
   <text x="59" y="95" text-anchor="start" font-size="12.5" font-weight="600" fill="#3A1F14">ANE (Core AI int8)</text>
   <rect x="260" y="84" width="13" height="13" rx="3" fill="#627DDD"/>
@@ -79,5 +79,5 @@
   <text x="951.4" y="409.5" text-anchor="start" font-size="11.5" font-weight="400" fill="#6B4A3D">37.7 ms</text>
   <rect x="568" y="460" width="496" height="30" rx="8" fill="#F5E9D6"/>
   <text x="816" y="479.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3A1F14">Key insight: GPU clocks down under sparse 1x speech; ANE stays flat</text>
-  <text x="40" y="526" text-anchor="start" font-size="11.5" font-weight="400" fill="#6B4A3D">M6 10x: 4 rounds SMC PSTR (&lt;5% variance; GPU rail PP1b = 0.00 W on ANE). iPhone: 2 unplugged rounds Power Profiler (19 Wh); at 1x real time, ANE extra power is unmeasurable (GPU +0.25 W).</text>
+  <text x="40" y="526" text-anchor="start" font-size="11.5" font-weight="400" fill="#6B4A3D">M6 10x: 4 rounds SMC PSTR (&lt;5% var; GPU rail PP1b = 0.00 W on ANE). iPhone: 2 unplugged rounds (19 Wh); 1x ANE extra power ~0 W.</text>
 </svg>

@@ -1,4 +1,22 @@
 section,device,backend,config,metric,value,unit,notes
+coreml_vs_coreai,M3 Pro 36 GB,FluidInference Core ML int8,fast32_split_w8a8_ane,latency_p50,14.35,ms,range 14.0-14.7 ms; cold compile 41-54 s; reload 0.09-0.14 s; ANE RAM 98 MB; app +23-27 MB
+coreml_vs_coreai,M3 Pro 36 GB,Luoke Core AI int8,t340_w8a16_ane,latency_p50,14.95,ms,range 14.8-15.1 ms (13.9-14.4 ms idle); cold compile ~12 s (10-14 s); reload 0.02-0.04 s; ANE RAM 95 MB; app +5 MB
+coreml_vs_coreai,M6 32 GB,FluidInference Core ML int8,fast32_split_w8a8_ane_idle,latency_p50,8.21,ms,3 idle rounds 8.17/8.21/8.21 ms (loaded 8.7-9.1 ms); 2 ANEs; cold compile 93 s (loaded); ANE 134 MB + app 23 MB = 157 MB
+coreml_vs_coreai,M6 32 GB,Luoke same-net Core ML int8,t340_w8a16_ane_idle,latency_p50,11.13,ms,3 idle rounds; 2 ANEs; cold compile 19 s; 99.97% frame agreement with Core AI
+coreml_vs_coreai,M6 32 GB,Luoke Core AI int8,t340_w8a16_ane_idle,latency_p50,11.09,ms,3 idle rounds 11.09/11.09/11.09 ms (loaded 11.7-12.3 ms); 2 ANEs; cold compile 18-21 s; ANE 97 MB + app 5 MB = 102 MB
+coreml_vs_coreai,M6 32 GB,Luoke Core AI int8,bonded_mode_0_or_2,latency_p50,11.09,ms,2 ANEs (identical to default); confirms default auto-bonds both ANEs
+coreml_vs_coreai,M6 32 GB,Luoke Core AI int8,bonded_mode_1_single_ane,latency_p50,13.09,ms,forced 1 ANE; dual-ANE gain on this model is +18%
+coreml_vs_coreai,M6 32 GB,Luoke Core AI A8 in,a8_input_only_ane_idle,latency_p50,10.89,ms,3 idle rounds 10.88/10.90/10.89 ms; cold compile 34 s; ANE RAM 160 MB; M3 Pro 15.2 ms
+coreml_vs_coreai,M6 32 GB,Luoke Core AI A8 mix,a8_mixed_ane_idle,latency_p50,10.51,ms,3 idle rounds 10.52/10.51/10.51 ms (-0.58 ms / -5%); cold compile 34 s (+13 s); ANE RAM 160 MB (+63 MB); rejected
+coreml_vs_coreai,M6 32 GB,Luoke Core AI A8 io,a8_full_io_ane_idle,latency_p50,10.46,ms,3 idle rounds 10.47/10.47/10.45 ms; cold compile 31 s; ANE RAM 160 MB; degraded 4-meeting AMI DER 15.55%
+coreml_vs_coreai,iPhone 17 Pro Max,FluidInference Core ML int8,fast32_split_w8a8_with_asr,latency_p50,18.5,ms,range 17-20 ms next to ASR; Roundtable power 6.0-6.5 W
+coreml_vs_coreai,iPhone 17 Pro Max,Luoke Core AI int8,t340_w8a16_with_asr,latency_p50,24.0,ms,range 22-26 ms next to ASR; cold compile 8.4-9.0 s; Roundtable power 5.7-6.6 W
+ami16_quality,M3 Pro 36 GB,Original Core ML fp16 ANE,ami_test_16_forced_align,pooled_der,9.46,%,miss 4.74 fa 3.75 conf 0.96; mean 9.67%; speaker count 15/16 (GPU 13/16); FI published 9.53% / 93.8%
+ami16_quality,M3 Pro 36 GB,FluidInference Core ML int8 ANE,ami_test_16_forced_align,pooled_der,9.52,%,miss 5.13 fa 3.48 conf 0.90; mean 9.60%; speaker count 13/16; FI published 9.76% / 75.0%; IS1009a 14.87% ES2004c 7.66%
+ami16_quality,M3 Pro 36 GB,Luoke Core AI int8 ANE,ami_test_16_forced_align,pooled_der,9.56,%,miss 5.02 fa 3.53 conf 1.02; mean 9.84% (ours-theirs +0.24 pp, 95% CI -0.26..+0.93); speaker count 13/16; 14/16 within 0.2 pp; IS1009a 19.55% (64s speaker 6% vs 62%) ES2004c 5.95%
+ami16_quality,M3 Pro 36 GB,Luoke Core AI A8 mix ANE,ami_test_16_forced_align,pooled_der,9.52,%,experimental unpublished; mean -0.05 pp vs ours int8 (95% CI -0.12..+0.02); speaker count 15/16
+synth_quality,M3 Pro 36 GB,FluidInference Core ML int8 ANE,3_synthetic_clips,der_5lang,7.1,%,gameshow 17.7%; 8lang 35.3%
+synth_quality,M3 Pro 36 GB,Luoke Core AI int8 ANE,3_synthetic_clips,der_5lang,8.0,%,gameshow 18.7%; 8lang 35.6% (orig fp16 GPU 7.8/17.6/37.7%)
 ane_vs_gpu,M6 32 GB,Core AI int8 ANE,10x_realtime_19.5_steps_s,energy_per_step,148,mJ,4 rounds x 40s SMC PSTR (<5% variance)
 ane_vs_gpu,M6 32 GB,Core AI int8 GPU,10x_realtime_19.5_steps_s,energy_per_step,294,mJ,4 rounds x 40s SMC PSTR (<5% variance)
 ane_vs_gpu,M6 32 GB,Core AI int8 ANE,10x_realtime_19.5_steps_s,extra_power_pstr,2.88,W,PP1b GPU=0.00 W; PP0b CPU=+1.33 W
@@ -18,17 +36,6 @@ ane_vs_gpu,iPhone 17 Pro Max,Core AI int8 GPU,1x_realtime_1.93_steps_s,latency_p
 ane_vs_gpu,M3 Pro 36 GB,Core ML W8A8 ANE,cpuAndNeuralEngine,latency_p50,14.7,ms,1649/1649 ops ANE; neural_nofp=98 MB
 ane_vs_gpu,M3 Pro 36 GB,Core ML W8A8 GPU,cpuAndGPU,latency_p50,25.7,ms,neural_nofp=0 MB
 ane_vs_gpu,M3 Pro 36 GB,Core ML W8A8 CPU,cpuOnly,latency_p50,102.0,ms,neural_nofp=0 MB
-ami_quality,M3 Pro 36 GB,Core ML fp16 GPU,ami_test_4_92min,weighted_der,30.6,%,27.0 / 26.1 / 35.5 / 31.1%; IS1009a quiet speaker slot 31 s
-ami_quality,M3 Pro 36 GB,Core ML fp16 ANE,ami_test_4_92min,weighted_der,30.7,%,27.0 / 27.2 / 35.5 / 31.0%; IS1009a quiet speaker slot 20 s
-ami_quality,M3 Pro 36 GB,Core AI int8 GPU,ami_test_4_92min,weighted_der,30.9,%,27.1 / 26.9 / 35.8 / 31.3%; IS1009a quiet speaker slot 24 s
-ami_quality,M3 Pro 36 GB,Core AI int8 ANE,ami_test_4_92min,weighted_der,31.1,%,27.5 / 28.1 / 35.6 / 31.4%; IS1009a quiet speaker slot 6 s
-synth_quality,M3 Pro 36 GB,Core ML fp16 GPU,5lang_gameshow_8lang,der_5lang,7.8,%,gameshow=17.6%; 8lang=37.7%
-synth_quality,M3 Pro 36 GB,Core AI int8 ANE,5lang_gameshow_8lang,der_5lang,8.0,%,99.9% agree; gameshow=18.8% (99.7% agree); 8lang=35.6% (98.6% agree)
-backend_compare,M3 Pro 36 GB,Core ML W8A8,t340,first_compile,45.5,s,range 41-54 s; step 14.0-14.7 ms; ANE RAM 98 MB
-backend_compare,M3 Pro 36 GB,Core AI int8,t340,first_compile,12.9,s,range 10-14 s; step 14.8-15.1 ms; ANE RAM 95 MB
-backend_compare,M6 32 GB,Core ML W8A8,t340,first_compile,93,s,step 8.7-9.1 ms; ANE RAM 134 MB
-backend_compare,M6 32 GB,Core AI int8,t340,first_compile,20,s,step 11.7-12.3 ms; ANE RAM 97 MB
-backend_compare,iPhone 17 Pro Max,Core AI int8,t340,first_compile,8.7,s,8.4 / 9.0 / 8.5 s; step 21.9-26.2 ms next to ASR
 iphone_standalone_mem,iPhone 17 Pro Max,Core AI int8 ANE,run1_cold_compile,steady_10min_footprint,114.7,MB,start 8.7 MB; peak 141.1 MB (8.5 s compile); ANE 97.7 MB; released 16.4 MB
 iphone_standalone_mem,iPhone 17 Pro Max,Core AI int8 ANE,run2_cached_load,steady_10min_footprint,114.0,MB,load 0.1 s (110.5 MB); peak 115.3 MB; net ~105 MB; released 15.6 MB
 contention_asr,M3 Pro 36 GB,Core ML W8A8 ANE,diarizer_640ms_preview,asr_1p7b_p50,115.5,ms,baseline 135/108 ms; continuous 2225/1577 ms
