@@ -1,0 +1,10 @@
+piece_tokens,table,cache_limit_mb,runs,peak_gb,prompt_tokens_per_s,decode_step_ms
+1024,memory,none,2,6.77,1232,25.8
+1024,memory,1024,2,6.21,1208,25.8
+1024,memory,256,2,5.52,1202,25.8
+1024,memory,64,2,5.32,1160,25.8
+1024,memory,0,2,5.24,1050,35.8
+512,memory,64,1,4.82,822,
+2048,memory,64,1,6.56,1427,
+1024,files,64,1,4.78,1160,
+2048,files,64,1,6.03,1423,
