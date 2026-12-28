@@ -46,7 +46,7 @@ Same server, same prompts; only the sampling parameters of the requests change. 
 | Temperature only | 130.3 | 264.3 | 287.1 |
 | top-k 20 plus top-p 0.8 | 115.7 | 203.4 | 211.6 |
 
-Both filters on is 18%, 26% and 30% below greedy. Temperature alone, with no filter, is 7%, 4% and 4% below.
+With both filters on, decode speed is 18%, 26% and 30% below greedy. With temperature alone and no filter, it is 7%, 4% and 4% below.
 
 Qwen3.5-9B-4bit produces one token per row per step, so the table gives milliseconds per step, which is milliseconds per token for each client:
 
@@ -58,9 +58,9 @@ Qwen3.5-9B-4bit produces one token per row per step, so the table gives millisec
 | top-p 0.8 | 8.98 | 15.04 | 17.71 |
 | top-k 20 plus top-p 0.8 | 9.08–9.18 | 15.70–15.72 | 19.52–19.61 |
 
-The last row holds the values of two rounds. Taking 9.08, 15.72 and 19.61, a step with both filters on takes 7.6%, 14.7% and 33% longer than a greedy one; in tokens/s that is 118.4 → 110.1, 291.9 → 254.5 and 543.3 → 407.9. At 8 rows both filters add 4.89 ms to a greedy step; top-k alone adds 2.05 ms and top-p alone 2.99 ms.
+The last row holds the values of two rounds. Taking 9.08, 15.72 and 19.61, a step with both filters on takes 7.6%, 14.7% and 33% longer than a greedy one; the measured tokens/s are 118.4 → 110.1, 291.9 → 254.5 and 543.3 → 407.9. At 8 rows both filters add 4.89 ms to a greedy step; top-k alone adds 2.05 ms and top-p alone 2.99 ms.
 
-On both models sampling takes a larger share as clients are added: the model's forward pass handles the rows as one batch, while sampling, before the change, handled them one at a time.
+On both models sampling takes a larger share as clients are added: the model's forward pass batches the rows, while sampling before the change ran row by row.
 
 ### 2. The sampling part timed alone
 
@@ -83,11 +83,11 @@ Sampling taken out of the server and timed on bfloat16 scores of shape `[rows, 2
 - The scores are sorted once and both filters read that order: the k-th score is taken from it, and the cumulative probability is summed along it. With top-k alone the scores are sorted as before; with neither filter nothing is sorted.
 - The rows of a step that draw are computed together: one chain over `[rows, vocabulary]`, with each row's temperature, top-k, top-p and min-p as a column. A row without some filter gets a value that filters nothing. Each row's noise still depends only on its seed and token index, whatever else is in the batch.
 
-Greedy rows are untouched; a step of greedy rows is still a single argmax. This is the default path and has no switch.
+Greedy rows are untouched; a step with only greedy rows is still a single argmax. This is the default path and has no switch.
 
 After the change eight rows take 2.6 times as long as one, and 36% of the time they took before (5.12 → 1.82 ms); four rows take 48% and one row 77%. The more rows, the larger the saving.
 
-**The window variant.** The prototype that preceded the final version is faster: everything after the sort runs over a window of the highest scores only, with probabilities from logsumexp. It takes 1.55 ms at 8 rows, 0.27 ms less than the merged version (0.35 less at 4 rows, 0.22 less at 1). Its cumulative probabilities are not bit-equal to those summed over the whole vocabulary. Run against the previous logic on bfloat16 scores with many ties, it drew a different token within 220 rounds. The trade is a few tenths of a millisecond a step against seeded answers staying the same, and the choice here was the same answers: one seed and one request give the same text before and after an upgrade.
+**The window variant.** The prototype that preceded the final version is faster: everything after the sort runs over a window of the highest scores only, with probabilities from logsumexp. It takes 1.55 ms at 8 rows, 0.27 ms less than the merged version (0.35 less at 4 rows, 0.22 less at 1). Its cumulative probabilities are not bit-equal to those summed over the whole vocabulary. Run against the previous logic on bfloat16 scores with many ties, it drew a different token within 220 rounds. The trade-off is a few tenths of a millisecond a step against seeded answers staying the same, and the choice here was the same answers: the same seed and the same request give the same text before and after an upgrade.
 
 ### 3. Before and after, through the server
 
@@ -152,7 +152,7 @@ What the tables show:
 - Cells with one filter are faster too: at 8 clients top-k gains 6.1% and top-p 14.7% on Qwen4, and 13.4% and 10.8% on Qwen3.5. These cells sort as often as before, so the gain comes from computing the rows together.
 - The gain is small for one client and large for several: on Qwen3.5 from +3.4% at 1 client to +20.0% at 8.
 - Greedy cells lie between −1.6% and +2.1%, inside each cell's own min–max range; greedy runs the same code as before. Temperature-only cells lie between −0.8% and +4.3%. No cell is slower beyond its range.
-- After the change, both filters cost 4.2–13.5% against greedy on Qwen4 and 4.0–8.8% on Qwen3.5; before, 18.7–29.7% and 6.5–23.2%.
+- After the change, both filters are 4.2–13.5% slower than greedy on Qwen4 and 4.0–8.8% slower on Qwen3.5, compared with 18.7–29.7% and 6.5–23.2% before.
 
 ### 4. M6 32 GB
 
@@ -189,7 +189,7 @@ On Qwen4, 3 requests repeated on the same server differ from their first run. Th
 
 One case keeps different tokens before and after, and has its own test: tokens whose scores differ but whose float32 probabilities are exactly equal, lying right at the top-p line. The previous code kept an arbitrary one of them; the new code keeps the higher score. The number kept is the same.
 
-One fix came along: a `top_k` larger than `i32::MAX` used to wrap to a negative number and index out of range; it now filters nothing, like any k at or beyond the vocabulary size.
+One fix is included: a `top_k` larger than `i32::MAX` used to wrap to a negative number and index out of range; it now filters nothing, like any k at or beyond the vocabulary size.
 
 ## Method
 
