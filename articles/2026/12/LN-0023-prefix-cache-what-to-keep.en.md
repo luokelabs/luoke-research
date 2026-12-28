@@ -29,11 +29,11 @@ summary: "How much time a prefix cache saves depends on its size, and also on wh
 
 ## Conclusions
 
-- **A 512 MB cache reuses little because it keeps the wrong snapshots.** Over 6 conversations of 8 turns each, 48 requests, Qwen4-35B-A3B reused only 15.3% of its prompt tokens; with 8 GiB it reused 88.5%. 512 MB holds 7–8 snapshots, and the ones taken partway through a prompt pushed out the ones at its end, which are what the next turn resumes from. With the partway ones evicted first, reuse is 40.2% and the total time goes from 127.0 s to 103.2 s; for Qwen3.5-9B, 21.0% to 40.0% and 178.6 s to 144.3 s. The cache takes no more memory, and the 48 answers of every run are token-identical to those before the change.
-- **Requests that arrive together with the same cold prefix each used to read it.** With 8 requests sharing 8,000 tokens the model read 53,568–60,736 prompt tokens in 33.27 s; with the later ones waiting for the first, it reads 10,560 in 6.44 s (81% less). Requests beside them that share nothing got their first tokens after 1.55 and 2.61 s before and 1.54 and 2.60 s after: they were not slowed.
+- **A 512 MB cache reuses little because it keeps the wrong snapshots.** Over 6 conversations of 8 turns each, 48 requests, Qwen4-35B-A3B reused only 15.3% of its prompt tokens; with 8 GiB it reused 88.5%. 512 MB holds 7–8 snapshots, and the ones taken partway through a prompt pushed out the ones at its end, which are what the next turn resumes from. Evicting partway snapshots first raises reuse to 40.2% and reduces total time from 127.0 s to 103.2 s; for Qwen3.5-9B, reuse rises from 21.0% to 40.0% and total time drops from 178.6 s to 144.3 s. The cache takes no more memory, and the 48 answers of every run are token-identical to those before the change.
+- **Requests that arrive together with the same cold prefix each used to read it.** With 8 requests sharing 8,000 tokens, the model previously read 53,568–60,736 prompt tokens in 33.27 s; when later requests wait for the first to read the shared prefix, it reads 10,560 tokens in 6.44 s (81% less time). Requests beside them that share nothing got their first tokens after 1.55 and 2.61 s before and 1.54 and 2.60 s after: they were not slowed.
 - **When block names leave out the pieces, answers with the cache can differ from answers without it.** Two requests with the same start and different snapshot points read that start in different pieces and leave blocks of the same name whose contents differ in the last bits. 3 of 111 requests replayed turn by turn and 8 of 100 agent prompts answered differently than without a cache; with the pieces in the name both counts are 0, and total time is 43.76 against 43.17 s and 196.89 against 196.36 s.
 - **Restoring a prefix from files spends 68–72% of its time on the checksum.** With the checksum changed from SipHash to a four-lane CRC-32C, reads through the disk tier go from 1.56–1.82 GiB/s to 5.01–9.03 GiB/s, and the time to first token for a 16,384-token prefix restored from files goes from 0.580 s to 0.422 s. The restored bytes are the same.
-- **Two ways of storing fewer bytes were measured and not adopted.** Not writing partway snapshots to disk at all writes 44% fewer bytes, but a request whose prefix does not end on a block boundary is then read from its start every time: 9.3–9.5 s to first token against 0.62–0.67 s. Storing snapshots in half precision lifts reuse at 512 MB to 41.2%, but 26 of the 32 resumed requests answered differently.
+- **Two ways of storing fewer bytes were measured and not adopted.** Not writing partway snapshots to disk at all writes 44% fewer bytes, but a request whose prefix does not end on a block boundary is then read from its start every time: 9.3–9.5 s to first token against 0.62–0.67 s when they are written. Storing snapshots in half precision lifts reuse at 512 MB to 41.2%, but 26 of the 32 resumed requests answered differently.
 
 ## Data
 
@@ -69,7 +69,7 @@ The multi-turn workload: 6 conversations of 8 turns each, interleaved, one reque
 | Prefix off a block boundary (16,400 tokens, 16,384 restored) | 0.62–0.67 | 9.3–9.5 |
 | Another prompt (2,030 tokens, 1,536 restored) | 0.37 | 1.05–1.13 |
 
-When a prefix does not end on a block boundary, the place the request resumes from is a partway snapshot; with that file missing, the prompt is read from its start. So they are written as before, and the change touches only the eviction order in memory.
+When a prefix does not end on a block boundary, the place the request resumes from is a partway snapshot; with that file missing, the prompt is read from its start. So partway snapshots are still written to disk, and the change touches only the eviction order in memory.
 
 **Making snapshots smaller.** Offline, on 8 snapshots of each model; size after as a share of the original (Qwen4 / Qwen3.5; a single range covers both models):
 
@@ -84,7 +84,7 @@ When a prefix does not end on a block boundary, the place the request resumes fr
 | bf16, byte shuffle, zstd-3 | 0.360–0.367 | yes |
 | XOR with the neighbouring snapshot, byte shuffle, zstd-3 | 0.817–0.845 | no |
 
-Between neighbouring snapshots of one prompt only 0.006–0.07% of the 32-bit words are equal, so differencing them saves nothing more. Every lossless method leaves 0.817 or more.
+Between neighbouring snapshots of one prompt only 0.006–0.07% of the 32-bit words are equal, so differencing them saves little more. Every lossless method leaves 0.817 of the original size or more.
 
 With snapshots stored as bf16 inside the library, on the multi-turn workload (512 MB; each cell is Qwen4 / Qwen3.5):
 
@@ -95,7 +95,7 @@ With snapshots stored as bf16 inside the library, on the multi-turn workload (51
 | Reuse | 15.3% / 21.0% | 41.2% / 44.8% |
 | Resumed requests whose answers changed | 0 / 0 | 26 / 28 |
 
-Answers of resumed requests were compared token by token with the float32 build: with bf16, 26 of Qwen4's 32 differ, the first differing token at a median position of 5, and 28 of Qwen3.5's 43 differ. Rerun with float32, every resumed request answers the same. Half precision more than doubles reuse and changes most resumed answers; the eviction order gives about the same reuse (40.2%) with unchanged answers, so half precision was not built.
+Answers of resumed requests were compared token by token with the float32 build: with bf16, 26 of Qwen4's 32 differ, the first differing token at a median position of 5, and 28 of Qwen3.5's 43 differ. Rerun with float32, every resumed request answers the same. Half precision more than doubles reuse but changes most resumed answers; changing the eviction order gives about the same reuse (40.2%) with unchanged answers, so half precision was not adopted.
 
 ### 2. Reading it several times over: requests that arrive together with one cold prefix
 
