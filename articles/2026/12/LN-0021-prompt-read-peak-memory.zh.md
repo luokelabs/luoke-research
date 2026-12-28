@@ -1,6 +1,6 @@
 ---
 id: LN-0021
-title: "Qwen4-35B-A3B 读 2 万 token 的峰值降到 5.87 GB"
+title: "Qwen4-35B-A3B 读 2 万 token 提示词，峰值内存能压到多少？"
 subtitle: "M6 32 GB 服务峰值 7.80→5.87 GB：读提示词时限住 MLX 缓存、嵌入表留在文件，答案不变；峰值还能事先算出"
 date: 2026-12-28
 updated: 2026-12-28

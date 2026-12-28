@@ -1,6 +1,6 @@
 ---
 id: LN-0021
-title: "Qwen4-35B-A3B reads a 20,000-token prompt in 5.87 GB on an M6"
+title: "How low can Qwen4-35B-A3B's peak go on a 20,000-token prompt?"
 subtitle: "M6 32 GB: server peak 7.80 to 5.87 GB with MLX's cache bounded during prompt reads and the embedding table left in files; answers unchanged, peak predictable"
 date: 2026-12-28
 updated: 2026-12-28
