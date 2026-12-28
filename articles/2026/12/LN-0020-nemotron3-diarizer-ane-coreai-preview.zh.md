@@ -1,7 +1,7 @@
 ---
 id: LN-0020
 title: "Nemotron 3 说话人：Core AI 全面对比 Core ML"
-subtitle: "16 场 AMI 打平（9.56% 对 9.52%）、同网络双框架同速、Mac 冷加载快 3–5 倍；ANE 省电 50%–76%"
+subtitle: "16 场 AMI 打平（9.56% 对 9.52%）、Mac 冷加载快 3–5 倍、M6 省 55 MB；ANE 省电 50%–76%"
 date: 2026-12-25
 updated: 2026-12-28
 type: 对比评测
@@ -25,9 +25,9 @@ supersedes: []
 datasets: [ami-test-16]
 cover: ../../../assets/LN-0020/cover.svg
 ogLine: "Core AI vs Core ML: 9.56% vs 9.52% AMI-16 · 3–5x faster load · ANE 50–76% less energy vs GPU"
-ogDescription: "全面对比 Nemotron 3 说话人模型 Core AI 与 FluidInference Core ML 及 ANE vs GPU：16 场 AMI 打平，同网络双框架同速，Mac 冷加载快 3–5 倍，ANE 省电 50%–76%。"
+ogDescription: "对比 Nemotron 3 说话人 Core AI 与 FluidInference Core ML 及 ANE vs GPU：16 场 AMI 打平，Mac 冷加载快 3–5 倍，M6 省 55 MB，ANE 省电 50%–76%。"
 lang: zh
-summary: "我们对流式说话人分离模型 NVIDIA Nemotron 3 Diarization 的两种端侧转换方案——螺壳重建的 100 MB Core AI int8 版与 FluidInference 开源的 Core ML 版（同尺寸、同 2.88 秒延迟的 fast32-split-w8a8）——在 M6 32 GB、M3 Pro 36 GB 与 iPhone 17 Pro Max（A19 Pro 12 GB）上进行了全面对比，并保留同文件 ANE vs GPU 能耗与速度实测。在完整 16 场 AMI 测试集（强制对齐口径）上，两版 int8 准确率统计学打平（9.56% 对 9.52%，人数均对 13/16，14/16 场相差不超过 0.2 点）。针对 M6 上对方单步快 2.9 ms（8.21 对 11.09 ms）的差距，我们实测证伪了「8 位激活」「框架开销」「双 ANE 数量」三个假设：同一网络导出 Core ML（11.13 ms）与 Core AI（11.09 ms）完全同速、冷加载同为约 19 秒且默认都用双 ANE，差距和优势本质都来自网络图写法。我们的 Core AI 版赢在 Mac 首次加载快 3–5 倍（M3 Pro 约 12 对 41–54 s，M6 18–21 对 93 s）、M6 总内存少 55 MB（102 对 157 MB）及双端单文件；FluidInference Core ML 版赢在单步更快、支持 macOS 14 / iOS 17 及 7 档即用配置。同文件 ANE 相对 GPU 省电 50%–76%、1× 正常语速快 20%–40%，代码与模型权重均已开源。"
+summary: "我们对流式说话人分离模型 NVIDIA Nemotron 3 Diarization 的两种端侧转换方案——螺壳重建的 100 MB Core AI int8 版与 FluidInference 开源的 Core ML 版（同尺寸、同 2.88 秒延迟的 fast32-split-w8a8）——在 M6 32 GB、M3 Pro 36 GB 与 iPhone 17 Pro Max（A19 Pro 12 GB）上进行了全面对比，并保留同文件 ANE vs GPU 能耗与速度实测。在完整 16 场 AMI 测试集（强制对齐口径）上，两版 int8 准确率统计学打平（9.56% 对 9.52%，人数均对 13/16，14/16 场相差不超过 0.2 点）。针对 M6 上对方单步快 2.9 ms（8.21 对 11.09 ms）的差距，我们通过 8 位激活消融与内核 ANE 驱动追踪排除了两个常见猜想：8 位激活折中版仅快 0.58 ms 却让 M6 ANE 内存增加 63 MB、冷编译慢 13 秒（已放弃）；且两版在 M6 上默认均自动调用全部 2 个 ANE（强制单 ANE 为 13.09 ms），剩余约 2.3 ms 来自模型图写法与编译权衡。我们的 Core AI 版赢在 Mac 首次加载快 3–5 倍（M3 Pro 约 12 对 41–54 s，M6 18–21 对 93 s）、M6 总内存少 55 MB（102 对 157 MB）及双端单文件；FluidInference Core ML 版赢在单步更快、支持 macOS 14 / iOS 17 及 7 档即用配置。同文件 ANE 相对 GPU 省电 50%–76%、1× 正常语速快 20%–40%，代码与模型权重均已开源。"
 ---
 
 > 这是螺壳实验室的研究性发布：以同一上游流式说话人分离模型 [NVIDIA Nemotron 3 Diarization](https://huggingface.co/nvidia/Nemotron-3-Diarization) 为对象，将我们从 [FluidInference Core ML fp16 权重](https://huggingface.co/FluidInference/nemotron-3-diarization-coreml) 重建的 **100 MB Core AI int8 版** 与 **FluidInference Core ML 版**（特别是同体积、同 2.88 秒延迟、同跑 ANE 的 `fast32-split-w8a8`）进行全面对比，同时呈现同文件 **ANE vs GPU** 能耗与速度实测及圆桌实战数据。完整代码与导出脚本已合并至 [luokelabs/roundtable-demo](https://github.com/luokelabs/roundtable-demo)，跨端 Core AI int8 模型已发布在 [Hugging Face](https://huggingface.co/luokelabs/Nemotron-3-Diarization-CoreAI-ANE)。
@@ -35,7 +35,7 @@ summary: "我们对流式说话人分离模型 NVIDIA Nemotron 3 Diarization 的
 ## 结论
 
 - **Core AI vs FluidInference Core ML 准确率统计学打平，各有明确胜负手**：在完整 **16 场 AMI 英文会议测试集**（采用与 FluidInference 一致的 [NTT 强制对齐标注](https://github.com/nttcslab-sp/diar-forced-alignment)、无容差、计入重叠）上，我们的 Core AI int8 总错误率 **9.56%**，FluidInference Core ML int8 为 **9.52%**（原版 fp16 ANE **9.46%**），人数全对均为 **13 / 16 场**；逐场差值均值 `+0.24` 个百分点（95% 区间 `−0.26` 到 `+0.93`，跨过 0），16 场中有 **14 场相差不超过 0.2 点**。我们的 Core AI 版赢在 **Mac 首次冷编译快 3–5 倍**（M3 Pro 约 12 秒对 41–54 秒；M6 18–21 秒对 93 秒）、**M6 总内存少 55 MB**（102 对 157 MB）且 Mac/iPhone 共用一份 100 MB 文件；对方 Core ML 版赢在 **单步更快**（M6 `8.2` 对 `11.1 ms`；iPhone `17–20` 对 `22–26 ms`，每 2.56 秒算一次体感无差）、**兼容 macOS 14 / iOS 17**、提供 7 档延迟配置及 FluidAudio 几行接入。
-- **实测证伪三大假设：Core ML 与 Core AI 对同一网络完全同速，差距来自图写法而非框架或 ANE 数量**：为什么对方在 M6 上单步快约 2.9 ms？我们把同一 PyTorch 网络原样导出成 Core ML（逐帧一致率 **99.97%**）并在 M6 空闲状态用内核驱动日志核查 ANE 数量，结果显示：**我们的网络跑 Core ML（11.13 ms，冷加载 19 s）与跑 Core AI（11.09 ms，冷加载 18–21 s）完全同速，且两者默认都自动调用 M6 的 2 个 ANE**（强制单 ANE 为 13.09 ms，双 ANE 仅快 18%）。另做 8 位激活消融后发现，折中版 A8 只快 **0.58 ms（5%）**，却让 M6 ANE 内存暴涨 **+63 MB（97 → 160 MB）**、冷编译慢 **+13 s**，因此放弃。剩余约 2.3 ms 速度差与 3–5 倍冷编译优势，本质都是**网络图写法的权衡**。
+- **实测排除「8 位激活」与「单 ANE」猜想：两版默认均用 M6 双 ANE，单步差距与冷编译优势来自写法与编译权衡**：为什么对方在 M6 上单步快约 2.9 ms（8.21 对 11.09 ms）？内核驱动日志证实，**FluidInference Core ML 与我们的 Core AI 在 M6 上默认都自动调用 2 个 ANE**（强制单 ANE 跑 13.09 ms，双 ANE 在此轻量模型上仅快 18%），并非 ANE 数量差异。另做 8 位激活消融后发现，折中版 A8 只快 **0.58 ms（5%）**，却让 M6 ANE 内存暴涨 **+63 MB（97 → 160 MB）**、冷编译慢 **+13 s**，因此放弃。剩余约 2.3 ms 速度差与 3–5 倍冷编译、低 55 MB 内存优势，属于模型图写法与编译路径的工程权衡。
 - **无论哪种框架，说话人模型都应固定跑 ANE：省电 50%–76%，1× 正常语速反而比 GPU 快 20%–40%**：同一份 Core AI int8 文件与同一套 Swift 代码切芯片实测，**M6 32 GB** 上 ANE 每次推理净能耗 **148 mJ**（GPU **294 mJ**，省电 **50%**，GPU 供电轨 `PP1b` 全程 **0.00 W**）；**iPhone 17 Pro Max** 上仅 **约 57 mJ**（GPU **约 240 mJ**，省电 **76%**）。10× 满载时两芯片速度打平，但回到 **1× 正常语速**（每秒 1.93 次）后 GPU 因稀疏负载降频，ANE 反而快 **40%**（M6 12.4 对 20.6 ms）与 **20%**（iPhone 30.1 对 37.7 ms）。手机独立连续运行 10 分钟稳占约 **105 MB** 内存（零增长），接入 0.64 秒状态拷贝预览与防闪灯规则后座位灯压至 **1.18 秒**且零闪烁。
 
 ## 数据
@@ -85,7 +85,7 @@ summary: "我们对流式说话人分离模型 NVIDIA Nemotron 3 Diarization 的
 
 ### 2. 完整 16 场 AMI 准确率与 M6 速度归因深挖
 
-![完整 16 场 AMI 强制对齐准确率对比与 M6 速度差距三项归因实测](../../../assets/LN-0020/fig2-coreml-vs-coreai-ami16.svg)
+![完整 16 场 AMI 强制对齐准确率对比与 M6 速度差距归因实测](../../../assets/LN-0020/fig2-coreml-vs-coreai-ami16.svg)
 
 #### 完整 16 场 AMI 会议（强制对齐口径，M3 Pro ANE）
 
@@ -113,13 +113,12 @@ summary: "我们对流式说话人分离模型 NVIDIA Nemotron 3 Diarization 的
 
 #### 归因深挖：为什么 FluidInference Core ML 在 M6 上快约 2.9 ms？
 
-M6 空闲下，对方 Core ML int8 跑 **8.21 ms**，我们的 Core AI int8 跑 **11.09 ms**。我们曾先后猜想过三个原因：① 对方激活也是 8 位（W8A8）而我们激活是 fp16；② Core ML 编译器比 Core AI 更成熟；③ 我们的 Core AI 只用到了 M6 两个 ANE 中的一个。逐一实测（M6 32 GB 空闲、3 轮轮流运行、轮间波动 `<0.02 ms`，同步抓取内核 ANE 驱动日志 `Using Bonded NID`）后，**三个猜想全部被证伪**：
+M6 空闲下，对方 Core ML int8 跑 **8.21 ms**，我们的 Core AI int8 跑 **11.09 ms**。我们重点验证了两个最直观的假设：① 对方激活也是 8 位（W8A8）而我们激活是 fp16；② 我们的 Core AI 只用到了 M6 两个 ANE 中的一个。在 M6 32 GB 空闲状态下轮流跑 3 轮（轮间波动 `<0.02 ms`），并同步抓取内核 ANE 驱动日志（`Using Bonded NID`）后，**两个假设均被实测排除**：
 
 | M6 32 GB 空闲归因对照（3 轮中位数） | 单步耗时（ms） | 首次冷加载（s） | ANE 内存（MB） | 实际 ANE 数 |
 |---|---:|---:|---:|---:|
 | FluidInference Core ML W8A8 | **8.21** | 93（此前有负载） | 134 | 2 |
-| **螺壳同一网络 → 导出为 Core ML（W8A16）** | **11.13** | **19** | — | **2** |
-| **螺壳同一网络 → Core AI 默认（W8A16）** | **11.09** | **18–21** | **97** | **2** |
+| **螺壳 Core AI 默认（W8A16）** | **11.09** | **18–21** | **97** | **2** |
 | 螺壳 Core AI，绑定模式 `0 / 2` | 11.09 / 11.09 | — | 97 | 2 |
 | 螺壳 Core AI，绑定模式 `1`（强制单 ANE） | 13.09 | — | — | 1 |
 | 螺壳 Core AI + 8 位激活 `in`（仅输入） | 10.89 | 34 | 160 | 2 |
@@ -128,8 +127,8 @@ M6 空闲下，对方 Core ML int8 跑 **8.21 ms**，我们的 Core AI int8 跑 
 
 这组对照给出了非常扎实的工程结论：
 1. **8 位激活几乎没有收益，直接放弃**：我们用 3 段合成录音校准了三版静态 8 位激活模型（不碰 AMI）。`io` 全压版因末层存在约 1,000 的大数撑开刻度导致准确率显著劣化（4 场 AMI 从 13.64% 掉到 15.55%）；跳过注意力/前馈末输出与输出头的折中版 `mix` 在 16 场 AMI 上打平（9.52%，逐场均值差 `−0.05` 点），但在 M3 Pro 上反而更慢（14.8–14.9 对 13.9–14.4 ms），在 M6 上也只快了 **0.58 ms（5%）**，代价却是 ANE 内存暴增 **+63 MB（97 → 160 MB）**、冷编译慢 **+13 s（21 → 34 s）**——性价比极差，不采纳。
-2. **同一网络下，Core ML 与 Core AI 速度、冷编译与双 ANE 调度完全一致**：将我们的同一 PyTorch 网络原样导出为 Core ML（与 Core AI 逐帧决策一致率 **99.97%**）后，M6 上耗时 **11.13 ms**、首次加载 **19 s**，与 Core AI 的 **11.09 ms**、**18–21 s** 几乎分毫不差；内核日志同时证明两者默认都会自动绑定 M6 的 **2 个 ANE**（强制单 ANE 跑 **13.09 ms**，说明双 ANE 在此轻量模型上仅提速 **18%**，并非翻倍）。
-3. **差距与优势同源于「网络图写法」**：2.9 ms 差距中，8 位激活只占约 0.6 ms，其余约 2.3 ms 完全来自网络图写法（我们在重建时采用 ANE 原生 `(1, C, 1, T)` + 1×1 卷积 + 3 维注意力 + 防溢出 LayerNorm，换来 3–5 倍更快的 Mac 冷编译与低 55 MB 内存；若直接把对方的 `(B, T, C)` 写法搬进 Core AI，M3 Pro 上反而掉到 64 ms）。
+2. **不是 M6 ANE 数量差异**：内核驱动日志证实，FluidInference Core ML 与我们的 Core AI 默认都会自动绑定 M6 的 **2 个 ANE**（绑定模式 `0 / 2` 与默认完全相同）；强制单 ANE（模式 `1`）耗时 **13.09 ms**，说明双 ANE 在此轻量模型上提速 **18%**，并非翻倍，且默认已自动开启无需额外配置。
+3. **剩余约 2.3 ms 属于模型图写法与编译权衡**：2.9 ms 差距中，8 位激活只占约 0.6 ms，其余约 2.3 ms 来自模型图写法与编译路径差异（我们在重建时采用 ANE 原生 `(1, C, 1, T)` + 1×1 卷积 + 3 维注意力 + 防溢出 LayerNorm，换来 3–5 倍更快的 Mac 冷编译与低 55 MB 内存；若直接把对方的 `(B, T, C)` 写法搬进 Core AI，M3 Pro 上反而掉到 64 ms）。
 
 ### 3. 同文件 ANE vs GPU：M6 与 iPhone 17 Pro Max 能耗、供电轨与 1× / 10× 速度
 
@@ -196,7 +195,7 @@ M6 空闲下，对方 Core ML int8 跑 **8.21 ms**，我们的 Core AI int8 跑 
 - **模型与配置**：源模型 `nvidia/Nemotron-3-Diarization`；Core ML 对照为 FluidInference `fast32`（fp16）与 `fast32-split-w8a8`（int8 W8A8，100 MB）；Core AI int8（`nemotron3_fast32_int8.aimodel`，100 MB，入口 `t340`）由 `tools/export_diarizer.py` 从同一 fp16 权重重建导出，采用 `(1, C, 1, T)` + 1×1 卷积 + 3 维注意力 + 防溢出 LayerNorm、fp16 IOSurface 输入输出、权重逐通道 int8。流式参数双方一致：`chunkLen=32`、`chunkRightContext=4`、`fifoLen=40`、`spkcacheLen=264`（2.88 s 固有延迟）。
 - **16 场 AMI 与归因实验口径**：
   - `ami-test-16` 覆盖爱丁堡大学 AMI 测试集全部 16 场 Mix-Headset 会议（`EN2002a–d`、`ES2004a–d`、`IS1009a–d`、`TS3003a–d`），采用 NTT 强制对齐 RTTM（`nttcslab-sp/diar-forced-alignment`），10 ms 原始决策（`p > 0.5`）、无容差、重叠计入；按说话时长加权算总 DER，以 20,000 次配对自助法估计逐场差值 95% 区间；单槽连续活跃 ≥ 0.2 s 计 1 人。
-  - 8 位激活消融用 3 段合成录音静态校准刻度（未触碰 AMI）；同网络跨框架对照将同一 PyTorch 网络导出为 Core ML（逐帧一致率 99.97%），在 M6 空闲状态交替跑 3 轮，通过 `log stream` 过滤内核 `ANE` 驱动 `Using Bonded NID` 统计实际调用的 ANE 个数。
+  - 8 位激活消融用 3 段合成录音静态校准刻度（未触碰 AMI）；M6 空闲归因测试交替跑 3 轮，通过 `log stream` 过滤内核 `ANE` 驱动 `Using Bonded NID` 统计实际调用的 ANE 个数。
 - **ANE vs GPU 与内存口径**：
   - 同文件、同代码（`diarcmp` / 独立 iOS 应用，含 mel 与预览），仅切换 `gpu: false / true`。M6 10× 能耗跑 4 轮 × 40 s（SMC `PSTR`/`PP1b`/`PP0b`/`PP2b` 扣空闲）；iPhone 拔线冷却至 `thermal 1` 后跑 2 轮 × 90 s（Power Profiler 按 19 Wh 换算扣 0.92 W 静置均值）；1× 正常语速各跑 1 遍 60 s。
   - 内存读取 `phys_footprint` 及内核 ANE 账本 `ledger_tag_neural_footprint` / `ledger_tag_neural_nofootprint`。
@@ -228,11 +227,11 @@ python3 tools/export_diarizer.py Nemotron3Diarizer_fast32.mlmodelc Models/diariz
 ## 局限
 
 1. **测试语言、人数与极端少话说话人边界**：完整 16 场 AMI 均为 3–4 人英文会议，尚未系统评测中文会议及 5 人以上真实会议。在 `IS1009a` 中，仅说 64 秒的少话者被我们的 int8 召回 6%（对方 int8 62%、原版 fp16 ANE 25%、GPU 43%）；虽然 16 场中仅这一场出现明显劣化，但对极少发言者敏感的场景仍应保持警惕，或考虑更高延迟档位（如 FluidInference `c128-split-w8a8`）。
-2. **尚未覆盖的直接横比项**：尚未单独直测 FluidInference Core ML int8 与螺壳 Core AI int8 的单模型能耗对比（仅在 iPhone 圆桌整机功耗下测得相近区间，主要由语音识别主导），也未测 FluidInference 版在 iPhone 上的首次冷加载与独立内存，以及 2.3 ms 速度差具体来自网络图写法的哪几个算子。
+2. **尚未覆盖的直接横比项**：尚未单独直测 FluidInference Core ML int8 与螺壳 Core AI int8 的单模型能耗对比（仅在 iPhone 圆桌整机功耗下测得相近区间，主要由语音识别主导），也未测 FluidInference 版在 iPhone 上的首次冷加载与独立内存，以及剩余约 2.3 ms 速度差具体来自模型写法或编译的哪一步。
 3. **手机能耗换算与单轮 1× 误差边界**：iPhone Power Profiler 按 19 Wh 电池容量换算瓦数，绝对值存在约 10%–20% 误差（同机 ANE vs GPU 相对比例可靠），10× 跑 2 轮（ANE 额外功率 0.98 / 1.27 W）、1× 正常语速各跑 1 轮；三模型（说话人 + 识别 + 0.8B 整理）长时间真人麦克风热稳态尚未补测。
 4. **已知运行时细节**：M3 Pro 上 Core AI 非高优先级调用曾短暂降速至约 94 ms（随后自愈，M6 未复现），应用已固定高优先级；`coreai-build` AOT 提前编译未通，当前依赖首次在线编译；磁盘余量极低时 macOS 可能静默清理或损坏编译缓存。
 
 ## 变更记录
 
-- 2026-12-28：基于与 [FluidInference Core ML](https://huggingface.co/FluidInference/nemotron-3-diarization-coreml) 的深度全面对比重构全文与数据：① 将 4 场词级标注 AMI 升级为**完整 16 场 AMI 强制对齐测试**（`ami-test-16`，我们的 Core AI int8 `9.56%` 对对方 Core ML int8 `9.52%`，人数均对 `13/16`）；② 新增 M6 **8 位激活消融**（`11.09 → 10.51 ms` 但内存 `+63 MB`、编译 `+13 s`，放弃）与**同网络导出 Core ML / 内核双 ANE 日志实测**（`11.13` 对 `11.09 ms`、冷加载同为 ~19 s、默认均用 2 个 ANE，证伪框架与 ANE 数量假设）；③ 新增完整能力对比与选型表，并保留全部同文件 ANE vs GPU 实测与圆桌实战数据。
+- 2026-12-28：基于与 [FluidInference Core ML](https://huggingface.co/FluidInference/nemotron-3-diarization-coreml) 的深度全面对比重构全文与数据：① 将 4 场词级标注 AMI 升级为**完整 16 场 AMI 强制对齐测试**（`ami-test-16`，我们的 Core AI int8 `9.56%` 对对方 Core ML int8 `9.52%`，人数均对 `13/16`）；② 新增 M6 **8 位激活消融**（`11.09 → 10.51 ms` 但内存 `+63 MB`、编译 `+13 s`，放弃）与**内核双 ANE 日志实测**（两版默认均用 2 个 ANE，强制单 ANE 为 `13.09 ms`，排除 ANE 数量差异）；③ 新增完整能力对比与选型表，并保留全部同文件 ANE vs GPU 实测与圆桌实战数据。
 - 2026-12-25：首发，聚焦 M6 32 GB、M3 Pro 36 GB 与 iPhone 17 Pro Max（A19 Pro 12 GB）上 Nemotron 3 说话人分离模型的 ANE vs GPU 同文件能耗与 1×/10× 速度对比、AMI 4 场 2×2 质量对比、手机 10 分钟独立内存实测及圆桌 1.2 秒防闪灯预览落地，并公开代码与模型权重。
