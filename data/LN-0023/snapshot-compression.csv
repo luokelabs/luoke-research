@@ -1,0 +1,9 @@
+method,lossless,qwen4_ratio_low,qwen4_ratio_high,qwen35_ratio_low,qwen35_ratio_high,range_covers_both_models
+bf16,no,0.501,0.501,0.5,0.5,no
+float16,no,0.501,0.501,0.5,0.5,no
+8 bits per row with a scale,no,0.259,0.259,0.257,0.257,no
+lz4,yes,0.985,0.986,0.985,0.986,yes
+zstd-3,yes,0.914,0.919,0.914,0.919,yes
+byte shuffle + zstd-3,yes,0.834,0.836,0.842,0.845,no
+bf16 + byte shuffle + zstd-3,no,0.36,0.367,0.36,0.367,yes
+xor with neighbour + byte shuffle + zstd-3,yes,0.817,0.845,0.817,0.845,yes
