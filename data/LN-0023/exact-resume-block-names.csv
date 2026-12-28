@@ -1,7 +1,0 @@
-workload,requests,prompt_tokens,build,answers_differing_from_no_cache,passes_per_request,blocks_restored_from_disk,prompt_tokens_resumed,prompt_read_s,total_s,mean_first_token_s
-tool-calling replay,111,250985,before,3,2.27,58,216160,24.64,43.76,0.264
-tool-calling replay,111,250985,after,0,2.27,0,216160,24.69,43.17,0.260
-tool-calling replay,111,250985,after with point spacing 4,0,1.88,0,213312,24.92,43.55,0.264
-agent prompts,100,460795,before,8,9.37,4062,165408,167.04,196.89,
-agent prompts,100,460795,after,0,9.44,3256,157824,171.40,196.36,
-agent prompts,100,460795,after with point spacing 4,0,6.22,4955,212032,134.81,159.70,

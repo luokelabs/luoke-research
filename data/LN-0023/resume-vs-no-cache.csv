@@ -1,0 +1,7 @@
+workload,requests,prompt_tokens,mlx_rt,prompt_tokens_resumed,answers_differing_from_no_cache
+tool-calling replay (synthetic),111,370969,534ab5e,332320,0
+tool-calling replay (synthetic),111,370969,4869fbc,332320,0
+tool-calling replay (synthetic),111,370969,0.3.5,332320,0
+agent prompts (synthetic),100,457218,534ab5e,282432,0
+agent prompts (synthetic),100,457218,4869fbc,282432,0
+agent prompts (synthetic),100,457218,0.3.5,282432,0

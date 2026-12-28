@@ -1,0 +1,4 @@
+machine,build,mlx_rt,prediction_head,requests,server_starts,tokens_per_s_start_1,tokens_per_s_start_2,tokens_per_s_median
+M3 Ultra 256 GB,before,534ab5e,on,100,2,226.1,230.8,228.5
+M3 Ultra 256 GB,after,38a4e85,on,100,2,231.2,233.8,232.5
+M3 Ultra 256 GB,today,0.3.5,on,100,2,232.5,233.2,232.9

@@ -1,0 +1,13 @@
+machine,build,mlx_rt,prediction_head,server_starts,tokens_per_step,engine_counter_tokens_per_step,step_ms,tokens_per_s,min_tokens_per_s,max_tokens_per_s,change_vs_before_pct,ranges_overlap_with_before,head_on_vs_off_pct,output_tokens_per_start
+M3 Ultra 256 GB,before,534ab5e,on,5,1.67,,13.40,123.6,116.7,124.0,,,28.7,12046
+M3 Ultra 256 GB,after,38a4e85,on,5,1.67,,12.90,127.9,127.9,128.3,3.5,no,32.9,12046
+M3 Ultra 256 GB,today,0.3.5,on,4,1.67,1.66,12.95,127.8,127.3,128.4,3.4,no,32.9,12046
+M3 Ultra 256 GB,before,534ab5e,off,2,1.03,,10.40,96.0,95.1,97.0,,,,12157
+M3 Ultra 256 GB,after,38a4e85,off,2,1.03,,10.35,96.3,95.8,96.8,0.2,yes,,12157
+M3 Ultra 256 GB,today,0.3.5,off,2,1.03,1.00,10.40,96.2,96.0,96.4,0.2,yes,,12157
+M6 32 GB,before,534ab5e,on,3,1.68,,28.70,58.3,58.3,58.7,,,33.3,12099
+M6 32 GB,after,38a4e85,on,3,1.68,,28.50,58.8,58.6,58.8,0.7,yes,34.1,12099
+M6 32 GB,today,0.3.5,on,3,1.68,1.66,28.50,58.6,58.5,58.7,0.5,yes,34.3,12099
+M6 32 GB,before,534ab5e,off,2,1.03,,22.80,43.8,43.6,44.0,,,,12143
+M6 32 GB,after,38a4e85,off,2,1.03,,22.70,43.8,43.6,44.0,0.1,yes,,12143
+M6 32 GB,today,0.3.5,off,2,1.03,1.00,22.85,43.7,43.6,43.8,-0.3,yes,,12143

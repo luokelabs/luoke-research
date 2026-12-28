@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0.0" y="0.0" width="1600.0" height="900.0" rx="0" fill="#FDF4E4" />
+<text x="80.0" y="96.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">重启后从磁盘读回 16,384 token 的前缀：<tspan fill="#E8556B">首字 0.547 → 0.359 秒</tspan></text>
+<text x="80.0" y="138.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">M3 Ultra 256 GB · 螺壳引擎 · Qwen4-35B-A3B · 512 MB 前缀缓存、落盘开着 · 重启后的第一条请求，6 次取中位；冷读 3 次取中位</text>
+<rect x="80.0" y="176.0" width="700.0" height="620.0" rx="28" fill="#F5E9D6" />
+<text x="116.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">同一段前缀：从头读，和重启后读回</text>
+<text x="116.0" y="264.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">首字，秒 · 越低越好</text>
+<text x="116.0" y="380.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">从头读（冷读），改后</text>
+<rect x="116.0" y="394.0" width="440.0" height="60.0" rx="10" fill="#B8A696" />
+<text x="570.0" y="433.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">8.005</text>
+<text x="116.0" y="554.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">重启后从磁盘读回，改后</text>
+<rect x="116.0" y="568.0" width="19.7" height="60.0" rx="10" fill="#6B83E0" />
+<text x="149.7" y="607.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">0.359</text>
+<rect x="820.0" y="176.0" width="700.0" height="620.0" rx="28" fill="#F5E9D6" />
+<text x="856.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">重启后读回：改前和改后</text>
+<text x="856.0" y="264.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">首字，秒 · 越低越好 · 比例和左边不同</text>
+<text x="856.0" y="380.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">改前</text>
+<rect x="856.0" y="394.0" width="440.0" height="60.0" rx="10" fill="#E8556B" />
+<text x="1310.0" y="433.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">0.547</text>
+<text x="856.0" y="554.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">改后</text>
+<rect x="856.0" y="568.0" width="288.8" height="60.0" rx="10" fill="#6B83E0" />
+<text x="1158.8" y="607.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">0.359</text>
+</svg>

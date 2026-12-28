@@ -1,6 +1,0 @@
-machine,comparison,prompts,answers_that_differ
-M3 Ultra 256 GB,one kernel for a step of two positions: before vs after (head on),48,0
-M3 Ultra 256 GB,one kernel for a step of two positions: before vs after (head off),48,0
-M3 Ultra 256 GB,2 tokens from 0.7 vs 1 token,48,16
-M3 Ultra 256 GB,2 tokens from any chance vs 1 token,48,15
-M3 Ultra 256 GB,1 token vs head off,48,35

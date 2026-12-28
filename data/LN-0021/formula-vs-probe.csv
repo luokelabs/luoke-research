@@ -1,8 +1,0 @@
-cache_limit,prompt_tokens,measured_peak_gb,formula_peak_gb
-64 MB,5000,4.909,4.736
-64 MB,10000,5.106,4.874
-64 MB,20000,5.327,5.149
-none,5000,6.318,5.756
-none,10000,6.531,5.915
-none,20000,6.766,6.233
-none,80000,8.444,8.132

@@ -1,0 +1,28 @@
+document_in,cache_flags,prefix_tokens,requests,sent,build,mlx_rt,runs,first_token_s_median,first_token_s_min,first_token_s_max
+user message,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000,4,together,before,c002fd6,3,2.10,2.09,2.11
+user message,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000,4,together,after,69cc0e2,3,2.11,2.10,2.11
+user message,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000,4,together,today,0.3.5,3,2.09,2.08,2.10
+user message,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000,8,together,before,c002fd6,3,3.06,3.04,3.07
+user message,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000,8,together,after,69cc0e2,3,3.04,3.03,3.06
+user message,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000,8,together,today,0.3.5,3,3.07,3.05,3.13
+user message,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000,4,together,before,c002fd6,3,9.13,9.13,9.15
+user message,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000,4,together,after,69cc0e2,3,4.90,4.88,4.92
+user message,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000,4,together,today,0.3.5,3,4.89,4.88,4.92
+user message,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000,8,together,before,c002fd6,3,16.14,16.12,16.59
+user message,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000,8,together,after,69cc0e2,3,5.83,5.81,5.83
+user message,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000,8,together,today,0.3.5,3,5.80,5.80,5.81
+user message,"defaults (512 MB prefix cache, disk tier on)",8000,8,together,before,c002fd6,3,16.10,16.09,16.10
+user message,"defaults (512 MB prefix cache, disk tier on)",8000,8,together,after,69cc0e2,3,5.81,5.81,5.82
+user message,"defaults (512 MB prefix cache, disk tier on)",8000,8,together,today,0.3.5,3,5.81,5.81,5.82
+system message,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000,4,together,before,c002fd6,3,2.34,2.33,2.35
+system message,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000,4,together,after,69cc0e2,3,1.11,1.10,1.11
+system message,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000,4,together,today,0.3.5,3,1.11,1.11,1.15
+system message,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000,8,together,before,c002fd6,3,3.11,3.10,3.12
+system message,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000,8,together,after,69cc0e2,3,1.23,1.23,1.24
+system message,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000,8,together,today,0.3.5,3,1.23,1.22,1.23
+system message,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000,4,together,before,c002fd6,3,9.23,9.23,9.24
+system message,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000,4,together,after,69cc0e2,3,4.01,4.01,4.01
+system message,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000,4,together,today,0.3.5,3,4.01,4.01,4.02
+system message,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000,8,together,before,c002fd6,3,16.35,16.31,16.35
+system message,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000,8,together,after,69cc0e2,3,4.14,4.12,4.15
+system message,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000,8,together,today,0.3.5,3,4.15,4.15,4.15

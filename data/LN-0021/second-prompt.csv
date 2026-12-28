@@ -1,0 +1,7 @@
+build,options,chunk_tokens,runs,peak_gb,prompt_tokens_per_s,decode_tokens_per_s,answer_sha256
+luoke-engine main (MLX RT 0.3.5),neither,1024,1,5.11,1059,49.0,43b95127c305
+luoke-engine main (MLX RT 0.3.5),prompt_mlx_cache,1024,1,4.83,971,49.6,43b95127c305
+luoke-engine main (MLX RT 0.3.5),embedding_in_files,1024,1,4.57,1058,49.3,43b95127c305
+luoke-engine main (MLX RT 0.3.5),both,1024,1,4.29,974,49.2,43b95127c305
+luoke-engine main (MLX RT 0.3.5),neither,512,1,4.64,842,49.2,43b95127c305
+luoke-engine main (MLX RT 0.3.5),neither,2048,1,5.63,1220,49.1,43b95127c305

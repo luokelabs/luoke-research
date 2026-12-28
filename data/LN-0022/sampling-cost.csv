@@ -1,0 +1,31 @@
+machine,model,build,setting,clients,tokens_per_s,vs_greedy_pct
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,before,greedy,1,123.1,0.0
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,before,greedy,4,253.1,0.0
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,before,greedy,8,274.1,0.0
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,before,temperature,1,118.9,-3.4
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,before,temperature,4,239.2,-5.5
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,before,temperature,8,254.1,-7.3
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,before,top-k,1,112.5,-8.6
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,before,top-k,4,217.1,-14.2
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,before,top-k,8,227.9,-16.9
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,before,top-p,1,110.0,-10.6
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,before,top-p,4,205.1,-19.0
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,before,top-p,8,202.3,-26.2
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,before,top-k + top-p,1,105.8,-14.1
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,before,top-k + top-p,4,183.6,-27.5
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,before,top-k + top-p,8,185.6,-32.3
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,before,greedy,1,117.2,0.0
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,before,greedy,4,291.6,0.0
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,before,greedy,8,535.8,0.0
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,before,temperature,1,116.8,-0.3
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,before,temperature,4,286.7,-1.7
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,before,temperature,8,523.4,-2.3
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,before,top-k,1,114.3,-2.5
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,before,top-k,4,272.7,-6.5
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,before,top-k,8,477.2,-10.9
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,before,top-p,1,111.8,-4.6
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,before,top-p,4,265.6,-8.9
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,before,top-p,8,448.4,-16.3
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,before,top-k + top-p,1,109.2,-6.8
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,before,top-k + top-p,4,254.6,-12.7
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,before,top-k + top-p,8,407.5,-23.9

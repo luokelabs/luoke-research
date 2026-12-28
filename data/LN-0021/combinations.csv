@@ -1,0 +1,5 @@
+build,options,serve_flags,chunk_tokens,runs,rest_gb,peak_gb,peak_min_gb,peak_max_gb,decode_peak_gb,speed_runs,prompt_tokens_per_s,prompt_min,prompt_max,decode_tokens_per_s,decode_min,decode_max,shared_prompt_tokens_per_s,shared_prompt_min,shared_prompt_max,shared_decode_tokens_per_s,shared_decode_min,shared_decode_max,distinct_answers
+luoke-engine main (MLX RT 0.3.5),neither,,1024,6,3.18,5.11,5.11,5.11,4.25,3,1058,1050,1065,49.3,48.1,49.5,930,928,932,47.9,47.7,47.9,1
+luoke-engine main (MLX RT 0.3.5),prompt_mlx_cache,--prompt-mlx-cache-mb 64,1024,6,3.17,4.82,4.72,4.83,4.25,3,958,946,967,48.4,45.1,48.8,857,849,858,48.0,46.1,48.0,1
+luoke-engine main (MLX RT 0.3.5),embedding_in_files,--qwen4-embedding-in-files,1024,6,2.64,4.57,4.57,4.57,3.71,3,1048,1044,1050,48.5,48.4,48.6,932,932,936,47.6,47.6,47.7,1
+luoke-engine main (MLX RT 0.3.5),both,--qwen4-embedding-in-files --prompt-mlx-cache-mb 64,1024,6,2.63,4.28,4.23,4.30,3.71,3,969,943,975,47.9,46.3,48.9,858,858,863,47.6,47.4,47.8,1

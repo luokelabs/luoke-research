@@ -1,5 +1,0 @@
-request,prompt_tokens,restored_tokens,partway_snapshots,first_token_s_low,first_token_s_high
-prefix off a block boundary,16400,16384,written,0.62,0.67
-prefix off a block boundary,16400,16384,not written,9.3,9.5
-another prompt,2030,1536,written,0.37,0.37
-another prompt,2030,1536,not written,1.05,1.13

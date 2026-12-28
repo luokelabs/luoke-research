@@ -1,7 +1,25 @@
-model,comparison,requests,identical
-Qwen4-35B-A3B-oQ3e-mtp,before vs after,27,27
-Qwen3.5-9B-4bit,before vs after,27,27
-Qwen4-35B-A3B-oQ3e-mtp,before repeated on one server,27,24
-Qwen4-35B-A3B-oQ3e-mtp,after repeated on one server,27,24
-Qwen3.5-9B-4bit,before repeated on one server,27,27
-Qwen3.5-9B-4bit,after repeated on one server,27,27
+machine,model,setting,comparison,requests,identical
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,greedy,before vs after,3,3
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,greedy,before vs today,3,3
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,greedy,after vs today,3,3
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,greedy,before: first vs second pass on one server,3,3
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,greedy,after: first vs second pass on one server,3,3
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,greedy,today: first vs second pass on one server,3,3
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,temperature 0 + repetition penalty 1.1,before vs after,3,3
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,temperature 0 + repetition penalty 1.1,before vs today,3,3
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,temperature 0 + repetition penalty 1.1,after vs today,3,3
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,temperature 0 + repetition penalty 1.1,before: first vs second pass on one server,3,3
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,temperature 0 + repetition penalty 1.1,after: first vs second pass on one server,3,3
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,temperature 0 + repetition penalty 1.1,today: first vs second pass on one server,3,3
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,greedy,before vs after,3,3
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,greedy,before vs today,3,3
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,greedy,after vs today,3,3
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,greedy,before: first vs second pass on one server,3,3
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,greedy,after: first vs second pass on one server,3,3
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,greedy,today: first vs second pass on one server,3,3
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,temperature 0 + repetition penalty 1.1,before vs after,3,3
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,temperature 0 + repetition penalty 1.1,before vs today,3,3
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,temperature 0 + repetition penalty 1.1,after vs today,3,3
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,temperature 0 + repetition penalty 1.1,before: first vs second pass on one server,3,3
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,temperature 0 + repetition penalty 1.1,after: first vs second pass on one server,3,3
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,temperature 0 + repetition penalty 1.1,today: first vs second pass on one server,3,3

@@ -1,6 +1,0 @@
-machine,setting,num_draft_tokens,further_from,further_among,one_at_a_time_tokens_per_s,four_at_once_tokens_per_s
-M3 Ultra 256 GB,before,1,,,125.2,100.3
-M3 Ultra 256 GB,after-1-token,1,,,129.4,101.8
-M3 Ultra 256 GB,after-default,2,0.7,1,135.4,100.3
-M3 Ultra 256 GB,after-2-from-0.7-any-number,2,0.7,any,135.4,88.6
-M3 Ultra 256 GB,after-2-any-chance-any-number,2,0,any,133.0,

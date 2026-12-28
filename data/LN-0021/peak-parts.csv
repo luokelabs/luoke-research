@@ -1,0 +1,5 @@
+build,options,rest_gb,kept_after_prefill_gb,transient_in_prefill_gb,peak_gb
+luoke-engine main (MLX RT 0.3.5),neither,3.18,1.07,0.86,5.11
+luoke-engine main (MLX RT 0.3.5),prompt_mlx_cache,3.17,1.08,0.57,4.82
+luoke-engine main (MLX RT 0.3.5),embedding_in_files,2.64,1.07,0.86,4.57
+luoke-engine main (MLX RT 0.3.5),both,2.63,1.08,0.57,4.28

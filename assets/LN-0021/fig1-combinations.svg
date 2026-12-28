@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#FDF4E4"/>
+<text x="80" y="96" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">两个开关都开，<tspan fill="#E8556B">进程峰值从 5.11 降到 4.28 GB</tspan></text>
+<text x="80" y="138" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">M6 32 GB · 螺壳引擎 · Qwen4-35B-A3B，专家映射着用 · 一条 19,990 token 的冷提示词，片长 1,024 · 6 次取中位</text>
+<rect x="80" y="176" width="1440" height="620" rx="28" fill="#F5E9D6"/>
+<text x="116" y="232" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">进程实占的峰值，分三部分</text>
+<text x="116" y="264" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">GB · 越低越好</text>
+<rect x="880" y="213" width="20" height="20" rx="6" fill="#6B4A3D"/>
+<text x="908" y="230" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">加载后静止</text>
+<rect x="1040" y="213" width="20" height="20" rx="6" fill="#6B83E0"/>
+<text x="1068" y="230" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">读完提示词后留着的</text>
+<rect x="1270" y="213" width="20" height="20" rx="6" fill="#E8556B"/>
+<text x="1298" y="230" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">读提示词时临时多出的</text>
+<text x="116" y="316" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">都不开</text>
+<rect x="116" y="330" width="717.615" height="52" rx="10" fill="#6B4A3D"/>
+<text x="474.808" y="364" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#FFF8EE" text-anchor="middle" font-weight="700">3.18</text>
+<rect x="837.615" y="330" width="238.808" height="52" rx="10" fill="#6B83E0"/>
+<text x="957.019" y="364" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#FFF8EE" text-anchor="middle" font-weight="700">1.07</text>
+<rect x="1080.42" y="330" width="191.154" height="52" rx="10" fill="#E8556B"/>
+<text x="1176" y="364" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#FFF8EE" text-anchor="middle" font-weight="700">0.86</text>
+<text x="1287.58" y="365" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">5.11</text>
+<text x="116" y="432" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">只收小 MLX 缓存（64 MB）</text>
+<rect x="116" y="446" width="715.346" height="52" rx="10" fill="#6B4A3D"/>
+<text x="473.673" y="480" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#FFF8EE" text-anchor="middle" font-weight="700">3.17</text>
+<rect x="835.346" y="446" width="241.077" height="52" rx="10" fill="#6B83E0"/>
+<text x="955.885" y="480" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#FFF8EE" text-anchor="middle" font-weight="700">1.08</text>
+<rect x="1080.42" y="446" width="125.346" height="52" rx="10" fill="#E8556B"/>
+<text x="1143.1" y="480" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#FFF8EE" text-anchor="middle" font-weight="700">0.57</text>
+<text x="1221.77" y="481" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">4.82</text>
+<text x="116" y="548" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">只把嵌入表留在文件里</text>
+<rect x="116" y="562" width="595.077" height="52" rx="10" fill="#6B4A3D"/>
+<text x="413.538" y="596" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#FFF8EE" text-anchor="middle" font-weight="700">2.64</text>
+<rect x="715.077" y="562" width="238.808" height="52" rx="10" fill="#6B83E0"/>
+<text x="834.481" y="596" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#FFF8EE" text-anchor="middle" font-weight="700">1.07</text>
+<rect x="957.885" y="562" width="191.154" height="52" rx="10" fill="#E8556B"/>
+<text x="1053.46" y="596" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#FFF8EE" text-anchor="middle" font-weight="700">0.86</text>
+<text x="1165.04" y="597" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">4.57</text>
+<text x="116" y="664" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">都开</text>
+<rect x="116" y="678" width="592.808" height="52" rx="10" fill="#6B4A3D"/>
+<text x="412.404" y="712" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#FFF8EE" text-anchor="middle" font-weight="700">2.63</text>
+<rect x="712.808" y="678" width="241.077" height="52" rx="10" fill="#6B83E0"/>
+<text x="833.346" y="712" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#FFF8EE" text-anchor="middle" font-weight="700">1.08</text>
+<rect x="957.885" y="678" width="125.346" height="52" rx="10" fill="#E8556B"/>
+<text x="1020.56" y="712" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#FFF8EE" text-anchor="middle" font-weight="700">0.57</text>
+<text x="1099.23" y="713" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">4.28</text>
+</svg>

@@ -1,5 +1,0 @@
-experts,table,rest_gb,peak_gb,peak_min_gb,peak_max_gb,prompt_tokens_per_s,prompt_min,prompt_max,decode_tokens_per_s,decode_min,decode_max
-memory,memory,18.16,21.92,21.90,21.92,1977,1953,2002,127.8,93.8,127.8
-memory,files,17.62,21.37,21.37,21.38,1986,1982,1989,124.5,88.0,126.0
-files_4gib,memory,4.06,8.03,8.02,8.03,1135,1008,1150,49.8,23.1,56.2
-files_4gib,files,3.52,7.38,7.38,7.39,1133,1002,1171,55.1,50.4,58.9
