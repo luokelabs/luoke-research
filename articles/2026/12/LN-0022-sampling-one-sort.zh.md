@@ -24,7 +24,7 @@ lang: zh
 summary: "出字基准多用贪心测，请求多带 top-k 和 top-p。螺壳引擎、M3 Ultra 256 GB 上，都开时 Qwen4 比贪心慢 14.1%、27.5%、32.3%（1、4、8 路）；改成一次排序、各行一起算，4、8 路快 22.4%、25.5%，1 路差别在波动以内。预测头开着比关着快 33%。"
 ---
 
-> 这是螺壳实验室的模型工程笔记。出字（解码，decode）速度通常在贪心（greedy，温度 0）下量，实际的请求却大多带着采样参数。本文在[螺壳引擎](https://github.com/luokelabs/luoke-engine)（luoke-engine）上量两件决定出字速度的事：带上 top-k 和 top-p 以后慢多少、能省回多少；Qwen4 的预测头（多 token 预测，MTP）开着比关着快多少。两项改动都在底层运行时 MLX RT 里（[#174](https://github.com/Keith-CY/mlx-rt/pull/174)、[#165](https://github.com/Keith-CY/mlx-rt/pull/165)）。
+> 这是螺壳实验室的模型工程笔记。出字（解码，decode）速度通常在贪心（greedy，温度 0）下量，实际的请求却大多带着采样参数。本文在[螺壳引擎](https://github.com/luokelabs/luoke-engine)（Luoke Engine）上量两件决定出字速度的事：带上 top-k 和 top-p 以后慢多少、能省回多少；Qwen4 的预测头（多 token 预测，MTP）开着比关着快多少。两项改动都在底层运行时 MLX RT 里（[#174](https://github.com/Keith-CY/mlx-rt/pull/174)、[#165](https://github.com/Keith-CY/mlx-rt/pull/165)）。
 
 ## 结论
 

@@ -24,7 +24,7 @@ lang: zh
 summary: "螺壳引擎在 M6 32 GB 上用 Qwen4-35B-A3B 读 2 万 token 的提示词，进程实占从 3.18 GB 涨到 5.11 GB。嵌入表留在文件里、读提示词时收小 MLX 缓存，两个开关一起把峰值压到 4.28 GB；专家映射着用、片长 1,024 时读提示词慢 8%，答复不变。"
 ---
 
-> 这是螺壳实验室的模型工程笔记，接着[《Mac 上用 MLX 跑本地模型，内存去哪了》](LN-0006-mlx-memory-long-prompts-and-unload.zh.md)和[《Qwen4-35B-A3B 进程峰值不到 6 GB：专家留在 SSD 上》](LN-0007-qwen4-35b-experts-on-ssd.zh.md)往下写。专家留在文件里以后，[螺壳引擎](https://github.com/luokelabs/luoke-engine)（luoke-engine）加载完模型静止时只占 3.18 GB，内存最高的时刻是读长提示词（预填充，prefill）的那一会儿。这篇回答三件事：那个峰值里有哪几部分，两个开关各省多少、各付多少速度，片长（分片长度，chunk size）怎么在峰值和速度之间取舍。两个开关的实现在底层运行时 MLX RT 里（[#173](https://github.com/Keith-CY/mlx-rt/pull/173)、[#177](https://github.com/Keith-CY/mlx-rt/pull/177)）。
+> 这是螺壳实验室的模型工程笔记，接着[《Mac 上用 MLX 跑本地模型，内存去哪了》](LN-0006-mlx-memory-long-prompts-and-unload.zh.md)和[《Qwen4-35B-A3B 进程峰值不到 6 GB：专家留在 SSD 上》](LN-0007-qwen4-35b-experts-on-ssd.zh.md)往下写。专家留在文件里以后，[螺壳引擎](https://github.com/luokelabs/luoke-engine)（Luoke Engine）加载完模型静止时只占 3.18 GB，内存最高的时刻是读长提示词（预填充，prefill）的那一会儿。这篇回答三件事：那个峰值里有哪几部分，两个开关各省多少、各付多少速度，片长（分片长度，chunk size）怎么在峰值和速度之间取舍。两个开关的实现在底层运行时 MLX RT 里（[#173](https://github.com/Keith-CY/mlx-rt/pull/173)、[#177](https://github.com/Keith-CY/mlx-rt/pull/177)）。
 
 ## 结论
 

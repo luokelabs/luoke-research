@@ -1,6 +1,6 @@
 # LN-0021 的数据
 
-螺壳引擎（luoke-engine）在 M6 32 GB 上的测量。模型是 `mlx-community/Qwen4-35B-A3B-oQ3e-mtp`，预测头开着，专家留在文件里映射着用（`--qwen4-experts-gb 4`）；每次新起一个引擎，读一条 19,990 token 的冷提示词，出 256 个 token。`build` 列是引擎的版本和它底下运行时的版本，所有行是同一个可执行文件。`options` 列：`neither` 是默认，`prompt_mlx_cache` 是 `--prompt-mlx-cache-mb 64`，`embedding_in_files` 是 `--qwen4-embedding-in-files`，`both` 是两个都开。峰值是进程实占的生命期最大值，GB 是十进制的。带 `_min`、`_max` 的列是各次里的最小和最大，同名的列是中位数。`decode_peak_gb` 是出字期间进程实占的最高值；`distinct_answers` 是这一组各次里不同答复的个数。
+螺壳引擎（Luoke Engine）在 M6 32 GB 上的测量。模型是 `mlx-community/Qwen4-35B-A3B-oQ3e-mtp`，预测头开着，专家留在文件里映射着用（`--qwen4-experts-gb 4`）；每次新起一个引擎，读一条 19,990 token 的冷提示词，出 256 个 token。`build` 列是引擎的版本和它底下运行时的版本，所有行是同一个可执行文件。`options` 列：`neither` 是默认，`prompt_mlx_cache` 是 `--prompt-mlx-cache-mb 64`，`embedding_in_files` 是 `--qwen4-embedding-in-files`，`both` 是两个都开。峰值是进程实占的生命期最大值，GB 是十进制的。带 `_min`、`_max` 的列是各次里的最小和最大，同名的列是中位数。`decode_peak_gb` 是出字期间进程实占的最高值；`distinct_answers` 是这一组各次里不同答复的个数。
 
 | 文件 | 内容 |
 |---|---|
@@ -13,7 +13,7 @@
 
 # Data for LN-0021
 
-Measurements of Luoke Engine (`luoke-engine`) on an M6 32 GB. The model is `mlx-community/Qwen4-35B-A3B-oQ3e-mtp` with the MTP head on and the experts memory-mapped from disk (`--qwen4-experts-gb 4`); every run starts a fresh engine, prefills one cold 19,990-token prompt and generates 256 tokens. The `build` column gives the engine version and the version of the runtime under it; every row comes from the same binary. In the `options` column, `neither` is the default, `prompt_mlx_cache` is `--prompt-mlx-cache-mb 64`, `embedding_in_files` is `--qwen4-embedding-in-files`, and `both` is the two together. The peak is the lifetime maximum of the process footprint, in decimal GB. Columns ending in `_min` and `_max` are the lowest and highest run and the column of the same name is the median. `decode_peak_gb` is the highest process footprint while decoding; `distinct_answers` is the number of different responses among the runs of a configuration.
+Measurements of Luoke Engine on an M6 32 GB. The model is `mlx-community/Qwen4-35B-A3B-oQ3e-mtp` with the MTP head on and the experts memory-mapped from disk (`--qwen4-experts-gb 4`); every run starts a fresh engine, prefills one cold 19,990-token prompt and generates 256 tokens. The `build` column gives the engine version and the version of the runtime under it; every row comes from the same binary. In the `options` column, `neither` is the default, `prompt_mlx_cache` is `--prompt-mlx-cache-mb 64`, `embedding_in_files` is `--qwen4-embedding-in-files`, and `both` is the two together. The peak is the lifetime maximum of the process footprint, in decimal GB. Columns ending in `_min` and `_max` are the lowest and highest run and the column of the same name is the median. `decode_peak_gb` is the highest process footprint while decoding; `distinct_answers` is the number of different responses among the runs of a configuration.
 
 | File | Contents |
 |---|---|

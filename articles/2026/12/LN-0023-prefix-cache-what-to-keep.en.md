@@ -26,7 +26,7 @@ summary: "Eight requests start with the same 8,000-token document. On an M3 Ultr
 
 > An engineering note from Luoke Labs.
 
-Send [Luoke Engine](https://github.com/luokelabs/luoke-engine) (`luoke-engine`) 8 requests that each start with the same 8,000-token document, followed by 40 tokens of their own. One by one, all 8 are answered in 8.03 s. Sent concurrently, they take 28.52 s. The prefix cache is on the whole time.
+Send [Luoke Engine](https://github.com/luokelabs/luoke-engine) 8 requests that each start with the same 8,000-token document, followed by 40 tokens of their own. One by one, all 8 are answered in 8.03 s. Sent concurrently, they take 28.52 s. The prefix cache is on the whole time.
 
 The reason: a prefix cache can only serve what has already been prefilled. When the 8 arrive together, the first has prefilled just the first 1,024 tokens of the document when the other 7 pick up behind it, and each of them prefills the remaining 7,016 tokens itself. With later requests waiting for the first to finish the shared part (the change is in the underlying runtime, MLX RT: [#188](https://github.com/Keith-CY/mlx-rt/pull/188)), concurrent takes 7.43 s, less than one by one.
 

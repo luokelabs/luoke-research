@@ -26,7 +26,7 @@ summary: "8 条请求开头是同一份 8,000 token 的文档。M3 Ultra 256 GB 
 
 > 这是螺壳实验室的模型工程笔记。
 
-给 [螺壳引擎](https://github.com/luokelabs/luoke-engine)（luoke-engine）发 8 条请求，每条开头都是同一份 8,000 token 的文档，后面各跟 40 个自己的 token。一条一条发，全部答完用 8.03 秒。同时发，用了 28.52 秒。前缀缓存（prefix cache）一直开着。
+给 [螺壳引擎](https://github.com/luokelabs/luoke-engine)（Luoke Engine）发 8 条请求，每条开头都是同一份 8,000 token 的文档，后面各跟 40 个自己的 token。一条一条发，全部答完用 8.03 秒。同时发，用了 28.52 秒。前缀缓存（prefix cache）一直开着。
 
 慢在哪里：前缀缓存只能给出已经读完的内容。8 条同时到的时候，第一条才读完这份文档的头 1,024 个 token（读提示词，即预填充，prefill），其余 7 条已经接在后面，各自把剩下的 7,016 个读了一遍。让后到的等第一条把共同的部分读完再接（改动在底层运行时 MLX RT 里，[#188](https://github.com/Keith-CY/mlx-rt/pull/188)），同时发用 7.43 秒，比一条一条发还快。
 

@@ -24,7 +24,7 @@ lang: en
 summary: "Decoding benchmarks usually run greedy, but real requests set top-k and top-p. On Luoke Engine on an M3 Ultra 256 GB, Qwen4-35B-A3B with both filters on decodes 14.1%, 27.5% and 32.3% slower than greedy at 1, 4 and 8 concurrent requests. Sorting once for both filters and batching the rows makes 4 and 8 concurrent requests 22.4% and 25.5% faster; at 1 the difference is within run-to-run variation. With its prediction head on, Qwen4 decodes single requests 33% faster."
 ---
 
-> A model engineering note from Luoke Labs. Decoding speed is usually benchmarked at temperature 0, but most real requests set sampling parameters. This note measures two things that set decoding speed on [Luoke Engine](https://github.com/luokelabs/luoke-engine) (`luoke-engine`): how much top-k and top-p cost and how much of that can be recovered, and how much Qwen4's multi-token prediction (MTP) head adds. Both changes are in the underlying runtime, MLX RT ([#174](https://github.com/Keith-CY/mlx-rt/pull/174), [#165](https://github.com/Keith-CY/mlx-rt/pull/165)).
+> A model engineering note from Luoke Labs. Decoding speed is usually benchmarked at temperature 0, but most real requests set sampling parameters. This note measures two things that set decoding speed on [Luoke Engine](https://github.com/luokelabs/luoke-engine): how much top-k and top-p cost and how much of that can be recovered, and how much Qwen4's multi-token prediction (MTP) head adds. Both changes are in the underlying runtime, MLX RT ([#174](https://github.com/Keith-CY/mlx-rt/pull/174), [#165](https://github.com/Keith-CY/mlx-rt/pull/165)).
 
 ## Conclusions
 
