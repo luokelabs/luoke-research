@@ -1,0 +1,10 @@
+machine,model,setting,clients,tokens_per_s
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,greedy,1,140.7
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,greedy,4,275.7
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,greedy,8,300.2
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,temperature,1,130.3
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,temperature,4,264.3
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,temperature,8,287.1
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,top-k + top-p,1,115.7
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,top-k + top-p,4,203.4
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,top-k + top-p,8,211.6

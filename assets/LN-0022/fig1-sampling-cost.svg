@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0.0" y="0.0" width="1600.0" height="900.0" rx="0" fill="#FDF4E4"/>
+<text x="80.0" y="96.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">两个过滤都开，Qwen4 出字 <tspan fill="#E8556B">比贪心慢 18–30%</tspan></text>
+<text x="80.0" y="138.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">M3 Ultra 256 GB · Qwen4-35B-A3B · 每路 200 个 token · 各路 token/秒加总 · 3 遍取中位</text>
+<rect x="80.0" y="176.0" width="1440.0" height="620.0" rx="28" fill="#F5E9D6"/>
+<text x="116.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">出字速度，按同时在写的路数</text>
+<text x="116.0" y="264.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">token/秒 · 越高越快</text>
+<rect x="820.0" y="214.0" width="34.0" height="18.0" rx="9" fill="#B8A696"/>
+<text x="866.0" y="230.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">贪心（温度 0）</text>
+<rect x="1020.0" y="214.0" width="34.0" height="18.0" rx="9" fill="#E8556B"/>
+<text x="1066.0" y="230.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">温度 0.7、top-k 20、top-p 0.8</text>
+<text x="116.0" y="372.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">1 路</text>
+<rect x="250.0" y="310.0" width="459.3" height="48.0" rx="10" fill="#B8A696"/>
+<text x="723.3" y="343.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">140.7</text>
+<rect x="250.0" y="368.0" width="377.7" height="48.0" rx="10" fill="#E8556B"/>
+<text x="641.7" y="401.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">115.7</text>
+<text x="733.7" y="401.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#E8556B" text-anchor="start" font-weight="700">−18%</text>
+<text x="116.0" y="528.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">4 路</text>
+<rect x="250.0" y="466.0" width="900.0" height="48.0" rx="10" fill="#B8A696"/>
+<text x="1164.0" y="499.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">275.7</text>
+<rect x="250.0" y="524.0" width="664.0" height="48.0" rx="10" fill="#E8556B"/>
+<text x="928.0" y="557.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">203.4</text>
+<text x="1020.0" y="557.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#E8556B" text-anchor="start" font-weight="700">−26%</text>
+<text x="116.0" y="684.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">8 路</text>
+<rect x="250.0" y="622.0" width="980.0" height="48.0" rx="10" fill="#B8A696"/>
+<text x="1244.0" y="655.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">300.2</text>
+<rect x="250.0" y="680.0" width="690.8" height="48.0" rx="10" fill="#E8556B"/>
+<text x="954.8" y="713.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">211.6</text>
+<text x="1046.8" y="713.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#E8556B" text-anchor="start" font-weight="700">−30%</text>
+</svg>

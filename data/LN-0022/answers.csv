@@ -1,0 +1,7 @@
+model,comparison,requests,identical
+Qwen4-35B-A3B-oQ3e-mtp,before vs after,27,27
+Qwen3.5-9B-4bit,before vs after,27,27
+Qwen4-35B-A3B-oQ3e-mtp,before repeated on one server,27,24
+Qwen4-35B-A3B-oQ3e-mtp,after repeated on one server,27,24
+Qwen3.5-9B-4bit,before repeated on one server,27,27
+Qwen3.5-9B-4bit,after repeated on one server,27,27
