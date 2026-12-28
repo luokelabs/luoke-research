@@ -1,7 +1,7 @@
 ---
 id: LN-0022
-title: "Sorting once for top-k and top-p speeds sampled Qwen4 by 16–22%"
-subtitle: "M3 Ultra 256 GB, 1, 4 and 8 clients: both filters on used to cost 18–30% against greedy; seeded streams are unchanged in 27 of 27."
+title: "Why is Qwen4 up to 30% slower once top-k and top-p are on?"
+subtitle: "Each row sorted 248,320 scores twice; with one sort, both filters on is 16–22% faster on an M3 Ultra 256 GB and seeded streams are unchanged in 27 of 27."
 date: 2026-12-28
 updated: 2026-12-28
 type: 测量
