@@ -1,9 +1,0 @@
-piece_tokens,table,peak_gb,prompt_tokens_per_s
-256,memory,4.997,708
-256,files,4.458,701
-512,memory,5.545,948
-512,files,5.006,954
-1024,memory,6.766,1227
-1024,files,6.229,1219
-2048,memory,9.375,1487
-2048,files,8.840,1479

@@ -1,0 +1,33 @@
+machine,comparison,prompts,differing
+M3 Ultra 256 GB,"before vs after (head on), start 1",48,0
+M3 Ultra 256 GB,"after vs today (head on), start 1",48,0
+M3 Ultra 256 GB,before: start 1 vs start 2 (head on),48,0
+M3 Ultra 256 GB,before: start 1 vs start 3 (head on),48,0
+M3 Ultra 256 GB,after: start 1 vs start 2 (head on),48,0
+M3 Ultra 256 GB,after: start 1 vs start 3 (head on),48,0
+M3 Ultra 256 GB,today: start 1 vs start 2 (head on),48,0
+M3 Ultra 256 GB,today: start 1 vs start 3 (head on),48,0
+M3 Ultra 256 GB,"before vs after (head off), start 1",48,0
+M3 Ultra 256 GB,"after vs today (head off), start 1",48,0
+M3 Ultra 256 GB,before: start 1 vs start 2 (head off),48,0
+M3 Ultra 256 GB,after: start 1 vs start 2 (head off),48,0
+M3 Ultra 256 GB,today: start 1 vs start 2 (head off),48,0
+M3 Ultra 256 GB,"before: head on vs head off, start 1",48,48
+M3 Ultra 256 GB,"after: head on vs head off, start 1",48,48
+M3 Ultra 256 GB,"today: head on vs head off, start 1",48,48
+M6 32 GB,"before vs after (head on), start 1",48,0
+M6 32 GB,"after vs today (head on), start 1",48,0
+M6 32 GB,before: start 1 vs start 2 (head on),48,0
+M6 32 GB,before: start 1 vs start 3 (head on),48,0
+M6 32 GB,after: start 1 vs start 2 (head on),48,0
+M6 32 GB,after: start 1 vs start 3 (head on),48,0
+M6 32 GB,today: start 1 vs start 2 (head on),48,0
+M6 32 GB,today: start 1 vs start 3 (head on),48,0
+M6 32 GB,"before vs after (head off), start 1",48,0
+M6 32 GB,"after vs today (head off), start 1",48,0
+M6 32 GB,before: start 1 vs start 2 (head off),48,0
+M6 32 GB,after: start 1 vs start 2 (head off),48,0
+M6 32 GB,today: start 1 vs start 2 (head off),48,0
+M6 32 GB,"before: head on vs head off, start 1",48,48
+M6 32 GB,"after: head on vs head off, start 1",48,48
+M6 32 GB,"today: head on vs head off, start 1",48,48

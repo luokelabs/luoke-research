@@ -1,5 +1,0 @@
-files,file_mib,build,write_gib_per_s_median,write_gib_per_s_min,write_gib_per_s_max,read_gib_per_s_median,read_gib_per_s_min,read_gib_per_s_max,plain_read_gib_per_s
-48,64,before,1.49,0.91,1.52,1.56,1.35,1.56,6.3
-48,64,after,4.74,4.67,4.76,5.01,5.00,5.35,6.3
-2048,1,before,1.23,1.21,1.38,1.82,1.63,1.82,16.0
-2048,1,after,3.62,3.32,3.64,9.03,8.78,9.29,16.0

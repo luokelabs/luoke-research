@@ -1,7 +1,0 @@
-machine,model,clients,setting,tokens_per_s,min_tokens_per_s,max_tokens_per_s
-M6 32 GB,Qwen4-35B-A3B-oQ3e-mtp,1,greedy,61.0,55.5,63.0
-M6 32 GB,Qwen4-35B-A3B-oQ3e-mtp,1,top-k + top-p before,54.3,52.2,54.9
-M6 32 GB,Qwen4-35B-A3B-oQ3e-mtp,1,top-k + top-p prototype,55.5,53.9,56.7
-M6 32 GB,Qwen4-35B-A3B-oQ3e-mtp,4,greedy,115.0,113.3,121.6
-M6 32 GB,Qwen4-35B-A3B-oQ3e-mtp,4,top-k + top-p before,97.2,92.7,98.1
-M6 32 GB,Qwen4-35B-A3B-oQ3e-mtp,4,top-k + top-p prototype,110.7,105.8,115.4

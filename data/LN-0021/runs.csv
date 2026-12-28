@@ -1,0 +1,55 @@
+hardware,build,set,machine_shared,options,chunk_tokens,run,serve_flags,prompt_tokens,cached_tokens,completion_tokens,rest_bytes,peak_bytes,decode_peak_bytes,weight_bytes,first_token_s,prompt_tokens_per_s,decode_tokens_per_s,answer_sha256
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),combinations,yes,neither,1024,1,,19990,0,256,3178793984,5108699096,4249620464,3071495096,21.44,932.4,47.94,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),combinations,yes,both,1024,1,--qwen4-embedding-in-files --prompt-mlx-cache-mb 64,19990,0,256,2624965248,4249701856,3710176760,2531150776,23.291,858.3,47.59,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),combinations,yes,prompt_mlx_cache,1024,1,--prompt-mlx-cache-mb 64,19990,0,256,3165817928,4816932728,4249571264,3071495096,23.304,857.8,47.97,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),combinations,yes,embedding_in_files,1024,1,--qwen4-embedding-in-files,19990,0,256,2637630152,4566912648,3707997856,2531150776,21.358,935.9,47.74,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),combinations,yes,both,1024,2,--qwen4-embedding-in-files --prompt-mlx-cache-mb 64,19990,0,256,2625931904,4278259144,3709226488,2531150776,23.172,862.7,47.42,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),combinations,yes,embedding_in_files,1024,2,--qwen4-embedding-in-files,19990,0,256,2638023344,4569288328,3711110816,2531150776,21.45,931.9,47.6,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),combinations,yes,neither,1024,2,,19990,0,256,3179007000,5109993552,4250685544,3071495096,21.551,927.6,47.92,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),combinations,yes,prompt_mlx_cache,1024,2,--prompt-mlx-cache-mb 64,19990,0,256,3165719648,4788981624,4248621040,3071495096,23.535,849.4,46.15,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),combinations,yes,embedding_in_files,1024,3,--qwen4-embedding-in-files,19990,0,256,2637318880,4567584464,3709144760,2531150776,21.448,932.0,47.61,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),combinations,yes,prompt_mlx_cache,1024,3,--prompt-mlx-cache-mb 64,19990,0,256,3178974208,4719988576,4249309096,3071495096,23.322,857.1,48.02,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),combinations,yes,both,1024,3,--qwen4-embedding-in-files --prompt-mlx-cache-mb 64,19990,0,256,2637646560,4234841616,3710062120,2531150776,23.284,858.5,47.8,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),combinations,yes,neither,1024,3,,19990,0,256,3178449920,5109026848,4250062928,3071495096,21.504,929.6,47.71,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),combinations,no,neither,1024,4,,19990,0,256,3180203008,5110550608,4251111504,3071495096,18.777,1064.6,49.33,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),combinations,no,both,1024,4,--qwen4-embedding-in-files --prompt-mlx-cache-mb 64,19990,0,256,2640841368,4296723888,3711356432,2531150776,20.506,974.8,47.87,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),combinations,no,prompt_mlx_cache,1024,4,--prompt-mlx-cache-mb 64,19990,0,256,3179252760,4814147472,4250177376,3071495096,21.143,945.5,45.11,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),combinations,no,embedding_in_files,1024,4,--qwen4-embedding-in-files,19990,0,256,2638547584,4569058880,3710095008,2531150776,19.084,1047.5,48.52,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),combinations,no,both,1024,5,--qwen4-embedding-in-files --prompt-mlx-cache-mb 64,19990,0,256,2627652272,4276424160,3711552992,2531150776,21.194,943.2,46.3,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),combinations,no,embedding_in_files,1024,5,--qwen4-embedding-in-files,19990,0,256,2625260184,4569665256,3711340264,2531150776,19.147,1044.0,48.58,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),combinations,no,neither,1024,5,,19990,0,256,3167407152,5109534872,4250341552,3071495096,19.03,1050.5,48.12,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),combinations,no,prompt_mlx_cache,1024,5,--prompt-mlx-cache-mb 64,19990,0,256,3178531912,4833890072,4248407928,3071495096,20.679,966.7,48.75,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),combinations,no,embedding_in_files,1024,6,--qwen4-embedding-in-files,19990,0,256,2637925016,4568796784,3710537376,2531150776,19.036,1050.1,48.4,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),combinations,no,prompt_mlx_cache,1024,6,--prompt-mlx-cache-mb 64,19990,0,256,3166440520,4817014528,4249931712,3071495096,20.862,958.2,48.36,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),combinations,no,both,1024,6,--qwen4-embedding-in-files --prompt-mlx-cache-mb 64,19990,0,256,2638858952,4291448216,3709226536,2531150776,20.628,969.1,48.88,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),combinations,no,neither,1024,6,,19990,0,256,3180137496,5109764176,4250783848,3071495096,18.903,1057.5,49.51,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),chunk-size,yes,neither,512,1,--prefill-step-size 512,19990,0,256,3166424064,4638035856,4248702936,3071495096,27.432,728.7,47.87,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),chunk-size,yes,both,512,1,--qwen4-embedding-in-files --prompt-mlx-cache-mb 64 --prefill-step-size 512,19990,0,256,2624719512,3980807696,3709963840,2531150776,26.99,740.7,47.72,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),chunk-size,yes,neither,2048,1,--prefill-step-size 2048,19990,0,256,3178712064,5627760648,4249292856,3071495096,17.386,1149.8,47.6,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),chunk-size,yes,both,2048,1,--qwen4-embedding-in-files --prompt-mlx-cache-mb 64 --prefill-step-size 2048,19990,0,256,2638285392,4629548416,3711585808,2531150776,18.295,1092.6,47.49,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),chunk-size,yes,both,2048,2,--qwen4-embedding-in-files --prompt-mlx-cache-mb 64 --prefill-step-size 2048,19990,0,256,2637564616,4582673792,3710340552,2531150776,18.24,1096.0,47.6,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),chunk-size,yes,neither,2048,2,--prefill-step-size 2048,19990,0,256,3166080024,5628006504,4251816208,3071495096,17.239,1159.6,47.42,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),chunk-size,yes,both,512,2,--qwen4-embedding-in-files --prompt-mlx-cache-mb 64 --prefill-step-size 512,19990,0,256,2638187184,3981233752,3710930496,2531150776,27.194,735.1,47.67,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),chunk-size,yes,neither,512,2,--prefill-step-size 512,19990,0,256,3165572072,4637101992,4248080392,3071495096,26.104,765.8,47.55,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),chunk-size,yes,neither,512,3,--prefill-step-size 512,19990,0,256,3176287304,4637364136,4248506328,3071495096,26.022,768.2,47.83,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),chunk-size,yes,both,512,3,--qwen4-embedding-in-files --prompt-mlx-cache-mb 64 --prefill-step-size 512,19990,0,256,2637613768,4031860240,3710848552,2531150776,27.178,735.5,47.4,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),chunk-size,yes,neither,2048,3,--prefill-step-size 2048,19990,0,256,3165621248,5627842712,4249063624,3071495096,16.961,1178.6,47.56,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),chunk-size,yes,both,2048,3,--qwen4-embedding-in-files --prompt-mlx-cache-mb 64 --prefill-step-size 2048,19990,0,256,2627275488,4649930160,3711569376,2531150776,18.159,1100.9,48.1,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),disk-tier-off,no,neither,1024,1,--prefix-disk-mb 0,19990,0,256,3178728520,5308927600,4514451152,3071495096,20.523,974.0,48.83,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),disk-tier-off,no,both,1024,1,--qwen4-embedding-in-files --prompt-mlx-cache-mb 64 --prefix-disk-mb 0,19990,0,256,2637367984,4491349160,3975286048,2531150776,20.496,975.3,49.24,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),disk-tier-off,no,prompt_mlx_cache,1024,1,--prompt-mlx-cache-mb 64 --prefix-disk-mb 0,19990,0,256,3165752392,5115432488,4513894096,3071495096,21.867,914.2,48.92,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),disk-tier-off,no,embedding_in_files,1024,1,--qwen4-embedding-in-files --prefix-disk-mb 0,19990,0,256,2639432416,4767698376,3975548384,2531150776,18.787,1064.0,49.15,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),disk-tier-off,no,both,1024,2,--qwen4-embedding-in-files --prompt-mlx-cache-mb 64 --prefix-disk-mb 0,19990,0,256,2639088352,4492823816,3975564648,2531150776,20.323,983.6,49.23,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),disk-tier-off,no,embedding_in_files,1024,2,--qwen4-embedding-in-files --prefix-disk-mb 0,19990,0,256,2639170200,4767632744,3975728512,2531150776,18.759,1065.6,49.24,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),disk-tier-off,no,neither,1024,2,--prefix-disk-mb 0,19990,0,256,3179990016,5308092112,4514533120,3071495096,18.744,1066.5,49.58,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),disk-tier-off,no,prompt_mlx_cache,1024,2,--prompt-mlx-cache-mb 64 --prefix-disk-mb 0,19990,0,256,3179596824,5033610816,4515679904,3071495096,20.287,985.4,49.49,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),disk-tier-off,no,embedding_in_files,1024,3,--qwen4-embedding-in-files --prefix-disk-mb 0,19990,0,256,2638727856,4767796560,3975777760,2531150776,18.78,1064.4,49.07,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),disk-tier-off,no,prompt_mlx_cache,1024,3,--prompt-mlx-cache-mb 64 --prefix-disk-mb 0,19990,0,256,3179564080,5033315904,4515729080,3071495096,20.272,986.1,49.65,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),disk-tier-off,no,both,1024,3,--qwen4-embedding-in-files --prompt-mlx-cache-mb 64 --prefix-disk-mb 0,19990,0,256,2640120520,4494232720,3974925576,2531150776,20.282,985.6,49.32,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),disk-tier-off,no,neither,1024,3,--prefix-disk-mb 0,19990,0,256,3179727944,5307928248,4514926336,3071495096,18.774,1064.8,49.29,1149f27502b6
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),second-prompt,no,neither,1024,1,,19990,0,256,3168062536,5111287888,4262629552,3071495096,18.881,1058.7,49.03,43b95127c305
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),second-prompt,no,both,1024,1,--qwen4-embedding-in-files --prompt-mlx-cache-mb 64,19990,0,256,2639940248,4290727368,3711438376,2531150776,20.524,974.0,49.19,43b95127c305
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),second-prompt,no,embedding_in_files,1024,1,--qwen4-embedding-in-files,19990,0,256,2637695712,4569222888,3709128472,2531150776,18.896,1057.9,49.29,43b95127c305
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),second-prompt,no,prompt_mlx_cache,1024,1,--prompt-mlx-cache-mb 64,19990,0,256,3182070784,4830973768,4251848616,3071495096,20.578,971.4,49.59,43b95127c305
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),second-prompt,no,neither,512,1,--prefill-step-size 512,19990,0,256,3166342240,4637577176,4248440840,3071495096,23.729,842.4,49.25,43b95127c305
+M6 32 GB,luoke-engine main (MLX RT 0.3.5),second-prompt,no,neither,2048,1,--prefill-step-size 2048,19990,0,256,3165916184,5627416776,4248981704,3071495096,16.379,1220.5,49.12,43b95127c305

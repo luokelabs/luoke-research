@@ -1,5 +1,0 @@
-options,fit_memory_gib,fit_memory_gb,piece_tokens,predicted_gb,peak_gb,peak_min_gb,peak_max_gb,prompt_tokens_per_s,prompt_min,prompt_max,decode_tokens_per_s,decode_min,decode_max
-both,5.5,5.91,512,5.90,5.66,5.66,5.67,819,740,824,58.2,57.8,58.3
-both,,,2048,,7.33,7.33,7.33,1375,1373,1377,59.6,59.3,59.7
-neither,7,7.52,704,7.50,7.46,7.45,7.46,1062,1061,1064,59.1,58.8,59.2
-neither,,,2048,,10.08,10.06,10.10,1422,1421,1423,60.4,60.3,60.4

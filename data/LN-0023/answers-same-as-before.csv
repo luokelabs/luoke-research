@@ -1,0 +1,68 @@
+model,cache_flags,case,run,requests,after_same_as_before,today_same_as_before
+Qwen3.5-9B-4bit,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000x4-together,1,4,4,4
+Qwen3.5-9B-4bit,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000x4-together,2,4,4,4
+Qwen3.5-9B-4bit,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000x8-together,1,8,8,8
+Qwen3.5-9B-4bit,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000x8-together,2,8,7,7
+Qwen3.5-9B-4bit,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x4-together,1,4,2,3
+Qwen3.5-9B-4bit,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x4-together,2,4,4,4
+Qwen3.5-9B-4bit,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x8-onebyone,1,8,8,8
+Qwen3.5-9B-4bit,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x8-onebyone,2,8,8,8
+Qwen3.5-9B-4bit,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x8-together,1,8,7,8
+Qwen3.5-9B-4bit,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x8-together,2,8,7,7
+Qwen3.5-9B-4bit,--prefix-cache-mb 16384 --prefix-disk-mb 0,beside-8000x8+2,1,10,8,9
+Qwen3.5-9B-4bit,--prefix-cache-mb 16384 --prefix-disk-mb 0,beside-8000x8+2,2,10,9,7
+Qwen3.5-9B-4bit,--prefix-cache-mb 16384 --prefix-disk-mb 0,unshared-8000x4-together,1,4,4,4
+Qwen3.5-9B-4bit,--prefix-cache-mb 16384 --prefix-disk-mb 0,unshared-8000x4-together,2,4,4,4
+Qwen3.5-9B-4bit,"defaults (512 MB prefix cache, disk tier on)",8000x8-onebyone,1,8,8,8
+Qwen3.5-9B-4bit,"defaults (512 MB prefix cache, disk tier on)",8000x8-together,1,8,7,7
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000x4-onebyone,1,4,4,4
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000x4-onebyone,2,4,4,4
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000x4-onebyone,3,4,4,4
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000x4-together,1,4,3,2
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000x4-together,2,4,2,2
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000x4-together,3,4,3,3
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000x8-onebyone,1,8,8,8
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000x8-onebyone,2,8,8,8
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000x8-onebyone,3,8,8,8
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000x8-together,1,8,4,4
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000x8-together,2,8,4,4
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000x8-together,3,8,4,3
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x4-onebyone,1,4,4,4
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x4-onebyone,2,4,4,4
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x4-onebyone,3,4,4,4
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x4-together,1,4,0,0
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x4-together,2,4,0,0
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x4-together,3,4,0,0
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x8-onebyone,1,8,8,8
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x8-onebyone,2,8,8,8
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x8-onebyone,3,8,8,8
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x8-together,1,8,0,1
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x8-together,2,8,1,0
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x8-together,3,8,0,0
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,beside-8000x8+2,1,10,2,3
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,beside-8000x8+2,2,10,5,5
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,beside-8000x8+2,3,10,3,5
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,unshared-8000x4-together,1,4,1,4
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,unshared-8000x4-together,2,4,1,1
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,unshared-8000x4-together,3,4,1,2
+Qwen4-35B-A3B-oQ3e-mtp,"defaults (512 MB prefix cache, disk tier on)",8000x8-onebyone,1,8,8,8
+Qwen4-35B-A3B-oQ3e-mtp,"defaults (512 MB prefix cache, disk tier on)",8000x8-onebyone,2,8,8,8
+Qwen4-35B-A3B-oQ3e-mtp,"defaults (512 MB prefix cache, disk tier on)",8000x8-onebyone,3,8,8,8
+Qwen4-35B-A3B-oQ3e-mtp,"defaults (512 MB prefix cache, disk tier on)",8000x8-together,1,8,1,0
+Qwen4-35B-A3B-oQ3e-mtp,"defaults (512 MB prefix cache, disk tier on)",8000x8-together,2,8,1,0
+Qwen4-35B-A3B-oQ3e-mtp,"defaults (512 MB prefix cache, disk tier on)",8000x8-together,3,8,1,1
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000x4-together-system,1,4,0,0
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000x4-together-system,2,4,0,0
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000x4-together-system,3,4,0,0
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000x8-together-system,1,8,1,1
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000x8-together-system,2,8,1,1
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,2000x8-together-system,3,8,1,1
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x4-together-system,1,4,0,0
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x4-together-system,2,4,0,0
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x4-together-system,3,4,0,0
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x8-onebyone-system,1,8,8,8
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x8-onebyone-system,2,8,8,8
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x8-onebyone-system,3,8,8,8
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x8-together-system,1,8,2,2
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x8-together-system,2,8,2,2
+Qwen4-35B-A3B-oQ3e-mtp,--prefix-cache-mb 16384 --prefix-disk-mb 0,8000x8-together-system,3,8,3,3

@@ -1,7 +1,7 @@
-machine,model,clients,before_vs_greedy_pct,after_vs_greedy_pct
-M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,1,-18.7,-4.2
-M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,4,-22.9,-8.7
-M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,8,-29.7,-13.5
-M3 Ultra 256 GB,Qwen3.5-9B-4bit,1,-6.5,-4.0
-M3 Ultra 256 GB,Qwen3.5-9B-4bit,4,-13.5,-5.4
-M3 Ultra 256 GB,Qwen3.5-9B-4bit,8,-23.2,-8.8
+machine,model,clients,before_vs_greedy_pct,after_vs_greedy_pct,today_vs_greedy_pct
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,1,-14.1,-13.6,-8.0
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,4,-27.5,-9.4,-13.2
+M3 Ultra 256 GB,Qwen4-35B-A3B-oQ3e-mtp,8,-32.3,-15.6,-16.9
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,1,-6.8,-5.0,-4.8
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,4,-12.7,-5.9,-5.8
+M3 Ultra 256 GB,Qwen3.5-9B-4bit,8,-23.9,-8.9,-8.8

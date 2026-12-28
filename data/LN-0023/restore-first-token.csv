@@ -1,7 +1,19 @@
-request,tokens_from_files,files_mb,build,reads,first_token_s_median,first_token_s_min,first_token_s_max
-prefix from files,16384,448,before,11,0.580,0.555,0.726
-prefix from files,16384,448,after,12,0.422,0.387,0.556
-another prompt,1536,102,before,9,0.363,0.361,0.735
-another prompt,1536,102,after,9,0.329,0.320,0.361
-prompt read cold,0,,before,,8.98,8.98,10.65
-prompt read cold,0,,after,,8.98,8.97,9.17
+request,phase,prompt_tokens,tokens_resumed,build,mlx_rt,reads,first_token_s_median,first_token_s_min,first_token_s_max,answers_differing_from_before
+long prefix,cold,16421,0,before,5edd552,3,8.017,7.999,8.026,0
+another prompt,cold,2038,0,before,5edd552,3,1.006,1.005,1.011,0
+long prefix,same server,16415/16423/16424,16384,before,5edd552,12,0.144,0.117,0.159,0
+another prompt,same server,2020/2025/2032/2035,1568,before,5edd552,12,0.347,0.274,0.375,0
+long prefix,after restart,16416/16422,16384,before,5edd552,6,0.547,0.530,0.569,0
+another prompt,after restart,2021/2039,1568,before,5edd552,6,0.357,0.330,0.526,0
+long prefix,cold,16421,0,after,0233307,3,8.005,8.004,8.045,0
+another prompt,cold,2038,0,after,0233307,3,1.014,1.014,1.016,0
+long prefix,same server,16415/16423/16424,16384,after,0233307,12,0.107,0.080,0.113,0
+another prompt,same server,2020/2025/2032/2035,1568,after,0233307,12,0.297,0.275,0.313,0
+long prefix,after restart,16416/16422,16384,after,0233307,6,0.359,0.328,0.377,0
+another prompt,after restart,2021/2039,1568,after,0233307,6,0.301,0.286,0.316,0
+long prefix,cold,16421,0,today,0.3.5,3,8.006,7.995,8.028,0
+another prompt,cold,2038,0,today,0.3.5,3,1.012,1.009,1.014,0
+long prefix,same server,16415/16423/16424,16384,today,0.3.5,12,0.107,0.081,0.113,0
+another prompt,same server,2020/2025/2032/2035,1568,today,0.3.5,12,0.300,0.275,0.328,0
+long prefix,after restart,16416/16422,16384,today,0.3.5,6,0.355,0.329,0.389,0
+another prompt,after restart,2021/2039,1568,today,0.3.5,6,0.302,0.287,0.318,0

@@ -1,3 +1,0 @@
-options,rest_gb,peak_gb,peak_min_gb,peak_max_gb,prompt_tokens_per_s,prompt_min,prompt_max,decode_tokens_per_s,decode_min,decode_max
-neither,4.06,7.80,7.79,7.99,888,794,930,45.6,45.5,48.3
-both,3.52,5.87,5.81,5.88,764,717,779,45.8,33.6,48.5

@@ -1,9 +1,13 @@
-quantity,build,value_s,low_s,high_s
-last of the 8 answered (median and range),before,35.71,33.55,35.72
-last of the 8 answered (median and range),after,8.65,8.64,8.65
-first token of the 2 others (the smaller),before,1.55,,
-first token of the 2 others (the larger),before,2.61,,
-first token of the 2 others (the smaller),after,1.54,,
-first token of the 2 others (the larger),after,2.60,,
-whole answers of the 2 others (range),before,,4.61,5.77
-whole answers of the 2 others (range),after,,4.64,5.79
+quantity,build,mlx_rt,runs,value_s,low_s,high_s
+last of the 8 answered (median and range),before,c002fd6,3,28.04,27.98,28.51
+first token of the 2 others (the smaller),before,c002fd6,3,0.97,0.97,1.05
+first token of the 2 others (the larger),before,c002fd6,3,1.94,1.93,2.02
+whole answers of the 2 others (range),before,c002fd6,3,,4.52,6.20
+last of the 8 answered (median and range),after,69cc0e2,3,9.51,9.51,9.52
+first token of the 2 others (the smaller),after,69cc0e2,3,0.95,0.95,0.97
+first token of the 2 others (the larger),after,69cc0e2,3,1.90,1.90,1.92
+whole answers of the 2 others (range),after,69cc0e2,3,,4.41,6.78
+last of the 8 answered (median and range),today,0.3.5,3,9.51,9.50,9.56
+first token of the 2 others (the smaller),today,0.3.5,3,0.95,0.95,0.96
+first token of the 2 others (the larger),today,0.3.5,3,1.90,1.90,1.91
+whole answers of the 2 others (range),today,0.3.5,3,,4.39,6.80

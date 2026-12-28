@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0.0" y="0.0" width="1600.0" height="900.0" rx="0" fill="#FDF4E4" />
+<text x="80.0" y="96.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">Waiting requests block no one: <tspan fill="#E8556B">TTFT 0.97, 1.94 s vs 0.95, 1.90 s</tspan></text>
+<text x="80.0" y="138.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">M3 Ultra 256 GB · Luoke Engine · Qwen4-35B-A3B · 8 requests share a cold 8,000-token prefix, 2 others share nothing · median of 3 runs</text>
+<rect x="80.0" y="176.0" width="700.0" height="620.0" rx="28" fill="#F5E9D6" />
+<text x="116.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">Last of the 8 sharing the prefix answered</text>
+<text x="116.0" y="264.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">seconds · lower is better</text>
+<text x="116.0" y="380.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">Before</text>
+<rect x="116.0" y="394.0" width="440.0" height="60.0" rx="10" fill="#E8556B" />
+<text x="570.0" y="433.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">28.04</text>
+<text x="116.0" y="554.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">After</text>
+<rect x="116.0" y="568.0" width="149.2" height="60.0" rx="10" fill="#6B83E0" />
+<text x="279.2" y="607.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">9.51</text>
+<rect x="820.0" y="176.0" width="700.0" height="620.0" rx="28" fill="#F5E9D6" />
+<text x="856.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">Time to first token of the 2 others</text>
+<text x="856.0" y="264.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">seconds · lower is better · not the left panel's scale</text>
+<text x="856.0" y="322.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">The earlier of the two, before</text>
+<rect x="856.0" y="336.0" width="200.0" height="48.0" rx="10" fill="#E8556B" />
+<text x="1070.0" y="369.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">0.97</text>
+<text x="856.0" y="438.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">The earlier of the two, after</text>
+<rect x="856.0" y="452.0" width="195.9" height="48.0" rx="10" fill="#6B83E0" />
+<text x="1065.9" y="485.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">0.95</text>
+<text x="856.0" y="554.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">The later of the two, before</text>
+<rect x="856.0" y="568.0" width="400.0" height="48.0" rx="10" fill="#E8556B" />
+<text x="1270.0" y="601.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">1.94</text>
+<text x="856.0" y="670.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">The later of the two, after</text>
+<rect x="856.0" y="684.0" width="391.8" height="48.0" rx="10" fill="#6B83E0" />
+<text x="1261.8" y="717.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">1.90</text>
+</svg>

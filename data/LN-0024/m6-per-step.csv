@@ -1,6 +1,0 @@
-machine,setting,tokens_per_step_low,tokens_per_step_high,step_ms_low,step_ms_high,proposals_held_pct_low,proposals_held_pct_high
-M6 32 GB,always-1,1.77,1.77,27.3,28.5,82,83
-M6 32 GB,default,2.12,2.15,32.4,34.0,71,71
-M6 32 GB,always-2,2.20,2.23,34.3,37.9,65,65
-M6 32 GB,always-3,2.40,2.40,41.7,42.5,50,50
-M6 32 GB,head-off,,,21.8,23.1,,
