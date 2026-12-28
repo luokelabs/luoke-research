@@ -1,7 +1,7 @@
 ---
 id: LN-0023
-title: "A 512 MB prefix cache reuses 40% instead of 15% by evicting in order"
-subtitle: "Four measurements of MLX RT on an M3 Ultra 256 GB: which snapshots to keep, who waits for whom, how blocks are named, how restored files are checked"
+title: "Why does a 512 MB prefix cache reuse only 15% of the prompt?"
+subtitle: "Partway snapshots pushed out the ones at the end; evicting them first lifts reuse to 40% and cuts multi-turn time by 19–24%, answers unchanged. M3 Ultra 256 GB."
 date: 2026-12-28
 updated: 2026-12-28
 type: 测量
