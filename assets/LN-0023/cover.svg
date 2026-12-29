@@ -138,7 +138,7 @@
 <path d="M714 718H1084" fill="none" stroke="#B8A696" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 14" />
 <rect x="1102.0" y="704.0" width="28.0" height="28.0" rx="8" fill="#6B83E0" />
 <path d="M1236 728H1492" fill="none" stroke="#E7D7C2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-<rect x="1244.0" y="577.6" width="64.0" height="146.4" rx="12" fill="#B8A696" />
-<rect x="1332.0" y="204.0" width="64.0" height="520.0" rx="12" fill="#E8556B" />
-<rect x="1420.0" y="588.5" width="64.0" height="135.5" rx="12" fill="#6B83E0" />
+<rect x="1244.0" y="577.6" width="64.0" height="146.4" rx="12" fill="#6B83E0" />
+<rect x="1332.0" y="204.0" width="64.0" height="520.0" rx="12" fill="#B8A696" />
+<rect x="1420.0" y="588.5" width="64.0" height="135.5" rx="12" fill="#E8556B" />
 </svg>

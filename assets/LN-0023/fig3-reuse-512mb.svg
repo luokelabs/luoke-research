@@ -6,24 +6,24 @@
 <text x="116.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">从缓存接上的提示词 token</text>
 <text x="116.0" y="264.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">占全部提示词 token 的百分比 · 越高越好</text>
 <text x="116.0" y="330.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">不落盘，改前</text>
-<rect x="116.0" y="344.0" width="94.2" height="60.0" rx="10" fill="#E8556B" />
+<rect x="116.0" y="344.0" width="94.2" height="60.0" rx="10" fill="#B8A696" />
 <text x="224.2" y="383.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">21.4%</text>
 <text x="116.0" y="488.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">不落盘，改后</text>
-<rect x="116.0" y="502.0" width="147.8" height="60.0" rx="10" fill="#6B83E0" />
+<rect x="116.0" y="502.0" width="147.8" height="60.0" rx="10" fill="#E8556B" />
 <text x="277.8" y="541.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">33.6%</text>
 <text x="116.0" y="646.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">落盘开着（引擎默认），改后</text>
-<rect x="116.0" y="660.0" width="394.2" height="60.0" rx="10" fill="#B8A696" />
+<rect x="116.0" y="660.0" width="394.2" height="60.0" rx="10" fill="#6B83E0" />
 <text x="524.2" y="699.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">89.6%</text>
 <rect x="820.0" y="176.0" width="700.0" height="620.0" rx="28" fill="#F5E9D6" />
 <text x="856.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">48 条请求的总用时</text>
 <text x="856.0" y="264.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">秒 · 越低越好</text>
 <text x="856.0" y="330.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">不落盘，改前</text>
-<rect x="856.0" y="344.0" width="440.0" height="60.0" rx="10" fill="#E8556B" />
+<rect x="856.0" y="344.0" width="440.0" height="60.0" rx="10" fill="#B8A696" />
 <text x="1310.0" y="383.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">92.66</text>
 <text x="856.0" y="488.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">不落盘，改后</text>
-<rect x="856.0" y="502.0" width="391.8" height="60.0" rx="10" fill="#6B83E0" />
+<rect x="856.0" y="502.0" width="391.8" height="60.0" rx="10" fill="#E8556B" />
 <text x="1261.8" y="541.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">82.52</text>
 <text x="856.0" y="646.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">落盘开着（引擎默认），改后</text>
-<rect x="856.0" y="660.0" width="120.3" height="60.0" rx="10" fill="#B8A696" />
+<rect x="856.0" y="660.0" width="120.3" height="60.0" rx="10" fill="#6B83E0" />
 <text x="990.3" y="699.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">25.34</text>
 </svg>

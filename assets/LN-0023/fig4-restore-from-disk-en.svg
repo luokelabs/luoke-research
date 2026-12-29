@@ -9,15 +9,15 @@
 <rect x="116.0" y="394.0" width="440.0" height="60.0" rx="10" fill="#B8A696" />
 <text x="570.0" y="433.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">8.005</text>
 <text x="116.0" y="554.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">Restored from disk after a restart, after</text>
-<rect x="116.0" y="568.0" width="19.7" height="60.0" rx="10" fill="#6B83E0" />
+<rect x="116.0" y="568.0" width="19.7" height="60.0" rx="10" fill="#E8556B" />
 <text x="149.7" y="607.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">0.359</text>
 <rect x="820.0" y="176.0" width="700.0" height="620.0" rx="28" fill="#F5E9D6" />
 <text x="856.0" y="232.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">Restored after a restart: before vs after</text>
 <text x="856.0" y="264.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">time to first token, seconds · not the left panel's scale</text>
 <text x="856.0" y="380.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">Before</text>
-<rect x="856.0" y="394.0" width="440.0" height="60.0" rx="10" fill="#E8556B" />
+<rect x="856.0" y="394.0" width="440.0" height="60.0" rx="10" fill="#B8A696" />
 <text x="1310.0" y="433.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">0.547</text>
 <text x="856.0" y="554.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">After</text>
-<rect x="856.0" y="568.0" width="288.8" height="60.0" rx="10" fill="#6B83E0" />
+<rect x="856.0" y="568.0" width="288.8" height="60.0" rx="10" fill="#E8556B" />
 <text x="1158.8" y="607.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" fill="#3A1F14" text-anchor="start" font-weight="700">0.359</text>
 </svg>
