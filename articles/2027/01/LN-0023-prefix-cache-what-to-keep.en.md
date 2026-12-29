@@ -2,8 +2,8 @@
 id: LN-0023
 title: "With a prefix cache on, why are 8 concurrent requests slower?"
 subtitle: "28.52 s concurrently vs 8.03 s one by one; 7.43 s once later requests wait for the first. Also: what a 512 MB cache keeps, and restarts. M3 Ultra 256 GB"
-date: 2026-12-28
-updated: 2026-12-29
+date: 2027-01-03
+updated: 2027-01-03
 type: 测量
 category: model-engineering
 confidence: 初步
@@ -255,7 +255,8 @@ For one by one, send the same 8 in a loop. Restart the engine before every case 
 
 ## Changelog
 
-- 2026-12-28: first published.
+- 2026-12-28: first draft committed.
 - 2026-12-28: states that 512 MB in the text means 0.5 GiB, that is 512 MiB.
 - 2026-12-28: shortened the summary and conclusions; English text rewritten with standard terminology.
 - 2026-12-29: re-measured on Luoke Engine and updated every number; merged in the former LN-0025.
+- 2027-01-03: published.

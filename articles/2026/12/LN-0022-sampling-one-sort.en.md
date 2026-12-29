@@ -2,8 +2,8 @@
 id: LN-0022
 title: "Why does Qwen4 decode 32% slower with top-k and top-p at 8 clients?"
 subtitle: "On Luoke Engine (M3 Ultra 256 GB), one sort for both filters is 22.4% and 25.5% faster at 4 and 8 clients; at 1 the ranges overlap. The MTP head adds 33%."
-date: 2026-12-28
-updated: 2026-12-29
+date: 2026-12-31
+updated: 2026-12-31
 type: 测量
 category: model-engineering
 confidence: 初步
@@ -298,7 +298,8 @@ Sampling: before `d04273c`, after `a555643`. The step with one draft token: befo
 
 ## Changelog
 
-- 2026-12-28: first published.
+- 2026-12-28: first draft committed.
 - 2026-12-28: the conclusion "answers are unchanged" now reads "across every setting and request tested" and points to the one exception recorded in section 5.
 - 2026-12-28: shortened the summary and conclusions; English text rewritten with standard terminology.
 - 2026-12-29: re-measured on Luoke Engine and updated every number; merged in the prediction-head part of the former LN-0024.
+- 2026-12-31: published.
