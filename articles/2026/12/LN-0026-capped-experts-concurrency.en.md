@@ -28,7 +28,7 @@ summary: "Qwen4-35B-A3B on a 32 GB Mac with resident expert weights capped near 
 ## Conclusions
 
 - **With 8 clients, Luoke Engine finishes 100 chat prompts in 150.9 s, Strata in 260.5 s and oMLX in 548.1 s; median time to first token (TTFT) is 1.07, 13.29 and 15.75 s.** Luoke Engine and oMLX both run with an expert cap near 4 GB; Strata uses its Compact pack. With the cap raised to about 8 GB, oMLX takes 306.7 s with a 7.57 s median TTFT. Luoke Engine batches concurrent requests, so its wall time shrinks as clients are added; Strata serves one request at a time, so its wall time does not change.
-- **With one client and 8 GB to work with, the three engines are close, and oMLX leads on multi-turn: 100 chats take 241.3 s on Luoke Engine, 261.0 s on Strata and 272.2 s on oMLX; the multi-turn set takes 598.8, 663.0 and 534.8 s.** At 4 clients the multi-turn set takes 460.1 s on Luoke Engine, 659.0 s on Strata and 742.1 s on oMLX. With only about 4 GB, oMLX takes 542.2 s for the chat set at 1 client, and at 4 clients its memory guard rejects 47 of the 100 requests.
+- **With one client and 8 GB to work with, the three engines are close, and oMLX leads on multi-turn: 100 chats take 241.3 s on Luoke Engine, 261.0 s on Strata and 272.2 s on oMLX; the multi-turn set takes 598.8, 663.0 and 535.3 s.** At 4 clients the multi-turn set takes 460.1 s on Luoke Engine, 659.0 s on Strata and 742.1 s on oMLX. With only about 4 GB, oMLX takes 542.2 s for the chat set at 1 client, and at 4 clients its memory guard rejects 47 of the 100 requests.
 - **Under the same kind of expert cap, process footprint differs widely: 5.33 to 7.10 GB for Luoke Engine, 8.5 GB for Strata, 14.34 to 23.73 GB for oMLX.** Raising Luoke Engine's cap from 4 GB to 8 GB changes neither speed nor footprint; raising oMLX's cuts wall time by 50% at 1 client and 44% at 8.
 
 ## Data
@@ -80,7 +80,7 @@ Multi-turn conversations with tool calls, about 461k input tokens in total, 4.6 
 | 1 | Luoke Engine, 8 GB expert cap | 100 | 598.8 | 16.2 | 47.4 | 3.80 | 11.6 | 5.53 |
 | 1 | Strata Compact | 100 | 663.0 | 15.4 | 58.5 | 4.11 | 10.9 | 8.58 |
 | 1 | oMLX, 4.29 GB of experts resident | 99 | 828.8 | 11.5 | 32.0 | 4.65 | 14.0 | 24.45 |
-| 1 | oMLX, 8.59 GB of experts resident | 100 | 534.8 | 17.8 | 52.4 | 3.04 | 9.8 | 18.63 |
+| 1 | oMLX, 8.59 GB of experts resident | 100 | 535.3 | 17.8 | 52.1 | 3.04 | 9.8 | 18.64 |
 | 4 | Luoke Engine, 4 GB expert cap | 100 | 460.1 | 21.4 | 7.6 | 4.88 | 20.0 | 6.67 |
 | 4 | Luoke Engine, 8 GB expert cap | 100 | 465.9 | 20.0 | 7.3 | 5.13 | 24.3 | 6.85 |
 | 4 | Strata Compact | 100 | 659.0 | 15.5 | 58.7 | 20.17 | 67.5 | 8.61 |
@@ -89,9 +89,9 @@ Multi-turn conversations with tool calls, about 461k input tokens in total, 4.6 
 
 What the table shows:
 
-- **1 client.** oMLX with about 8 GB is fastest at 534.8 s; Luoke Engine takes 598.8 and 605.3 s, 12% to 13% longer; Strata takes 663.0 s. Median TTFT is between 3.04 and 4.11 s. With about 4 GB oMLX takes 828.8 s and rejects 1 request.
+- **1 client.** oMLX with about 8 GB is fastest at 535.3 s; Luoke Engine takes 598.8 and 605.3 s, 12% to 13% longer; Strata takes 663.0 s. Median TTFT is between 3.04 and 4.11 s. With about 4 GB oMLX takes 828.8 s and rejects 1 request.
 - **4 clients.** Luoke Engine takes 460.1 and 465.9 s; Strata 659.0 s (1.43x), oMLX with about 8 GB 742.1 s (1.61x). Median TTFT is 4.88 s against 20.17 s and 15.36 s.
-- **Same direction as the chat set.** Luoke Engine's wall time falls 24% from 1 client to 4; Strata's does not change (663.0 and 659.0 s); oMLX with about 8 GB goes from 534.8 s to 742.1 s, slower with more clients.
+- **Same direction as the chat set.** Luoke Engine's wall time falls 24% from 1 client to 4; Strata's does not change (663.0 and 659.0 s); oMLX with about 8 GB goes from 535.3 s to 742.1 s, slower with more clients.
 - **With about 4 GB, oMLX does not finish the 4-client run.** 93 of 100 requests succeeded in 1,109.9 s; for the other 7 the server returned success but produced no tokens. An earlier start of the same level had 59 successes.
 
 ### 3. Memory and the expert cap
@@ -126,7 +126,7 @@ What the table shows:
 - **One fresh server start per level**, with the on-disk prefix cache cleared first, so prompts read at one level are not carried into the next.
 - **Speed figures** are `benchmark.py`'s own summary: wall time, aggregate output throughput (`output_throughput_tps`), per-request decode (`throughput_avg_tps`), and TTFT median and p99. When requests fail, these figures cover the successful ones only.
 - **Process footprint** is sampled separately: `ri_lifetime_max_phys_footprint` of the engine's process tree once a second, maximum over the run, alongside memory pressure, which stayed at its lowest level in every run in the tables.
-- Each configuration ran once at each level, and three figures come from a repeat: oMLX with about 4 GB on the chat set at 1 client and on the multi-turn set at 4 clients, where memory pressure reached the second level the first time; and Strata on the multi-turn set at 4 clients, where the machine's power mode changed partway through the first run.
+- Each configuration ran once at each level, and four figures come from a repeat: oMLX with about 8 GB on the multi-turn set at 1 client (see Limitations); oMLX with about 4 GB on the chat set at 1 client and on the multi-turn set at 4 clients, where memory pressure reached the second level the first time; and Strata on the multi-turn set at 4 clients, where the machine's power mode changed partway through the first run.
 
 ## Reproduce
 
@@ -143,6 +143,7 @@ Per-start figures are in [`data/LN-0026/runs.csv`](../../../data/LN-0026/runs.cs
 - One machine only, an M6 32 GB.
 - One run per configuration per level. Where repeats exist: Strata's two chat starts differ by 0.0% to 1.5% in wall time; oMLX with about 4 GB took 561.4 and 542.2 s on the chat set at 1 client; its two multi-turn runs at 4 clients had 59 and 93 successes, so the number of lost requests is not stable. Footprint after load also differs between oMLX starts with about 4 GB.
 - The multi-turn set was run at 1 and 4 clients only.
+- oMLX with about 8 GB ran the multi-turn set at 1 client three times: 534.8, 738.9 and 535.3 s; the table reports the third. The slow run followed a Strata start and read about 100 GB more from disk; the other two followed oMLX's own starts. Its speed depends on whether the model file is in the system's file cache, and these three runs are the only evidence for that.
 - The three engines express the cap in different units (GB, a fraction, a count); the two oMLX configurations are fractions chosen to give 4.29 and 8.59 GB resident.
 - Strata's Compact pack holds about 4 GB of expert weights, so a cap does not bind it; its larger packs were not tested.
 
