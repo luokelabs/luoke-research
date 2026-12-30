@@ -99,7 +99,7 @@ Qwen4-35B-A3B 是一个混合专家模型（MoE），每个 MoE 层里每个 tok
 ### 测试环境与口径
 
 - **设备**：M6 Mac mini，32 GB 统一内存，macOS 27.0.1。每次只运行一个引擎。
-- **版本与设置**：测试在螺壳引擎 0.1.9 上完成（0.1.10 README 引用此组数据），与 oMLX 0.8.10.dev1 使用同一份 [Qwen4-35B-A3B-oQ3e-mtp](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ3e-mtp) 并开启多 token 预测；oMLX 的专家常驻比例分别设为 0.305 和 0.609。Strata 0.2.44 使用 Compact 包，主表专家缓存设 60（改成 121 时，8 路总吞吐为 28.9 tok/s）。
+- **版本与设置**：螺壳引擎 0.1.10 与 oMLX 0.8.10.dev1 使用同一份 [Qwen4-35B-A3B-oQ3e-mtp](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ3e-mtp) 并开启多 token 预测；oMLX 的专家常驻比例分别设为 0.305 和 0.609。Strata 0.2.44 使用 Compact 包，主表专家缓存设 60（改成 121 时，8 路总吞吐为 28.9 tok/s）。
 - **测试流程**：采用 [SiliconBench](https://github.com/WindChimeRan/SiliconBench/tree/58cc538) 的对话（chat）和多轮工具调用（agent）两组数据。每档重启服务、清空磁盘前缀缓存，预热 3 条后测 100 条。温度设为 0，关闭思考模式。不同引擎的回复长度略有差异。
 - **单路预填充和解码**：使用合成提示词，每种长度测 3 条取中位数；预填充速度为提示词 token 数除以首字等待；oMLX 使用 8.59 GB 档。
 - **统计与局限**：每秒采集引擎进程树的内存峰值计数器，主表每档取一次完整运行，未评估回答质量。oMLX 4.29 GB 档在 4 路对话中有 47 条请求被内存保护拒绝且启动后进程内存异常偏高（比同档 8 路多约 12.8 GB），未列入主表；oMLX 单路多轮对话跑了三次（两次约 535 秒、一次 738.9 秒），文中取第三次 535.3 秒。对比只在这一台 Mac mini 上完成。详见 [28 次完整运行记录](https://github.com/luokelabs/luoke-research/blob/3e7fa82142e61626ae963355dd49ee213a245df3/data/LN-0026/runs.csv)。
