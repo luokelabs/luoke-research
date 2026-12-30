@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 580" width="1180" height="580" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
+<rect x="0" y="0" width="1180" height="580" rx="20" fill="#FDF4E4"/>
+<text x="36" y="44" text-anchor="start" font-size="20.5" font-weight="700" fill="#3A1F14" >iPhone 17 Pro Max Sweeps GPU, While Prefix Cache Cuts TTFT 29x</text>
+<text x="36" y="68" text-anchor="start" font-size="12.6" font-weight="400" fill="#6B4A3D" >ANE beats MLX Swift GPU on phone even without drafts; 1,800-tok prefix snapshots cut TTFT 29x on both Mac and iPhone</text>
+<rect x="34" y="94" width="558" height="446" rx="14" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1.3"/>
+<text x="54" y="124" text-anchor="start" font-size="14.2" font-weight="700" fill="#3A1F14" >iPhone 17 Pro Max (A19 Pro): ANE C vs MLX Swift 4-Bit GPU</text>
+<rect x="54" y="138" width="12" height="12" rx="3" fill="#E8556B"/>
+<text x="72" y="148" text-anchor="start" font-size="11.3" font-weight="600" fill="#3A1F14" >ANE Build C (MTP where noted)</text>
+<rect x="276" y="138" width="12" height="12" rx="3" fill="#627DDD"/>
+<text x="294" y="148" text-anchor="start" font-size="11.3" font-weight="600" fill="#3A1F14" >GPU MLX Swift 4-bit</text>
+<rect x="48" y="168" width="530" height="60" rx="10" fill="#F5E9D6" stroke="#E7D5BC" stroke-width="1"/>
+<text x="196" y="202" text-anchor="end" font-size="11.4" font-weight="700" fill="#3A1F14" >Prefill (1,900 tok)</text>
+<rect x="204" y="179" width="175.1" height="15" rx="4" fill="#E8556B" opacity="0.94"/>
+<text x="385.05333333333334" y="190.5" text-anchor="start" font-size="10.6" font-weight="700" fill="#E8556B" >691 tok/s</text>
+<rect x="204" y="200" width="67.4" height="15" rx="4" fill="#627DDD" opacity="0.82"/>
+<text x="277.38666666666666" y="211.5" text-anchor="start" font-size="10.6" font-weight="600" fill="#627DDD" >266 tok/s</text>
+<rect x="492" y="186" width="76" height="24" rx="6" fill="#E8556B"/>
+<text x="530" y="202" text-anchor="middle" font-size="10.6" font-weight="700" fill="#FFF8EE" >ANE 2.6x</text>
+<rect x="48" y="239" width="530" height="60" rx="10" fill="#F5E9D6" stroke="#E7D5BC" stroke-width="1"/>
+<text x="196" y="273" text-anchor="end" font-size="11.4" font-weight="700" fill="#3A1F14" >Plain Decode (1,900)</text>
+<rect x="204" y="250" width="96.0" height="15" rx="4" fill="#E8556B" opacity="0.94"/>
+<text x="306.0" y="261.5" text-anchor="start" font-size="10.6" font-weight="700" fill="#E8556B" >19.2 tok/s</text>
+<rect x="204" y="271" width="60.5" height="15" rx="4" fill="#627DDD" opacity="0.82"/>
+<text x="270.5" y="282.5" text-anchor="start" font-size="10.6" font-weight="600" fill="#627DDD" >12.1 tok/s</text>
+<rect x="492" y="257" width="76" height="24" rx="6" fill="#E8556B"/>
+<text x="530" y="273" text-anchor="middle" font-size="10.6" font-weight="700" fill="#FFF8EE" >ANE +59%</text>
+<rect x="48" y="310" width="530" height="60" rx="10" fill="#F5E9D6" stroke="#E7D5BC" stroke-width="1"/>
+<text x="196" y="344" text-anchor="end" font-size="11.4" font-weight="700" fill="#3A1F14" >Decode + MTP 3-2-1</text>
+<rect x="204" y="321" width="170.0" height="15" rx="4" fill="#E8556B" opacity="0.94"/>
+<text x="380.0" y="332.5" text-anchor="start" font-size="10.6" font-weight="700" fill="#E8556B" >34.0 tok/s</text>
+<rect x="204" y="342" width="67.0" height="15" rx="4" fill="#627DDD" opacity="0.82"/>
+<text x="277.0" y="353.5" text-anchor="start" font-size="10.6" font-weight="600" fill="#627DDD" >13.4 tok/s*</text>
+<rect x="492" y="328" width="76" height="24" rx="6" fill="#E8556B"/>
+<text x="530" y="344" text-anchor="middle" font-size="10.6" font-weight="700" fill="#FFF8EE" >2.5x faster</text>
+<rect x="48" y="381" width="530" height="60" rx="10" fill="#F5E9D6" stroke="#E7D5BC" stroke-width="1"/>
+<text x="196" y="415" text-anchor="end" font-size="11.4" font-weight="700" fill="#3A1F14" >Peak App RAM (6 GB)</text>
+<rect x="204" y="392" width="104.2" height="15" rx="4" fill="#4DA86A" opacity="0.94"/>
+<text x="314.18333333333334" y="403.5" text-anchor="start" font-size="10.6" font-weight="700" fill="#4DA86A" >3.29 GB</text>
+<rect x="204" y="413" width="153.3" height="15" rx="4" fill="#627DDD" opacity="0.82"/>
+<text x="363.26666666666665" y="424.5" text-anchor="start" font-size="10.6" font-weight="600" fill="#627DDD" >4.84 GB</text>
+<rect x="492" y="399" width="76" height="24" rx="6" fill="#4DA86A"/>
+<text x="530" y="415" text-anchor="middle" font-size="10.6" font-weight="700" fill="#FFF8EE" >-1.55 GB</text>
+<rect x="48" y="452" width="530" height="60" rx="10" fill="#F5E9D6" stroke="#E7D5BC" stroke-width="1"/>
+<text x="196" y="486" text-anchor="end" font-size="11.4" font-weight="700" fill="#3A1F14" >Unplugged Energy</text>
+<rect x="204" y="463" width="63.1" height="15" rx="4" fill="#4DA86A" opacity="0.94"/>
+<text x="273.1384615384615" y="474.5" text-anchor="start" font-size="10.6" font-weight="700" fill="#4DA86A" >216 mJ (MTP)</text>
+<rect x="204" y="484" width="175.1" height="15" rx="4" fill="#627DDD" opacity="0.82"/>
+<text x="385.0923076923077" y="495.5" text-anchor="start" font-size="10.6" font-weight="600" fill="#627DDD" >599 mJ (GPU)</text>
+<rect x="492" y="470" width="76" height="24" rx="6" fill="#4DA86A"/>
+<text x="530" y="486" text-anchor="middle" font-size="10.6" font-weight="700" fill="#FFF8EE" >-64% energy</text>
+<rect x="608" y="94" width="538" height="224" rx="14" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1.3"/>
+<text x="628" y="122" text-anchor="start" font-size="14.2" font-weight="700" fill="#3A1F14" >1,800-Token Fixed Prefix Cache: Time-to-First-Token (ms)</text>
+<rect x="628" y="134" width="11" height="11" rx="3" fill="#B8A696"/>
+<text x="644" y="143.5" text-anchor="start" font-size="11" font-weight="600" fill="#6B4A3D" >Cold prefill</text>
+<rect x="760" y="134" width="11" height="11" rx="3" fill="#AE85F0"/>
+<text x="776" y="143.5" text-anchor="start" font-size="11" font-weight="600" fill="#3A1F14" >With prefix cache</text>
+<text x="760" y="176" text-anchor="end" font-size="11.5" font-weight="600" fill="#3A1F14" >Mac M6 · ANE C</text>
+<rect x="768" y="162" width="165.8" height="14" rx="4" fill="#B8A696" opacity="0.58"/>
+<rect x="768" y="179" width="12.0" height="14" rx="4" fill="#AE85F0" opacity="0.95"/>
+<text x="788" y="190" text-anchor="start" font-size="11" font-weight="700" fill="#AE85F0" >1,463 ms -&gt; 50.4 ms (29x)</text>
+<text x="760" y="226" text-anchor="end" font-size="11.5" font-weight="600" fill="#3A1F14" >Mac M6 · GPU MLX</text>
+<rect x="768" y="212" width="133.5" height="14" rx="4" fill="#B8A696" opacity="0.58"/>
+<rect x="768" y="229" width="12.0" height="14" rx="4" fill="#AE85F0" opacity="0.95"/>
+<text x="788" y="240" text-anchor="start" font-size="11" font-weight="700" fill="#627DDD" >1,178 ms -&gt; 47.9 ms (25x)</text>
+<text x="760" y="276" text-anchor="end" font-size="11.5" font-weight="600" fill="#3A1F14" >iPhone 17 PM · ANE</text>
+<rect x="768" y="262" width="328.7" height="14" rx="4" fill="#B8A696" opacity="0.58"/>
+<rect x="768" y="279" width="12.0" height="14" rx="4" fill="#AE85F0" opacity="0.95"/>
+<text x="788" y="290" text-anchor="start" font-size="11" font-weight="700" fill="#AE85F0" >2,900 ms -&gt; 100 ms (29x)</text>
+<rect x="608" y="332" width="538" height="208" rx="14" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1.3"/>
+<text x="628" y="360" text-anchor="start" font-size="14.2" font-weight="700" fill="#3A1F14" >Draft Source Boundary: Prompt-Lookup vs Native MTP (M6)</text>
+<rect x="626" y="374" width="502" height="44" rx="9" fill="#F5E9D6" stroke="#4DA86A" stroke-width="1.2"/>
+<text x="640" y="392" text-anchor="start" font-size="11.5" font-weight="700" fill="#3A1F14" >Dictation cleanup (4 clips, lookup+cache)</text>
+<text x="640" y="410" text-anchor="start" font-size="11.2" font-weight="700" fill="#4DA86A" >ANE 137-284 ms (2.5-5.3x)</text>
+<text x="1116" y="410" text-anchor="end" font-size="11" font-weight="600" fill="#627DDD" >GPU 182-258 ms</text>
+<rect x="626" y="426" width="502" height="44" rx="9" fill="#F5E9D6" stroke="#F09C54" stroke-width="1.2"/>
+<text x="640" y="444" text-anchor="start" font-size="11.5" font-weight="700" fill="#3A1F14" >Open chat · Prompt-lookup drafts</text>
+<text x="640" y="462" text-anchor="start" font-size="11.2" font-weight="700" fill="#F09C54" >ANE 39.9 -&gt; 41.4 tok/s (+4%)</text>
+<text x="1116" y="462" text-anchor="end" font-size="11" font-weight="600" fill="#627DDD" >GPU 50.4 -&gt; 38.7 (-23%)</text>
+<rect x="626" y="478" width="502" height="44" rx="9" fill="#F4E7D1" stroke="#E8556B" stroke-width="1.6"/>
+<text x="640" y="496" text-anchor="start" font-size="11.5" font-weight="700" fill="#3A1F14" >Open chat · Native MTP tree drafts</text>
+<text x="640" y="514" text-anchor="start" font-size="11.2" font-weight="700" fill="#E8556B" >ANE 39.9 -&gt; 73.4 tok/s (+84%)</text>
+<text x="1116" y="514" text-anchor="end" font-size="11" font-weight="600" fill="#627DDD" >GPU 51.6 -&gt; 60.4 (+17%)</text>
+<text x="36" y="562" text-anchor="start" font-size="11" font-weight="400" fill="#6B4A3D" >* GPU MTP was not built for iPhone; compared against plain MLX Swift 4-bit decode (13.4 tok/s at 512 ctx). Plain phone ANE net energy is 418-467 mJ/tok (-25% to -30%).</text>
+</svg>
