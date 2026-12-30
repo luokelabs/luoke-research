@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 580" width="1180" height="580" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
+<rect x="0" y="0" width="1180" height="580" rx="20" fill="#FDF4E4"/>
+<text x="36" y="44" text-anchor="start" font-size="20.5" font-weight="700" fill="#3A1F14" >质量消融：为什么必须走「聊天混合校准 + 前 16 层 INT8」路线</text>
+<text x="36" y="68" text-anchor="start" font-size="12.6" font-weight="400" fill="#6B4A3D" >相对 bf16 原版（贪心、思考关闭）· ANE 硬件拒绝输入方向分组缩放的 4 位格式，C 版以 L0-15 INT8 全面反超 MLX 4 位</text>
+<rect x="34" y="94" width="560" height="446" rx="14" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1.3"/>
+<text x="54" y="124" text-anchor="start" font-size="14.2" font-weight="700" fill="#3A1F14" >质量恢复阶梯：聊天逐 token 一致率（%）与维基 KL（越低越好）</text>
+<text x="262" y="150" text-anchor="start" font-size="11.5" font-weight="700" fill="#6B4A3D" >聊天一致率（%）</text>
+<text x="458" y="150" text-anchor="start" font-size="11.5" font-weight="700" fill="#6B4A3D" >英 / 中维基 KL</text>
+<line x1="351.34" y1="160" x2="351.34" y2="456" stroke="#627DDD" stroke-width="1.3" stroke-dasharray="4,4" opacity="0.75"/>
+<text x="351.34" y="470" text-anchor="middle" font-size="10" font-weight="700" fill="#627DDD" >MLX 90.3%</text>
+<rect x="44" y="166" width="540" height="48" rx="8" fill="#F4E7D1" opacity="0.75"/>
+<text x="224" y="194" text-anchor="end" font-size="11.4" font-weight="700" fill="#E8556B" >ANE C · L0-15 INT8（发布）</text>
+<rect x="232" y="180" width="122.5" height="20" rx="5" fill="#E8556B" opacity="0.95"/>
+<text x="448" y="194" text-anchor="end" font-size="11.4" font-weight="700" fill="#E8556B" >90.7%</text>
+<rect x="464" y="179" width="110" height="23" rx="6" fill="#4DA86A"/>
+<text x="519" y="194.5" text-anchor="middle" font-size="11" font-weight="700" fill="#FFF8EE" >0.060 / 0.058</text>
+<text x="224" y="252" text-anchor="end" font-size="11.4" font-weight="500" fill="#3A1F14" >GPU MLX 4 位（默认 g64）</text>
+<rect x="232" y="238" width="119.3" height="20" rx="5" fill="#627DDD" opacity="0.82"/>
+<text x="448" y="252" text-anchor="end" font-size="11.4" font-weight="600" fill="#4A2D22" >90.3%</text>
+<rect x="464" y="237" width="110" height="23" rx="6" fill="#F5E9D6"/>
+<text x="519" y="252.5" text-anchor="middle" font-size="11" font-weight="600" fill="#3A1F14" >0.079 / 0.074</text>
+<text x="224" y="310" text-anchor="end" font-size="11.4" font-weight="500" fill="#3A1F14" >ANE B · L0-7 INT8 + 聊天</text>
+<rect x="232" y="296" width="88.9" height="20" rx="5" fill="#F09C54" opacity="0.82"/>
+<text x="448" y="310" text-anchor="end" font-size="11.4" font-weight="600" fill="#4A2D22" >86.4%</text>
+<rect x="464" y="295" width="110" height="23" rx="6" fill="#F5E9D6"/>
+<text x="519" y="310.5" text-anchor="middle" font-size="11" font-weight="600" fill="#3A1F14" >0.075 / 0.070</text>
+<text x="224" y="368" text-anchor="end" font-size="11.4" font-weight="500" fill="#3A1F14" >ANE RTN（直接取整，短集）</text>
+<rect x="232" y="354" width="89.7" height="20" rx="5" fill="#B8A696" opacity="0.82"/>
+<text x="448" y="368" text-anchor="end" font-size="11.4" font-weight="600" fill="#4A2D22" >86.5%</text>
+<rect x="464" y="353" width="110" height="23" rx="6" fill="#F4E7D1"/>
+<text x="519" y="368.5" text-anchor="middle" font-size="11" font-weight="600" fill="#6B4A3D" >0.153 / —</text>
+<text x="224" y="426" text-anchor="end" font-size="11.4" font-weight="500" fill="#3A1F14" >ANE A · 全 4 位（仅维基）</text>
+<rect x="232" y="412" width="46.0" height="20" rx="5" fill="#F09C54" opacity="0.82"/>
+<text x="448" y="426" text-anchor="end" font-size="11.4" font-weight="600" fill="#4A2D22" >80.9%</text>
+<rect x="464" y="411" width="110" height="23" rx="6" fill="#F5E9D6"/>
+<text x="519" y="426.5" text-anchor="middle" font-size="11" font-weight="600" fill="#3A1F14" >0.080 / 0.085</text>
+<rect x="48" y="486" width="532" height="38" rx="8" fill="#F4E7D1"/>
+<text x="314" y="509" text-anchor="middle" font-size="10.6" font-weight="600" fill="#4A2D22" >验证：同权重 GPU 模拟与 ANE 实测一致（B 版 0.075 / 0.070 / 86.4%），ANE 零额外误差</text>
+<rect x="610" y="94" width="536" height="206" rx="14" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1.3"/>
+<text x="630" y="122" text-anchor="start" font-size="14.2" font-weight="700" fill="#3A1F14" >ANE 4 位硬件格式探测（M6 单矩阵实测）</text>
+<rect x="628" y="138" width="500" height="30" rx="7" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1.3"/>
+  <circle cx="645" cy="153" r="5" fill="#E8556B"/>
+<text x="658" y="157.5" text-anchor="start" font-size="11.5" font-weight="500" fill="#3A1F14" >int4 每组 32 / 64 / 128 缩放</text>
+<text x="1116" y="157.5" text-anchor="end" font-size="11.2" font-weight="700" fill="#6B4A3D" >回退 CPU（慢 ~5×）</text>
+<rect x="628" y="176" width="500" height="30" rx="7" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1.3"/>
+  <circle cx="645" cy="191" r="5" fill="#E8556B"/>
+<text x="658" y="195.5" text-anchor="start" font-size="11.5" font-weight="500" fill="#3A1F14" >LUT4 + 输入方向分块缩放</text>
+<text x="1116" y="195.5" text-anchor="end" font-size="11.2" font-weight="700" fill="#6B4A3D" >回退 CPU（慢 ~5×）</text>
+<rect x="628" y="214" width="500" height="30" rx="7" fill="#FFF8EE" stroke="#F09C54" stroke-width="1.3"/>
+  <circle cx="645" cy="229" r="5" fill="#F09C54"/>
+<text x="658" y="233.5" text-anchor="start" font-size="11.5" font-weight="500" fill="#3A1F14" >每 8 行一张 LUT4（输出分组）</text>
+<text x="1116" y="233.5" text-anchor="end" font-size="11.2" font-weight="700" fill="#F09C54" >留 ANE，但慢 ~35%、收益极微</text>
+<rect x="628" y="252" width="500" height="30" rx="7" fill="#F4E7D1" stroke="#4DA86A" stroke-width="1.3"/>
+  <circle cx="645" cy="267" r="5" fill="#4DA86A"/>
+<text x="658" y="271.5" text-anchor="start" font-size="11.5" font-weight="700" fill="#3A1F14" >LUT4 每行缩放 + L0-15 INT8</text>
+<text x="1116" y="271.5" text-anchor="end" font-size="11.2" font-weight="700" fill="#4DA86A" >100% 留 ANE · 质量反超 MLX 4 位</text>
+<rect x="610" y="314" width="536" height="226" rx="14" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1.3"/>
+<text x="630" y="342" text-anchor="start" font-size="14.2" font-weight="700" fill="#3A1F14" >M6 无草稿三档权衡：磁盘、内存与速度（1,900 token 提示）</text>
+<text x="632" y="368" text-anchor="start" font-size="11" font-weight="700" fill="#6B4A3D" >版本</text>
+<text x="796" y="368" text-anchor="start" font-size="11" font-weight="700" fill="#6B4A3D" >磁盘</text>
+<text x="870" y="368" text-anchor="start" font-size="11" font-weight="700" fill="#6B4A3D" >内存增量</text>
+<text x="964" y="368" text-anchor="start" font-size="11" font-weight="700" fill="#6B4A3D" >无草稿解码</text>
+<text x="1068" y="368" text-anchor="start" font-size="11" font-weight="700" fill="#6B4A3D" >净能耗</text>
+<line x1="628" y1="376" x2="1128" y2="376" stroke="#E7D5BC" stroke-width="1.2"/>
+<text x="632" y="396" text-anchor="start" font-size="11.3" font-weight="600" fill="#3A1F14" >GPU MLX 4 位</text>
+<text x="796" y="396" text-anchor="start" font-size="11.2" font-weight="500" fill="#3A1F14" >2.2 GB</text>
+<text x="870" y="396" text-anchor="start" font-size="11.2" font-weight="500" fill="#3A1F14" >3.83 GB</text>
+<text x="964" y="396" text-anchor="start" font-size="11.2" font-weight="500" fill="#3A1F14" >50.1 tok/s</text>
+<text x="1068" y="396" text-anchor="start" font-size="11.2" font-weight="500" fill="#3A1F14" >0.54 J</text>
+<text x="632" y="424" text-anchor="start" font-size="11.3" font-weight="600" fill="#3A1F14" >ANE A（全 4 位）</text>
+<text x="796" y="424" text-anchor="start" font-size="11.2" font-weight="500" fill="#3A1F14" >2.0 GB</text>
+<text x="870" y="424" text-anchor="start" font-size="11.2" font-weight="500" fill="#3A1F14" >3.30 GB</text>
+<text x="964" y="424" text-anchor="start" font-size="11.2" font-weight="500" fill="#3A1F14" >52.2 tok/s</text>
+<text x="1068" y="424" text-anchor="start" font-size="11.2" font-weight="500" fill="#3A1F14" >0.34 J</text>
+<text x="632" y="452" text-anchor="start" font-size="11.3" font-weight="600" fill="#3A1F14" >ANE B（L0-7 INT8）</text>
+<text x="796" y="452" text-anchor="start" font-size="11.2" font-weight="500" fill="#3A1F14" >2.4 GB</text>
+<text x="870" y="452" text-anchor="start" font-size="11.2" font-weight="500" fill="#3A1F14" >3.48 GB</text>
+<text x="964" y="452" text-anchor="start" font-size="11.2" font-weight="500" fill="#3A1F14" >46.0 tok/s</text>
+<text x="1068" y="452" text-anchor="start" font-size="11.2" font-weight="500" fill="#3A1F14" >0.39 J</text>
+<rect x="626" y="464" width="504" height="24" rx="5" fill="#F4E7D1" opacity="0.8"/>
+<text x="632" y="480" text-anchor="start" font-size="11.3" font-weight="700" fill="#E8556B" >ANE C（L0-15 INT8）</text>
+<text x="796" y="480" text-anchor="start" font-size="11.2" font-weight="700" fill="#3A1F14" >2.8 GB</text>
+<text x="870" y="480" text-anchor="start" font-size="11.2" font-weight="700" fill="#3A1F14" >3.62 GB</text>
+<text x="964" y="480" text-anchor="start" font-size="11.2" font-weight="700" fill="#3A1F14" >39.8 tok/s</text>
+<text x="1068" y="480" text-anchor="start" font-size="11.2" font-weight="700" fill="#3A1F14" >0.43 J</text>
+<rect x="628" y="496" width="500" height="30" rx="7" fill="#F5E9D6"/>
+<text x="878" y="515" text-anchor="middle" font-size="10.8" font-weight="700" fill="#E8556B" >无草稿时 C 版比 GPU 慢 20%，但开启 MTP 树形草稿后跃升至 73.4 tok/s（反超 GPU 22%）</text>
+<text x="36" y="562" text-anchor="start" font-size="11" font-weight="400" fill="#6B4A3D" >基准：16×1,024 英文 WikiText-2、16×1,024 中文维基与 12 条聊天 teacher-forced（1,109 token，bf16 自身噪声上限 99.3%）。</text>
+</svg>
