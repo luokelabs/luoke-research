@@ -552,6 +552,16 @@ class Checker:
                      "sections must be exactly: %s (found: %s)"
                      % (" / ".join(wanted), " / ".join(names) or "none"))
 
+    def check_article_sections(self, rel, body, first, wanted):
+        """Either the standard sections, or the article's own headings with the changelog last."""
+        got = headings(body, first)
+        names = [h for _, h in got]
+        if tuple(names) == tuple(wanted) or (len(names) > 1 and names[-1] == wanted[-1] and not set(names[:-1]) & set(wanted)):
+            return
+        self.add(rel, got[0][0] if got else first,
+                 "sections must be exactly: %s; or all your own headings, ending with %s (found: %s)"
+                 % (" / ".join(wanted), wanted[-1], " / ".join(names) or "none"))
+
     # -- private -------------------------------------------------------------
 
     def run_private(self):
@@ -719,7 +729,7 @@ class Checker:
                     self.add(rel, line_of("datasets"), "dataset %r is not in data/datasets.yml" % d)
             self.check_hardware(rel, meta, line_of)
             self.check_images(rel, ident, meta, body, first, line_of)
-            self.check_sections(rel, body, first, ARTICLE_SECTIONS[lang])
+            self.check_article_sections(rel, body, first, ARTICLE_SECTIONS[lang])
             slot = articles.setdefault(ident, {})
             if lang in slot:
                 self.add(rel, 0, "%s already has a .%s.md version: %s" % (ident, lang, slot[lang][0]))

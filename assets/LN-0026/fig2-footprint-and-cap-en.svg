@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0.0" y="0.0" width="1600.0" height="900.0" rx="0" fill="#FDF4E4"/>
+<text x="80.0" y="96.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">Same expert cap, peak footprint <tspan fill="#E8556B">5.33–7.10 GB</tspan> vs 8.5 GB vs 14–24 GB</text>
+<text x="80.0" y="138.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">M6 32 GB · Qwen4-35B-A3B · SiliconBench chat, 100 prompts · footprint is the peak over the whole run</text>
+<rect x="80.0" y="160.0" width="34.0" height="18.0" rx="9" fill="#B8A696"/>
+<text x="126.0" y="176.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">oMLX · 4 GB cap</text>
+<rect x="302.0" y="160.0" width="34.0" height="18.0" rx="9" fill="#6B4A3D"/>
+<text x="348.0" y="176.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">oMLX · 8 GB cap</text>
+<rect x="524.0" y="160.0" width="34.0" height="18.0" rx="9" fill="#6B83E0"/>
+<text x="570.0" y="176.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">Strata Compact</text>
+<rect x="736.0" y="160.0" width="34.0" height="18.0" rx="9" fill="#E8556B"/>
+<text x="782.0" y="176.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">Luoke Engine · 4 GB cap</text>
+<rect x="1018.0" y="160.0" width="34.0" height="18.0" rx="9" fill="#E8556B" opacity="0.5"/>
+<text x="1064.0" y="176.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">Luoke Engine · 8 GB cap</text>
+<rect x="80.0" y="204.0" width="700.0" height="592.0" rx="28" fill="#F5E9D6"/>
+<text x="116.0" y="256.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">Peak process footprint</text>
+<text x="116.0" y="286.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">GB · lower is leaner</text>
+<text x="116.0" y="388.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">1 client</text>
+<rect x="230.0" y="312.0" width="313.9" height="28.0" rx="8" fill="#B8A696"/>
+<text x="555.9" y="334.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">23.28</text>
+<rect x="230.0" y="346.0" width="227.6" height="28.0" rx="8" fill="#6B4A3D"/>
+<text x="469.6" y="368.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">16.88</text>
+<rect x="230.0" y="380.0" width="114.8" height="28.0" rx="8" fill="#6B83E0"/>
+<text x="356.8" y="402.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">8.51</text>
+<rect x="230.0" y="414.0" width="71.9" height="28.0" rx="8" fill="#E8556B"/>
+<text x="313.9" y="436.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">5.33</text>
+<text x="116.0" y="542.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">4 clients</text>
+<rect x="230.0" y="466.0" width="320.0" height="28.0" rx="8" fill="#B8A696"/>
+<text x="562.0" y="488.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">23.73</text>
+<text x="638.5" y="488.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#7A6356" text-anchor="start">53 succeeded</text>
+<rect x="230.0" y="500.0" width="228.8" height="28.0" rx="8" fill="#6B4A3D"/>
+<text x="470.8" y="522.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">16.97</text>
+<rect x="230.0" y="534.0" width="114.9" height="28.0" rx="8" fill="#6B83E0"/>
+<text x="356.9" y="556.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">8.52</text>
+<rect x="230.0" y="568.0" width="81.3" height="28.0" rx="8" fill="#E8556B"/>
+<text x="323.3" y="590.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">6.03</text>
+<text x="116.0" y="696.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">8 clients</text>
+<rect x="230.0" y="620.0" width="193.4" height="28.0" rx="8" fill="#B8A696"/>
+<text x="435.4" y="642.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">14.34</text>
+<rect x="230.0" y="654.0" width="267.3" height="28.0" rx="8" fill="#6B4A3D"/>
+<text x="509.3" y="676.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">19.82</text>
+<rect x="230.0" y="688.0" width="114.1" height="28.0" rx="8" fill="#6B83E0"/>
+<text x="356.1" y="710.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">8.46</text>
+<rect x="230.0" y="722.0" width="95.7" height="28.0" rx="8" fill="#E8556B"/>
+<text x="337.7" y="744.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">7.10</text>
+<rect x="820.0" y="204.0" width="700.0" height="592.0" rx="28" fill="#F5E9D6"/>
+<text x="856.0" y="256.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">Raising the cap from 4 GB to 8 GB</text>
+<text x="856.0" y="286.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">wall time for 100 prompts (s)</text>
+<text x="856.0" y="388.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">1 client</text>
+<rect x="970.0" y="312.0" width="375.9" height="28.0" rx="8" fill="#B8A696"/>
+<text x="1357.9" y="334.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">542.2</text>
+<rect x="970.0" y="346.0" width="188.7" height="28.0" rx="8" fill="#6B4A3D"/>
+<text x="1170.7" y="368.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">272.2</text>
+<rect x="970.0" y="380.0" width="169.7" height="28.0" rx="8" fill="#E8556B"/>
+<text x="1151.7" y="402.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">244.7</text>
+<rect x="970.0" y="414.0" width="167.3" height="28.0" rx="8" fill="#E8556B" opacity="0.5"/>
+<text x="1149.3" y="436.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">241.3</text>
+<text x="856.0" y="542.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">4 clients</text>
+<rect x="970.0" y="466.0" width="285.3" height="28.0" rx="8" fill="#B8A696"/>
+<text x="1267.3" y="488.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">411.5</text>
+<text x="1343.8" y="488.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#7A6356" text-anchor="start">53 succeeded</text>
+<rect x="970.0" y="500.0" width="203.5" height="28.0" rx="8" fill="#6B4A3D"/>
+<text x="1185.5" y="522.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">293.5</text>
+<rect x="970.0" y="534.0" width="122.6" height="28.0" rx="8" fill="#E8556B"/>
+<text x="1104.6" y="556.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">176.8</text>
+<rect x="970.0" y="568.0" width="118.1" height="28.0" rx="8" fill="#E8556B" opacity="0.5"/>
+<text x="1100.1" y="590.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">170.4</text>
+<text x="856.0" y="696.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">8 clients</text>
+<rect x="970.0" y="620.0" width="380.0" height="28.0" rx="8" fill="#B8A696"/>
+<text x="1362.0" y="642.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">548.1</text>
+<rect x="970.0" y="654.0" width="212.6" height="28.0" rx="8" fill="#6B4A3D"/>
+<text x="1194.6" y="676.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">306.7</text>
+<rect x="970.0" y="688.0" width="104.6" height="28.0" rx="8" fill="#E8556B"/>
+<text x="1086.6" y="710.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">150.9</text>
+<rect x="970.0" y="722.0" width="102.9" height="28.0" rx="8" fill="#E8556B" opacity="0.5"/>
+<text x="1084.9" y="744.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">148.4</text>
+</svg>

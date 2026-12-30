@@ -415,6 +415,21 @@ class PublicTests(PublicBase):
         self.article(en=en)
         self.assertProblem("public", "sections must be exactly")
 
+    def own_headings(self, *names):
+        en = ARTICLE_EN.format(confidence="已证实", dataset="mail-synthetic")
+        for old, new in zip(("Conclusions", "Data", "Method", "Reproduce", "Limitations"), names):
+            en = en.replace("## %s\n" % old, "## %s\n" % new)
+        return en
+
+    def test_own_headings_are_allowed(self):
+        self.article(en=self.own_headings("What we saw", "Three engines", "Why", "Try it", "What we did not test"))
+        self.assertClean("public")
+
+    def test_own_headings_end_with_the_changelog(self):
+        en = self.own_headings("What we saw", "Three engines", "Why", "Try it", "What we did not test")
+        self.article(en=en.replace("## Changelog", "## History"))
+        self.assertProblem("public", "ending with Changelog")
+
     def test_lang_must_match_file(self):
         en = ARTICLE_EN.format(confidence="已证实", dataset="mail-synthetic").replace(
             "lang: en", "lang: zh")

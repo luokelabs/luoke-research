@@ -178,6 +178,11 @@ datasets:
     source: https://groups.inf.ed.ac.uk/ami/corpus/
     licence: CC BY 4.0（参考标注来自 NTT diar-forced-alignment，仅公开聚合 DER 与人数统计）
     class: public
+  siliconbench-prompts:
+    name: SiliconBench 的提示词（对话 100 条、带工具的多轮对话 100 条，固定版本）
+    source: https://huggingface.co/datasets/windchimeran/SiliconBench
+    licence: 见来源页（本仓库只公开速度和内存的数）
+    class: internal-eval-only
   qwen35-4b-chat-12:
     name: Qwen3.5-4B 12 条诊断聊天集（覆盖中文、英文、Python 代码、SQL、数学、JSON，bf16 贪心参考共 1,109 token）
     source: https://github.com/luokelabs/qwen3.5-4b-ane

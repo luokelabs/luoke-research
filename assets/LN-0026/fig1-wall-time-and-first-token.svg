@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0.0" y="0.0" width="1600.0" height="900.0" rx="0" fill="#FDF4E4"/>
+<text x="80.0" y="96.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="38" fill="#3A1F14" text-anchor="start" font-weight="700">8 条请求同时来：<tspan fill="#E8556B">螺壳引擎 150.9 秒答完 100 条</tspan>，Strata 260.5，oMLX 548.1</text>
+<text x="80.0" y="138.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#7A6356" text-anchor="start">M6 32 GB · Qwen4-35B-A3B · SiliconBench 对话 100 条 · 常驻内存的专家权重设了上限 · 每一档新起一次服务</text>
+<rect x="80.0" y="160.0" width="34.0" height="18.0" rx="9" fill="#B8A696"/>
+<text x="126.0" y="176.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">oMLX · 上限 4 GB</text>
+<rect x="312.0" y="160.0" width="34.0" height="18.0" rx="9" fill="#6B4A3D"/>
+<text x="358.0" y="176.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">oMLX · 上限 8 GB</text>
+<rect x="544.0" y="160.0" width="34.0" height="18.0" rx="9" fill="#6B83E0"/>
+<text x="590.0" y="176.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">Strata Compact</text>
+<rect x="756.0" y="160.0" width="34.0" height="18.0" rx="9" fill="#E8556B"/>
+<text x="802.0" y="176.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#3A1F14" text-anchor="start">螺壳引擎 · 上限 4 GB</text>
+<rect x="80.0" y="204.0" width="700.0" height="592.0" rx="28" fill="#F5E9D6"/>
+<text x="116.0" y="256.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">100 条答完的总用时</text>
+<text x="116.0" y="286.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">秒 · 越短越快</text>
+<text x="116.0" y="388.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">1 路</text>
+<rect x="230.0" y="312.0" width="375.9" height="28.0" rx="8" fill="#B8A696"/>
+<text x="617.9" y="334.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">542.2</text>
+<rect x="230.0" y="346.0" width="188.7" height="28.0" rx="8" fill="#6B4A3D"/>
+<text x="430.7" y="368.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">272.2</text>
+<rect x="230.0" y="380.0" width="180.9" height="28.0" rx="8" fill="#6B83E0"/>
+<text x="422.9" y="402.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">260.9</text>
+<rect x="230.0" y="414.0" width="169.7" height="28.0" rx="8" fill="#E8556B"/>
+<text x="411.7" y="436.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">244.7</text>
+<text x="116.0" y="542.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">4 路</text>
+<rect x="230.0" y="466.0" width="285.3" height="28.0" rx="8" fill="#B8A696"/>
+<text x="527.3" y="488.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">411.5</text>
+<text x="603.8" y="488.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#7A6356" text-anchor="start">53 条成功</text>
+<rect x="230.0" y="500.0" width="203.5" height="28.0" rx="8" fill="#6B4A3D"/>
+<text x="445.5" y="522.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">293.5</text>
+<rect x="230.0" y="534.0" width="180.5" height="28.0" rx="8" fill="#6B83E0"/>
+<text x="422.5" y="556.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">260.3</text>
+<rect x="230.0" y="568.0" width="122.6" height="28.0" rx="8" fill="#E8556B"/>
+<text x="364.6" y="590.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">176.8</text>
+<text x="116.0" y="696.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">8 路</text>
+<rect x="230.0" y="620.0" width="380.0" height="28.0" rx="8" fill="#B8A696"/>
+<text x="622.0" y="642.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">548.1</text>
+<rect x="230.0" y="654.0" width="212.6" height="28.0" rx="8" fill="#6B4A3D"/>
+<text x="454.6" y="676.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">306.7</text>
+<rect x="230.0" y="688.0" width="180.6" height="28.0" rx="8" fill="#6B83E0"/>
+<text x="422.6" y="710.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">260.5</text>
+<rect x="230.0" y="722.0" width="104.6" height="28.0" rx="8" fill="#E8556B"/>
+<text x="346.6" y="744.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">150.9</text>
+<rect x="820.0" y="204.0" width="700.0" height="592.0" rx="28" fill="#F5E9D6"/>
+<text x="856.0" y="256.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="26" fill="#3A1F14" text-anchor="start" font-weight="700">首字等待（中位数）</text>
+<text x="856.0" y="286.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" fill="#7A6356" text-anchor="start">秒 · 发出请求到第一个字</text>
+<text x="856.0" y="388.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">1 路</text>
+<rect x="970.0" y="312.0" width="55.7" height="28.0" rx="8" fill="#B8A696"/>
+<text x="1037.7" y="334.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">2.31</text>
+<rect x="970.0" y="346.0" width="23.9" height="28.0" rx="8" fill="#6B4A3D"/>
+<text x="1005.9" y="368.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">0.99</text>
+<rect x="970.0" y="380.0" width="16.6" height="28.0" rx="8" fill="#6B83E0"/>
+<text x="998.6" y="402.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">0.69</text>
+<rect x="970.0" y="414.0" width="16.4" height="28.0" rx="8" fill="#E8556B"/>
+<text x="998.4" y="436.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">0.68</text>
+<text x="856.0" y="542.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">4 路</text>
+<rect x="970.0" y="466.0" width="334.9" height="28.0" rx="8" fill="#B8A696"/>
+<text x="1316.9" y="488.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">13.88</text>
+<text x="1393.4" y="488.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="17" fill="#7A6356" text-anchor="start">53 条成功</text>
+<rect x="970.0" y="500.0" width="63.2" height="28.0" rx="8" fill="#6B4A3D"/>
+<text x="1045.2" y="522.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">2.62</text>
+<rect x="970.0" y="534.0" width="190.6" height="28.0" rx="8" fill="#6B83E0"/>
+<text x="1172.6" y="556.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">7.90</text>
+<rect x="970.0" y="568.0" width="21.5" height="28.0" rx="8" fill="#E8556B"/>
+<text x="1003.5" y="590.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">0.89</text>
+<text x="856.0" y="696.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#3A1F14" text-anchor="start" font-weight="700">8 路</text>
+<rect x="970.0" y="620.0" width="380.0" height="28.0" rx="8" fill="#B8A696"/>
+<text x="1362.0" y="642.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">15.75</text>
+<rect x="970.0" y="654.0" width="182.6" height="28.0" rx="8" fill="#6B4A3D"/>
+<text x="1164.6" y="676.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">7.57</text>
+<rect x="970.0" y="688.0" width="320.6" height="28.0" rx="8" fill="#6B83E0"/>
+<text x="1302.6" y="710.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">13.29</text>
+<rect x="970.0" y="722.0" width="25.8" height="28.0" rx="8" fill="#E8556B"/>
+<text x="1007.8" y="744.0" font-family="Figtree, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="20" fill="#3A1F14" text-anchor="start" font-weight="700">1.07</text>
+</svg>
