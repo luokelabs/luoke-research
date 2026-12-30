@@ -183,3 +183,13 @@ datasets:
     source: https://huggingface.co/datasets/windchimeran/SiliconBench
     licence: 见来源页（本仓库只公开速度和内存的数）
     class: internal-eval-only
+  qwen35-4b-chat-12:
+    name: Qwen3.5-4B 12 条诊断聊天集（覆盖中文、英文、Python 代码、SQL、数学、JSON，bf16 贪心参考共 1,109 token）
+    source: https://github.com/luokelabs/qwen3.5-4b-ane
+    licence: Apache-2.0（仅公开汇总一致率、速度与能耗指标）
+    class: public
+  zhwiki-16k:
+    name: 中文维基百科验证切片（16 × 1,024 token，用于量化 KL 与 top-1 对比）
+    source: https://huggingface.co/datasets/wikimedia/wikipedia
+    licence: CC-BY-SA-3.0（仅公开聚合 KL 与 top-1 指标）
+    class: public

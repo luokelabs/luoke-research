@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 580" width="1180" height="580" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
+<rect x="0" y="0" width="1180" height="580" rx="20" fill="#FDF4E4"/>
+<text x="36" y="44" text-anchor="start" font-size="20.5" font-weight="700" fill="#3A1F14" >架构拆解：为什么 ANE 树形验证 + 主机延迟提交能反转 GPU？</text>
+<text x="36" y="68" text-anchor="start" font-size="12.6" font-weight="400" fill="#6B4A3D" >ANE 验证 12 行仅比 1 行多 15% 耗时，且猜错零回滚；GPU 无法裁剪 DeltaNet 循环状态，猜错须恢复重喂</text>
+<rect x="34" y="94" width="680" height="446" rx="14" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1.3"/>
+<text x="54" y="124" text-anchor="start" font-size="14.2" font-weight="700" fill="#3A1F14" >ANE 路径：独立 64K-头 MTP + 树形并行验证 + 主机延迟提交</text>
+<rect x="54" y="144" width="294" height="114" rx="12" fill="#F4E7D1" stroke="#AE85F0" stroke-width="2.2"/>
+<rect x="54" y="144" width="8" height="114" rx="4" fill="#AE85F0"/>
+<text x="76" y="176" text-anchor="start" font-size="13.5" font-weight="700" fill="#AE85F0" >1. ANE MTP 289 MB</text>
+<text x="76" y="204" text-anchor="start" font-size="12" font-weight="600" fill="#3A1F14" >INT8 · 内置 65,536 常用词头</text>
+<text x="76" y="232" text-anchor="start" font-size="11.3" font-weight="500" fill="#6B4A3D" >覆盖 ~94% 聊天 token · 5–10 ms</text>
+<rect x="398" y="144" width="294" height="114" rx="12" fill="#F4E7D1" stroke="#F09C54" stroke-width="2.2"/>
+<rect x="398" y="144" width="8" height="114" rx="4" fill="#F09C54"/>
+<text x="420" y="176" text-anchor="start" font-size="13.5" font-weight="700" fill="#F09C54" >2. 候选树（最多 12 行）</text>
+<text x="420" y="204" text-anchor="start" font-size="12" font-weight="600" fill="#3A1F14" >祖先矩阵替代因果下三角</text>
+<text x="420" y="232" text-anchor="start" font-size="11.3" font-weight="500" fill="#6B4A3D" >Mac 2-1-1 · iPhone 3-2-1</text>
+<rect x="398" y="292" width="294" height="114" rx="12" fill="#F4E7D1" stroke="#E8556B" stroke-width="2.2"/>
+<rect x="398" y="292" width="8" height="114" rx="4" fill="#E8556B"/>
+<text x="420" y="324" text-anchor="start" font-size="13.5" font-weight="700" fill="#E8556B" >3. 主模型 6 块一次验证</text>
+<text x="420" y="352" text-anchor="start" font-size="12" font-weight="600" fill="#3A1F14" >只读不改状态 · 输出 kh/vn/cum</text>
+<text x="420" y="380" text-anchor="start" font-size="11.3" font-weight="500" fill="#6B4A3D" >M6 26–28 ms · 100% ANE</text>
+<rect x="54" y="292" width="294" height="114" rx="12" fill="#F4E7D1" stroke="#4DA86A" stroke-width="2.2"/>
+<rect x="54" y="292" width="8" height="114" rx="4" fill="#4DA86A"/>
+<text x="76" y="324" text-anchor="start" font-size="13.5" font-weight="700" fill="#4DA86A" >4. 主机 fold.c 延迟提交</text>
+<text x="76" y="352" text-anchor="start" font-size="12" font-weight="600" fill="#3A1F14" >仅折叠命中路径写入状态</text>
+<text x="76" y="380" text-anchor="start" font-size="11.3" font-weight="500" fill="#6B4A3D" >猜错零回滚 · 猜对不重算</text>
+  <path d="M 348 201 L 392 201" stroke="#3A1F14" stroke-width="2.4" fill="none"/>
+  <polygon points="396,201 387,196 387,206" fill="#3A1F14"/>
+  <path d="M 545 258 L 545 286" stroke="#3A1F14" stroke-width="2.4" fill="none"/>
+  <polygon points="545,290 540,281 550,281" fill="#3A1F14"/>
+  <path d="M 398 349 L 354 349" stroke="#3A1F14" stroke-width="2.4" fill="none"/>
+  <polygon points="350,349 359,344 359,354" fill="#3A1F14"/>
+  <path d="M 201 292 L 201 264" stroke="#4DA86A" stroke-width="2.4" stroke-dasharray="5,4" fill="none"/>
+  <polygon points="201,260 196,269 206,269" fill="#4DA86A"/>
+<rect x="54" y="424" width="638" height="98" rx="11" fill="#F5E9D6" stroke="#627DDD" stroke-width="1.8"/>
+<text x="72" y="450" text-anchor="start" font-size="13" font-weight="700" fill="#627DDD" >对照：GPU（MLX）DeltaNet 状态回滚瓶颈</text>
+<text x="72" y="476" text-anchor="start" font-size="11.6" font-weight="500" fill="#3A1F14" >DeltaNet 循环状态无法按树分支切片 → 只能做 1–2 层短链；猜错须恢复快照并重喂已接受 token</text>
+<text x="72" y="500" text-anchor="start" font-size="11.6" font-weight="700" fill="#627DDD" >结果：M6 上 GPU + MTP 最多仅快 17%（60.4 tok/s），每 token 净耗电反而从 395 升至 452 mJ</text>
+<rect x="730" y="94" width="416" height="446" rx="14" fill="#FFF8EE" stroke="#E7D5BC" stroke-width="1.3"/>
+<text x="750" y="124" text-anchor="start" font-size="14.2" font-weight="700" fill="#3A1F14" >M6 空闲下单次 ANE 主调用耗时（ms）</text>
+<line x1="776" y1="310.0" x2="1118" y2="310.0" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="768" y="314.0" text-anchor="end" font-size="10.5" font-weight="400" fill="#6B4A3D" >0</text>
+<line x1="776" y1="268.2857142857143" x2="1118" y2="268.2857142857143" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="768" y="272.2857142857143" text-anchor="end" font-size="10.5" font-weight="400" fill="#6B4A3D" >10</text>
+<line x1="776" y1="226.57142857142856" x2="1118" y2="226.57142857142856" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="768" y="230.57142857142856" text-anchor="end" font-size="10.5" font-weight="400" fill="#6B4A3D" >20</text>
+<line x1="776" y1="184.85714285714286" x2="1118" y2="184.85714285714286" stroke="#E7D5BC" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="768" y="188.85714285714286" text-anchor="end" font-size="10.5" font-weight="400" fill="#6B4A3D" >30</text>
+<rect x="796" y="208.6" width="40" height="101.4" rx="6" fill="#E8556B" opacity="0.55"/>
+<text x="816" y="201.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3A1F14" >24.3</text>
+<text x="816" y="328" text-anchor="middle" font-size="11" font-weight="600" fill="#6B4A3D" >1 行</text>
+<rect x="860" y="209.9" width="40" height="100.1" rx="6" fill="#E8556B" opacity="0.66"/>
+<text x="880" y="202.9" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3A1F14" >24.0</text>
+<text x="880" y="328" text-anchor="middle" font-size="11" font-weight="600" fill="#6B4A3D" >2 行</text>
+<rect x="924" y="203.6" width="40" height="106.4" rx="6" fill="#E8556B" opacity="0.77"/>
+<text x="944" y="196.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3A1F14" >25.5</text>
+<text x="944" y="328" text-anchor="middle" font-size="11" font-weight="600" fill="#6B4A3D" >4 行</text>
+<rect x="988" y="203.6" width="40" height="106.4" rx="6" fill="#E8556B" opacity="0.88"/>
+<text x="1008" y="196.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3A1F14" >25.5</text>
+<text x="1008" y="328" text-anchor="middle" font-size="11" font-weight="600" fill="#6B4A3D" >8 行</text>
+<rect x="1052" y="193.2" width="40" height="116.8" rx="6" fill="#E8556B" opacity="0.98"/>
+<text x="1072" y="186.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3A1F14" >28.0</text>
+<text x="1072" y="328" text-anchor="middle" font-size="11" font-weight="600" fill="#6B4A3D" >12 行</text>
+<rect x="750" y="340" width="376" height="28" rx="7" fill="#F4E7D1"/>
+<text x="938" y="358" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E8556B" >从 1 行到 12 行仅增加 +3.7 ms（+15%）</text>
+<text x="750" y="392" text-anchor="start" font-size="13.5" font-weight="700" fill="#3A1F14" >为什么 Mac 选 2-1-1，iPhone 选 3-2-1？</text>
+<rect x="750" y="404" width="376" height="54" rx="9" fill="#F5E9D6" stroke="#E8556B" stroke-width="1.6"/>
+<text x="764" y="425" text-anchor="start" font-size="12" font-weight="700" fill="#E8556B" >Mac mini M6</text>
+<text x="1112" y="425" text-anchor="end" font-size="11" font-weight="600" fill="#6B4A3D" >主调用 26 ms · MTP 8–10 ms</text>
+<text x="764" y="446" text-anchor="start" font-size="11.2" font-weight="600" fill="#3A1F14" >步长短，轻量 2-1-1 树最优 → 73.4 tok/s</text>
+<rect x="750" y="466" width="376" height="54" rx="9" fill="#F5E9D6" stroke="#4DA86A" stroke-width="1.6"/>
+<text x="764" y="487" text-anchor="start" font-size="12" font-weight="700" fill="#4DA86A" >iPhone 17 PM</text>
+<text x="1112" y="487" text-anchor="end" font-size="11" font-weight="600" fill="#6B4A3D" >主调用 50–56 ms · MTP 17 ms</text>
+<text x="764" y="508" text-anchor="start" font-size="11.2" font-weight="600" fill="#3A1F14" >步长近两倍，宽树 3-2-1 白赚命中 → 34.0 tok/s</text>
+<text x="36" y="562" text-anchor="start" font-size="11" font-weight="400" fill="#6B4A3D" >实测：M6 单次调用中 Python 调度仅占 ~0.1 ms；iPhone 每步 ANE 47 ms（约 60 GB/s 读 2.8 GB 权重）+ Swift 状态折叠 5.4 ms。</text>
+</svg>

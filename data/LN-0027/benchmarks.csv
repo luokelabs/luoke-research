@@ -1,0 +1,94 @@
+section,device,backend,config,workload,metric,value,unit,notes
+quality,M6 32 GB,bf16,reference,wikitext2_16x1024,kl_to_bf16,0.000,nats,noise ceiling
+quality,M6 32 GB,bf16,reference,chat_12_tf_1109tok,top1_agree_pct,99.3,pct,batched vs step-by-step ceiling
+quality,M6 32 GB,GPU MLX 4-bit,g64_default,wikitext2_16x1024,kl_to_bf16,0.079,nats,top1 86.1%
+quality,M6 32 GB,GPU MLX 4-bit,g64_default,zhwiki_16x1024,kl_to_bf16,0.074,nats,top1 84.2%
+quality,M6 32 GB,GPU MLX 4-bit,g64_default,chat_12_tf_1109tok,top1_agree_pct,90.3,pct,iPhone MLX Swift 90.35%
+quality,M6 32 GB,ANE Core AI,RTN_no_gptq,wikitext2_short,kl_to_bf16,0.153,nats,GPU fake-quant 0.154
+quality,M6 32 GB,ANE Core AI,RTN_no_gptq,chat_12_tf_1109tok,top1_agree_pct,86.5,pct,head-major fixed
+quality,M6 32 GB,ANE Core AI,ANE_A_all4bit_wikical,wikitext2_16x1024,kl_to_bf16,0.080,nats,top1 87.4%
+quality,M6 32 GB,ANE Core AI,ANE_A_all4bit_wikical,zhwiki_16x1024,kl_to_bf16,0.085,nats,top1 84.9%
+quality,M6 32 GB,ANE Core AI,ANE_A_all4bit_wikical,chat_12_tf_1109tok,top1_agree_pct,80.9,pct,wiki-only cal hurts chat
+quality,M6 32 GB,ANE Core AI,ANE_B_chatcal_i8x8,wikitext2_16x1024,kl_to_bf16,0.075,nats,top1 87.5%; identical to GPU fake-quant
+quality,M6 32 GB,ANE Core AI,ANE_B_chatcal_i8x8,zhwiki_16x1024,kl_to_bf16,0.070,nats,top1 85.7%
+quality,M6 32 GB,ANE Core AI,ANE_B_chatcal_i8x8,chat_12_tf_1109tok,top1_agree_pct,86.4,pct,L0-7 INT8 + 32 chat rows
+quality,M6 32 GB,ANE Core AI,ANE_C_chatcal_i8x16,wikitext2_16x1024,kl_to_bf16,0.060,nats,top1 89.0%; released build
+quality,M6 32 GB,ANE Core AI,ANE_C_chatcal_i8x16,zhwiki_16x1024,kl_to_bf16,0.058,nats,top1 87.2%; released build
+quality,M6 32 GB,ANE Core AI,ANE_C_chatcal_i8x16,chat_12_tf_1109tok,top1_agree_pct,90.7,pct,iPhone 90.71%; 12/12 identical to M6
+nodraft_mac,M6 32 GB,GPU MLX 4-bit,g64_default,prompt_1900_gen_128,prefill_tok_s,2165,tok/s,3 runs
+nodraft_mac,M6 32 GB,GPU MLX 4-bit,g64_default,prompt_1900_gen_128,decode_tok_s,50.1,tok/s,3 runs
+nodraft_mac,M6 32 GB,GPU MLX 4-bit,g64_default,prompt_1900_gen_128,energy_whole_j_per_tok,0.70,J/tok,SMC idle 8.2 W
+nodraft_mac,M6 32 GB,GPU MLX 4-bit,g64_default,prompt_1900_gen_128,energy_net_j_per_tok,0.54,J/tok,net of 8.2 W idle
+nodraft_mac,M6 32 GB,GPU MLX 4-bit,g64_default,prompt_1900_gen_128,peak_extra_ram_gb,3.83,GB,disk 2.2 GB
+nodraft_mac,M6 32 GB,ANE Core AI,ANE_A_all4bit,prompt_1900_gen_128,prefill_tok_s,1431,tok/s,3 runs
+nodraft_mac,M6 32 GB,ANE Core AI,ANE_A_all4bit,prompt_1900_gen_128,decode_tok_s,52.2,tok/s,3 runs
+nodraft_mac,M6 32 GB,ANE Core AI,ANE_A_all4bit,prompt_1900_gen_128,energy_whole_j_per_tok,0.52,J/tok,SMC idle 8.2 W
+nodraft_mac,M6 32 GB,ANE Core AI,ANE_A_all4bit,prompt_1900_gen_128,energy_net_j_per_tok,0.34,J/tok,net of 8.2 W idle
+nodraft_mac,M6 32 GB,ANE Core AI,ANE_A_all4bit,prompt_1900_gen_128,peak_extra_ram_gb,3.30,GB,disk 2.0 GB
+nodraft_mac,M6 32 GB,ANE Core AI,ANE_B_i8x8,prompt_1900_gen_128,prefill_tok_s,1395,tok/s,3 runs
+nodraft_mac,M6 32 GB,ANE Core AI,ANE_B_i8x8,prompt_1900_gen_128,decode_tok_s,46.0,tok/s,3 runs
+nodraft_mac,M6 32 GB,ANE Core AI,ANE_B_i8x8,prompt_1900_gen_128,energy_whole_j_per_tok,0.57,J/tok,SMC idle 8.2 W
+nodraft_mac,M6 32 GB,ANE Core AI,ANE_B_i8x8,prompt_1900_gen_128,energy_net_j_per_tok,0.39,J/tok,net of 8.2 W idle
+nodraft_mac,M6 32 GB,ANE Core AI,ANE_B_i8x8,prompt_1900_gen_128,peak_extra_ram_gb,3.48,GB,disk 2.4 GB
+nodraft_mac,M6 32 GB,ANE Core AI,ANE_C_i8x16,prompt_1900_gen_128,prefill_tok_s,1313,tok/s,3 runs
+nodraft_mac,M6 32 GB,ANE Core AI,ANE_C_i8x16,prompt_1900_gen_128,decode_tok_s,39.8,tok/s,3 runs
+nodraft_mac,M6 32 GB,ANE Core AI,ANE_C_i8x16,prompt_1900_gen_128,energy_whole_j_per_tok,0.64,J/tok,SMC idle 8.2 W
+nodraft_mac,M6 32 GB,ANE Core AI,ANE_C_i8x16,prompt_1900_gen_128,energy_net_j_per_tok,0.43,J/tok,net of 8.2 W idle
+nodraft_mac,M6 32 GB,ANE Core AI,ANE_C_i8x16,prompt_1900_gen_128,peak_extra_ram_gb,3.62,GB,disk 2.8 GB; process RSS 0.18 GB
+call_scaling,M6 32 GB,ANE Core AI,ANE_C_i8x16,single_call_1row,latency_ms,24.3,ms,idle clean rerun
+call_scaling,M6 32 GB,ANE Core AI,ANE_C_i8x16,single_call_2rows,latency_ms,24.0,ms,idle clean rerun
+call_scaling,M6 32 GB,ANE Core AI,ANE_C_i8x16,single_call_4rows,latency_ms,25.5,ms,idle clean rerun
+call_scaling,M6 32 GB,ANE Core AI,ANE_C_i8x16,single_call_8rows,latency_ms,25.5,ms,idle clean rerun
+call_scaling,M6 32 GB,ANE Core AI,ANE_C_i8x16,single_call_12rows,latency_ms,28.0,ms,only +15% vs 1 row
+mtp_mac_chat,M6 32 GB,ANE Core AI,ANE_C_plain,chat_12x128,decode_tok_s,39.9,tok/s,1.00 tok/call; whole 630 mJ
+mtp_mac_chat,M6 32 GB,ANE Core AI,ANE_C_plain,chat_12x128,energy_net_mj_per_tok,414,mJ/tok,whole-machine RAM 3.88 GB
+mtp_mac_chat,M6 32 GB,ANE Core AI,ANE_C_mtp_cpu_chain3,chat_12x128,decode_tok_s,43.5,tok/s,2.44 tok/call; CPU MTP 18.8 ms
+mtp_mac_chat,M6 32 GB,ANE Core AI,ANE_C_mtp_fullhead_chain3,chat_12x128,decode_tok_s,62.6,tok/s,2.53 tok/call; 248k head 8.8 ms
+mtp_mac_chat,M6 32 GB,ANE Core AI,ANE_C_mtp_fullhead_tree321,chat_12x128,decode_tok_s,61.2,tok/s,2.93 tok/call; 248k head 11.6 ms
+mtp_mac_chat,M6 32 GB,ANE Core AI,ANE_C_mtp_64k_chain3,chat_12x128,decode_tok_s,68.6,tok/s,2.40 tok/call; whole 385 mJ
+mtp_mac_chat,M6 32 GB,ANE Core AI,ANE_C_mtp_64k_chain3,chat_12x128,energy_net_mj_per_tok,256,mJ/tok,9/12 identical
+mtp_mac_chat,M6 32 GB,ANE Core AI,ANE_C_mtp_64k_tree211,chat_12x128,decode_tok_s,73.4,tok/s,2.62 tok/call; 1.84x speedup; Mac best
+mtp_mac_chat,M6 32 GB,ANE Core AI,ANE_C_mtp_64k_tree211,chat_12x128,energy_net_mj_per_tok,243,mJ/tok,whole 362 mJ; RAM 4.09 GB (+0.21 GB)
+mtp_mac_chat,M6 32 GB,ANE Core AI,ANE_C_mtp_64k_tree321,chat_12x128,decode_tok_s,71.8,tok/s,2.79 tok/call; 9/12 identical
+mtp_mac_chat,M6 32 GB,GPU MLX 4-bit,GPU_plain,chat_12x128,decode_tok_s,51.6,tok/s,1.00 tok/call; whole 560 mJ
+mtp_mac_chat,M6 32 GB,GPU MLX 4-bit,GPU_plain,chat_12x128,energy_net_mj_per_tok,395,mJ/tok,12/12 baseline
+mtp_mac_chat,M6 32 GB,GPU MLX 4-bit,GPU_mtp_chain1,chat_12x128,decode_tok_s,56.6,tok/s,1.30 tok/call; whole 572 mJ
+mtp_mac_chat,M6 32 GB,GPU MLX 4-bit,GPU_mtp_chain1,chat_12x128,energy_net_mj_per_tok,421,mJ/tok,9/12 identical
+mtp_mac_chat,M6 32 GB,GPU MLX 4-bit,GPU_mtp_chain2,chat_12x128,decode_tok_s,60.4,tok/s,1.54 tok/call; +17% GPU best; whole 593 mJ
+mtp_mac_chat,M6 32 GB,GPU MLX 4-bit,GPU_mtp_chain2,chat_12x128,energy_net_mj_per_tok,452,mJ/tok,7/12 identical
+mtp_mac_chat,M6 32 GB,GPU MLX 4-bit,GPU_mtp_chain3,chat_12x128,decode_tok_s,51.4,tok/s,1.45 tok/call; whole 619 mJ
+mtp_mac_chat,M6 32 GB,GPU MLX 4-bit,GPU_mtp_chain3,chat_12x128,energy_net_mj_per_tok,453,mJ/tok,7/12 identical
+mtp_mac_long,M6 32 GB,ANE Core AI,ANE_C_plain,wikitext_1700_x4,decode_tok_s,40.0,tok/s,1.00 tok/call
+mtp_mac_long,M6 32 GB,ANE Core AI,ANE_C_plain,wikitext_1700_x4,energy_net_mj_per_tok,642,mJ/tok,includes prefill
+mtp_mac_long,M6 32 GB,ANE Core AI,ANE_C_mtp_64k_tree211,wikitext_1700_x4,decode_tok_s,71.0,tok/s,2.55 tok/call
+mtp_mac_long,M6 32 GB,ANE Core AI,ANE_C_mtp_64k_tree211,wikitext_1700_x4,energy_net_mj_per_tok,536,mJ/tok,includes prefill
+mtp_mac_long,M6 32 GB,ANE Core AI,ANE_C_mtp_64k_tree321,wikitext_1700_x4,decode_tok_s,71.4,tok/s,2.76 tok/call; 1.78x speedup
+mtp_mac_long,M6 32 GB,ANE Core AI,ANE_C_mtp_64k_tree321,wikitext_1700_x4,energy_net_mj_per_tok,510,mJ/tok,includes prefill
+mtp_mac_long,M6 32 GB,GPU MLX 4-bit,GPU_plain,wikitext_1700_x4,decode_tok_s,50.2,tok/s,1.00 tok/call
+mtp_mac_long,M6 32 GB,GPU MLX 4-bit,GPU_plain,wikitext_1700_x4,energy_net_mj_per_tok,658,mJ/tok,includes prefill
+mtp_mac_long,M6 32 GB,GPU MLX 4-bit,GPU_mtp_chain1,wikitext_1700_x4,decode_tok_s,57.7,tok/s,1.39 tok/call; GPU best long
+mtp_mac_long,M6 32 GB,GPU MLX 4-bit,GPU_mtp_chain1,wikitext_1700_x4,energy_net_mj_per_tok,679,mJ/tok,includes prefill
+iphone_nodraft,iPhone 17 Pro Max,ANE Core AI,ANE_C_i8x16,prompt_512,prefill_tok_s,695,tok/s,decode 19.2 tok/s
+iphone_nodraft,iPhone 17 Pro Max,ANE Core AI,ANE_C_i8x16,prompt_1900,prefill_tok_s,691,tok/s,decode 19.2 tok/s
+iphone_nodraft,iPhone 17 Pro Max,ANE Core AI,ANE_C_i8x16,app_memory,peak_gb,3.29,GB,loaded 3.28 GB; 6 GB limit
+iphone_nodraft,iPhone 17 Pro Max,ANE Core AI,ANE_C_i8x16,unplugged_chat_r1_r2,energy_net_mj_per_tok,442.5,mJ/tok,rounds 467 / 418 mJ; 9.6 / 8.7 W
+iphone_nodraft,iPhone 17 Pro Max,GPU MLX Swift 4-bit,g64_default,prompt_512,prefill_tok_s,231,tok/s,decode 13.4 tok/s
+iphone_nodraft,iPhone 17 Pro Max,GPU MLX Swift 4-bit,g64_default,prompt_1900,prefill_tok_s,266,tok/s,decode 12.1 tok/s
+iphone_nodraft,iPhone 17 Pro Max,GPU MLX Swift 4-bit,g64_default,app_memory,peak_gb,4.84,GB,loaded 2.83 GB
+iphone_nodraft,iPhone 17 Pro Max,GPU MLX Swift 4-bit,g64_default,unplugged_chat_r1_r2,energy_net_mj_per_tok,598.5,mJ/tok,rounds 614 / 583 mJ; 10.2 / 9.4 W
+iphone_mtp,iPhone 17 Pro Max,ANE Core AI,ANE_C_plain,chat_12x128,decode_tok_s,18.2,tok/s,main 49.3 ms; 1.00 tok/call
+iphone_mtp,iPhone 17 Pro Max,ANE Core AI,ANE_C_plain,chat_12x128,energy_net_mj_per_tok,420,mJ/tok,40 J/chat; 7.8 W; 2 rounds
+iphone_mtp,iPhone 17 Pro Max,ANE Core AI,ANE_C_mtp_64k_chain3,chat_12x128,decode_tok_s,31.8,tok/s,2.40 tok/call; main 51.2 + mtp 15.1 ms
+iphone_mtp,iPhone 17 Pro Max,ANE Core AI,ANE_C_mtp_64k_tree211,chat_12x128,decode_tok_s,32.9,tok/s,2.61 tok/call; main 52.5 + mtp 16.7 ms
+iphone_mtp,iPhone 17 Pro Max,ANE Core AI,ANE_C_mtp_64k_tree321,chat_12x128,decode_tok_s,34.0,tok/s,2.83 tok/call; 1.87x; main 55.6 + mtp 17.0 ms
+iphone_mtp,iPhone 17 Pro Max,ANE Core AI,ANE_C_mtp_64k_tree321,chat_12x128,energy_net_mj_per_tok,216,mJ/tok,20 J/chat; -49%; 7.7 W; RAM 3.12 GB
+iphone_mtp,iPhone 17 Pro Max,ANE Core AI,ANE_C_plain,wikitext_1700_x4,decode_tok_s,18.9,tok/s,app peak 3.06 GB
+iphone_mtp,iPhone 17 Pro Max,ANE Core AI,ANE_C_mtp_64k_tree321,wikitext_1700_x4,decode_tok_s,35.1,tok/s,1.86x speedup; app peak 3.36 GB
+prefix_lookup,M6 32 GB,ANE Core AI,ANE_C_prefix_cache,prefix_1800_plus_64,ttft_cold_ms,1463,ms,cached 50.4 ms (29x)
+prefix_lookup,M6 32 GB,ANE Core AI,ANE_C_prefix_cache,prefix_1800_plus_64,ttft_cached_ms,50.4,ms,3/3 identical first token
+prefix_lookup,M6 32 GB,GPU MLX 4-bit,GPU_prefix_cache,prefix_1800_plus_64,ttft_cold_ms,1178,ms,range 1092-1234 ms; cached 47.9 ms
+prefix_lookup,M6 32 GB,GPU MLX 4-bit,GPU_prefix_cache,prefix_1800_plus_64,ttft_cached_ms,47.9,ms,3/3 identical first token
+prefix_lookup,iPhone 17 Pro Max,ANE Core AI,ANE_C_prefix_cache,prefix_1800_plus_64,ttft_cold_ms,2900,ms,cached 100 ms (29x)
+prefix_lookup,iPhone 17 Pro Max,ANE Core AI,ANE_C_prefix_cache,prefix_1800_plus_64,ttft_cached_ms,100,ms,29x speedup
+prefix_lookup,M6 32 GB,ANE Core AI,ANE_C_prompt_lookup,chat_12x128,decode_tok_s,41.4,tok/s,vs 39.9 plain (+4%); 1.1 tok/call
+prefix_lookup,M6 32 GB,GPU MLX 4-bit,GPU_prompt_lookup,chat_12x128,decode_tok_s,38.7,tok/s,vs 50.4 plain (-23%); 1.1 tok/call

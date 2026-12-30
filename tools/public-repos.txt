@@ -33,3 +33,5 @@ qwen3-asr-0.6b-ane
 Qwen3-ASR-0.6B-CoreAI-ANE
 Nemotron-3-Diarization-CoreAI-ANE
 luoke-engine
+qwen3.5-4b-ane
+Qwen3.5-4B-CoreAI-ANE
