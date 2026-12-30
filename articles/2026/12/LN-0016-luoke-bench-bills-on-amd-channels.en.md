@@ -3,7 +3,7 @@ id: LN-0016
 title: "Is local AI on Ryzen AI viable? We tested four channels on one APU"
 subtitle: "The same bills score almost alike on all four, and the NPU and CPU, which need no GPU, show a different kind of potential."
 date: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-25
 type: 对比评测
 category: model-testing
 confidence: 初步
@@ -12,7 +12,7 @@ models: [Qwen4-35B-A3B-UD-Q4_K_M, qwen4-lowmem-35b-a3b]
 hardware: Ryzen AI Max 390 128 GB
 sources:
   - https://github.com/luokelabs/luoke-bench
-  - https://github.com/Keith-CY/amd-ai-bench/tree/v0.3.1
+  - https://github.com/luokelabs/amd-ai-bench/tree/v0.3.1
   - https://github.com/ggml-org/llama.cpp
   - https://github.com/ROCm/FastFlowLM
   - https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
@@ -121,7 +121,7 @@ Recording: the terminal panel during the ROCm and Vulkan replay, at about 15x, 1
 - **Machine and software**　Ryzen AI Max 390 (12 cores, Radeon 8050S integrated graphics), 128 GB of unified memory with 96 GiB assigned to the GPU by firmware. Ubuntu 26.04.1 (kernel 7.0), ROCm and Vulkan builds of llama.cpp b13304, ROCm runtime 10.0.0; FastFlowLM 1.0.17, NPU firmware 1.1.2.65.
 - **Models**　GPU and CPU run the UD-Q4_K_M quantization of Qwen4-35B-A3B from [Unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF). The NPU runs `qwen4-lowmem:35b-a3b` provided by FastFlowLM.
 - **Bills**　`mail/bills` in [luoke-bench](https://github.com/luokelabs/luoke-bench): 55 anonymized real bills, each with a field-verified reference answer. `run_bills.py` is run without modification with `--base-url` pointed at the local server. Temperature is 0; requests enforce a strict JSON Schema with thinking disabled; output is capped at 4,000 tokens per bill, and bills over 6,000 characters are skipped. llama.cpp runs with `-ngl 999 -c 20480 -np 1`.
-- **Replay**　The first 48 requests sent by the mail assistant during triage evaluation (using synthetic emails), replayed unchanged via `--replay` in [amd-ai-bench](https://github.com/Keith-CY/amd-ai-bench/tree/v0.3.1) 0.3.1. Each prompt is roughly 1,060 tokens. First-token and per-request times are medians across the 48 requests; requests per minute and aggregate tokens/s are computed over total pass duration. Logged results store sizes, timings and response hashes only.
+- **Replay**　The first 48 requests sent by the mail assistant during triage evaluation (using synthetic emails), replayed unchanged via `--replay` in [amd-ai-bench](https://github.com/luokelabs/amd-ai-bench/tree/v0.3.1) 0.3.1. Each prompt is roughly 1,060 tokens. First-token and per-request times are medians across the 48 requests; requests per minute and aggregate tokens/s are computed over total pass duration. Logged results store sizes, timings and response hashes only.
 - **Where the CPU row comes from**　It started as an initial ROCm attempt: starting the ROCm server manually without the runtime library path meant the engine saw no GPU, raised no error, and executed the full model on the CPU. We spotted it because runtime was 2.7 times that of Vulkan. That run is kept and labelled as CPU, after which ROCm was rerun with the runtime path set, logging device ROCm0.
 - **Runs and order**　Bills ran once per channel with one server active at a time. GPU replay ran twice, with the second pass reported in the table; across passes, sequential requests per minute matched and concurrencies 4 and 8 were within 6%. NPU replay ran once, at concurrency 1 only.
 - **Recordings**　The terminal was recorded for every group. Each is cut to about 1 minute. In the four bill recordings idle waits are capped at 1.5 seconds and the whole is then sped up about 1.4x, and the colours were added over the recorded output by verdict; the two replay recordings play at about 15x and 28x, with local paths replaced by placeholders.
@@ -170,3 +170,4 @@ aab run --endpoint "http://$HOST:52625/v1" --endpoint-channel npu \
 ## Changelog
 
 - 2026-12-23: first published.
+- 2026-12-25: amd-ai-bench links moved from Keith-CY/amd-ai-bench to luokelabs/amd-ai-bench, still at v0.3.1.

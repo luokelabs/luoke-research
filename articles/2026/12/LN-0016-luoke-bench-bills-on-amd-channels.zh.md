@@ -3,7 +3,7 @@ id: LN-0016
 title: "Ryzen AI 上的 Local AI 有戏吗？"
 subtitle: "我们测了一台 APU 上的四种通道：读同一批账单成绩几乎一样，不靠显卡的 NPU 和 CPU 表现出另一种潜力"
 date: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-25
 type: 对比评测
 category: model-testing
 confidence: 初步
@@ -12,7 +12,7 @@ models: [Qwen4-35B-A3B-UD-Q4_K_M, qwen4-lowmem-35b-a3b]
 hardware: Ryzen AI Max 390 128 GB
 sources:
   - https://github.com/luokelabs/luoke-bench
-  - https://github.com/Keith-CY/amd-ai-bench/tree/v0.3.1
+  - https://github.com/luokelabs/amd-ai-bench/tree/v0.3.1
   - https://github.com/ggml-org/llama.cpp
   - https://github.com/ROCm/FastFlowLM
   - https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
@@ -121,7 +121,7 @@ NPU 每分钟完成 2.1 条：处理同一批 48 条请求时，它输出了 19,
 - **机器和软件**　Ryzen AI Max 390（12 核，Radeon 8050S 集显），128 GB 统一内存，固件为显卡划出 96 GiB。Ubuntu 26.04.1（内核 7.0），llama.cpp b13304 的 ROCm 与 Vulkan 构建，ROCm 运行库 10.0.0；FastFlowLM 1.0.17，NPU 固件 1.1.2.65。
 - **模型**　GPU 与 CPU 使用 [Unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) 的 Qwen4-35B-A3B UD-Q4_K_M；NPU 使用 FastFlowLM 提供的 `qwen4-lowmem:35b-a3b`。
 - **账单**　[luoke-bench](https://github.com/luokelabs/luoke-bench) 中的 `mail/bills`：55 张脱敏真实账单，每张均附有逐项核对的参考答案。评测脚本 `run_bills.py` 保持不变，`--base-url` 指向本地推理服务。采样温度为 0，请求附带严格 JSON Schema 并关闭思考；单张上限 4,000 个输出 token，超过 6,000 字的账单不运行。llama.cpp 启动参数为 `-ngl 999 -c 20480 -np 1`。
-- **重放**　取邮件助手运行分拣评测时发往引擎的请求（邮件内容为虚构）前 48 条，通过 [amd-ai-bench](https://github.com/Keith-CY/amd-ai-bench/tree/v0.3.1) 0.3.1 的 `--replay` 原样重发，单条提示词约 1,060 个 token。首字耗时与单条耗时取 48 条中位数；每分钟条数与合计 token/秒按整轮总耗时计算。结果仅保留体积、耗时与回复哈希。
+- **重放**　取邮件助手运行分拣评测时发往引擎的请求（邮件内容为虚构）前 48 条，通过 [amd-ai-bench](https://github.com/luokelabs/amd-ai-bench/tree/v0.3.1) 0.3.1 的 `--replay` 原样重发，单条提示词约 1,060 个 token。首字耗时与单条耗时取 48 条中位数；每分钟条数与合计 token/秒按整轮总耗时计算。结果仅保留体积、耗时与回复哈希。
 - **CPU 那一组的来历**　该组最初是 ROCm 后端的首次尝试：手动启动 ROCm 版引擎时未传入运行库路径，引擎未检测到 GPU 且未报错，整模型回落至 CPU 执行。因耗时约为 Vulkan 的 2.7 倍而被察觉。该次结果按实际运行情况标记为 CPU 保留，随后补齐运行库重跑 ROCm，日志显示设备为 ROCm0。
 - **次数和顺序**　账单评测每条通道各跑了 1 遍，同一时刻仅启动一个引擎。GPU 重放各跑了 2 遍，表中为第 2 遍数据；两遍之间并发 1 的每分钟条数相同，并发 4 与并发 8 的差异在 6% 以内。NPU 重放跑了 1 遍，仅测试并发 1。
 - **录像**　每一组都录了终端。每段剪到约 1 分钟：账单的四段把间隔等待压缩到最多 1.5 秒，再整体加速约 1.4 倍，颜色是按判定加在录下来的输出上的；重放的两段分别约以 15 倍速和 28 倍速播放，画面里的本地路径换成了占位名称。
@@ -170,3 +170,4 @@ aab run --endpoint "http://$HOST:52625/v1" --endpoint-channel npu \
 ## 变更记录
 
 - 2026-12-23：首发。
+- 2026-12-25：amd-ai-bench 的链接从 Keith-CY/amd-ai-bench 换成 luokelabs/amd-ai-bench，仍指向 v0.3.1。

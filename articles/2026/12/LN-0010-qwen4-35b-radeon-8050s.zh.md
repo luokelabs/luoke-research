@@ -3,7 +3,7 @@ id: LN-0010
 title: "GEEKOM 小主机跑 Qwen4-35B-A3B，要等多久？"
 subtitle: "搭载 Radeon 8050S 和 128 GB 内存，实测 Q4、Q8 和多 token 预测，并对照 NVIDIA DGX Spark"
 date: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-25
 type: 对比评测
 category: model-testing
 confidence: 初步
@@ -11,7 +11,7 @@ topics: [Engine performance, Quantization, Decoding, Memory and caching, Model e
 models: [Qwen4-35B-A3B-UD-Q4_K_M, Qwen4-35B-A3B-Q8_0]
 hardware: Ryzen AI Max 390 128 GB
 sources:
-  - https://github.com/Keith-CY/radeon-bench/tree/94e9186cf6061a63d915eba37da493755d0e0284
+  - https://github.com/luokelabs/amd-ai-bench/tree/94e9186cf6061a63d915eba37da493755d0e0284
   - https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
   - https://github.com/ggml-org/llama.cpp
   - https://github.com/salesforce/WikiSQL
@@ -234,16 +234,16 @@ Q4 也一样。GPUwerk 和 Gezel 都在 Spark 上测了 ggml-org 的 Q4_K_M，�
 
 ## 怎么复现
 
-脚本和结果表都在 [Keith-CY/radeon-bench](https://github.com/Keith-CY/radeon-bench/tree/94e9186cf6061a63d915eba37da493755d0e0284)。如果只想核对已经发布的数字，运行下面四行即可，无需下载模型。
+脚本和结果表都在 [luokelabs/amd-ai-bench](https://github.com/luokelabs/amd-ai-bench/tree/94e9186cf6061a63d915eba37da493755d0e0284)。如果只想核对已经发布的数字，运行下面四行即可，无需下载模型。
 
 ```bash
-git clone https://github.com/Keith-CY/radeon-bench
-cd radeon-bench
+git clone https://github.com/luokelabs/amd-ai-bench
+cd amd-ai-bench
 git checkout 94e9186cf6061a63d915eba37da493755d0e0284
 python3 -I tools/verify_data.py
 ```
 
-要在同配置的 Ubuntu 机器上重跑，请先看[环境准备说明](https://github.com/Keith-CY/radeon-bench/tree/94e9186cf6061a63d915eba37da493755d0e0284/linux)，使用 Python 3.12 或更高版本。首次运行需要下载权重和运行库。Windows 系统对照的入口为 `2-All.cmd`。
+要在同配置的 Ubuntu 机器上重跑，请先看[环境准备说明](https://github.com/luokelabs/amd-ai-bench/tree/94e9186cf6061a63d915eba37da493755d0e0284/linux)，使用 Python 3.12 或更高版本。首次运行需要下载权重和运行库。Windows 系统对照的入口为 `2-All.cmd`。
 
 ```bash
 # 首次准备和校验
@@ -262,7 +262,7 @@ python3 -I -u linux/quality/evaluate.py stress
 python3 -I -u linux/scenarios.py
 ```
 
-权重版本、文件哈希、引擎版本和提示词哈希见[数据说明及各组元数据](https://github.com/Keith-CY/radeon-bench/tree/94e9186cf6061a63d915eba37da493755d0e0284/data)。随文的六份 CSV 来自本机测试，少量列名经过整理。Spark 的数据可在第五节链接的原始报告中复核。
+权重版本、文件哈希、引擎版本和提示词哈希见[数据说明及各组元数据](https://github.com/luokelabs/amd-ai-bench/tree/94e9186cf6061a63d915eba37da493755d0e0284/data)。随文的六份 CSV 来自本机测试，少量列名经过整理。Spark 的数据可在第五节链接的原始报告中复核。
 
 ## 局限
 
@@ -274,3 +274,4 @@ python3 -I -u linux/scenarios.py
 ## 变更记录
 
 - 2026-12-17：首发。
+- 2026-12-25：脚本仓库 Keith-CY/radeon-bench 已改名为 amd-ai-bench，链接和复现命令换成团队仓库 luokelabs/amd-ai-bench，指向的提交不变。
