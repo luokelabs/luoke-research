@@ -1,7 +1,7 @@
 ---
 id: LN-0026
 title: "A 35B model on a Mac mini, at 1.7x Strata’s throughput"
-subtitle: "M6 32 GB, 4 GB of resident experts, 8 concurrent requests: Luoke Engine 48.3 tok/s in aggregate, Strata 28.5, oMLX 24.5"
+subtitle: "M6 32 GB, 8 concurrent requests: Luoke Engine 48.3 tok/s in aggregate, Strata 28.5, oMLX 24.5"
 date: 2026-12-30
 updated: 2026-12-30
 type: 对比评测
@@ -20,127 +20,93 @@ datasets: [siliconbench-prompts]
 cover: ../../../assets/LN-0026/cover.svg
 ogLine: "8 requests at once on M6 32 GB: Luoke Engine 48.3 tok/s, Strata 28.5, oMLX 24.5"
 lang: en
-summary: "Qwen4-35B-A3B on a 32 GB M6 Mac mini with a 4 GB cap on resident expert weights. With eight requests in flight, Luoke Engine generated 48.3 tokens per second in aggregate, Strata 28.5 and oMLX 24.5."
+summary: "Running Qwen4-35B-A3B on a 32 GB M6 Mac mini, Luoke Engine sits at 3.49 GB of process memory after load and peaks at 7.10 GB under 8-client concurrency. With eight requests in flight, it reaches 48.3 tok/s in aggregate and a 1.07 s median time to first token, 1.7× Strata Compact (28.5 tok/s, 13.29 s) and nearly 2× oMLX (24.5 tok/s, 7.57 s)."
 ---
 
-When you chat with a local model, you notice how long it takes to start answering and how quickly the rest of the reply appears. When several apps share the same model, those two measures can favor different engines.
+When one person chats with a local model on a Mac, different inference engines often feel similar. The gap opens up once several apps or agents share the same model: whether requests sit in a queue, how long the first token takes, and how much RAM stays free for the rest of the machine.
 
-We ran the same set of chat prompts through Luoke Engine, Strata and oMLX on one Mac mini. With one request at a time, Luoke Engine and Strata both started answering in about 0.7 seconds. Strata then generated the rest of the reply faster. With eight requests in flight, median time to first token rose to 13.29 seconds for Strata and 1.07 seconds for Luoke Engine.
+We benchmarked Luoke Engine, Strata Compact, and oMLX on the same 32 GB M6 Mac mini running a ~31 GB quantized Qwen4-35B-A3B model. With one request at a time, aggregate throughput was close across all three. With eight concurrent requests, Luoke Engine delivered **48.3 tok/s** in aggregate, 1.7× Strata Compact’s throughput and nearly 2× oMLX’s, with a **1.07 s** median time to first token. Its process footprint was **3.49 GB** after load and peaked at **7.10 GB** with eight clients, excluding mapped expert file pages.
 
-The Mac had 32 GB of unified memory. Our quantized model files alone took up about 31 GB on disk. Each active request also needs memory for its own context and intermediate results. We started with the largest part of the model we could move out of the way.
+## Three engines compared: concurrency opens the gap
 
-## 4 GB of resident experts is nearly as fast as 8 GB
+We ran 100 SiliconBench chat prompts at 1, 4, and 8 clients in flight, sending a new request as soon as a previous one finished. **Aggregate throughput** divides all output tokens by total wall time (including queueing and prompt processing). **Time to first token** (TTFT) starts when the client sends the request.
 
-Qwen4-35B-A3B is a mixture-of-experts (MoE) model. At each MoE layer, it selects 8 of 256 experts for each token. The selection varies from token to token, so the engine only needs a subset of the weights at any one step.
+Luoke Engine kept its resident expert weight cap at 4 GB. oMLX used the exact same model files, and the main table shows its better-performing 8.59 GB resident expert setting. Strata used its own Compact package (different quantization, ~4 GB of expert weights total, expert cache set to 60).
 
-We stored the expert weights in separate files and accessed them on demand. To measure how much it helped to keep more of those weights resident, we ran the same 100 chat prompts with the cap set to 4 GB and then to 8 GB.
+| Engine | 1 client | 4 clients | 8 clients | Median TTFT (8 clients) | Total time (8 clients) | Loaded / 8-client peak footprint |
+|---|---:|---:|---:|---:|---:|---:|
+| Luoke Engine (4 GB expert cap) | 30.0 | 42.6 | **48.3** | **1.07 s** | **150.9 s** | **3.49 / 7.10 GB** |
+| Strata Compact | 28.4 | 28.5 | 28.5 | 13.29 s | 260.5 s | 4.03 / 8.46 GB |
+| oMLX (8.59 GB resident) | 27.9 | 24.5 | 24.5 | 7.57 s | 306.7 s | 14.21 / 19.82 GB |
 
-| Luoke Engine | 1 request | 4 concurrent | 8 concurrent |
-|---|---:|---:|---:|
-| Aggregate throughput, 4 GB cap (tok/s) | 30.0 | 42.6 | 48.3 |
-| Aggregate throughput, 8 GB cap (tok/s) | 30.4 | 41.9 | 49.0 |
-| Peak process footprint, 4 GB cap (GB) | 5.33 | 6.03 | 7.10 |
+Throughput is in output tokens per second, and every run completed all 100 requests. The footprints do not cover the same things: oMLX reads resident experts into process memory, so its numbers include them, while Luoke Engine maps the expert files directly, so its numbers exclude the mapped pages. Subtracting one footprint from another does not give system-wide RAM savings; the numbers are shown for reference.
 
-Halving the cap changed aggregate throughput by less than 2% at each concurrency level. With eight requests in flight, median time to first token differed by just 0.01 seconds between runs.
+With one client, all three engines were within ~2 tok/s, and Luoke Engine and Strata both started answering in about 0.7 s. With eight clients, Luoke Engine produced **61% more throughput** than it did with one, finishing the 100-chat batch in 150.9 s, nearly 110 s sooner than Strata and twice as fast as oMLX.
 
-**The 4 GB cap applies only to the expert weights the engine keeps resident.** macOS can use spare memory to cache recently accessed file pages. If the pages for an expert are still cached when the model needs them again, the GPU can use them directly. When other apps need memory, macOS can reclaim those pages. Accessing them again may then require another read from the SSD.
+### The trade-off between batch throughput and per-request speed
 
-That distinction matters when you look at the **5.33 GB** peak footprint for one request. The footprint metric used by Activity Monitor excludes the mapped expert file pages in this setup. It tells us how much memory macOS charged to the process, but it can’t tell us the minimum RAM this workload needs. Memory pressure stayed at the lowest level throughout these runs. Other apps competing for memory could leave less room for the file cache and increase SSD reads.
+In these runs, Strata generated one reply at a time and queued the rest. Once a request reached the front of the queue, it decoded at an average of 52.6 tok/s, but queued requests waited a median of 13.29 s for their first token. Luoke Engine batched active requests together, keeping first-token wait at 1.07 s while each reply streamed at an average of 7.2 tok/s.
 
-## Three engines compared: our lead grows with concurrency
+| Luoke Engine (4 GB expert cap) | Median time to first token | Mean decode per request | Time for 100 chats | Peak process footprint |
+|---|---:|---:|---:|---:|
+| 1 client | 0.68 s | 46.9 tok/s | 244.7 s | 5.33 GB |
+| 4 clients | 0.89 s | 13.1 tok/s | 176.8 s | 6.03 GB |
+| 8 clients | 1.07 s | 7.2 tok/s | 150.9 s | 7.10 GB |
 
-We kept Luoke Engine’s cap at 4 GB for the comparison. oMLX used the same model files. The main table shows its better-performing configuration, with 8.59 GB of resident expert weights. Strata used its own Compact package, with different quantization and about 4 GB of expert weights in total.
+If you are watching a single long answer stream word by word, per-request decode rate matters most. If several apps or agents are waiting on results in parallel, total batch time and queue wait matter much more.
 
-### Aggregate throughput and time to first token
-
-We ran 100 SiliconBench chat prompts at each concurrency level. Each client sent a new request as soon as its previous one finished. **Aggregate throughput** counts all output tokens divided by the wall time for the entire run, including queueing and prompt processing. **Time to first token** starts when the client sends a request.
-
-| Engine | 1 client | 4 clients | 8 clients | Median time to first token, 8 clients | Total time, 8 clients |
-|---|---:|---:|---:|---:|---:|
-| Luoke Engine | 30.0 | 42.6 | **48.3** | **1.07 s** | **150.9 s** |
-| Strata Compact | 28.4 | 28.5 | 28.5 | 13.29 s | 260.5 s |
-| oMLX | 27.9 | 24.5 | 24.5 | 7.57 s | 306.7 s |
-
-The first three columns after the engine name show aggregate output tokens per second. All runs in this table completed all 100 requests.
-
-With one client, the three engines were within about 2 tok/s of one another. With eight clients, Luoke Engine delivered **61% more throughput** than it did with one. That put it at **1.7× Strata’s throughput** and **nearly twice oMLX’s**.
-
-### Prefill and decode speed per request
-
-In these runs, Strata generated one reply at a time and queued the rest. Once a request reached the front of the queue, Strata decoded at an average of 52.6 tok/s in the eight-client test. Luoke Engine batched requests together. More clients saw their first token sooner, but each reply streamed at an average of 7.2 tok/s.
-
-| Luoke Engine | Median time to first token | Mean decode rate per request | Time for 100 chats |
-|---|---:|---:|---:|
-| 1 client | 0.68 s | 46.9 tok/s | 244.7 s |
-| 4 clients | 0.89 s | 13.1 tok/s | 176.8 s |
-| 8 clients | 1.07 s | 7.2 tok/s | 150.9 s |
-
-If you’re reading a long answer as it streams, the per-request decode rate matters. If several jobs depend on the results, you may care more about when the whole batch finishes. Luoke Engine completed these 100 chats about 94 seconds sooner with eight clients than with one.
-
-We also measured prefill and decode speed separately, with a single request at a time.
+We also measured single-request prefill and continuous decode separately, along with 100 multi-turn tool-use conversations:
 
 | Single request (tok/s) | Luoke Engine | Strata Compact | oMLX |
 |---|---:|---:|---:|
-| Prefill, about 1K tokens | 908 | 905 | 752 |
-| Prefill, about 4K tokens | **1,129** | 947 | 1,053 |
-| Prefill, about 16K tokens | 1,054 | 943 | **1,149** |
-| Decode, 512 tokens of continuous output | 42.7 | **46.2** | 45.6 |
+| Prefill, ~1K tokens | 908 | 905 | 752 |
+| Prefill, ~4K tokens | **1,129** | 947 | 1,053 |
+| Prefill, ~16K tokens | 1,054 | 943 | **1,149** |
+| Decode, 512 continuous tokens | 42.7 | **46.2** | 45.6 |
 
-Luoke Engine read the 4K prompt fastest, while oMLX led at 16K. Strata was fastest at decoding. This test generated 512 tokens without a break, unlike the short chats above, so the decode rates differ.
+On multi-turn tool use, oMLX led with one client (17.8 tok/s vs. Luoke Engine 16.0 and Strata 15.4). At four clients, Luoke Engine moved ahead to **21.4 tok/s**, compared with Strata’s 15.5 and oMLX’s 12.5. We did not run this workload at eight clients.
 
-### With about 4 GB for experts each, 3.6× oMLX’s throughput
+## Cutting resident expert memory from 8 GB to 4 GB barely changed speed
 
-Reducing oMLX’s resident expert weights from 8.59 GB to 4.29 GB brought its eight-client throughput down from 24.5 to 13.3 tok/s. Median time to first token rose from 7.57 to 15.75 seconds. At the lower setting, Luoke Engine delivered 3.6× the throughput of oMLX.
+Qwen4-35B-A3B is a mixture-of-experts (MoE) model that selects 8 of 256 experts per layer for each token. Out of ~31 GB of quantized model files, about 14 GB are expert weights, yet any single step only touches a small fraction of them.
 
-The two engines account for expert weights differently. oMLX reads resident experts into process memory, while Luoke Engine maps the files directly. Subtracting the process footprints would give a misleading estimate of how much memory the system saves.
+We cut Luoke Engine’s resident expert weight cap in half, from 8 GB down to 4 GB, and re-ran the same 100 chat prompts:
 
-## How we optimized the engine for concurrent requests
+| Luoke Engine | 1 client | 4 clients | 8 clients |
+|---|---:|---:|---:|
+| Aggregate throughput, 8 GB cap (tok/s) | 30.4 | 41.9 | 49.0 |
+| Aggregate throughput, 4 GB cap (tok/s) | 30.0 | 42.6 | 48.3 |
+| Peak process footprint, 4 GB cap (GB) | 5.33 | 6.03 | 7.10 |
 
-With only 4 GB of experts resident and several requests in flight, the GPU can easily end up waiting for data, and new requests can end up waiting in line. We made three optimizations to address these two problems.
+Halving the cap changed aggregate throughput by less than 2% across all three concurrency levels, and 8-client median time to first token differed by just 0.01 s (1.08 s vs. 1.07 s).
 
-### Skip the copy and let the GPU read weights directly
+One important accounting detail: **the 4 GB cap applies only to expert weights the engine keeps resident, and the 3.49–7.10 GB Activity Monitor footprint excludes mapped expert file pages.** In practice, macOS caches recently accessed file pages in spare RAM so the GPU can reuse them directly; when other apps need memory, the OS reclaims those pages and reads from SSD only if needed again. Memory pressure stayed at the lowest level throughout these runs. Under heavy memory competition from other apps, a smaller file cache and more SSD reads will affect speed.
 
-A batch of tokens from a long prompt can select more than a hundred distinct experts in one layer. Even when the files are cached, copying each expert’s weights into a new buffer consumes memory bandwidth.
+By comparison, lowering oMLX’s resident experts from 8.59 GB to a similar 4.29 GB dropped its 8-client throughput from 24.5 to **13.3 tok/s** and pushed median time to first token to **15.75 s**. At comparable ~4 GB expert caps, Luoke Engine delivered **3.6×** oMLX’s 8-client throughput.
 
-We reserve a contiguous range of virtual addresses for each layer and map the selected experts’ file pages into adjacent slots. The GPU can then process the weights as a batch without an intermediate copy.
+## How it stays fast at low memory under concurrency
 
-In a [separate experiment on the M6](https://luoke.ai/blog/expert-page-mapping-slots), we set the resident expert cap to 3.4 GB and tried two ways of filling the same slots. Copying the weights yielded 276–299 prompt tokens per second. Mapping them in place yielded 1,269–1,272. We built the copying path specifically to measure the cost of that extra copy.
+Running multiple concurrent requests with only 4 GB of resident experts usually hits two walls: copying weights burns memory bandwidth while the GPU waits, and incoming prompts stall active replies. Luoke Engine addresses both together.
 
-### Submit work early to cut GPU waiting
+**Zero-copy weight mapping and earlier GPU work.** A batch of prompt tokens can touch over a hundred distinct experts in one layer. Even when those files sit in the OS cache, copying each expert into a fresh buffer wastes bandwidth. We reserve a contiguous virtual address range per layer and map the selected expert file pages directly into adjacent slots so the GPU reads them as a batch with no intermediate copy. Work that does not depend on expert routing is submitted early, and the eight selected experts are grouped into two GPU calls to cut idle time.
 
-At each layer, the engine needs the routing decision before it can prepare the selected weights. We submit work that can run independently of that decision early. We also group each expert’s weights into a single block and process all eight selected experts in two GPU calls.
+**Chunked prefill and continuous batching.** When a new request arrives with a long prompt while another reply is halfway done, waiting for the first reply to finish queues the new client, while processing the whole prompt at once stalls the active stream. Luoke Engine splits new prompts into small chunks processed between decode steps (**chunked prefill**). As soon as a new request is ready to generate, it joins the active batch, and finished requests immediately free their slots (**continuous batching**). Batched requests share weight reads and compute, finishing the whole workload sooner.
 
-On the M6, with the expert cap at 4 GB and multi-token prediction disabled, these changes brought decode time per step down from 34.8–36.9 ms to 30.0–30.2 ms. The results were bit-for-bit identical. [Implementation and measurements](https://github.com/Keith-CY/mlx-rt/pull/111)
+## Choosing a setup and reproducing
 
-### Process new requests in chunks without stalling active replies
+For a single interactive chat session, start with per-request decode rate. If multiple apps or local agents share one model, test your own prompts at 1 and 4 clients before scaling to 8. On this 32 GB M6 Mac mini, capping resident experts at 4 GB matched 8 GB within 2%, leaving more RAM for the OS cache and other apps.
 
-Suppose the model is halfway through a long reply when a second request arrives with a document attached. Finishing the first reply before starting the second would leave the new client waiting. Processing the whole document at once could stall the reply already in progress.
+### Test setup and scope
 
-Luoke Engine splits the new prompt into chunks and processes them between decode steps for active requests. This is **chunked prefill**. As soon as the second request is ready to generate, it joins the current batch. When a request finishes, another can take its place. This is **continuous batching**.
+- **Hardware.** M6 Mac mini, 32 GB unified memory, macOS 27.0.1. One engine ran at a time.
+- **Versions and settings.** Measured on Luoke Engine 0.1.9 (referenced by the 0.1.10 README) and oMLX 0.8.10.dev1 using the same [Qwen4-35B-A3B-oQ3e-mtp](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ3e-mtp) files with multi-token prediction enabled. oMLX resident expert fractions were 0.305 and 0.609. Strata 0.2.44 used its Compact package with expert cache set to 60 in the main table (setting it to 121 yielded 28.9 tok/s at 8 clients).
+- **Protocol.** [SiliconBench](https://github.com/WindChimeRan/SiliconBench/tree/58cc538) chat and multi-turn tool-use splits. Each setting restarted the server, cleared on-disk prefix cache, warmed up with 3 requests, and measured 100 requests at temperature 0 with thinking mode off. Output lengths varied slightly across engines.
+- **Single-request prefill and decode.** Synthetic prompts, three runs per length, reporting the median. Prefill speed is prompt tokens divided by time to first token. oMLX used its 8.59 GB setting.
+- **Accounting and limitations.** Process-tree peak footprint was sampled once per second. Main table reports one complete run per setting; answer quality was not evaluated. oMLX 4.29 GB at 4 clients had 47 requests rejected by its memory guard and started with ~12.8 GB higher process footprint than the 8-client run, so it was omitted from the main table. oMLX single-client multi-turn ran three times (two around 535 s, one at 738.9 s); the third run (535.3 s) is reported. Benchmarks ran on this one Mac mini only. See [all 28 runs](https://github.com/luokelabs/luoke-research/blob/3e7fa82142e61626ae963355dd49ee213a245df3/data/LN-0026/runs.csv).
 
-Requests in the same batch can share some of the work of reading weights and running the model. Each reply streams more slowly, but the batch finishes sooner. The main benchmark measures the combined result. We didn’t isolate the contribution of each optimization in that test.
+### Reproducing the benchmark
 
-## Results in other scenarios
-
-We also ran 100 multi-turn conversations with tool calls. With one client, oMLX led at 17.8 tok/s, followed by Luoke Engine at 16.0 and Strata at 15.4. With four clients, Luoke Engine reached 21.4 tok/s, Strata 15.5 and oMLX 12.5. We didn’t run this workload with eight clients.
-
-Two other workloads illustrate how the details of a request affect performance. We measured both separately on an M3 Ultra.
-
-- **Several requests share a document.** When eight requests arrived together with the same 8,000-token prefix, most of the document was processed repeatedly because the first request had only cached a small part of it. Having the other requests wait for the full prefix to be cached cut total time from 28.52 to 7.43 seconds. [Shared prefix experiment](https://luoke.ai/blog/prefix-cache-what-to-keep)
-- **Generation uses both top-k and top-p sampling.** We replaced two sorts per request with one and batched the work across requests. With eight clients, throughput rose from 185.6 to 233.0 tok/s. The main benchmark used a temperature of zero, so this optimization didn’t affect those results. [Sampling experiment](https://luoke.ai/blog/sampling-one-sort)
-
-For a single chat session, start with the per-request decode rate. If several apps or agents share a local model, try your prompts with one client and then four before moving up to eight. On this Mac mini, a 4 GB cap on resident experts gave us nearly the same throughput as an 8 GB cap. Long documents can also require substantial temporary memory, which we measured in a [separate study of prompt processing](https://luoke.ai/blog/prompt-read-peak-memory).
-
-## Test setup and how to reproduce
-
-- **Hardware.** M6 Mac mini with 32 GB of unified memory, running macOS 27.0.1. Only one engine ran at a time.
-- **Versions and settings.** Luoke Engine 0.1.9 and oMLX 0.8.10.dev1 used the same [Qwen4-35B-A3B-oQ3e-mtp](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ3e-mtp) files with multi-token prediction enabled. We tested oMLX with resident expert fractions of 0.305 and 0.609. Strata 0.2.44 used its Compact package with the expert cache set to 60 in the main table. Setting it to 121 yielded 28.9 tok/s with eight clients.
-- **Protocol.** We used the chat and multi-turn tool-use workloads from [SiliconBench](https://github.com/WindChimeRan/SiliconBench/tree/58cc538). For each configuration, we restarted the server, cleared its on-disk prefix cache and sent three warm-up requests before measuring 100 requests. Temperature was zero and thinking mode was off. Output lengths varied slightly across engines.
-- **Single-request prefill and decode.** We used synthetic prompts, three per length, and report the median. Prefill speed is prompt tokens divided by time to first token. oMLX used its 8.59 GB configuration.
-- **Scope.** We sampled the process tree’s peak memory footprint counter once per second. The main table reports one complete run per configuration. We reran some configurations. At 4.29 GB, oMLX’s memory guard rejected 47 of the 100 chat requests in the four-client run, so we left that incomplete run out of the main table. After startup, its process footprint was also about 12.8 GB higher than in the eight-client run at the same setting, so conditions may have differed. We didn’t assess answer quality. [All 28 runs](https://github.com/luokelabs/luoke-research/blob/3e7fa82142e61626ae963355dd49ee213a245df3/data/LN-0026/runs.csv)
-- **Limitations.** We compared the engines on this one Mac mini only. We ran oMLX’s single-client multi-turn test three times: two runs took about 535 seconds and one took 738.9. We report the third run, at 535.3 seconds.
-
-To reproduce the 4 GB configuration with [Luoke Engine](https://github.com/luokelabs/luoke-engine), replace the paths below with local directories. The first load exports the expert weights to separate files, which require about 14.1 GB of additional disk space.
+To run the 4 GB configuration with [Luoke Engine](https://github.com/luokelabs/luoke-engine), replace the paths below with local directories. The first load exports expert weights to separate files, requiring about 14.1 GB of extra disk space:
 
 ```sh
 luoke-engine serve \
@@ -150,13 +116,21 @@ luoke-engine serve \
   --qwen4-experts-gb 4
 ```
 
-The engine’s API requires a key, which is stored in its `settings.json`. `benchmark.py` does not send one, so add an `Authorization: Bearer <key>` header to its requests first. Once the model is loaded, run the following command from the SiliconBench directory. Replace MODEL_ID with the model name reported by the server. Repeat with concurrency set to 1, 4 and 8.
+The API key lives in `settings.json`. `benchmark.py` does not send one by default, so add an `Authorization: Bearer <key>` header first. Once loaded, run from the SiliconBench directory (varying `--concurrency` across 1, 4, and 8):
 
 ```sh
 python scripts/benchmark.py --host 127.0.0.1 --port 8080 \
   --model MODEL_ID --framework luoke --split chat \
   --concurrency 8 --requests 100 --warmup 3 --output result.json
 ```
+
+### Related notes
+
+Standalone measurements and ablations for the underlying engine optimizations:
+- [Mapping expert weights on SSD into a single tensor](https://luoke.ai/blog/expert-page-mapping-slots) (in-place mapping vs. copy ablation, plus [mlx-rt#111](https://github.com/Keith-CY/mlx-rt/pull/111) decode scheduling)
+- [Cutting Qwen4’s peak memory by 16% on a 20,000-token prompt](https://luoke.ai/blog/prompt-read-peak-memory)
+- [74% less time when concurrent requests share a document](https://luoke.ai/blog/prefix-cache-what-to-keep)
+- [Qwen4 generates 22% to 26% faster under concurrent requests](https://luoke.ai/blog/sampling-one-sort)
 
 ## Changelog
 
