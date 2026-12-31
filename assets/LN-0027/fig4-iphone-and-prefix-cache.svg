@@ -80,5 +80,5 @@
 <text x="640" y="496" text-anchor="start" font-size="11.5" font-weight="700" fill="#3A1F14" >开放聊天 · 原生 MTP 树形</text>
 <text x="640" y="514" text-anchor="start" font-size="11.2" font-weight="700" fill="#E8556B" >ANE 39.9 → 73.4 tok/s（+84%）</text>
 <text x="1116" y="514" text-anchor="end" font-size="11" font-weight="600" fill="#627DDD" >GPU 51.6 → 60.4（+17%）</text>
-<text x="36" y="562" text-anchor="start" font-size="11" font-weight="400" fill="#6B4A3D" >* 手机端未测 GPU 版 MTP，此处以 MLX Swift 4 位 512-token 无草稿解码（13.4 tok/s）作对照；手机无草稿 ANE 净能耗为 418–467 mJ/tok（省 25%–30%）。</text>
+<text x="36" y="562" text-anchor="start" font-size="11" font-weight="400" fill="#6B4A3D" >* 手机端未测 GPU 版 MTP，此处以 MLX Swift 4 位 512-token 无草稿解码（13.4 tok/s）作对照；手机无草稿 ANE 净能耗为 418–467 mJ/tok（省 24%–28%）。</text>
 </svg>
