@@ -80,5 +80,5 @@
 <text x="640" y="496" text-anchor="start" font-size="11.5" font-weight="700" fill="#3A1F14" >Open chat · Native MTP tree drafts</text>
 <text x="640" y="514" text-anchor="start" font-size="11.2" font-weight="700" fill="#E8556B" >ANE 39.9 -&gt; 73.4 tok/s (+84%)</text>
 <text x="1116" y="514" text-anchor="end" font-size="11" font-weight="600" fill="#627DDD" >GPU 51.6 -&gt; 60.4 (+17%)</text>
-<text x="36" y="562" text-anchor="start" font-size="11" font-weight="400" fill="#6B4A3D" >* GPU MTP was not built for iPhone; compared against plain MLX Swift 4-bit decode (13.4 tok/s at 512 ctx). Plain phone ANE net energy is 418-467 mJ/tok (-25% to -30%).</text>
+<text x="36" y="562" text-anchor="start" font-size="11" font-weight="400" fill="#6B4A3D" >* GPU MTP was not built for iPhone; compared against plain MLX Swift 4-bit decode (13.4 tok/s at 512 ctx). Plain phone ANE net energy is 418-467 mJ/tok (-24% to -28%).</text>
 </svg>

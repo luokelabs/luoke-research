@@ -3,7 +3,7 @@ id: LN-0027
 title: "Qwen3.5-4B on Apple ANE: 1.85x Faster with MTP Tree Drafts"
 subtitle: "First 16 layers in INT8 match MLX 4-bit quality; MTP tree drafts hit 73.4 tok/s on M6 and 34.0 tok/s on iPhone 17 Pro Max, cutting net energy 41%–49%."
 date: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 type: 对比评测
 category: model-engineering
 confidence: 初步
@@ -35,7 +35,7 @@ summary: "We ported Qwen3.5-4B (24 Gated DeltaNet + 8 gated full-attention layer
 
 - **Native MTP tree drafting flips ANE vs GPU — ~1.85× faster and 41%–49% less net energy per token on both Mac and iPhone**: Without drafts, MLX 4-bit GPU decodes 29% faster than ANE build C on Mac mini (M6 32 GB) (**51.6 vs 39.9 tok/s**). Compiling Qwen3.5-4B's built-in MTP head into a standalone **289 MB INT8 ANE program** (with an embedded **65,536-token** frequent-vocab head) and verifying a token tree in one main-model call pushes M6 ANE to **73.4 tok/s** with a `2-1-1` tree (**1.84×**), cutting net energy from **414 to 243 mJ/tok (−41%)**. On GPU, Gated DeltaNet recurrent states cannot be sliced across tree branches and require restoring and re-feeding on every miss, capping GPU MTP at **+17%** (**60.4 tok/s**) while raising net energy to **452 mJ/tok**. The final **M6 ANE + MTP build beats the best GPU run by 22% with 46% less net energy**. On **iPhone 17 Pro Max (A19 Pro)**, a wider `3-2-1` tree lifts decode from **18.2 to 34.0 tok/s** (**1.87×**, and **35.1 tok/s** after ~1,700-token prompts) while halving unplugged net energy from **420 to 216 mJ/tok (−49%)**.
 - **ANE hardware rejects input-group 4-bit scales; chat-mixed GPTQ plus INT8 in layers 0–15 overtakes MLX 4-bit**: Single-matrix probing on M6 shows that `int4` per-32/64/128 group scales and LUTs with input-direction block scales all fall back to the CPU (~5× slower); only per-output-row formats stay on ANE. Wiki-only LUT4 GPTQ (build A) matches Wiki KL but drops chat token agreement to **80.9%**. Adding bf16-generated chat calibration rows and keeping **layers 0–15 in INT8** (released build C) raises chat agreement to **90.7%** (**90.71%** on iPhone, 12/12 token-identical to M6) and lowers English / Chinese Wiki KL to **0.060 / 0.058**, beating MLX 4-bit (**90.3%**, **0.079 / 0.074**). Matched GPU fake-quant yields identical metrics, confirming the ANE adds essentially zero numerical error.
-- **On iPhone, ANE wins even without drafts, and host-owned state snapshots cut prefix TTFT by 29×**: Without drafts on iPhone 17 Pro Max, ANE build C outperforms native MLX Swift 4-bit GPU across the board — **2.6–3.0× faster prefill** (**695 / 691 vs 231 / 266 tok/s**), **43%–59% faster decode** (**19.2 vs 13.4 / 12.1 tok/s**), **1.55 GB lower peak app RAM** (**3.29 vs 4.84 GB**, and **3.12–3.36 GB** with MTP inside the 6 GB iOS limit), and **25%–30% less net energy** with zero throttling. Because KV history and DeltaNet states live on the host, caching an 1,800-token fixed prefix drops time-to-first-token from **1.46 s to 50 ms** on Mac and **2.9 s to 0.1 s** on iPhone (**29×** on both).
+- **On iPhone, ANE wins even without drafts, and host-owned state snapshots cut prefix TTFT by 29×**: Without drafts on iPhone 17 Pro Max, ANE build C outperforms native MLX Swift 4-bit GPU across the board — **2.6–3.0× faster prefill** (**695 / 691 vs 231 / 266 tok/s**), **43%–59% faster decode** (**19.2 vs 13.4 / 12.1 tok/s**), **1.55 GB lower peak app RAM** (**3.29 vs 4.84 GB**, and **3.12–3.36 GB** with MTP inside the 6 GB iOS limit), and **24%–28% less net energy** with zero throttling. Because KV history and DeltaNet states live on the host, caching an 1,800-token fixed prefix drops time-to-first-token from **1.46 s to 50 ms** on Mac and **2.9 s to 0.1 s** on iPhone (**29×** on both).
 
 ## Data
 
@@ -145,7 +145,7 @@ The architectural contrast explains the ranking flip:
 | Unplugged net energy: round 1 / 2 (mJ/tok) | **467 / 418** | 614 / 583 |
 | Cached load time (s; ANE first compile ~90 s) | 5.8 | **0.3** |
 
-- **ANE dominates on phone even before MTP**: Unlike on M6, the mobile GPU has far less bandwidth and compute, so ANE C wins every runtime metric: **2.6–3.0× faster prefill**, **43%–59% faster plain decode**, **1.55 GB lower peak RAM** (GPU spikes to 4.84 GB during prefill), and **25%–30% less net energy** with zero throttling (GPU warmed slightly in round 2). Adding MTP `3-2-1` pushes phone decode further to **34.0–35.1 tok/s** and **216 mJ/tok**.
+- **ANE dominates on phone even before MTP**: Unlike on M6, the mobile GPU has far less bandwidth and compute, so ANE C wins every runtime metric: **2.6–3.0× faster prefill**, **43%–59% faster plain decode**, **1.55 GB lower peak RAM** (GPU spikes to 4.84 GB during prefill), and **24%–28% less net energy** with zero throttling (GPU warmed slightly in round 2). Adding MTP `3-2-1` pushes phone decode further to **34.0–35.1 tok/s** and **216 mJ/tok**.
 - **Phone decode bottleneck**: Plain phone decode (19.2 tok/s) is half M6's (39.8 tok/s). Per-step timing breaks down to **47 ms on ANE** and **5.4 ms in Swift host folding** — streaming 2.8 GB in 47 ms implies **~60 GB/s** (vs ~110 GB/s on M6), confirming memory bandwidth on ANE — not Swift glue code — is the ceiling, which is exactly why reducing main calls via MTP pays off so strongly.
 
 #### Prefix Caching and Prompt-Lookup Drafts
@@ -207,3 +207,4 @@ First load compiles Core AI programs for the local ANE (a few minutes, once per 
 ## Changelog
 
 - 2026-12-30: first version.
+- 2026-12-31: corrected the iPhone energy saving over the GPU without drafts from 25%–30% to 24%–28% (467 vs 614 and 418 vs 583 mJ/token in the two rounds), including Figure 4. The measurements are unchanged.
